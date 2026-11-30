@@ -4984,5 +4984,11 @@
     "seen": 1796037098.5955808,
     "ast_hash": "f49eb77e55caf15a1b6a451ce1024523",
     "semantic_hash": "f49eb77e55caf15a1b6a451ce1024523"
+  },
+  "frontend/package-lock.json": {
+    "mtime": 1795786544.0914733,
+    "seen": 1796037182.041908,
+    "ast_hash": "98c03a3a278df87fc1e741bc7310d215",
+    "semantic_hash": ""
   }
 }
