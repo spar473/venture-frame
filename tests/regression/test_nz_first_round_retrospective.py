@@ -150,7 +150,7 @@ def test_sidecar_snapshot_dates_rating_parity_and_outcomes() -> None:
 @pytest.mark.parametrize("days", [-366, 181])
 def test_build_refuses_a_rating_outside_window_before_writing(tmp_path: Path, days: int) -> None:
     build = module()
-    key = "vertus_scoop"
+    key = "vertus_startupdaily"
     entry = build.SOURCES[key]
     build.SOURCES[key] = (
         *entry[:2],
@@ -165,7 +165,7 @@ def test_build_refuses_a_rating_outside_window_before_writing(tmp_path: Path, da
 @pytest.mark.parametrize("days", [-365, 180])
 def test_build_accepts_both_source_window_boundaries(days: int) -> None:
     build = module()
-    key = "vertus_scoop"
+    key = "vertus_startupdaily"
     entry = build.SOURCES[key]
     build.SOURCES[key] = (
         *entry[:2],
@@ -358,7 +358,8 @@ def test_build_refuses_a_gap_rule_cell_that_overwrites_a_drafted_rating(tmp_path
     marker = '    "vertus_energy": {\n        "board_advisors": ('
     assert text.count(marker) == 1
     duplicate = (
-        '    "vertus_energy": {\n        "stage": ("Pre-seed", "vertus_scoop", "observed", "x"),\n'
+        '    "vertus_energy": {\n'
+        '        "stage": ("Pre-seed", "vertus_startupdaily", "observed", "x"),\n'
     )
     copy = tmp_path / "build.py"
     copy.write_text(

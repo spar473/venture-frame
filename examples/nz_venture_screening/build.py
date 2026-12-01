@@ -148,10 +148,10 @@ SOURCES: dict[str, tuple[str, str, date | None, Classification]] = {
         "independent",
     ),
     # Scentian Bio
-    "scoop_sce": (
-        "Scoop press release",
-        "https://www.scoop.co.nz/stories/SC2604/S00014.htm",
-        date(2026, 4, 8),
+    "itbrief_sce": (
+        "IT Brief NZ",
+        "https://itbrief.co.nz/story/scentian-bio-raises-gbp-5-5-million-for-food-sensor",
+        date(2026, 4, 10),
         "self_reported",
     ),
     "uoa_sce": (
@@ -221,9 +221,12 @@ SOURCES: dict[str, tuple[str, str, date | None, Classification]] = {
         date(2023, 6, 30),
         "independent",
     ),
-    "scoop_ups": (
-        "Scoop press release",
-        "https://www.scoop.co.nz/stories/BU2206/S00121.htm",
+    "nzherald_ups": (
+        "NZ Herald (Chris Keall)",
+        (
+            "https://www.nzherald.co.nz/business/upstock-raises-5m-says-it-could-help-government-"
+            "bust-supermarket-duopoly/LDZ4VYZ6FUPECI3Q5OGHOHKHGM/"
+        ),
         date(2022, 6, 8),
         "self_reported",
     ),
@@ -1099,21 +1102,21 @@ CELLS: dict[str, dict[str, Cell]] = {
     "scentian_bio": {
         "hq_country": (
             "New Zealand",
-            "scoop_sce",
-            "Dateline",
-            "Auckland, New Zealand.",
+            "itbrief_sce",
+            "Body",
+            "A New Zealand company setting up manufacturing in Auckland.",
             "observed",
         ),
         "stage": (
             "Seed",
-            "scoop_sce",
-            "Headline",
+            "itbrief_sce",
+            "First paragraph",
             "Pre-Series A, April 2026 (maps to Seed).",
             "observed",
         ),
         "sector": (
             "Agritech and food",
-            "scoop_sce",
+            "itbrief_sce",
             "Body",
             "Initial market is food quality control.",
             "judgement",
@@ -1162,16 +1165,17 @@ CELLS: dict[str, dict[str, Cell]] = {
         ),
         "readiness": (
             "Pilot-ready",
-            "scoop_sce",
+            "itbrief_sce",
             "Body",
             "Preparing commercial launch; shipping expected within months of April 2026.",
             "observed",
         ),
         "regulatory_burden": (
             "No approval required",
-            "scoop_sce",
+            "itbrief_sce",
             "Body",
-            "Food quality control first; health uses are later.",
+            "Food quality control first; a next-generation platform for environmental "
+            "monitoring and health is planned.",
             "judgement",
         ),
         "competitive_intensity": (
@@ -1183,9 +1187,10 @@ CELLS: dict[str, dict[str, Cell]] = {
         ),
         "route_to_market": (
             "Offshore markets named",
-            "scoop_sce",
+            "itbrief_sce",
             "Body",
-            "Worked with some of the world's largest food companies; no offshore entity stated.",
+            "Working with large food companies (food and flavour groups, spice, condiment and "
+            "beverage producers); no offshore entity or market named.",
             "judgement",
         ),
         "customer_validation": (
@@ -1211,7 +1216,7 @@ CELLS: dict[str, dict[str, Cell]] = {
         ),
         "milestone_delivery": (
             "Announced, none yet due",
-            "scoop_sce",
+            "itbrief_sce",
             "Body",
             "Shipping expected within months of April 2026; delivery not yet reported.",
             "judgement",
@@ -1511,9 +1516,11 @@ CELLS: dict[str, dict[str, Cell]] = {
         ),
         "problem_severity": (
             "Company statement only",
-            "scoop_ups",
-            "Quote",
-            "Company says most hospitality businesses still order on paper.",
+            "nzherald_ups",
+            "Fierlinger quote, US section",
+            "Co-founder says the dominant competitor in US wholesale ordering is still pen and "
+            "paper, email and spreadsheets; a company statement about the US market, not NZ "
+            "hospitality.",
             "judgement",
         ),
         "defensibility": (
@@ -1576,7 +1583,8 @@ CELLS: dict[str, dict[str, Cell]] = {
             "Delivered on or near plan",
             "startupdaily_ups",
             "Body",
-            "The 2022 raise targeted up to NZ$6m (Scoop); NZ$6m reported in 2023.",
+            "The 2022 raise had a $5m target, topped by June and anticipated to reach at least "
+            "$6m (NZ Herald, currency not stated); NZ$6m reported raised in 2023.",
             "judgement",
         ),
     },
@@ -1844,7 +1852,7 @@ DISPUTED: list[tuple[str, str, str, float | str, str | None, str, str, Kind]] = 
         "market_size",
         8.0,
         "US$ bn",
-        "scoop_sce",
+        "itbrief_sce",
         "Body",
         "Company-stated food quality control market of over US$8bn.",
     ),
@@ -2081,6 +2089,10 @@ def build_project() -> Project:
 # ----------------------------------------------------------------------------------------------
 
 RETRIEVED = "Retrieved 4 November 2026."
+# Sources that replaced a Scoop copy (personal use only) after the study was read; each was
+# published before the as-of date.
+REPLACED = frozenset({"itbrief_sce", "nzherald_ups"})
+REPLACED_READ = "Read on 2 December 2026 (replacing the 4 November copy)."
 
 
 def _source(key: str, location: str, note: str, kind: Kind) -> Source:
@@ -2091,7 +2103,9 @@ def _source(key: str, location: str, note: str, kind: Kind) -> Source:
         reference=url,
         location=location,
         date=published or AS_OF,
-        description=f"{kind.capitalize()}: {note} {dated} {RETRIEVED}",
+        description=(
+            f"{kind.capitalize()}: {note} {dated} {REPLACED_READ if key in REPLACED else RETRIEVED}"
+        ),
         classification=classification,
     )
 

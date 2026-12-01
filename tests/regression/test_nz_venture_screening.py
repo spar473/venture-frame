@@ -242,9 +242,18 @@ def test_the_dossier_binds_and_supports_every_entered_measurement() -> None:
     entered = {(p.alternative_id, p.criterion_id): p.value for p in project.performances}
     assert set(accepted) == set(entered)
     assert all(accepted[key].value == value for key, value in entered.items())
+    build = _build_module()
+    replaced = {build.SOURCES[key][1] for key in build.REPLACED}
     for claim in dossier.claims:
         assert claim.source.reference.startswith(("https://", "examples/nz_venture_screening/"))
-        assert "Retrieved 4 November 2026." in claim.source.description
+        if claim.source.reference in replaced:
+            # Scoop copies replaced after the as-of date: read on the replacement date instead.
+            assert "Read on 2 December 2026 (replacing the 4 November copy)." in (
+                claim.source.description
+            )
+            assert "Retrieved 4 November 2026." not in claim.source.description
+        else:
+            assert "Retrieved 4 November 2026." in claim.source.description
         assert claim.source.description.startswith(("Observed", "Judgement:", "Proxy:"))
         assert claim.outdated == (
             (project_date := claim.source.date) < _build_module().OUTDATED_BEFORE

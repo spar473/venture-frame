@@ -43,11 +43,11 @@ STARTS = {key: anchor.replace(year=anchor.year - 1) for key, anchor in ANCHORS.i
 ENDS = {key: anchor + timedelta(days=180) for key, anchor in ANCHORS.items()}
 # name, reference URL, publication/capture date, classification.
 SOURCES = {
-    "vertus_scoop": (
-        "Scoop (Vertus Energy company release)",
+    "vertus_startupdaily": (
+        "Startup Daily (Simon Thomsen)",
         (
-            "https://www.scoop.co.nz/stories/BU2110/S00671/vertus-energy-raises-12m-t"
-            "o-boost-biofuel-production.htm"
+            "https://startupdaily.net/2021/10/kiwi-biofuels-startup-vertus-energy-raises-nz1-2-mi"
+            "llion-in-a-pre-seed-round"
         ),
         "2021-10-27",
         "self_reported",
@@ -67,9 +67,12 @@ SOURCES = {
         "2022-08-17",
         "self_reported",
     ),
-    "croptide_scoop": (
-        "Scoop (Croptide company release)",
-        "https://www.scoop.co.nz/stories/BU2112/S00399.htm",
+    "croptide_freshplaza": (
+        "FreshPlaza",
+        (
+            "https://www.freshplaza.com/north-america/article/9383320/croptide-raises-1-mln-to-he"
+            "lp-fruit-growers-battle-water-scarcity/"
+        ),
         "2021-12-15",
         "self_reported",
     ),
@@ -256,22 +259,25 @@ CELLS: dict[str, dict[str, tuple[str | float, str, str]]] = {
     "vertus_energy": {
         "hq_country": (
             "New Zealand",
-            "vertus_scoop",
-            ("Mandate: Auckland facilities and a South Auckland demonstration site are described."),
+            "vertus_startupdaily",
+            (
+                "Mandate: a New Zealand startup; a South Auckland demonstration farm and Auckland "
+                "workshop facilities are described."
+            ),
         ),
         "stage": (
             "Pre-seed",
-            "vertus_scoop",
+            "vertus_startupdaily",
             "Mandate: the NZ$1.2m round is explicitly labelled pre-seed.",
         ),
         "sector": (
             "Climate and energy",
-            "vertus_scoop",
+            "vertus_startupdaily",
             "Mandate: BRIO raises biofuel output inside anaerobic digesters.",
         ),
         "founder_problem_fit": (
             "Recognised domain expert",
-            "vertus_scoop",
+            "vertus_startupdaily",
             (
                 "Step 4: Dr Danilo Perez is a biotechnology engineer with over a decade i"
                 "n methane microbial research."
@@ -279,7 +285,7 @@ CELLS: dict[str, dict[str, tuple[str | float, str, str]]] = {
         ),
         "team_completeness": (
             "Two key roles named",
-            "vertus_scoop",
+            "vertus_startupdaily",
             (
                 "Step 2: Howard is COO and Perez and Gonzales provide domain/technical ex"
                 "pertise; a separately named commercial lead is not established. The form"
@@ -288,15 +294,15 @@ CELLS: dict[str, dict[str, tuple[str | float, str, str]]] = {
         ),
         "problem_severity": (
             "Company statement only",
-            "vertus_scoop",
+            "vertus_startupdaily",
             (
-                "Step 1: the company describes low methane yields and high digester opera"
-                "ting costs; its release is not independent confirmation."
+                "Step 1: the company estimates BRIO raises methane yield from 50% to 80%; "
+                "a company claim reported in the article, not independent confirmation."
             ),
         ),
         "defensibility": (
             "Claimed, no protectable asset",
-            "vertus_scoop",
+            "vertus_startupdaily",
             (
                 "Step 2: BRIO has claimed performance advantages; no filed patent or excl"
                 "usive licence is identified in this source."
@@ -304,7 +310,7 @@ CELLS: dict[str, dict[str, tuple[str | float, str, str]]] = {
         ),
         "readiness": (
             "Pilot-ready",
-            "vertus_scoop",
+            "vertus_startupdaily",
             (
                 "Pilot-ready: funding will expand field pilots; a first demonstration pla"
                 "nt is planned for early 2022."
@@ -312,7 +318,7 @@ CELLS: dict[str, dict[str, tuple[str | float, str, str]]] = {
         ),
         "route_to_market": (
             "Offshore markets named",
-            "vertus_scoop",
+            "vertus_startupdaily",
             (
                 "Step 2: early discussions with digester operators in the US, Latin Ameri"
                 "ca and Europe are reported."
@@ -320,10 +326,10 @@ CELLS: dict[str, dict[str, tuple[str | float, str, str]]] = {
         ),
         "customer_validation": (
             "Company claim only",
-            "vertus_scoop",
+            "vertus_startupdaily",
             (
-                "Step 1: favourable operator feedback is company-reported; independent va"
-                "lidation is planned before securing customers."
+                "Step 1: the COO reports promising early discussions with digester operat"
+                "ors; researchers are to validate BRIO before commercial production."
             ),
         ),
         "commercial_stage": (
@@ -347,30 +353,33 @@ CELLS: dict[str, dict[str, tuple[str | float, str, str]]] = {
     "croptide": {
         "hq_country": (
             "New Zealand",
-            "croptide_scoop",
-            "Mandate: the release places the company in Hawke's Bay, New Zealand.",
+            "croptide_freshplaza",
+            (
+                "Mandate: the co-founder started the company in his hometown in Hawke's Bay; "
+                "trials are in New Zealand regions."
+            ),
         ),
         "stage": (
             "Pre-seed",
-            "croptide_scoop",
-            "Mandate: the NZ$1m round is explicitly labelled pre-seed.",
+            "croptide_freshplaza",
+            "Mandate: the $1m round (currency not stated) is explicitly labelled pre-seed.",
         ),
         "sector": (
             "Agritech and food",
-            "croptide_scoop",
-            "Mandate: plant sensors support irrigation decisions for fruit and wine growers.",
+            "croptide_freshplaza",
+            "Mandate: plant sensors give fruit and wine growers water measurement data.",
         ),
         "founder_problem_fit": (
             "Adjacent experience",
-            "croptide_scoop",
+            "croptide_freshplaza",
             (
-                "Step 2: the founders were engineering students; the release does not est"
-                "ablish three years in horticulture."
+                "Step 2: the founders started Croptide while studying engineering at Massey; "
+                "the article does not establish three years in horticulture."
             ),
         ),
         "team_completeness": (
             "Two key roles named",
-            "croptide_scoop",
+            "croptide_freshplaza",
             (
                 "Step 2: technical co-founders and commercial director Nick Fitzpatrick a"
                 "re named; no separate domain/regulatory lead is established."
@@ -378,7 +387,7 @@ CELLS: dict[str, dict[str, tuple[str | float, str, str]]] = {
         ),
         "track_record": (
             "Prior venture or 5+ years operating",
-            "croptide_scoop",
+            "croptide_freshplaza",
             (
                 "Step 2: Penny previously founded an electric-weeding venture in 2019; Fi"
                 "tzpatrick spent ten years establishing T&G offices. A qualifying senior "
@@ -387,15 +396,16 @@ CELLS: dict[str, dict[str, tuple[str | float, str, str]]] = {
         ),
         "problem_severity": (
             "Independently confirmed",
-            "croptide_scoop",
+            "croptide_freshplaza",
             (
-                "Step 2: named grower representative David Allen confirms the need, altho"
-                "ugh his quotation is carried in a company release."
+                "Step 2: David Allen, Pernod Ricard's Viticulture Transformation Manager (a pil"
+                "ot customer), confirms the need, although he is quoted in a report of the com"
+                "pany's raise."
             ),
         ),
         "defensibility": (
             "Claimed, no protectable asset",
-            "croptide_scoop",
+            "croptide_freshplaza",
             (
                 "Step 2: a more precise stem-tissue sensing approach is claimed; no filed"
                 " patent or exclusive licence is named."
@@ -403,7 +413,7 @@ CELLS: dict[str, dict[str, tuple[str | float, str, str]]] = {
         ),
         "readiness": (
             "Pilot-ready",
-            "croptide_scoop",
+            "croptide_freshplaza",
             (
                 "Pilot-ready: named growers have signed up for summer trials in three New"
                 " Zealand regions."
@@ -672,7 +682,7 @@ GAP_RULE_CELLS: dict[str, dict[str, tuple[str, str, str, str]]] = {
     "vertus_energy": {
         "board_advisors": (
             "None named",
-            "vertus_scoop",
+            "vertus_startupdaily",
             "absence",
             (
                 "No director or advisor is named; NOAB Ventures' John Wood is described as an "
@@ -681,7 +691,7 @@ GAP_RULE_CELLS: dict[str, dict[str, tuple[str, str, str, str]]] = {
         ),
         "regulatory_burden": (
             "No approval required",
-            "vertus_scoop",
+            "vertus_startupdaily",
             "sector",
             (
                 "BRIO is process technology inside anaerobic digesters; no product approval regime "
@@ -693,7 +703,7 @@ GAP_RULE_CELLS: dict[str, dict[str, tuple[str, str, str, str]]] = {
             "vertus_gvr_page",
             "observed",
             (
-                "Judgement: the release compares BRIO with other digester systems on the market; "
+                "Judgement: the October article compares BRIO with rival systems; "
                 "the in-window publisher page names Air Liquide, Wartsila and EnviTec Biogas, all "
                 "listed, among digester-system leaders. Broad: they build whole plants rather than "
                 "in-digester boosters."
@@ -701,11 +711,11 @@ GAP_RULE_CELLS: dict[str, dict[str, tuple[str, str, str, str]]] = {
         ),
         "partnerships": (
             "None public",
-            "vertus_scoop",
+            "vertus_startupdaily",
             "absence",
             (
-                "Every named organisation is an investor or accelerator; the demonstration farm "
-                "and research institute are unnamed."
+                "Every named organisation is an investor, accelerator or hub; the demonstration "
+                "farm is unnamed."
             ),
         ),
         "milestone_delivery": (
@@ -713,7 +723,7 @@ GAP_RULE_CELLS: dict[str, dict[str, tuple[str, str, str, str]]] = {
             "vertus_uoa",
             "observed",
             (
-                "Step 2: the October release scheduled a first demonstration plant for early 2022; "
+                "Step 2: the October article scheduled a first demonstration plant for early 2022; "
                 "the January account still describes expanding pilots, and no delivery is reported "
                 "inside the window."
             ),
@@ -722,7 +732,7 @@ GAP_RULE_CELLS: dict[str, dict[str, tuple[str, str, str, str]]] = {
     "croptide": {
         "board_advisors": (
             "None named",
-            "croptide_scoop",
+            "croptide_freshplaza",
             "absence",
             (
                 "No director or advisor is named; Icehouse Ventures, K1W1 and Masfen Group are "
@@ -731,7 +741,7 @@ GAP_RULE_CELLS: dict[str, dict[str, tuple[str, str, str, str]]] = {
         ),
         "regulatory_burden": (
             "No approval required",
-            "croptide_scoop",
+            "croptide_freshplaza",
             "sector",
             "Plant-mounted water sensors and software; no product approval regime is identified.",
         ),
@@ -747,16 +757,16 @@ GAP_RULE_CELLS: dict[str, dict[str, tuple[str, str, str, str]]] = {
         ),
         "route_to_market": (
             "No offshore route stated",
-            "croptide_scoop",
+            "croptide_freshplaza",
             "absence",
             (
-                "The eligible release names New Zealand trial regions only; the NZ Herald's "
+                "The eligible article names New Zealand trial regions only; the NZ Herald's "
                 "paywalled body is not used."
             ),
         ),
         "customer_validation": (
             "Unpaid trial",
-            "croptide_scoop",
+            "croptide_freshplaza",
             "observed",
             (
                 "Step 2: T&G Global, Pernod Ricard Winemakers, Cloudy Bay, Indevin and Ngai "
@@ -766,19 +776,19 @@ GAP_RULE_CELLS: dict[str, dict[str, tuple[str, str, str, str]]] = {
         ),
         "commercial_stage": (
             "Pre-revenue",
-            "croptide_scoop",
+            "croptide_freshplaza",
             "absence",
             "Only pilots are described; no revenue or paying customer is stated.",
         ),
         "partnerships": (
             "None public",
-            "croptide_scoop",
+            "croptide_freshplaza",
             "absence",
             "The named organisations are pilot customers or investors, not non-customer partners.",
         ),
         "milestone_delivery": (
             "No dated public milestone",
-            "croptide_scoop",
+            "croptide_freshplaza",
             "absence",
             "Funds progress current pilots and development; no dated future milestone is stated.",
         ),
@@ -1121,6 +1131,19 @@ def market_description(alt: str) -> str:
     return " ".join(details) + " " + MARKET_LIMITS[alt]
 
 
+# Sources that replaced Scoop copies (personal use only); published inside each window.
+READ_ON = {
+    "vertus_startupdaily": (
+        "Read from saved page on 13 November 2026 (a Scoop copy); source replaced with this page, "
+        "read on 2 December 2026."
+    ),
+    "croptide_freshplaza": (
+        "Read from saved page on 13 November 2026 (a Scoop copy); source replaced with this page, "
+        "read on 2 December 2026."
+    ),
+}
+
+
 def source(alt: str, key: str, note: str, leaf: str | None = None) -> Source:
     check_date(alt, key, leaf)
     name, url, when, classification = SOURCES[key]
@@ -1130,7 +1153,7 @@ def source(alt: str, key: str, note: str, leaf: str | None = None) -> Source:
         date=date.fromisoformat(when),
         location="Relevant article body or archived company page",
         description=(
-            f"Judgement: {note} Read from saved page on 13 November 2026. "
+            f"Judgement: {note} {READ_ON.get(key, 'Read from saved page on 13 November 2026.')} "
             "Draft; author review pending."
         ),
         classification=classification,
