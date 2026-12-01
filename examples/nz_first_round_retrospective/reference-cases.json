@@ -23,8 +23,8 @@
       "claims": [
         {
           "id": "vertus_energy__hq_country",
-          "text": "Mandate: Auckland facilities and a South Auckland demonstration site are described.",
-          "source": "vertus_scoop",
+          "text": "Mandate: a New Zealand startup; a South Auckland demonstration farm and Auckland workshop facilities are described.",
+          "source": "vertus_startupdaily",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -35,7 +35,7 @@
         {
           "id": "vertus_energy__stage",
           "text": "Mandate: the NZ$1.2m round is explicitly labelled pre-seed.",
-          "source": "vertus_scoop",
+          "source": "vertus_startupdaily",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -46,7 +46,7 @@
         {
           "id": "vertus_energy__sector",
           "text": "Mandate: BRIO raises biofuel output inside anaerobic digesters.",
-          "source": "vertus_scoop",
+          "source": "vertus_startupdaily",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -57,7 +57,7 @@
         {
           "id": "vertus_energy__founder_problem_fit",
           "text": "Step 4: Dr Danilo Perez is a biotechnology engineer with over a decade in methane microbial research.",
-          "source": "vertus_scoop",
+          "source": "vertus_startupdaily",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -68,7 +68,7 @@
         {
           "id": "vertus_energy__team_completeness",
           "text": "Step 2: Howard is COO and Perez and Gonzales provide domain/technical expertise; a separately named commercial lead is not established. The former step-3 draft inferred a part-time role without support.",
-          "source": "vertus_scoop",
+          "source": "vertus_startupdaily",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -78,8 +78,8 @@
         },
         {
           "id": "vertus_energy__problem_severity",
-          "text": "Step 1: the company describes low methane yields and high digester operating costs; its release is not independent confirmation.",
-          "source": "vertus_scoop",
+          "text": "Step 1: the company estimates BRIO raises methane yield from 50% to 80%; a company claim reported in the article, not independent confirmation.",
+          "source": "vertus_startupdaily",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -90,7 +90,7 @@
         {
           "id": "vertus_energy__defensibility",
           "text": "Step 2: BRIO has claimed performance advantages; no filed patent or exclusive licence is identified in this source.",
-          "source": "vertus_scoop",
+          "source": "vertus_startupdaily",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -101,7 +101,7 @@
         {
           "id": "vertus_energy__readiness",
           "text": "Pilot-ready: funding will expand field pilots; a first demonstration plant is planned for early 2022.",
-          "source": "vertus_scoop",
+          "source": "vertus_startupdaily",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -112,7 +112,7 @@
         {
           "id": "vertus_energy__route_to_market",
           "text": "Step 2: early discussions with digester operators in the US, Latin America and Europe are reported.",
-          "source": "vertus_scoop",
+          "source": "vertus_startupdaily",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -122,8 +122,8 @@
         },
         {
           "id": "vertus_energy__customer_validation",
-          "text": "Step 1: favourable operator feedback is company-reported; independent validation is planned before securing customers.",
-          "source": "vertus_scoop",
+          "text": "Step 1: the COO reports promising early discussions with digester operators; researchers are to validate BRIO before commercial production.",
+          "source": "vertus_startupdaily",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -156,7 +156,7 @@
         {
           "id": "vertus_energy__board_advisors",
           "text": "Absence rule (owner decision, 14 Nov 2026; the venture study's convention): No director or advisor is named; NOAB Ventures' John Wood is described as an investor bringing energy experience, not as a director or advisor.",
-          "source": "vertus_scoop",
+          "source": "vertus_startupdaily",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -167,7 +167,7 @@
         {
           "id": "vertus_energy__regulatory_burden",
           "text": "Sector judgement (owner decision, 14 Nov 2026; the venture study's convention): BRIO is process technology inside anaerobic digesters; no product approval regime is identified in the sources read. Organism or site permits were not researched.",
-          "source": "vertus_scoop",
+          "source": "vertus_startupdaily",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -177,7 +177,7 @@
         },
         {
           "id": "vertus_energy__competitive_intensity",
-          "text": "Judgement: the release compares BRIO with other digester systems on the market; the in-window publisher page names Air Liquide, Wartsila and EnviTec Biogas, all listed, among digester-system leaders. Broad: they build whole plants rather than in-digester boosters.",
+          "text": "Judgement: the October article compares BRIO with rival systems; the in-window publisher page names Air Liquide, Wartsila and EnviTec Biogas, all listed, among digester-system leaders. Broad: they build whole plants rather than in-digester boosters.",
           "source": "vertus_gvr_page",
           "origin": {
             "kind": "tool",
@@ -188,8 +188,8 @@
         },
         {
           "id": "vertus_energy__partnerships",
-          "text": "Absence rule (owner decision, 14 Nov 2026; the venture study's convention): Every named organisation is an investor or accelerator; the demonstration farm and research institute are unnamed.",
-          "source": "vertus_scoop",
+          "text": "Absence rule (owner decision, 14 Nov 2026; the venture study's convention): Every named organisation is an investor, accelerator or hub; the demonstration farm is unnamed.",
+          "source": "vertus_startupdaily",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -199,7 +199,7 @@
         },
         {
           "id": "vertus_energy__milestone_delivery",
-          "text": "Step 2: the October release scheduled a first demonstration plant for early 2022; the January account still describes expanding pilots, and no delivery is reported inside the window.",
+          "text": "Step 2: the October article scheduled a first demonstration plant for early 2022; the January account still describes expanding pilots, and no delivery is reported inside the window.",
           "source": "vertus_uoa",
           "origin": {
             "kind": "tool",
@@ -227,7 +227,7 @@
           "claim_ids": [
             "vertus_energy__hq_country"
           ],
-          "note": "Mandate: Auckland facilities and a South Auckland demonstration site are described."
+          "note": "Mandate: a New Zealand startup; a South Auckland demonstration farm and Auckland workshop facilities are described."
         },
         {
           "criterion_id": "stage",
@@ -267,7 +267,7 @@
           "claim_ids": [
             "vertus_energy__problem_severity"
           ],
-          "note": "Step 1: the company describes low methane yields and high digester operating costs; its release is not independent confirmation."
+          "note": "Step 1: the company estimates BRIO raises methane yield from 50% to 80%; a company claim reported in the article, not independent confirmation."
         },
         {
           "criterion_id": "defensibility",
@@ -299,7 +299,7 @@
           "claim_ids": [
             "vertus_energy__customer_validation"
           ],
-          "note": "Step 1: favourable operator feedback is company-reported; independent validation is planned before securing customers."
+          "note": "Step 1: the COO reports promising early discussions with digester operators; researchers are to validate BRIO before commercial production."
         },
         {
           "criterion_id": "commercial_stage",
@@ -339,7 +339,7 @@
           "claim_ids": [
             "vertus_energy__competitive_intensity"
           ],
-          "note": "Judgement: the release compares BRIO with other digester systems on the market; the in-window publisher page names Air Liquide, Wartsila and EnviTec Biogas, all listed, among digester-system leaders. Broad: they build whole plants rather than in-digester boosters."
+          "note": "Judgement: the October article compares BRIO with rival systems; the in-window publisher page names Air Liquide, Wartsila and EnviTec Biogas, all listed, among digester-system leaders. Broad: they build whole plants rather than in-digester boosters."
         },
         {
           "criterion_id": "partnerships",
@@ -347,7 +347,7 @@
           "claim_ids": [
             "vertus_energy__partnerships"
           ],
-          "note": "Absence rule (owner decision, 14 Nov 2026; the venture study's convention): Every named organisation is an investor or accelerator; the demonstration farm and research institute are unnamed."
+          "note": "Absence rule (owner decision, 14 Nov 2026; the venture study's convention): Every named organisation is an investor, accelerator or hub; the demonstration farm is unnamed."
         },
         {
           "criterion_id": "milestone_delivery",
@@ -355,7 +355,7 @@
           "claim_ids": [
             "vertus_energy__milestone_delivery"
           ],
-          "note": "Step 2: the October release scheduled a first demonstration plant for early 2022; the January account still describes expanding pilots, and no delivery is reported inside the window."
+          "note": "Step 2: the October article scheduled a first demonstration plant for early 2022; the January account still describes expanding pilots, and no delivery is reported inside the window."
         }
       ],
       "outcome": {
@@ -384,8 +384,8 @@
       "claims": [
         {
           "id": "croptide__hq_country",
-          "text": "Mandate: the release places the company in Hawke's Bay, New Zealand.",
-          "source": "croptide_scoop",
+          "text": "Mandate: the co-founder started the company in his hometown in Hawke's Bay; trials are in New Zealand regions.",
+          "source": "croptide_freshplaza",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -395,8 +395,8 @@
         },
         {
           "id": "croptide__stage",
-          "text": "Mandate: the NZ$1m round is explicitly labelled pre-seed.",
-          "source": "croptide_scoop",
+          "text": "Mandate: the $1m round (currency not stated) is explicitly labelled pre-seed.",
+          "source": "croptide_freshplaza",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -406,8 +406,8 @@
         },
         {
           "id": "croptide__sector",
-          "text": "Mandate: plant sensors support irrigation decisions for fruit and wine growers.",
-          "source": "croptide_scoop",
+          "text": "Mandate: plant sensors give fruit and wine growers water measurement data.",
+          "source": "croptide_freshplaza",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -417,8 +417,8 @@
         },
         {
           "id": "croptide__founder_problem_fit",
-          "text": "Step 2: the founders were engineering students; the release does not establish three years in horticulture.",
-          "source": "croptide_scoop",
+          "text": "Step 2: the founders started Croptide while studying engineering at Massey; the article does not establish three years in horticulture.",
+          "source": "croptide_freshplaza",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -429,7 +429,7 @@
         {
           "id": "croptide__team_completeness",
           "text": "Step 2: technical co-founders and commercial director Nick Fitzpatrick are named; no separate domain/regulatory lead is established.",
-          "source": "croptide_scoop",
+          "source": "croptide_freshplaza",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -440,7 +440,7 @@
         {
           "id": "croptide__track_record",
           "text": "Step 2: Penny previously founded an electric-weeding venture in 2019; Fitzpatrick spent ten years establishing T&G offices. A qualifying senior role at scale is not explicitly established.",
-          "source": "croptide_scoop",
+          "source": "croptide_freshplaza",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -450,8 +450,8 @@
         },
         {
           "id": "croptide__problem_severity",
-          "text": "Step 2: named grower representative David Allen confirms the need, although his quotation is carried in a company release.",
-          "source": "croptide_scoop",
+          "text": "Step 2: David Allen, Pernod Ricard's Viticulture Transformation Manager (a pilot customer), confirms the need, although he is quoted in a report of the company's raise.",
+          "source": "croptide_freshplaza",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -462,7 +462,7 @@
         {
           "id": "croptide__defensibility",
           "text": "Step 2: a more precise stem-tissue sensing approach is claimed; no filed patent or exclusive licence is named.",
-          "source": "croptide_scoop",
+          "source": "croptide_freshplaza",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -473,7 +473,7 @@
         {
           "id": "croptide__readiness",
           "text": "Pilot-ready: named growers have signed up for summer trials in three New Zealand regions.",
-          "source": "croptide_scoop",
+          "source": "croptide_freshplaza",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -484,7 +484,7 @@
         {
           "id": "croptide__board_advisors",
           "text": "Absence rule (owner decision, 14 Nov 2026; the venture study's convention): No director or advisor is named; Icehouse Ventures, K1W1 and Masfen Group are investors.",
-          "source": "croptide_scoop",
+          "source": "croptide_freshplaza",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -495,7 +495,7 @@
         {
           "id": "croptide__regulatory_burden",
           "text": "Sector judgement (owner decision, 14 Nov 2026; the venture study's convention): Plant-mounted water sensors and software; no product approval regime is identified.",
-          "source": "croptide_scoop",
+          "source": "croptide_freshplaza",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -516,8 +516,8 @@
         },
         {
           "id": "croptide__route_to_market",
-          "text": "Absence rule (owner decision, 14 Nov 2026; the venture study's convention): The eligible release names New Zealand trial regions only; the NZ Herald's paywalled body is not used.",
-          "source": "croptide_scoop",
+          "text": "Absence rule (owner decision, 14 Nov 2026; the venture study's convention): The eligible article names New Zealand trial regions only; the NZ Herald's paywalled body is not used.",
+          "source": "croptide_freshplaza",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -528,7 +528,7 @@
         {
           "id": "croptide__customer_validation",
           "text": "Step 2: T&G Global, Pernod Ricard Winemakers, Cloudy Bay, Indevin and Ngai Tukairangi Trust joined summer pilots, with Pernod Ricard quoted; payment is not stated, so the venture study's convention gives an unpaid trial.",
-          "source": "croptide_scoop",
+          "source": "croptide_freshplaza",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -539,7 +539,7 @@
         {
           "id": "croptide__commercial_stage",
           "text": "Absence rule (owner decision, 14 Nov 2026; the venture study's convention): Only pilots are described; no revenue or paying customer is stated.",
-          "source": "croptide_scoop",
+          "source": "croptide_freshplaza",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -550,7 +550,7 @@
         {
           "id": "croptide__partnerships",
           "text": "Absence rule (owner decision, 14 Nov 2026; the venture study's convention): The named organisations are pilot customers or investors, not non-customer partners.",
-          "source": "croptide_scoop",
+          "source": "croptide_freshplaza",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -561,7 +561,7 @@
         {
           "id": "croptide__milestone_delivery",
           "text": "Absence rule (owner decision, 14 Nov 2026; the venture study's convention): Funds progress current pilots and development; no dated future milestone is stated.",
-          "source": "croptide_scoop",
+          "source": "croptide_freshplaza",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -588,7 +588,7 @@
           "claim_ids": [
             "croptide__hq_country"
           ],
-          "note": "Mandate: the release places the company in Hawke's Bay, New Zealand."
+          "note": "Mandate: the co-founder started the company in his hometown in Hawke's Bay; trials are in New Zealand regions."
         },
         {
           "criterion_id": "stage",
@@ -596,7 +596,7 @@
           "claim_ids": [
             "croptide__stage"
           ],
-          "note": "Mandate: the NZ$1m round is explicitly labelled pre-seed."
+          "note": "Mandate: the $1m round (currency not stated) is explicitly labelled pre-seed."
         },
         {
           "criterion_id": "sector",
@@ -604,7 +604,7 @@
           "claim_ids": [
             "croptide__sector"
           ],
-          "note": "Mandate: plant sensors support irrigation decisions for fruit and wine growers."
+          "note": "Mandate: plant sensors give fruit and wine growers water measurement data."
         },
         {
           "criterion_id": "founder_problem_fit",
@@ -612,7 +612,7 @@
           "claim_ids": [
             "croptide__founder_problem_fit"
           ],
-          "note": "Step 2: the founders were engineering students; the release does not establish three years in horticulture."
+          "note": "Step 2: the founders started Croptide while studying engineering at Massey; the article does not establish three years in horticulture."
         },
         {
           "criterion_id": "team_completeness",
@@ -636,7 +636,7 @@
           "claim_ids": [
             "croptide__problem_severity"
           ],
-          "note": "Step 2: named grower representative David Allen confirms the need, although his quotation is carried in a company release."
+          "note": "Step 2: David Allen, Pernod Ricard's Viticulture Transformation Manager (a pilot customer), confirms the need, although he is quoted in a report of the company's raise."
         },
         {
           "criterion_id": "defensibility",
@@ -684,7 +684,7 @@
           "claim_ids": [
             "croptide__route_to_market"
           ],
-          "note": "Absence rule (owner decision, 14 Nov 2026; the venture study's convention): The eligible release names New Zealand trial regions only; the NZ Herald's paywalled body is not used."
+          "note": "Absence rule (owner decision, 14 Nov 2026; the venture study's convention): The eligible article names New Zealand trial regions only; the NZ Herald's paywalled body is not used."
         },
         {
           "criterion_id": "customer_validation",
@@ -1802,12 +1802,12 @@
     }
   ],
   "sources": {
-    "vertus_scoop": {
-      "name": "Scoop (Vertus Energy company release)",
-      "reference": "https://www.scoop.co.nz/stories/BU2110/S00671/vertus-energy-raises-12m-to-boost-biofuel-production.htm",
+    "vertus_startupdaily": {
+      "name": "Startup Daily (Simon Thomsen)",
+      "reference": "https://startupdaily.net/2021/10/kiwi-biofuels-startup-vertus-energy-raises-nz1-2-million-in-a-pre-seed-round",
       "location": "Relevant article body or archived company page",
       "date": "2021-10-27",
-      "description": "Judgement: Absence rule (owner decision, 14 Nov 2026; the venture study's convention): Every named organisation is an investor or accelerator; the demonstration farm and research institute are unnamed. Read from saved page on 13 November 2026. Draft; author review pending.",
+      "description": "Judgement: Absence rule (owner decision, 14 Nov 2026; the venture study's convention): Every named organisation is an investor, accelerator or hub; the demonstration farm is unnamed. Read from saved page on 13 November 2026 (a Scoop copy); source replaced with this page, read on 2 December 2026. Draft; author review pending.",
       "classification": "self_reported"
     },
     "vertus_uoa": {
@@ -1815,7 +1815,7 @@
       "reference": "https://www.auckland.ac.nz/en/news/2022/01/27/biofuel-start-up-make-fossil-fuels-extinct.html",
       "location": "Relevant article body or archived company page",
       "date": "2022-01-27",
-      "description": "Judgement: Step 2: the October release scheduled a first demonstration plant for early 2022; the January account still describes expanding pilots, and no delivery is reported inside the window. Read from saved page on 13 November 2026. Draft; author review pending.",
+      "description": "Judgement: Step 2: the October article scheduled a first demonstration plant for early 2022; the January account still describes expanding pilots, and no delivery is reported inside the window. Read from saved page on 13 November 2026. Draft; author review pending.",
       "classification": "self_reported"
     },
     "vertus_gvr_page": {
@@ -1823,7 +1823,7 @@
       "reference": "https://web.archive.org/web/20211029/https://www.grandviewresearch.com/industry-analysis/biogas-market",
       "location": "Relevant article body or archived company page",
       "date": "2021-10-29",
-      "description": "Judgement: Judgement: the release compares BRIO with other digester systems on the market; the in-window publisher page names Air Liquide, Wartsila and EnviTec Biogas, all listed, among digester-system leaders. Broad: they build whole plants rather than in-digester boosters. Read from saved page on 13 November 2026. Draft; author review pending.",
+      "description": "Judgement: Judgement: the October article compares BRIO with rival systems; the in-window publisher page names Air Liquide, Wartsila and EnviTec Biogas, all listed, among digester-system leaders. Broad: they build whole plants rather than in-digester boosters. Read from saved page on 13 November 2026. Draft; author review pending.",
       "classification": "independent"
     },
     "vertus_energy__outcome_source": {
@@ -1833,12 +1833,12 @@
       "description": "Outcome context only; never a rating input. Read saved page on 13 November 2026.",
       "classification": "independent"
     },
-    "croptide_scoop": {
-      "name": "Scoop (Croptide company release)",
-      "reference": "https://www.scoop.co.nz/stories/BU2112/S00399.htm",
+    "croptide_freshplaza": {
+      "name": "FreshPlaza",
+      "reference": "https://www.freshplaza.com/north-america/article/9383320/croptide-raises-1-mln-to-help-fruit-growers-battle-water-scarcity/",
       "location": "Relevant article body or archived company page",
       "date": "2021-12-15",
-      "description": "Judgement: Absence rule (owner decision, 14 Nov 2026; the venture study's convention): Funds progress current pilots and development; no dated future milestone is stated. Read from saved page on 13 November 2026. Draft; author review pending.",
+      "description": "Judgement: Absence rule (owner decision, 14 Nov 2026; the venture study's convention): Funds progress current pilots and development; no dated future milestone is stated. Read from saved page on 13 November 2026 (a Scoop copy); source replaced with this page, read on 2 December 2026. Draft; author review pending.",
       "classification": "self_reported"
     },
     "croptide_mm_page": {

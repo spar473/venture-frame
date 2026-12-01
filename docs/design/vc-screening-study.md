@@ -98,16 +98,18 @@ stay independent.
 
 These are the pages read on 4 November 2026. Phase 2 turns every fact into a claim with excerpt,
 location and kind, and adds sources for each rubric cell and market estimate. Paywalled pages
-(NBR, BusinessDesk, NZ Herald Premium) and login-only aggregators are not used as sources.
+(NBR, BusinessDesk, NZ Herald Premium) and login-only aggregators are not used as sources,
+with one exception: Upstock's problem-severity claim cites a NZ Herald Premium article (8 Jun
+2022), which replaced a Scoop copy on the owner's instruction (1 Dec 2026), pending review.
 
 | Company | Sources |
 | --- | --- |
 | Captivate Technology | [Massey University, 19 Feb 2026](https://www.massey.ac.nz/about/news/massey-spin-out-captivate-technology-appoints-ceo-following-seed-funding/); [KiwiNet success story](https://kiwinet.org.nz/SuccessStories/CaptivateTechnology) |
 | Wellumio | [Idealog, 11 Feb 2026](https://idealog.co.nz/venture/2026/02/kiwi-stroke-diagnostic-venture-secures-7m); [HLTH, 12 Feb 2026](https://hlth.com/insights/news/wellumio-raises-7-28m-led-by-nuance-connected-capital-to-advance-portable-mri-for-stroke-care-2026-02-12); [HIT Consultant, 24 Jul 2026](https://hitconsultant.net/2026/07/24/wellumio-closes-9m-pre-series-a-axana-portable-stroke-mri/) |
-| Scentian Bio | [Scoop press release, 8 Apr 2026](https://www.scoop.co.nz/stories/SC2604/S00014.htm); [Idealog, Apr 2026](https://idealog.co.nz/tech/2026/04/digital-nose-next-gen-sensing-tech-for-industry-and-innovation) |
+| Scentian Bio | [IT Brief NZ, 10 Apr 2026](https://itbrief.co.nz/story/scentian-bio-raises-gbp-5-5-million-for-food-sensor); [Idealog, Apr 2026](https://idealog.co.nz/tech/2026/04/digital-nose-next-gen-sensing-tech-for-industry-and-innovation) |
 | Hectre | [Punakaiki Fund, 12 Feb 2026](https://punakaikifund.co.nz/hectre-welcomed-to-punakaiki-fund-portfolio-in-12m-series-a-capital-raise/); [Fruitnet](https://www.fruitnet.com/eurofruit/orchard-tech-firm-hectre-secures-funding-for-ai-based-expansion/270555.article) |
 | Wych | [Startup Daily, 30 Sep 2025](https://www.startupdaily.net/topic/funding/kiwi-data-fintech-wych-raises-nz1-5-million-for-open-banking/); [Kiwibank media release](https://www.kiwibank.co.nz/about-us/news-and-updates/media-releases/kiwibank-leads-market-with-open-banking-for-individual-business-customers/) |
-| Upstock | [Inside FMCG, 20 Jan 2025](https://insidefmcg.com.au/2025/01/20/upstock-transforms-fmcg-by-automating-wholesale-ordering-and-logistics/); [Scoop, 2022 raise](https://www.scoop.co.nz/stories/BU2206/S00121.htm); [Upstock stories](https://www.upstock.app/stories/upstock-raises-3-5-million-to-give-hospo-a-strategic-boost) |
+| Upstock | [Inside FMCG, 20 Jan 2025](https://insidefmcg.com.au/2025/01/20/upstock-transforms-fmcg-by-automating-wholesale-ordering-and-logistics/); [NZ Herald, 8 Jun 2022](https://www.nzherald.co.nz/business/upstock-raises-5m-says-it-could-help-government-bust-supermarket-duopoly/LDZ4VYZ6FUPECI3Q5OGHOHKHGM/); [Upstock stories](https://www.upstock.app/stories/upstock-raises-3-5-million-to-give-hospo-a-strategic-boost) |
 | Kea Aerospace | [Newswire, 9 Aug 2026](https://newswire.co.nz/2026/08/kea-aerospace-17-5-million-christchurch-factory-solar-aircraft/); [company news](https://www.keaaerospace.com/news-and-events/) |
 | Hnry | [Hnry news, 8 Dec 2025](https://hnry.co.nz/resources/news/hnry-raises-30-mil-to-accelerate-growth/); [RNZ, 10 Dec 2025](https://www.rnz.co.nz/news/top/581391/tech-firm-hnry-raises-more-than-30m-in-latest-funding-round) |
 
