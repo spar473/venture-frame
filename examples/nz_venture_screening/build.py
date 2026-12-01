@@ -154,6 +154,12 @@ SOURCES: dict[str, tuple[str, str, date | None, Classification]] = {
         date(2026, 4, 10),
         "self_reported",
     ),
+    "nztech_sce": (
+        "NZ Tech Podcast interview with Jonathan Good",
+        "https://nztechpodcast.com/cost-of-ai-scam-prevention-digitising-smell-scentian-bio/",
+        date(2026, 6, 9),
+        "self_reported",
+    ),
     "uoa_sce": (
         "University of Auckland news",
         "https://www.auckland.ac.nz/en/news/2025/12/08/scentian-bio-reimagining-smell-as-sensors.html",
@@ -1187,10 +1193,11 @@ CELLS: dict[str, dict[str, Cell]] = {
         ),
         "route_to_market": (
             "Offshore markets named",
-            "itbrief_sce",
-            "Body",
-            "Working with large food companies (food and flavour groups, spice, condiment and "
-            "beverage producers); no offshore entity or market named.",
+            "nztech_sce",
+            "Transcript: Jonathan Good on the locations of food-industry pilots",
+            "The CEO identifies the United States as the main overseas location for the company's "
+            "food and beverage pilots. The interview establishes a named market. AI-assisted "
+            "source update.",
             "judgement",
         ),
         "customer_validation": (
@@ -2098,14 +2105,15 @@ REPLACED_READ = "Read on 2 December 2026 (replacing the 4 November copy)."
 def _source(key: str, location: str, note: str, kind: Kind) -> Source:
     name, url, published, classification = SOURCES[key]
     dated = f"Published {published.isoformat()}." if published else "Undated page."
+    read_on = REPLACED_READ if key in REPLACED else RETRIEVED
+    if key == "nztech_sce":
+        read_on = "Read on 2 December 2026."
     return Source(
         name=name,
         reference=url,
         location=location,
         date=published or AS_OF,
-        description=(
-            f"{kind.capitalize()}: {note} {dated} {REPLACED_READ if key in REPLACED else RETRIEVED}"
-        ),
+        description=f"{kind.capitalize()}: {note} {dated} {read_on}",
         classification=classification,
     )
 
