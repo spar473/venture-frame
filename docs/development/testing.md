@@ -34,7 +34,13 @@ The Python suite now includes independent localhost servers and forced-terminati
 temporary libraries. A sandbox must permit localhost/process execution; do not skip those cases
 and call the full gate passed.
 
-The browser tests and the mutation check take a few minutes each. Run them one at a time.
+The browser tests take a few minutes; the full mutation check takes much longer. Run them one at
+a time.
+
+The full mutation run is local, before a release, and is not part of CI. Run it one feature group
+at a time with the `--<group>-only` flags described below (for example `--decision-only`,
+`--smaa-only`). No full run time has been recorded: one CI run on 1 Dec 2026 killed 7 mutants in
+11.4 minutes before the job limit cancelled it.
 
 ### Native Windows (PowerShell)
 
@@ -74,8 +80,8 @@ on Windows has a counterpart there that tests the equivalent Windows defence:
 Several tests create symbolic links, which Windows allows only with the symlink privilege: enable
 Developer Mode, or use an elevated prompt (as the hosted Windows runners do). Without it those
 tests fail with `WinError 1314`. The Windows-only tests fall back to junctions, which need no
-privilege, or skip a file-symlink case. The full browser suite and the mutation check are run on
-Linux; the installed smoke runs on both (see below).
+privilege, or skip a file-symlink case. The full browser suite runs on Linux and the mutation
+check runs locally before a release; the installed smoke runs on both (see below).
 
 ### Environment notes
 
@@ -267,14 +273,14 @@ Subprocess failures retain diagnostic output. Use `--dist <directory>` to keep a
 root; the scripts never resolve frontend assets from the checkout on behalf of the installed app.
 
 Linux CI (`.github/workflows/ci.yml`) runs Python 3.12 and Node 26.12.1, the application gate,
-archive paths and installed GUI smoke. Mutation checks run manually/weekly. CI configuration is
-not evidence of an actual hosted run until pushed/executed; the installation check record shows
-what was actually run. A `windows-python312` job on `windows-latest` runs the Python gate, the
-frontend gate, a serve smoke, both distribution routes and the installed smoke over HTTP and the
-CLI; `byte-identity-across-platforms` then compares the Linux and Windows byte-identity
-manifests. Browser tests, the browser mode of the installed smoke and mutation checks run on Linux
-only. Both jobs run pytest with `-m "not slow"`. A `slow-tests` job runs the tests marked `slow`
-(`-m slow`) in full on Linux and on Windows, so that each job fits its time limit. Together, the
+archive paths and installed GUI smoke. Mutation checks do not run in CI (see above); the weekly
+schedule and manual dispatch run the regular checks. CI configuration is not evidence of an actual
+hosted run until pushed/executed; the installation check record shows what was actually run. A
+`windows-python312` job on `windows-latest` runs the Python gate, the frontend gate, a serve
+smoke, both distribution routes and the installed smoke over HTTP and the CLI;
+`byte-identity-across-platforms` then compares the Linux and Windows byte-identity manifests.
+Browser tests and the browser mode of the installed smoke run on Linux only. Both jobs run pytest
+with `-m "not slow"`. A `slow-tests` job runs the tests marked `slow` (`-m slow`) in full on Linux and on Windows, so that each job fits its time limit. Together, the
 two selections run the whole suite.
 
 ## Library ownership and recovery checks

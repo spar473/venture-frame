@@ -16,7 +16,10 @@ jobs:
     # The job (Python gate, every browser workflow, both distribution routes and the installed GUI)
     # took a median of about 24 minutes over 27 Nov-1 Dec 2026, but up to 34 on slower runners, so
     # 35 minutes left almost no margin; 25 minutes had already cancelled passing runs. Tests
-    # marked `slow` run in the slow-tests job instead, on Linux and Windows.
+    # marked `slow` run in the slow-tests job instead, on Linux and Windows. The mutation check
+    # (scripts/mutation_check.py) no longer runs here: one dispatched run on 1 Dec 2026 killed 7
+    # mutants in 11.4 minutes before the job limit cancelled it. It runs locally before a release;
+    # see docs/development/testing.md.
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7.0.1
@@ -57,9 +60,6 @@ jobs:
           python scripts/build_release.py --skip-frontend
           python -m pip download --require-hashes --only-binary=:all: -r requirements/runtime-py312.txt -r requirements/build-py312.txt --dest "$RUNNER_TEMP/mcda-wheels"
           python scripts/smoke_install.py --browser --wheelhouse "$RUNNER_TEMP/mcda-wheels"
-      - name: Mutation checks on demand or weekly
-        if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
-        run: python scripts/mutation_check.py
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
@@ -71,7 +71,7 @@ jobs:
   windows-python312:
     # Native Windows: the Python gate, the frontend gate, byte identity against Linux, a serve
     # smoke and the installed smoke over HTTP and the CLI. Browser (Playwright) tests, the browser
-    # mode of the installed smoke and the weekly mutation run stay on the Linux job for now.
+    # mode of the installed smoke stay on the Linux job for now.
     runs-on: windows-latest
     timeout-minutes: 35
     defaults:
