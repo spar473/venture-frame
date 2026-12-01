@@ -100,7 +100,8 @@ These are the pages read on 4 November 2026. Phase 2 turns every fact into a cla
 location and kind, and adds sources for each rubric cell and market estimate. Paywalled pages
 (NBR, BusinessDesk, NZ Herald Premium) and login-only aggregators are not used as sources,
 with one exception: Upstock's problem-severity claim cites a NZ Herald Premium article (8 Jun
-2022), which replaced a Scoop copy on the owner's instruction (1 Dec 2026), pending review.
+2022), which replaced a Scoop copy as a proposed default the owner confirmed, 1 Dec 2026. The
+article is paywalled; its full text was read on 2 Dec 2026. Pending review.
 
 | Company | Sources |
 | --- | --- |

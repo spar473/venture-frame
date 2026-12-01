@@ -1583,7 +1583,8 @@ CELLS: dict[str, dict[str, Cell]] = {
             "Delivered on or near plan",
             "startupdaily_ups",
             "Body",
-            "The 2022 raise targeted up to NZ$6m (Scoop); NZ$6m reported in 2023.",
+            "The 2022 raise had a $5m target, topped by June and anticipated to reach at least "
+            "$6m (NZ Herald, currency not stated); NZ$6m reported raised in 2023.",
             "judgement",
         ),
     },
@@ -2089,11 +2090,9 @@ def build_project() -> Project:
 
 RETRIEVED = "Retrieved 4 November 2026."
 # Sources that replaced a Scoop copy (personal use only) after the study was read; each was
-# published before the as-of date. The original retrieval date is kept.
-REPLACED = {
-    "itbrief_sce": "Source replaced on 2 December 2026; the 4 November copy was on Scoop.",
-    "nzherald_ups": "Source replaced on 2 December 2026; the 4 November copy was on Scoop.",
-}
+# published before the as-of date.
+REPLACED = frozenset({"itbrief_sce", "nzherald_ups"})
+REPLACED_READ = "Read on 2 December 2026 (replacing the 4 November copy)."
 
 
 def _source(key: str, location: str, note: str, kind: Kind) -> Source:
@@ -2104,10 +2103,8 @@ def _source(key: str, location: str, note: str, kind: Kind) -> Source:
         reference=url,
         location=location,
         date=published or AS_OF,
-        description=" ".join(
-            part
-            for part in (f"{kind.capitalize()}: {note}", dated, RETRIEVED, REPLACED.get(key))
-            if part
+        description=(
+            f"{kind.capitalize()}: {note} {dated} {REPLACED_READ if key in REPLACED else RETRIEVED}"
         ),
         classification=classification,
     )

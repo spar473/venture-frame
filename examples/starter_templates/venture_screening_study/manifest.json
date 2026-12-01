@@ -20,11 +20,11 @@
       "path": "evidence.json",
       "reset_policy": "draft",
       "schema_version": 1,
-      "sha256": "ddea03b25721c111e5f961f5e25d5087c3cb38ece8f0977e2acda75b270ce29b"
+      "sha256": "621f6126d0356ebe91924ac0b5295980851046758315d0c280deac7a1bcf6f8c"
     }
   ],
   "description": "Eight real New Zealand startups from public information (as of 4 November 2026): mandate check, two partner profiles, classes, SMAA-2, PROMETHEE II and sourced evidence. Not investment advice.",
-  "digest": "eb0f6c50872b7f87faf430f9ae7dd3c825effb29babb3dd98ea47c444b5eaed1",
+  "digest": "24e673dae53a50aa56c106f5e769776fa76501378ceb162e3d84472c97586d65",
   "id": "venture_screening_study",
   "schema_version": 1,
   "source_example": "examples/nz_venture_screening",
