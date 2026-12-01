@@ -10,10 +10,11 @@ permissions:
 jobs:
   linux-python312:
     runs-on: ubuntu-24.04
-    # The job takes about 18-24 minutes (Python gate, every browser workflow, both distribution
-    # routes and the installed GUI); 25 minutes cancelled passing runs on slower runners. Tests
+    # The job (Python gate, every browser workflow, both distribution routes and the installed GUI)
+    # took a median of about 24 minutes over 27 Nov-1 Dec 2026, but up to 34 on slower runners, so
+    # 35 minutes left almost no margin; 25 minutes had already cancelled passing runs. Tests
     # marked `slow` run in the slow-tests job instead, on Linux and Windows.
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-python@v7.1.0
