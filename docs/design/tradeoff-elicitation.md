@@ -179,7 +179,8 @@ supplies every number, sentence and verdict; the tab only shows them.
   comparable". Variants:
   - *Stated by VCs* (Gompers, Gornall, Kaplan and Strebulaev, NBER w22587, 2016; JFE 2020): team
     above business;
-  - *Outcome-predictive* (Jang and Kaplan, NBER w33483, 2025): for early funding (at least $1M)
+  - *Outcome-predictive* (Jang and Kaplan, "Venture Capital Start-up Selection", NBER w33483,
+    February 2025): for early funding (at least $1M)
     team above business; for later rounds and long-term outcomes market and product above team.
   Mapping onto case 2's top level: business = Problem and solution (product) and Market; Traction is
   left out because neither source names it. The API reads reference profiles from the examples
