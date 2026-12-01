@@ -13,10 +13,11 @@ permissions:
 jobs:
   linux-python312:
     runs-on: ubuntu-24.04
-    # The job takes about 18-24 minutes (Python gate, every browser workflow, both distribution
-    # routes and the installed GUI); 25 minutes cancelled passing runs on slower runners. Tests
+    # The job (Python gate, every browser workflow, both distribution routes and the installed GUI)
+    # took a median of about 24 minutes over 27 Nov-1 Dec 2026, but up to 34 on slower runners, so
+    # 35 minutes left almost no margin; 25 minutes had already cancelled passing runs. Tests
     # marked `slow` run in the slow-tests job instead, on Linux and Windows.
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-python@v7.1.0
@@ -146,10 +147,14 @@ jobs:
 
   slow-tests:
     # Tests marked `slow` (long statistical checks), split out of the two jobs above so each fits
-    # its time limit. They run in full on both platforms; nothing is skipped or loosened.
+    # its time limit. They run in full on both platforms; nothing is skipped or loosened. Each
+    # platform runs two shards, one per slow test file (about 47% and 53% of the time, measured
+    # locally on 1 Dec 2026); a guard step fails if a slow test lives in any other file.
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-24.04, windows-latest]
+        shard: [calibration, choices]
         include:
           - os: ubuntu-24.04
             utf8: ''
@@ -173,8 +178,13 @@ jobs:
           python -m pip install --require-hashes -r requirements/build-py312.txt -r requirements/dev-py312.txt
           python -m pip install --no-deps --no-build-isolation -e '.[dev]'
           python -m pip check
-      - name: Slow tests
-        run: python -m pytest -q -m slow
+      - name: Every slow test belongs to a shard
+        shell: bash
+        run: |
+          python -m pytest -q -m slow --collect-only -p no:cacheprovider | grep '::' | cut -d: -f1 | sort -u > slow-files.txt
+          diff slow-files.txt <(printf '%s\n' tests/regression/test_calibration_reference.py tests/regression/test_choices_reference.py)
+      - name: Slow tests (${{ matrix.shard }})
+        run: python -m pytest -q -m slow --durations=10 tests/regression/test_${{ matrix.shard }}_reference.py
 
   byte-identity-across-platforms:
     # Every historical output must be the same bytes on Linux and on native Windows.
