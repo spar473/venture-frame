@@ -1,6 +1,9 @@
 name: Quality and installed distribution
 on:
+  # Branch commits run through their pull request; a push to a branch that also has a PR used to
+  # run the whole workflow twice (38% of job-minutes over 26-30 Nov 2026).
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
   schedule:
