@@ -911,8 +911,8 @@ SMAA_BACKEND = [
     Mutation(
         "SMAA performance run also varies the weights",
         "src/mcda_studio/methods/smaa/engine.py",
-        'if run in {"preference", "combined"}:',
-        "if True:",
+        'if run in {"preference", "combined"} and not from_samples:',
+        "if not from_samples:",
     ),
     Mutation(
         "SMAA shared-draw cells keep their entered values",
@@ -929,7 +929,7 @@ SMAA_BACKEND = [
     Mutation(
         "SMAA zero rating intervals are not refused",
         "src/mcda_studio/methods/smaa/validation.py",
-        "if group.intervals and all(hi == 0.0 for _, hi in group.intervals.values()):",
+        "if stated and all(hi == 0.0 for _, hi in stated):",
         "if False:",
     ),
     Mutation(
@@ -1669,8 +1669,8 @@ STUDY_BACKEND = [
     Mutation("STUDY the zero-weight mandate branch given weight", "examples/nz_venture_screening/build.py",
              '"mandate": (0, 0),', '"mandate": (10, 0),'),
     Mutation("STUDY a judgement claim recorded as observed", "examples/nz_venture_screening/build.py",
-             'description=f"{kind.capitalize()}: {note} {dated} {RETRIEVED}"',
-             'description=f"Observed: {note} {dated} {RETRIEVED}"'),
+             'description=f"{kind.capitalize()}: {note} {dated} {read_on}"',
+             'description=f"Observed: {note} {dated} {read_on}"'),
     Mutation("STUDY a market cell entered as the mean, not the median", "examples/nz_venture_screening/build.py",
              "statistics.median(sizes),", "statistics.mean(sizes),"),
 ]  # fmt: skip
@@ -3650,14 +3650,14 @@ REFERENCE_CASES_BACKEND = [
     Mutation(
         "REFERENCE the snapshot guard refuses a source dated on the snapshot (< for <=)",
         REFERENCE_SERVICE,
-        "elif source.date > case.snapshot_date:",
-        "elif source.date >= case.snapshot_date:",
+        "elif dated[0] > case.snapshot_date:",
+        "elif dated[0] >= case.snapshot_date:",
     ),
     Mutation(
         "REFERENCE the snapshot guard is skipped for undated sources",
         REFERENCE_SERVICE,
-        "                if source.date is None:\n",
-        "                if source.date is None:\n                    continue\n",
+        "            if dated is None:\n",
+        "            if dated is None:\n                continue\n",
     ),
     Mutation(
         "REFERENCE an outcome dated before the snapshot is accepted",
@@ -4585,8 +4585,49 @@ OVERNIGHT["break_even"] = (
 )
 
 
+def registered_mutations() -> list[Mutation]:
+    """Every distinct registered mutant, including the overnight feature groups."""
+    mutations: set[Mutation] = set()
+    for value in globals().values():
+        if isinstance(value, list):
+            mutations.update(item for item in value if isinstance(item, Mutation))
+    for group, _runner in OVERNIGHT.values():
+        mutations.update(group)
+    return sorted(mutations, key=lambda mutation: (mutation.file, mutation.name))
+
+
+def anchor_failures(mutations: list[Mutation], root: Path) -> list[str]:
+    """A source anchor must identify exactly one location before any mutant can run."""
+    failures = []
+    for mutation in mutations:
+        target = root / mutation.file
+        if not target.is_file():
+            failures.append(f"INVALID  {mutation.name}: target does not exist: {mutation.file}")
+            continue
+        count = target.read_text(encoding="utf-8").count(mutation.old)
+        if count != 1:
+            failures.append(
+                f"INVALID  {mutation.name}: {mutation.file}: the text to mutate occurs {count} times"
+            )
+    return failures
+
+
+def check_anchors() -> int:
+    mutations = registered_mutations()
+    failures = anchor_failures(mutations, ROOT)
+    for failure in failures:
+        print(failure)
+    print(f"{len(mutations) - len(failures)} of {len(mutations)} mutation anchors valid")
+    return 1 if failures else 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument(
+        "--check-anchors",
+        action="store_true",
+        help="check every mutant anchor without running tests",
+    )
     ap.add_argument("--backend-only", action="store_true")
     ap.add_argument("--frontend-only", action="store_true")
     ap.add_argument("--scenario-only", action="store_true")
@@ -4632,6 +4673,8 @@ def main() -> int:
         "campaign; each shard also runs the unmutated control",
     )
     args = ap.parse_args()
+    if args.check_anchors:
+        return check_anchors()
     todo = (
         ([] if args.frontend_only else [(m, run_backend) for m in BACKEND])
         + ([] if args.frontend_only else [(m, run_weights) for m in B3_BACKEND])

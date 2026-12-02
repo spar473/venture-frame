@@ -27,6 +27,7 @@ Run these from the repository root:
 .venv/bin/python scripts/acceptance_evidence.py /tmp/mcda-evidence   # oracles, reconciliation, timings
 npm --prefix frontend run check                     # tsc, ESLint (0 warnings), type freshness, Vitest, build
 MCDA_PYTHON="$PWD/.venv/bin/python" npm --prefix frontend run test:e2e   # Playwright browser tests
+.venv/bin/python scripts/mutation_check.py --check-anchors  # every anchor occurs exactly once
 .venv/bin/python scripts/mutation_check.py          # every applicable injected defect must be caught
 ```
 
@@ -37,10 +38,15 @@ and call the full gate passed.
 The browser tests take a few minutes; the full mutation check takes much longer. Run them one at
 a time.
 
+The fast anchor guard runs in the normal Linux CI job. It checks every registered mutant's
+source text occurs exactly once, without injecting a defect or running a test.
+
 The full mutation run is local, before a release, and is not part of CI. Run it one feature group
 at a time with the `--<group>-only` flags described below (for example `--decision-only`,
 `--smaa-only`). No full run time has been recorded: one CI run on 1 Dec 2026 killed 7 mutants in
 11.4 minutes before the job limit cancelled it.
+The first completed full unmutated control was recorded on 2 December 2026: 4,304.92 seconds
+(71.75 minutes). This is a control time, not a complete mutation-campaign time.
 
 ### Native Windows (PowerShell)
 
