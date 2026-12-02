@@ -33,7 +33,12 @@ test("the Analyst view downloads one self-contained report, is blocked during a 
   await openTab(page, "Evidence"); await page.getByRole("button", { name: "Open the study's evidence", exact: true }).click();
   await expect(page.getByLabel("Evidence claims", { exact: true })).toBeVisible(); await openTab(page, "Results");
   const withEvidence = await report(page);
-  expect(withEvidence.text).toContain("Judgement-only ratings: 71 of 128"); expect(withEvidence.text).toContain("Claims: 154");
+  expect(withEvidence.text).toContain("Judgement-only count: pending review; denominator: 128 scored ratings (112 qualitative or ordinal ratings).");
+  expect(withEvidence.text).toContain("Claims: 154");
+  expect(withEvidence.text).toContain("<strong>Latest source date:</strong> 2026-11-04");
+  expect(withEvidence.text).toContain("<strong>Human review date (latest recorded):</strong> 2026-11-04");
+  expect(withEvidence.text).not.toContain("Judgement-only ratings: 71 of 128");
+  expect(withEvidence.text).not.toContain("Evidence reviewed as of");
   // A what-if trial blocks the download with the same Reset message as every other download.
   await page.getByText("What-if weights", { exact: true }).click();
   await expect(page.getByRole("slider", { name: "What-if Team", exact: true })).toBeVisible();

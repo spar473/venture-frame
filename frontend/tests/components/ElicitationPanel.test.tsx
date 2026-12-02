@@ -74,6 +74,19 @@ beforeEach(() => { vi.useFakeTimers(); });
 afterEach(() => { vi.restoreAllMocks(); vi.useRealTimers(); });
 
 describe("the Judgement panel", () => {
+  it("renders an API-serialized empty record with no note key", async () => {
+    const record = JSON.parse('{"elicited_by":"","groups":[]}') as Elicitation;
+    expect(record).not.toHaveProperty("note");
+    const p = project(record);
+    vi.spyOn(api, "elicitationCheck").mockResolvedValue({ ...checkOf(false), recorded: true });
+    render(<ElicitationPanel project={p} context={resolveContext(p, "fp", BASE_SELECTION)} busy={false} apply={vi.fn()}/>);
+    await settle();
+    expect(screen.getByRole("heading", { name: "Judgement: Partner A" })).toBeInTheDocument();
+    expect(screen.getByText("Overall: No contradictions found · elicitation not recorded.")).toBeInTheDocument();
+    expect(screen.queryByText("Overall: Consistent.")).not.toBeInTheDocument();
+    expect(record).not.toHaveProperty("note");
+  });
+
   it("distinguishes an empty saved record from recorded elicitation", async () => {
     const p = project({ elicited_by: " ", note: " ", groups: [{ parent_id: null, reasons: { team: " " } }] });
     vi.spyOn(api, "elicitationCheck").mockResolvedValue({ ...checkOf(false), recorded: true });

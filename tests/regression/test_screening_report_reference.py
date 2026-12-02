@@ -13,7 +13,7 @@ golden report for the venture study pins the whole document. Regenerate it, deli
 """
 
 import re
-from datetime import date
+from datetime import date, datetime, timezone
 from decimal import Decimal
 from html.parser import HTMLParser
 from pathlib import Path
@@ -286,19 +286,20 @@ def test_unreviewed_claims_never_become_a_zero_judgement_count_or_a_review_date(
         in html
     )
     assert "Evidence reviewed as of" not in html
-    # The two date fields remain independent even when an actual review date exists.
+    # Deliberately different dates catch either field being substituted for the other.
     reviewed = dossier.model_copy(
-        update={"claims": [c for c in dossier.claims if c.review is not None]}
+        update={"claims": [c for c in dossier.claims if c.review is not None]},
+        deep=True,
+    )
+    first_review = reviewed.claims[0].review
+    assert first_review is not None
+    reviewed.claims[0].review = first_review.model_copy(
+        update={"reviewed_at": datetime(2026, 12, 2, tzinfo=timezone.utc)}
     )
     html = render(dossier=reviewed)
-    assert (
-        f"<strong>Latest source date:</strong> {max(c.source.date for c in reviewed.claims)}"
-        in html
-    )
-    assert (
-        "<strong>Human review date (latest recorded):</strong> "
-        f"{max(c.review.reviewed_at.date() for c in reviewed.claims)}" in html
-    )
+    assert "<strong>Latest source date:</strong> 2026-11-04" in html
+    assert "<strong>Human review date (latest recorded):</strong> 2026-12-02" in html
+    assert "Evidence reviewed as of" not in html
 
 
 def test_no_venture_statement_is_in_the_engines_fixed_text():

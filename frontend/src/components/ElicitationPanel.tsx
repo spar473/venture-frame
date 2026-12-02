@@ -19,6 +19,8 @@ const STATUS_TEXT: Record<ElicitationGroupCheck["status"], string> = {
 };
 
 const emptyRecord = (): Elicitation => ({ elicited_by: "", note: "", groups: [] });
+// JSON serialization can omit empty default strings even when generated types list them.
+const recordedText = (value: string | null | undefined) => (value ?? "").trim();
 const weight = (v: number | null | undefined) => (v === null || v === undefined ? "—" : displayFixed(v, 3));
 
 /** A signed strength for the pair (a, b): s > 0 favours a s times, s < 0 favours b |s| times, 0 is not judged. */
@@ -49,9 +51,9 @@ export function ElicitationPanel({ project, context, busy, apply }: {
   if (!profile) return <section className="panel" aria-label="Judgement"><h2>Judgement</h2><p>Add a weight profile first.</p></section>;
   const record = profile.elicitation ?? null;
   const elicitationRecorded = Boolean(record && (
-    record.elicited_by.trim() || record.elicited_on || record.conviction || record.note.trim() ||
+    recordedText(record.elicited_by) || record.elicited_on || record.conviction || recordedText(record.note) ||
     record.groups.some(g => g.order?.length || g.pairwise?.length ||
-      Object.values(g.reasons ?? {}).some(reason => reason.trim()))
+      Object.values(g.reasons ?? {}).some(reason => recordedText(reason)))
   ));
   const name = (id: string) => project.criteria.find((c) => c.id === id)?.name ?? id;
 
