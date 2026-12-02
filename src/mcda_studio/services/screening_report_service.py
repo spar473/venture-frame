@@ -344,11 +344,20 @@ def _judgement_count(
     return judged, len(scored), len(judged_cells & qualitative), len(qualitative)
 
 
-def _judgement_line(counts: tuple[int, int, int, int]) -> str:
+def _judgement_line(
+    counts: tuple[int, int, int, int], *, pending_review: bool = False, unreviewed_claims: int = 0
+) -> str:
     judged, scored, judged_labelled, labelled = counts
+    if pending_review:
+        return (
+            "Judgement-only count: pending review; "
+            f"denominator: {scored} scored ratings ({labelled} qualitative or ordinal ratings)."
+        )
     line = f"{judged} of {scored} scored ratings rest on judgement alone"
     if labelled:
         line += f" ({judged_labelled} of {labelled} qualitative or ordinal ratings)"
+    if unreviewed_claims:
+        line += f"; {unreviewed_claims} claims not yet reviewed; the count may change"
     return line + "."
 
 
@@ -364,8 +373,17 @@ def _usable(project: Project, dossier: EvidenceDossier | None) -> EvidenceDossie
 def _as_of(dossier: EvidenceDossier | None) -> str:
     if dossier is None or not dossier.claims:
         return "not stated"
-    reviewed = [c.review.reviewed_at.date() for c in dossier.claims if c.review is not None]
-    return (max(reviewed) if reviewed else max(c.source.date for c in dossier.claims)).isoformat()
+    return max(c.source.date for c in dossier.claims).isoformat()
+
+
+def _latest_recorded_review(dossier: EvidenceDossier | None) -> str:
+    reviews = (
+        [c.review for c in dossier.claims if c.review is not None] if dossier is not None else []
+    )
+    if not reviews:
+        return "none (pending review)"
+    latest = max(reviews, key=lambda review: review.reviewed_at)
+    return f"{latest.reviewed_at.date().isoformat()} ({latest.reviewer})"
 
 
 def _questions_html(questions: list[Question], names: dict[str, str]) -> str:
@@ -425,7 +443,10 @@ def screening_report(
     ]
     if project.decision_maker:
         body.append(f"<p><strong>Decision maker:</strong> {_e(project.decision_maker)}</p>")
-    body.append(f"<p><strong>Evidence reviewed as of:</strong> {_e(_as_of(usable))}")
+    body.append(
+        f"<p><strong>Latest source date:</strong> {_e(_as_of(usable))}"
+        f" · <strong>Latest recorded review:</strong> {_e(_latest_recorded_review(usable))}"
+    )
     if generated_on is not None:
         body.append(f" · <strong>Generated on:</strong> {_e(generated_on.isoformat())}")
     body.append("</p>")
@@ -433,9 +454,15 @@ def screening_report(
     # The project's own statement (where its study-specific conditions live), then the fixed
     # statements true for any project, then the caller's notes: one box.
     judged = _judgement_count(project, primary_cfg, usable) if usable is not None else None
+    judgement_pending = usable is not None and not any(c.review is not None for c in usable.claims)
+    unreviewed_claims = sum(c.review is None for c in usable.claims) if usable is not None else 0
     lines = list(DISCLAIMER)
     if judged is not None:
-        lines.append(_judgement_line(judged))
+        lines.append(
+            _judgement_line(
+                judged, pending_review=judgement_pending, unreviewed_claims=unreviewed_claims
+            )
+        )
     elif usable is None:
         lines.append(
             "No evidence dossier was supplied, so the share of judgement-only ratings is not shown."
@@ -573,7 +600,9 @@ def screening_report(
             f"Disputed (cells with conflicting unrejected claims): {len(review.conflicting_cells)}",
             f"Not yet reviewed: {len(review.unreviewed_claims)}",
         ]
-        if judged is not None and judged[1]:
+        if judged is not None and judgement_pending:
+            items.append(_judgement_line(judged, pending_review=True))
+        elif judged is not None and judged[1]:
             share = 100 * judged[0] / judged[1]
             text = (
                 f"Judgement-only ratings: {judged[0]} of {judged[1]} scored ratings ({_n(share)}%)"
@@ -582,6 +611,8 @@ def screening_report(
                 labelled_share = 100 * judged[2] / judged[3]
                 text += f"; {judged[2]} of {judged[3]} qualitative or ordinal ratings "
                 text += f"({_n(labelled_share)}%)"
+            if unreviewed_claims:
+                text += f"; {unreviewed_claims} claims not yet reviewed; the count may change."
             items.append(text)
         body.append("<ul>" + "".join(f"<li>{_e(i)}</li>" for i in items) + "</ul>")
 

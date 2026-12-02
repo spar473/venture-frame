@@ -74,6 +74,28 @@ beforeEach(() => { vi.useFakeTimers(); });
 afterEach(() => { vi.restoreAllMocks(); vi.useRealTimers(); });
 
 describe("the Judgement panel", () => {
+  it("renders an API-serialized empty record with no note key", async () => {
+    const record = JSON.parse('{"elicited_by":"","groups":[]}') as Elicitation;
+    expect(record).not.toHaveProperty("note");
+    const p = project(record);
+    vi.spyOn(api, "elicitationCheck").mockResolvedValue({ ...checkOf(false), recorded: true });
+    render(<ElicitationPanel project={p} context={resolveContext(p, "fp", BASE_SELECTION)} busy={false} apply={vi.fn()}/>);
+    await settle();
+    expect(screen.getByRole("heading", { name: "Judgement: Partner A" })).toBeInTheDocument();
+    expect(screen.getByText("Overall: No contradictions found · elicitation not recorded.")).toBeInTheDocument();
+    expect(screen.queryByText("Overall: Consistent.")).not.toBeInTheDocument();
+    expect(record).not.toHaveProperty("note");
+  });
+
+  it("distinguishes an empty saved record from recorded elicitation", async () => {
+    const p = project({ elicited_by: " ", note: " ", groups: [{ parent_id: null, reasons: { team: " " } }] });
+    vi.spyOn(api, "elicitationCheck").mockResolvedValue({ ...checkOf(false), recorded: true });
+    render(<ElicitationPanel project={p} context={resolveContext(p, "fp", BASE_SELECTION)} busy={false} apply={vi.fn()}/>);
+    await settle();
+    expect(screen.getByText("Overall: No contradictions found · elicitation not recorded.")).toBeInTheDocument();
+    expect(screen.queryByText("Overall: Consistent.")).not.toBeInTheDocument();
+  });
+
   it("starts a ranking from the engine's suggested order and records who and how sure", async () => {
     const { apply } = setup(null);
     await settle();
@@ -83,7 +105,7 @@ describe("the Judgement panel", () => {
     fireEvent.change(screen.getByLabelText("Conviction"), { target: { value: "high" } });
     expect(last(apply)).toEqual([{ op: "set_elicitation", profile_id: "p",
       elicitation: { elicited_by: "", note: "", groups: [], conviction: "high" } }]);
-    expect(screen.getByText("Overall: Consistent.")).toBeInTheDocument();
+    expect(screen.getByText("Overall: No contradictions found · elicitation not recorded.")).toBeInTheDocument();
   });
 
   it("shows the engine's weights and findings, moves a child, and records reasons and AHP answers", async () => {

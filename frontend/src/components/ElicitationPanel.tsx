@@ -19,6 +19,8 @@ const STATUS_TEXT: Record<ElicitationGroupCheck["status"], string> = {
 };
 
 const emptyRecord = (): Elicitation => ({ elicited_by: "", note: "", groups: [] });
+// JSON serialization can omit empty default strings even when generated types list them.
+const recordedText = (value: string | null | undefined) => (value ?? "").trim();
 const weight = (v: number | null | undefined) => (v === null || v === undefined ? "—" : displayFixed(v, 3));
 
 /** A signed strength for the pair (a, b): s > 0 favours a s times, s < 0 favours b |s| times, 0 is not judged. */
@@ -48,6 +50,11 @@ export function ElicitationPanel({ project, context, busy, apply }: {
   const aids = useJudgementAids(project, context);
   if (!profile) return <section className="panel" aria-label="Judgement"><h2>Judgement</h2><p>Add a weight profile first.</p></section>;
   const record = profile.elicitation ?? null;
+  const elicitationRecorded = Boolean(record && (
+    recordedText(record.elicited_by) || record.elicited_on || record.conviction || recordedText(record.note) ||
+    record.groups.some(g => g.order?.length || g.pairwise?.length ||
+      Object.values(g.reasons ?? {}).some(reason => recordedText(reason)))
+  ));
   const name = (id: string) => project.criteria.find((c) => c.id === id)?.name ?? id;
 
   const save = (next: Elicitation | null) => apply([{ op: "set_elicitation", profile_id: profile.id, elicitation: next }]);
@@ -90,7 +97,9 @@ export function ElicitationPanel({ project, context, busy, apply }: {
     {check.status === "loading" && <p role="status">Checking the judgement…</p>}
     {check.status === "error" && <><p role="alert">{check.message}</p><button type="button" onClick={check.retry}>Retry check</button></>}
     {check.status === "ready" && <>
-      <p role="status" className={`elicitation-status ${check.result.status}`}>Overall: {STATUS_TEXT[check.result.status]}.</p>
+      <p role="status" className={`elicitation-status ${check.result.status}`}>Overall: {check.result.status === "consistent" && !elicitationRecorded
+        ? "No contradictions found · elicitation not recorded"
+        : STATUS_TEXT[check.result.status]}.</p>
       {check.result.groups.map((g) => <GroupEditor key={String(g.parent_id)} group={g} record={groupRecord(g.parent_id ?? null)}
         busy={busy} name={name} editGroup={editGroup}/>)}
       <Proposals check={check.result} busy={busy} apply={apply}/>

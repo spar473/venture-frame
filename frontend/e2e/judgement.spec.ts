@@ -19,7 +19,7 @@ async function openStudyInBuilder(page: Page) {
 
 test("rank, state conviction, compare decision confidence and apply a proposal", async ({ page }) => {
   await openStudyInBuilder(page);
-  await expect(page.getByText("Overall: Consistent.")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("Overall: No contradictions found · elicitation not recorded.")).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: "Rank the top level, starting from the swing ratings" }).click();
   const top = page.getByRole("table", { name: "Weights under Top level" });
   await expect(top.getByRole("row", { name: /Problem and solution/ }).getByRole("cell").nth(0)).toHaveText("1");

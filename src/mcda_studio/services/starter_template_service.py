@@ -302,7 +302,9 @@ def instantiate(
         omitted_artifact_ids=sorted(omitted),
         limitations=[
             (
-                "All carried values and identities are invented illustrative inputs, "
+                template.description
+                if template.id == "venture_screening_study"
+                else "All carried values and identities are invented illustrative inputs, "
                 "requiring local review."
             ),
             (
