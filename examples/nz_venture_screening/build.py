@@ -1196,7 +1196,8 @@ CELLS: dict[str, dict[str, Cell]] = {
             "nztech_sce",
             "Transcript: Jonathan Good on the locations of food-industry pilots",
             "The CEO identifies the United States as the main overseas location for the company's "
-            "food and beverage pilots. The interview establishes a named market. AI-assisted "
+            "food and beverage pilots. The CEO says the food and beverage pilots are mostly in the US "
+            "(computer-generated transcript); treated as a named target market. AI-assisted "
             "source update.",
             "judgement",
         ),
