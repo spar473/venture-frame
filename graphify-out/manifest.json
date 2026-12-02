@@ -1032,9 +1032,9 @@
     "semantic_hash": "a0c5f6d95554225bd1ac787a2991020b"
   },
   "frontend/src/components/ElicitationPanel.tsx": {
-    "mtime": 1796185962.0974574,
-    "seen": 1796186060.369008,
-    "ast_hash": "8660b888b44e096468253d88a2acdf00",
+    "mtime": 1796186244.6625984,
+    "seen": 1796186247.8589818,
+    "ast_hash": "371b4a33c6aeb5b7d05a27f31ecc1a41",
     "semantic_hash": ""
   },
   "frontend/src/components/EvidenceClaims.tsx": {
@@ -1950,16 +1950,16 @@
     "semantic_hash": "510c08bc796e03e257829eddebfa7ac5"
   },
   "frontend/tests/fixtures/starter-catalog.json": {
-    "mtime": 1796179181.999115,
-    "seen": 1796186060.369101,
-    "ast_hash": "7c4fbf24574bd64075b231768a5911d6",
+    "mtime": 1796186060.9123433,
+    "seen": 1796186247.8590999,
+    "ast_hash": "58f24c64432c1f2ebf286c5b4433391f",
     "semantic_hash": ""
   },
   "frontend/tests/fixtures/starter-fresh.json": {
-    "mtime": 1796169077.5098531,
-    "seen": 1796186060.369102,
-    "ast_hash": "b18a229633701e018d3d4057d7b068bb",
-    "semantic_hash": "b18a229633701e018d3d4057d7b068bb"
+    "mtime": 1796186060.9149373,
+    "seen": 1796186247.8591008,
+    "ast_hash": "10d26ea21d71492d474534db49536105",
+    "semantic_hash": ""
   },
   "frontend/tests/fixtures/svg-8efe702/base.json": {
     "mtime": 1796169077.510008,
@@ -4260,9 +4260,9 @@
     "semantic_hash": ""
   },
   "cases/2-venture-screening/screening-report.html": {
-    "mtime": 1796179184.9956264,
-    "seen": 1796186060.369348,
-    "ast_hash": "760713f76fcd1533ecd1a8038646c0a4",
+    "mtime": 1796186060.9697688,
+    "seen": 1796186247.8594172,
+    "ast_hash": "46ee828356bf2c4a0c75ae2969d9be3c",
     "semantic_hash": ""
   },
   "cases/3-first-round-retrospective/README.md": {
@@ -4752,16 +4752,16 @@
     "semantic_hash": ""
   },
   "tests/fixtures/screening_report_nz_venture_screening.html": {
-    "mtime": 1796179180.74571,
-    "seen": 1796186060.369418,
-    "ast_hash": "b97054387b5bb1c88b1f4885b45de440",
+    "mtime": 1796186060.9074404,
+    "seen": 1796186247.859509,
+    "ast_hash": "dc9ec8920e68edba054532c5282feed1",
     "semantic_hash": ""
   },
   "tests/fixtures/screening_report_supplier_qualification.html": {
-    "mtime": 1796169077.5640664,
-    "seen": 1796186060.369419,
-    "ast_hash": "2d5ac5e416e35eee23a2e2f1295b9c9b",
-    "semantic_hash": "2d5ac5e416e35eee23a2e2f1295b9c9b"
+    "mtime": 1796186060.909922,
+    "seen": 1796186247.859509,
+    "ast_hash": "c1dad1823f6073f70d8bd5cc8c84f30a",
+    "semantic_hash": ""
   },
   "docs/design/ahp.md": {
     "mtime": 1796169077.4457445,

@@ -49,7 +49,7 @@ export function ElicitationPanel({ project, context, busy, apply }: {
   if (!profile) return <section className="panel" aria-label="Judgement"><h2>Judgement</h2><p>Add a weight profile first.</p></section>;
   const record = profile.elicitation ?? null;
   const elicitationRecorded = Boolean(record && (
-    record.elicited_by.trim() || record.elicited_on || record.conviction || record.note?.trim() ||
+    record.elicited_by.trim() || record.elicited_on || record.conviction || record.note.trim() ||
     record.groups.some(g => g.order?.length || g.pairwise?.length ||
       Object.values(g.reasons ?? {}).some(reason => reason.trim()))
   ));
