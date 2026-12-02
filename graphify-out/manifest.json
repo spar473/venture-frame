@@ -3756,9 +3756,9 @@
     "semantic_hash": "079a428041a1bf6ee059b673f33e0e6f"
   },
   "tests/regression/test_screening_report_reference.py": {
-    "mtime": 1796192671.008123,
-    "seen": 1796192677.15589,
-    "ast_hash": "54ce7e79f3488733509a61a5cea0d0c5",
+    "mtime": 1796193197.7599971,
+    "seen": 1796193200.867918,
+    "ast_hash": "471d710fb67a9efe1c74fa3176548daf",
     "semantic_hash": ""
   },
   "tests/regression/test_screening_summary_reference.py": {
