@@ -1367,7 +1367,7 @@
       }
     }
   },
-  "digest": "a4909b6644adcef9c914391e855c920c65c3d5a29e9d84da70501b74c441abbf",
+  "digest": "6584b692c339991968d09244116caddefdba99593c7cb9c5b92560198cfaace6",
   "project": {
     "alternatives": [
       {
@@ -1594,9 +1594,9 @@
       "project/decision_maker",
       "project/description"
     ],
-    "digest": "bd6486d5e34f84ca9167780c893de95f6a5170ff7adfd9d6b06c56cc3602828b",
+    "digest": "7410cf4c54dde1657cebfb0ea885407bbe6ad96c411e7e740e2bafb00f9e2cb2",
     "limitations": [
-      "Review invented classifier proposals, explicit factor uncertainty, bottom-up and top-down models; choose one reviewed output.",
+      "All carried values and identities are invented illustrative inputs, requiring local review.",
       "Lineage verifies local content and explicit resets, not factual accuracy or reviewer identity.",
       "Optional materials are unattached; selecting them does not create a criterion or measurement."
     ],
