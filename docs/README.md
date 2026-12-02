@@ -3,7 +3,7 @@
 | If you want to… | Read |
 | --- | --- |
 | See the venture cases | [Case studies](../cases/README.md) |
-| Demo case 1 in six minutes | [Venture screening walkthrough](vc-demo-walkthrough.md) |
+| Demo case 2 in six minutes | [Venture screening walkthrough](vc-demo-walkthrough.md) |
 | Use the application | [User guide](user-guide.md) |
 | Understand the mathematics | [Specification](mathematics/specification.md) · [Method limitations](mathematics/method-limitations.md) |
 | Understand how it is built | [Architecture overview](architecture/overview.md) · [Project file schema](architecture/project-schema.md) ([JSON Schema](architecture/project_schema.json)) |

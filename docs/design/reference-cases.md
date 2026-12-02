@@ -206,7 +206,7 @@ end of the target month moves to its last day).
 | `OUTCOME_UNKNOWN_DEFINITION`, `OUTCOME_DUPLICATE_DEFINITION` | a known definition, once per case |
 | `OUTCOME_EVENT_DATE_REQUIRED`, `OUTCOME_EVENT_UNSUPPORTED` | an event or competing event has a date and a claim |
 | `OUTCOME_UNEXPECTED_EVENT_DATE`, `OUTCOME_UNEXPECTED_OBSERVED_THROUGH`, `OUTCOME_OBSERVED_THROUGH_REQUIRED` | the table above |
-| `OUTCOME_EVENT_BEFORE_SNAPSHOT` | the event date cannot be after the snapshot |
+| `OUTCOME_EVENT_BEFORE_SNAPSHOT` | the event date cannot be before the snapshot |
 | `OUTCOME_EVENT_AFTER_WINDOW` | the event date is certainly after the window (record `no_event`) |
 | `OUTCOME_EVENT_DATE_TOO_COARSE` | the partial date could fall outside the window (record a finer date or `censored`) |
 | `OUTCOME_OBSERVED_BEFORE_SNAPSHOT` | watched to before the snapshot (record `unknown`) |

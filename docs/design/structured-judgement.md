@@ -100,7 +100,8 @@ distribution on case 2's top level (ratings 90 / 100 / 60 / 50):
 
 Even low conviction is a confident statement about the weights. A partner who is genuinely unsure
 of magnitudes but sure of the order should use the ranking proposal. Under the ranking proposal,
-case 2's Upstock is first in about 40% of draws, against 93% under the stated intervals.
+case 2's Upstock is first in about 40% of draws when only the four top-level criteria are ordered,
+with the mandate held and within-group weights fixed, against 93% under the stated intervals.
 
 **Preview** (`elicitation_preview`): decision confidence (deep dive 1) under the current stated
 uncertainty and under each proposal, with the same SMAA-2 settings, so the person sees what their
