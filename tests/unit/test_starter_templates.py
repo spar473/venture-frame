@@ -81,7 +81,10 @@ def test_fresh_inputs_clear_reviews_and_snapshots_while_worked_example_is_intact
 
 
 def test_starter_provenance_uses_each_templates_own_description():
-    generic = "All carried values and identities are invented illustrative inputs, requiring local review."
+    generic = (
+        "All carried values and identities are invented illustrative inputs, "
+        "requiring local review."
+    )
     templates = starters.list_templates()
     assert {"blank", "supplier_selection", "infrastructure_procurement"} <= {
         template.id for template in templates
