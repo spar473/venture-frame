@@ -13,7 +13,7 @@ golden report for the venture study pins the whole document. Regenerate it, deli
 """
 
 import re
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from html.parser import HTMLParser
 from pathlib import Path
@@ -294,7 +294,7 @@ def test_unreviewed_claims_never_become_a_zero_judgement_count_or_a_review_date(
     first_review = reviewed.claims[0].review
     assert first_review is not None
     reviewed.claims[0].review = first_review.model_copy(
-        update={"reviewed_at": datetime(2026, 12, 2, tzinfo=timezone.utc)}
+        update={"reviewed_at": datetime(2026, 12, 2, tzinfo=UTC)}
     )
     html = render(dossier=reviewed)
     assert "<strong>Latest source date:</strong> 2026-11-04" in html
