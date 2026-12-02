@@ -37,6 +37,8 @@ jobs:
           python -m pip install --no-deps --no-build-isolation -e '.[dev]'
           python -m pip check
           npm --prefix frontend ci
+      - name: Mutation anchors
+        run: python scripts/mutation_check.py --check-anchors
       - name: Python and contracts
         run: |
           python -m pytest -q -m "not slow"
