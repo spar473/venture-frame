@@ -4146,9 +4146,9 @@
     "semantic_hash": "5079e768614093aa5b3012e3bf76ed50"
   },
   "tests/unit/test_starter_templates.py": {
-    "mtime": 1796202975.8008857,
-    "seen": 1796206713.972735,
-    "ast_hash": "ff29546100a233721c066c46951e5c28",
+    "mtime": 1796206837.6495938,
+    "seen": 1796206845.803194,
+    "ast_hash": "6cb6b0f204fc40a738f8a745d68c2537",
     "semantic_hash": ""
   },
   "tests/unit/test_storage.py": {
