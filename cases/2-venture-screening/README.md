@@ -42,8 +42,9 @@ in the app, **Venture screening** on the start page.
 ## What the screen shows
 
 - **Upstock leads under both partners** and is the only company in *Prioritise for diligence*
-  (0.6414 under the Technical/IP-led weighting). All of its sources are more than a year old, so
-  a diligence team would refresh its evidence first.
+  (0.6414 under the Technical/IP-led weighting). At the 4 November 2026 snapshot, 12 of Upstock's
+  19 evidence claims are marked outdated. The other seven use market estimates dated 31 July 2026
+  or undated pages retrieved on 4 November 2026. Refresh the outdated evidence before diligence.
 - **The middle of the queue is close.** Neighbours swap places for 0.01–0.04 of the total weight.
 - **Partners disagree.** Under the Commercial/traction-led weighting, Hectre rises to second and
   sits less than 0.001 below the *Prioritise* boundary.

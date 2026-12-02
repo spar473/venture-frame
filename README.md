@@ -8,8 +8,10 @@
 decide which companies deserve the next due-diligence slots. It shows each partner's reasoning,
 the evidence behind every rating, and how close each call is.
 
-> Venture Frame screens and prioritises. It does not recommend investments, predict success or
-> produce probabilities.
+> Venture Frame screens and prioritises. Decision confidence is the share of draws under the
+> stated uncertainty in which a company finishes first, reaches a top rank or falls in a screening
+> class. Draws can vary weights, ratings or both. Investment recommendations, the chance of
+> investment or success, and forecasts of returns are outside the scope of the screen.
 
 [Case studies](#case-studies) · [Product tour](#product-tour) · [Getting started](#getting-started) ·
 [Methodology](#methodology) · [Scope and limitations](#scope-and-limitations)
@@ -69,9 +71,11 @@ classes and 154 sourced claims, and it is the case the [product tour](#product-t
 
 <img src="cases/3-first-round-retrospective/report-preview.png" alt="Top of the first-round retrospective report" width="300" align="right">
 
-Five NZ companies rated as they stood around their first funding rounds, using only sources from
-that window, then set beside what happened next. It is a look-back showcase with draft ratings,
-not a validation study.
+Five NZ companies rated around their first funding rounds, using sources from 12 months before
+to 180 days after each anchor date and earlier captures of company websites. One later source,
+SatNews on 13 March 2023, was used only to establish Argo Navis Aerospace's funding stage for its
+20 March 2021 snapshot. The showcase presents AI-assisted draft ratings alongside later outcomes.
+It does not test predictive validity.
 
 [Brief](cases/3-first-round-retrospective/README.md) ·
 [Screening report](https://spar473.github.io/venture-frame/cases/3-first-round-retrospective/screening-report.html)
