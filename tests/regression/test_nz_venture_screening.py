@@ -13,6 +13,7 @@ import json
 import math
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 from types import ModuleType
 
@@ -246,7 +247,15 @@ def test_the_dossier_binds_and_supports_every_entered_measurement() -> None:
     replaced = {build.SOURCES[key][1] for key in build.REPLACED}
     for claim in dossier.claims:
         assert claim.source.reference.startswith(("https://", "examples/nz_venture_screening/"))
-        if claim.source.reference in replaced:
+        if claim.id == "scentian_bio__route_to_market":
+            assert claim.value == "Offshore markets named"
+            assert claim.source.reference == build.SOURCES["nztech_sce"][1]
+            assert claim.source.date == date(2026, 6, 9)
+            assert claim.source.classification == "self_reported"
+            assert "United States" in claim.source.description
+            assert "Read on 2 December 2026." in claim.source.description
+            assert "Retrieved 4 November 2026." not in claim.source.description
+        elif claim.source.reference in replaced:
             # Scoop copies replaced after the as-of date: read on the replacement date instead.
             assert "Read on 2 December 2026 (replacing the 4 November copy)." in (
                 claim.source.description

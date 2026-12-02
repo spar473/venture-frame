@@ -1559,11 +1559,11 @@
       "value": "Offshore markets named",
       "unit": null,
       "source": {
-        "name": "IT Brief NZ",
-        "reference": "https://itbrief.co.nz/story/scentian-bio-raises-gbp-5-5-million-for-food-sensor",
-        "location": "Body",
-        "date": "2026-04-10",
-        "description": "Judgement: Working with large food companies (food and flavour groups, spice, condiment and beverage producers); no offshore entity or market named. Published 2026-04-10. Read on 2 December 2026 (replacing the 4 November copy).",
+        "name": "NZ Tech Podcast interview with Jonathan Good",
+        "reference": "https://nztechpodcast.com/cost-of-ai-scam-prevention-digitising-smell-scentian-bio/",
+        "location": "Transcript: Jonathan Good on the locations of food-industry pilots",
+        "date": "2026-06-09",
+        "description": "Judgement: The CEO identifies the United States as the main overseas location for the company's food and beverage pilots. The CEO says the food and beverage pilots are mostly in the US (computer-generated transcript); treated as a named target market. AI-assisted source update. Published 2026-06-09. Read on 2 December 2026.",
         "classification": "self_reported"
       },
       "origin": {
