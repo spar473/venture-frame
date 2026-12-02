@@ -301,7 +301,12 @@ def instantiate(
         cleared_fields=sorted(set(cleared)),
         omitted_artifact_ids=sorted(omitted),
         limitations=[
-            template.description,
+            (
+                template.description
+                if template.id == "venture_screening_study"
+                else "All carried values and identities are invented illustrative inputs, "
+                "requiring local review."
+            ),
             (
                 "Lineage verifies local content and explicit resets, "
                 "not factual accuracy or reviewer identity."

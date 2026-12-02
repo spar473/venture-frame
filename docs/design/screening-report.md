@@ -43,11 +43,14 @@ study, 71 of which are judgement). The count is worded as two figures: "X of Y s
 on judgement alone (X of Z qualitative or ordinal ratings)", where Z counts the scored ratings on a
 categorical or ordinal scale and the second X counts judgement-only ratings among those (the same
 figure unless a numeric rating also rests on judgement). For the venture study it reads 71 of 128
-and 71 of 112 when every claim is reviewed. If any claim is unreviewed, the judgement-only count
-is pending review; the scored-rating denominator is still stated, including its qualitative or
-ordinal subset. A dossier that does not use the convention reports none; with no dossier the line
-is replaced by one plain sentence. Latest source date and latest recorded human review date are
-separate fields; a source date never supplies a missing review date.
+and 71 of 112. If at least one claim has a recorded review, the count is shown, followed by
+"N claims not yet reviewed; the count may change" when any claim is unreviewed. Only a dossier
+with no recorded reviews shows a pending-review count with the scored-rating denominator and
+its qualitative or ordinal subset. Evidence freshness follows the same rule. A dossier that
+does not use the convention reports none; with no dossier the line is replaced by one plain
+sentence. Latest source date is separate from "Latest recorded review: date (reviewer)", which
+uses the latest stored review and its reviewer. Without a review it says "none (pending review)";
+a source date never supplies a missing review date.
 
 **No wall-clock time.** The report has a date only when the caller gives `--generated-on
 YYYY-MM-DD` (or `generated_on`), so the same inputs give the same bytes. URLs can appear only as

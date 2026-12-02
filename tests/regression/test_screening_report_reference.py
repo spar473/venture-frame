@@ -240,15 +240,25 @@ def test_the_fixed_statements_are_neutral_and_the_judgement_count_has_two_figure
         "a forecast.",
         "It rests on the information recorded in the project and, where supplied, its evidence "
         "dossier.",
-        "Judgement-only count: pending review; denominator: 128 scored ratings "
-        "(112 qualitative or ordinal ratings).",
+        "71 of 128 scored ratings rest on judgement alone (71 of 112 qualitative or ordinal "
+        "ratings); 2 claims not yet reviewed; the count may change.",
     ):
         assert sentence in html
     assert "Hnry" in html and "Fails: Stage at most Series A" in html
     text = re.sub(r"<[^>]+>", " ", html)
     assert "Upstock" in text and "Leader by method under Technical/IP-led" in text
     assert "No consensus is claimed" in text
-    assert "Judgement-only count: pending review; denominator: 128 scored ratings" in text
+    assert (
+        "Judgement-only ratings: 71 of 128 scored ratings (55.47%); "
+        "71 of 112 qualitative or ordinal ratings (63.39%); "
+        "2 claims not yet reviewed; the count may change." in text
+    )
+    assert html.count("2 claims not yet reviewed; the count may change.") == 2
+    assert "Judgement-only count: pending review" not in text
+    assert (
+        "<strong>Latest recorded review:</strong> "
+        "2026-11-04 (Study author (illustrative review))" in html
+    )
     assert "Judgement-only ratings: 0 of" not in text
     assert "Claims: 154" in text and "Outdated" in text and "Disputed" in text
 
@@ -280,11 +290,15 @@ def test_unreviewed_claims_never_become_a_zero_judgement_count_or_a_review_date(
         "(112 qualitative or ordinal ratings)." in html
     )
     assert "0 of 128" not in html
-    assert "<strong>Latest source date:</strong> 2026-11-04" in html
     assert (
-        "<strong>Human review date (latest recorded):</strong> not recorded (pending review)"
-        in html
+        html.count(
+            "Judgement-only count: pending review; denominator: 128 scored ratings "
+            "(112 qualitative or ordinal ratings)."
+        )
+        == 2
     )
+    assert "<strong>Latest source date:</strong> 2026-11-04" in html
+    assert "<strong>Latest recorded review:</strong> none (pending review)" in html
     assert "Evidence reviewed as of" not in html
     # Deliberately different dates catch either field being substituted for the other.
     reviewed = dossier.model_copy(
@@ -294,11 +308,24 @@ def test_unreviewed_claims_never_become_a_zero_judgement_count_or_a_review_date(
     first_review = reviewed.claims[0].review
     assert first_review is not None
     reviewed.claims[0].review = first_review.model_copy(
-        update={"reviewed_at": datetime(2026, 12, 2, tzinfo=UTC)}
+        update={"reviewed_at": datetime(2026, 12, 2, tzinfo=UTC), "reviewer": "Earlier reviewer"}
+    )
+    second_review = reviewed.claims[1].review
+    assert second_review is not None
+    reviewed.claims[1].review = second_review.model_copy(
+        update={
+            "reviewed_at": datetime(2026, 12, 2, 1, tzinfo=UTC),
+            "reviewer": "Latest reviewer <A & B>",
+        }
     )
     html = render(dossier=reviewed)
     assert "<strong>Latest source date:</strong> 2026-11-04" in html
-    assert "<strong>Human review date (latest recorded):</strong> 2026-12-02" in html
+    assert (
+        "<strong>Latest recorded review:</strong> "
+        "2026-12-02 (Latest reviewer &lt;A &amp; B&gt;)" in html
+    )
+    assert "2026-12-02 (Earlier reviewer)" not in html
+    assert "Human review date (latest recorded)" not in html
     assert "Evidence reviewed as of" not in html
 
 
