@@ -18,7 +18,9 @@ happened next?
 - **Same rubrics, same two partner weightings** as case 2, copied word for word.
 - **Point-in-time sources.** Each company is anchored on its first round. Sources count only if
   published or captured from 12 months before the anchor to 180 days after it, plus earlier
-  captures of the company's own website.
+  captures of the company's own website. One later source, SatNews on 13 March 2023, reports a
+  2020 pre-seed round and is used only for Argo Navis's mandate stage at its 20 March 2021
+  snapshot. This owner-approved exception is never a reference-case rating.
 - **Outcomes are shown, never used.** No outcome enters the project, the evidence or the ratings.
 - **Draft ratings, made with hindsight.** AI coding assistants drafted and checked the ratings
   while knowing each outcome. Every rating is marked *draft; author review pending*, and source

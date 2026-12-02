@@ -1,6 +1,7 @@
 # Case studies
 
-The cases run from the study this project began with to the newest work.
+The cases run from the study this project began with to the newest work: three screening reports
+plus a proposal-review workflow.
 
 | # | Case | Brief | Screening report |
 | --- | --- | --- | --- |
