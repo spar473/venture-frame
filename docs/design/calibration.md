@@ -296,7 +296,8 @@ towards the stated weights, and the intervals miss on the far side.
 and none of 20,000 lay as far as 0.30. So w[a1] and w[b2] miss at 150, 500 and 2,000 cases, with
 every estimate between the planted and the stated value.
 
-DD10 (`dd10_prior_pull.ipynb`, kept outside the repository) found this is the prior, not a bias:
+DD10 (`dd10_prior_pull.ipynb`, kept outside the repository) found behaviour consistent with
+shrinkage in the tested setups:
 
 - the miss shrinks as cases grow (w[b2] 0.15, 0.17, 0.26, 0.33 at 150 to 8,000 cases, against 0.358);
 - it disappears as κ falls;

@@ -156,8 +156,9 @@ unreviewed *proxy* claim beside the median.
 entered measurement (reviewer "Study author (illustrative review)") plus two **disputed claims left
 open**: Kea Aerospace's stage (an aggregator lists the last round as crowdfunding with no label)
 and Scentian Bio's market size. A source published more than 12 months before the as-of date is
-marked **outdated** (33 claims); all of Upstock's sources are, so its leading position rests on
-evidence a diligence team would refresh first. Each claim's description starts with its kind:
+marked **outdated** (33 claims). Twelve of Upstock's 19 claims are marked outdated as of
+4 November 2026; its market-size and growth sources are dated 31 July 2026. Refresh the older
+evidence before diligence. Each claim's description starts with its kind:
 Observed, Judgement or Proxy (the dossier format has no kind field; nothing in the format changed).
 
 ## Reading the study
