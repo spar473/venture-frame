@@ -2338,9 +2338,9 @@ def write_starter(project_bytes: bytes, dossier_bytes: bytes) -> None:
             },
         ],
         "description": (
-            "Eight real New Zealand startups from public information (as of 4 November 2026): "
-            "mandate check, two partner profiles, classes, SMAA-2, PROMETHEE II and sourced "
-            "evidence. Not investment advice."
+            "Eight real New Zealand companies; facts come from public sources as of "
+            "4 November 2026. The fund mandate, partner profiles and ratings are illustrative "
+            "and require human review. Not investment advice."
         ),
         "id": "venture_screening_study",
         "schema_version": 1,

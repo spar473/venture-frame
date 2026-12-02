@@ -240,19 +240,65 @@ def test_the_fixed_statements_are_neutral_and_the_judgement_count_has_two_figure
         "a forecast.",
         "It rests on the information recorded in the project and, where supplied, its evidence "
         "dossier.",
-        "71 of 128 scored ratings rest on judgement alone (71 of 112 qualitative or ordinal "
-        "ratings).",
+        "Judgement-only count: pending review; denominator: 128 scored ratings "
+        "(112 qualitative or ordinal ratings).",
     ):
         assert sentence in html
     assert "Hnry" in html and "Fails: Stage at most Series A" in html
     text = re.sub(r"<[^>]+>", " ", html)
     assert "Upstock" in text and "Leader by method under Technical/IP-led" in text
     assert "No consensus is claimed" in text
-    assert (
-        "Judgement-only ratings: 71 of 128 scored ratings (55.47%); 71 of 112 qualitative or "
-        "ordinal ratings (63.39%)" in text
-    )
+    assert "Judgement-only count: pending review; denominator: 128 scored ratings" in text
+    assert "Judgement-only ratings: 0 of" not in text
     assert "Claims: 154" in text and "Outdated" in text and "Disputed" in text
+
+
+def test_judgement_counts_remain_exact_when_all_claims_are_reviewed():
+    _, dossier = study()
+    reviewed = dossier.model_copy(
+        update={"claims": [c for c in dossier.claims if c.review is not None]}
+    )
+    html = render(dossier=reviewed)
+    assert (
+        "71 of 128 scored ratings rest on judgement alone (71 of 112 qualitative or ordinal ratings)."
+        in html
+    )
+    assert (
+        "Judgement-only ratings: 71 of 128 scored ratings (55.47%); 71 of 112 qualitative or ordinal ratings (63.39%)"
+        in re.sub(r"<[^>]+>", " ", html)
+    )
+
+
+def test_unreviewed_claims_never_become_a_zero_judgement_count_or_a_review_date():
+    project, dossier = study()
+    draft = dossier.model_copy(
+        update={"claims": [c.model_copy(update={"review": None}) for c in dossier.claims]}
+    )
+    html = screening_report_service.screening_report(project, None, draft)
+    assert (
+        "Judgement-only count: pending review; denominator: 128 scored ratings (112 qualitative or ordinal ratings)."
+        in html
+    )
+    assert "0 of 128" not in html
+    assert "<strong>Latest source date:</strong> 2026-11-04" in html
+    assert (
+        "<strong>Human review date (latest recorded):</strong> not recorded (pending review)"
+        in html
+    )
+    assert "Evidence reviewed as of" not in html
+    # The two date fields remain independent even when an actual review date exists.
+    reviewed = dossier.model_copy(
+        update={"claims": [c for c in dossier.claims if c.review is not None]}
+    )
+    html = render(dossier=reviewed)
+    assert (
+        f"<strong>Latest source date:</strong> {max(c.source.date for c in reviewed.claims)}"
+        in html
+    )
+    assert (
+        f"<strong>Human review date (latest recorded):</strong> {max(c.review.reviewed_at.date() for c in reviewed.claims)}"
+        in html
+    )
 
 
 def test_no_venture_statement_is_in_the_engines_fixed_text():

@@ -80,6 +80,22 @@ def test_fresh_inputs_clear_reviews_and_snapshots_while_worked_example_is_intact
         assert analysis_service.evaluate_project(fresh.project) == expected
 
 
+def test_starter_provenance_uses_each_templates_own_description():
+    for template in starters.list_templates():
+        materials = starters.instantiate(request(template.id, "worked_example"))
+        assert materials.receipt.limitations[0] == template.description
+    real = starters.instantiate(request("venture_screening_study"))
+    assert "real New Zealand companies" in real.receipt.limitations[0]
+    assert "public sources as of 4 November 2026" in real.receipt.limitations[0]
+    assert "mandate, partner profiles and ratings are illustrative" in real.receipt.limitations[0]
+    assert "invented" not in real.receipt.limitations[0]
+    invented = starters.instantiate(request("venture_screening"))
+    assert (
+        "Invented" in invented.receipt.limitations[0]
+        or "invented" in invented.receipt.limitations[0]
+    )
+
+
 def test_optional_arithmetic_is_unattached_off_by_default_and_requires_explicit_dependencies():
     default = starters.instantiate(request("venture_screening", "worked_example"))
     optional = starters.instantiate(
