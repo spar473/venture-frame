@@ -3756,9 +3756,9 @@
     "semantic_hash": "079a428041a1bf6ee059b673f33e0e6f"
   },
   "tests/regression/test_screening_report_reference.py": {
-    "mtime": 1796185962.0978763,
-    "seen": 1796186060.369293,
-    "ast_hash": "bd665127553030bd257403705154440d",
+    "mtime": 1796186425.426229,
+    "seen": 1796186444.2451022,
+    "ast_hash": "e6d16e2df280e8dbf282f28326f6c7df",
     "semantic_hash": ""
   },
   "tests/regression/test_screening_summary_reference.py": {
@@ -4782,9 +4782,9 @@
     "semantic_hash": "74f7645d96f15a637272953e914a2564"
   },
   "cases/2-venture-screening/report-preview.png": {
-    "mtime": 1796179186.201686,
-    "seen": 1796186060.369421,
-    "ast_hash": "dafba84c5b160392519f6fe9984c6ed7",
+    "mtime": 1796186433.9073234,
+    "seen": 1796186444.2452512,
+    "ast_hash": "2260bf9dc1eaa336dc7a1c65059b052e",
     "semantic_hash": ""
   },
   "cases/3-first-round-retrospective/report-preview.png": {

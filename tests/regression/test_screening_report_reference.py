@@ -260,12 +260,12 @@ def test_judgement_counts_remain_exact_when_all_claims_are_reviewed():
     )
     html = render(dossier=reviewed)
     assert (
-        "71 of 128 scored ratings rest on judgement alone (71 of 112 qualitative or ordinal ratings)."
-        in html
+        "71 of 128 scored ratings rest on judgement alone "
+        "(71 of 112 qualitative or ordinal ratings)." in html
     )
     assert (
-        "Judgement-only ratings: 71 of 128 scored ratings (55.47%); 71 of 112 qualitative or ordinal ratings (63.39%)"
-        in re.sub(r"<[^>]+>", " ", html)
+        "Judgement-only ratings: 71 of 128 scored ratings (55.47%); "
+        "71 of 112 qualitative or ordinal ratings (63.39%)" in re.sub(r"<[^>]+>", " ", html)
     )
 
 
@@ -276,8 +276,8 @@ def test_unreviewed_claims_never_become_a_zero_judgement_count_or_a_review_date(
     )
     html = screening_report_service.screening_report(project, None, draft)
     assert (
-        "Judgement-only count: pending review; denominator: 128 scored ratings (112 qualitative or ordinal ratings)."
-        in html
+        "Judgement-only count: pending review; denominator: 128 scored ratings "
+        "(112 qualitative or ordinal ratings)." in html
     )
     assert "0 of 128" not in html
     assert "<strong>Latest source date:</strong> 2026-11-04" in html
@@ -296,8 +296,8 @@ def test_unreviewed_claims_never_become_a_zero_judgement_count_or_a_review_date(
         in html
     )
     assert (
-        f"<strong>Human review date (latest recorded):</strong> {max(c.review.reviewed_at.date() for c in reviewed.claims)}"
-        in html
+        "<strong>Human review date (latest recorded):</strong> "
+        f"{max(c.review.reviewed_at.date() for c in reviewed.claims)}" in html
     )
 
 
