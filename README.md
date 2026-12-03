@@ -101,6 +101,10 @@ are not affiliated with this project. Nothing here is investment advice or a sta
 company beyond what its cited source says. Award placement records the competition result and
 does not establish investment merit.
 
+> The author led Velocity, the student entrepreneurship organisation that runs the challenge, as
+> CEO in 2026. This case uses public sources only and no information from running the programme.
+> The ventures were not contacted.
+
 ## Getting started
 
 **Prerequisites:** Python 3.12 and Node.js 20.19 or later, on macOS, Linux or Windows.

@@ -4,6 +4,8 @@ Public-source research reviewed 2026-12-03.
 
 ## Executive summary
 
+> The author led Velocity, the student entrepreneurship organisation that runs the challenge, as CEO in 2026. This case uses public sources only and no information from running the programme. The ventures were not contacted.
+
 What could an analyst have established about each podium team when its prize was reported, and what evidence should they ask for next?
 
 At the two cutoffs, public sources described an offering for 6 of 6 teams and documented a prototype or component test for 2. With the two prizegiving stories omitted, offering coverage falls to 1 of 6. The organiser describes the products, while the research papers answer narrower questions about technical progress. [Evidence coverage](#evidence-coverage)

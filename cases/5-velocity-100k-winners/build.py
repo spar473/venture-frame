@@ -114,6 +114,12 @@ def render(data):
         "## Executive summary",
         "",
         (
+            "> The author led Velocity, the student entrepreneurship organisation that runs the "
+            "challenge, as CEO in 2026. This case uses public sources only and no information "
+            "from running the programme. The ventures were not contacted."
+        ),
+        "",
+        (
             "What could an analyst have established about each podium team when its prize was "
             "reported, and what evidence should they ask for next?"
         ),
