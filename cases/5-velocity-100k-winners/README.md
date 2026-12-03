@@ -120,7 +120,7 @@ Place 1 · NZ$30,000 [14](https://www.auckland.ac.nz/en/cie/programmes-workshops
 
 **At the snapshot**
 
-- Liam Smith described a subtle scent zone around a single product display, backed by sales data rather than guesswork. [13](https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html)
+- The founder described a subtle scent zone around a single product display, backed by sales data rather than guesswork. [13](https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html)
 - The founder described benefits for shoppers, and for retailers and brands. [13](https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html)
 
 **Follow-up and related evidence**
@@ -142,7 +142,7 @@ Place 2 · NZ$20,000 [14](https://www.auckland.ac.nz/en/cie/programmes-workshops
 
 **Follow-up and related evidence**
 
-- In the follow-up, Andreia Valente reported ongoing prototype iteration. Performance and trial results remain open. [16](https://www.auckland.ac.nz/en/news/2026/10/28/snoring-success-leads-ABI-double-success-velocity.html)
+- In the follow-up, the team's ABI PhD student reported ongoing prototype iteration. Performance and trial results remain open. [16](https://www.auckland.ac.nz/en/news/2026/10/28/snoring-success-leads-ABI-double-success-velocity.html)
 
 **Diligence question.** Can both partners use the device over multiple nights with useful prompts and tolerable false alerts?
 

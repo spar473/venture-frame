@@ -212,7 +212,7 @@
       "question": "Does the scent intervention cause a commercially meaningful increase in sales?",
       "request": "A store-level pilot with contemporaneous controls, SKU sales and margin, promotion and display logs, and a check for spillover to other aisles.",
       "claims": [
-        {"field": "offering", "source": "velocity-2026", "observed_by": "2026-10-22", "text": "Liam Smith described a subtle scent zone around a single product display, backed by sales data rather than guesswork."},
+        {"field": "offering", "source": "velocity-2026", "observed_by": "2026-10-22", "text": "The founder described a subtle scent zone around a single product display, backed by sales data rather than guesswork."},
         {"field": "audience", "source": "velocity-2026", "observed_by": "2026-10-22", "text": "The founder described benefits for shoppers, and for retailers and brands."},
         {"source": "scentsation-trade-press", "text": "Trade coverage echoes the university account. A named controlled store pilot and measured lift remain open."}
       ]
@@ -228,7 +228,7 @@
       "claims": [
         {"field": "offering", "source": "velocity-2026", "observed_by": "2026-10-22", "text": "The team described two nose pads, with one sensing disruptive snoring and triggering a vibration in the other."},
         {"field": "audience", "source": "velocity-2026", "observed_by": "2026-10-22", "text": "The intended users are couples affected by one partner's snoring."},
-        {"field": "demonstration", "source": "abi-follow-up", "observed_by": "2026-10-28", "text": "In the follow-up, Andreia Valente reported ongoing prototype iteration. Performance and trial results remain open."}
+        {"field": "demonstration", "source": "abi-follow-up", "observed_by": "2026-10-28", "text": "In the follow-up, the team's ABI PhD student reported ongoing prototype iteration. Performance and trial results remain open."}
       ]
     },
     {
