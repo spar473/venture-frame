@@ -1,5 +1,6 @@
 """The published brief must reproduce without letting later claims into a snapshot."""
 
+import json
 import runpy
 import subprocess
 import sys
@@ -8,8 +9,13 @@ from pathlib import Path
 
 import pytest
 
-BUILD = Path(__file__).resolve().parents[2] / "cases/5-velocity-100k-winners/build.py"
-pytestmark = pytest.mark.skipif(not BUILD.is_file(), reason="Case lives in the Git checkout")
+from mcda_studio.domain.evidence import EvidenceDossier
+from mcda_studio.services.screening_summary_service import screening_summary
+from mcda_studio.storage.json_repository import JsonProjectRepository
+
+ROOT = Path(__file__).resolve().parents[2]
+BUILD = ROOT / "cases/5-velocity-100k-winners/build.py"
+EXAMPLE = ROOT / "examples/velocity_100k_winners"
 
 
 @pytest.mark.parametrize(
@@ -34,3 +40,58 @@ def test_snapshot_requires_both_dates_and_a_direct_claim(
 
 def test_published_velocity_brief_matches_its_source_notes() -> None:
     subprocess.run([sys.executable, str(BUILD), "--check"], check=True)
+
+
+def test_velocity_engine_files_match_the_case_build() -> None:
+    subprocess.run([sys.executable, str(EXAMPLE / "build.py"), "--check"], check=True)
+
+
+def test_draft_ratings_leave_missing_data_open_and_keep_the_snapshot_dates() -> None:
+    project = JsonProjectRepository().load(EXAMPLE / "project.json")
+    dossier = EvidenceDossier.model_validate_json((EXAMPLE / "evidence.json").read_bytes())
+    ledger = json.loads(BUILD.with_name("evidence.json").read_text(encoding="utf-8"))
+    cutoffs = {
+        cohort["year"]: date.fromisoformat(cohort["snapshot_on"]) for cohort in ledger["cohorts"]
+    }
+    years = {item["id"]: item["year"] for item in ledger["ventures"]}
+    assert dossier.project_fingerprint == project.fingerprint()
+    assert project.tree().child_ids(None) == ["team", "problem_solution", "market", "traction"]
+    assert len(project.tree().leaves()) == 10
+    assert len(project.performances) == len(dossier.claims) == 35
+    assert project.performance_index() == {
+        (claim.alternative_id, claim.criterion_id): claim.value for claim in dossier.claims
+    }
+    assert all(
+        claim.source.date <= cutoffs[years[claim.alternative_id]] for claim in dossier.claims
+    )
+    assert all(claim.review is None for claim in dossier.claims)
+    assert ("pollsport", "customer_validation") not in project.performance_index()
+    assert ("tango", "team_coverage") not in project.performance_index()
+    for profile in project.weight_profiles:
+        configuration = project.analysis.model_copy(update={"weight_profile_id": profile.id})
+        summary = screening_summary(project, configuration, dossier)
+        assert summary.status == "unavailable"
+        assert "MISSING_MEASUREMENT" in summary.issue_codes
+        assert summary.rows == []
+
+
+def test_score_bounds_use_existing_weights_and_leave_saved_measurements_alone() -> None:
+    project = JsonProjectRepository().load(EXAMPLE / "project.json")
+    original = project.fingerprint()
+    bounds = runpy.run_path(str(EXAMPLE / "build.py"))["score_bounds"](project)
+    # IVF: Team contributes 0.15 and readiness contributes 0.4 * 0.5 / 3.
+    # Missing Market size and two Traction leaves can add 0.05 + 0.16.
+    assert bounds["technical"]["ivf-decision-support-tool"] == pytest.approx(
+        (0.15 + 0.4 * 0.5 / 3, 0.15 + 0.4 * 0.5 / 3 + 0.05 + 0.16)
+    )
+    assert all(0 <= lo <= hi <= 1 for rows in bounds.values() for lo, hi in rows.values())
+    assert project.fingerprint() == original
+
+
+def test_a_rating_cannot_promote_a_source_published_after_its_cutoff() -> None:
+    ledger = json.loads(BUILD.with_name("evidence.json").read_text(encoding="utf-8"))
+    rubric = json.loads((EXAMPLE / "rubric.json").read_text(encoding="utf-8"))
+    rubric["ratings"][0]["source"] = "ivf-hatchery"
+    build_inputs = runpy.run_path(str(EXAMPLE / "build.py"))["build_inputs"]
+    with pytest.raises(ValueError, match="needs evidence by 2025-10-17"):
+        build_inputs(ledger, rubric)

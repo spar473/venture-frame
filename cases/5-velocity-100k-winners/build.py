@@ -16,13 +16,18 @@ FIELDS = {
 }
 
 
-def snapshot_claim(claim, source, cutoff):
+def dated_at_cutoff(published_on, observed_by, cutoff):
     """A dated source and a bounded observation must both clear the cutoff."""
     return (
-        "field" in claim
-        and source["published_on"] is not None
-        and date.fromisoformat(source["published_on"]) <= cutoff
-        and date.fromisoformat(claim["observed_by"]) <= cutoff
+        published_on is not None
+        and date.fromisoformat(published_on) <= cutoff
+        and date.fromisoformat(observed_by) <= cutoff
+    )
+
+
+def snapshot_claim(claim, source, cutoff):
+    return "field" in claim and dated_at_cutoff(
+        source["published_on"], claim["observed_by"], cutoff
     )
 
 
@@ -136,6 +141,10 @@ def render(data):
             "and diligence questions. Funding forecasts, comparisons with other finalists and "
             "estimating the effect of an award require a different study."
         ),
+        "",
+        "[Screening report](screening-report.html) · "
+        "[Worked example](../../examples/velocity_100k_winners/README.md) · "
+        "[Draft rubric and assessment](../../examples/velocity_100k_winners/assessment.md)",
         "",
         "## Award records",
         "",
@@ -271,11 +280,12 @@ def render(data):
             "",
             "```sh",
             "python cases/5-velocity-100k-winners/build.py --check",
+            "python examples/velocity_100k_winners/build.py --check",
             "```",
             "",
             (
-                "Run the same command without the flag to rebuild the brief. The dated source and "
-                "latest supported observation date must fall on or before the snapshot. "
+                "Run the commands without the flag to rebuild the brief and screening files. The "
+                "source date and latest observation date must fall on or before the snapshot. "
                 "Context-only claims stay out of the coverage calculation."
             ),
             "",

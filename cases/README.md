@@ -9,12 +9,13 @@ study of six Velocity $100k Challenge winners.
 | 2 | **Venture screening:** eight real NZ startups, two partner weightings, a fund mandate | [Brief](2-venture-screening/README.md) | [Open](https://spar473.github.io/venture-frame/cases/2-venture-screening/screening-report.html) · [file](2-venture-screening/screening-report.html) |
 | 3 | **First-round retrospective:** five companies at their first rounds, beside what happened next | [Brief](3-first-round-retrospective/README.md) | [Open](https://spar473.github.io/venture-frame/cases/3-first-round-retrospective/screening-report.html) · [file](3-first-round-retrospective/screening-report.html) |
 | 4 | **Model suggestions, reviewed by a person:** how a classifier can propose ratings without deciding them (invented data) | [Brief](4-model-proposals-reviewed/README.md) | — |
-| 5 | **Velocity $100k Challenge winners:** six Auckland ventures, dated public snapshots and diligence questions | [Brief and sources](5-velocity-100k-winners/README.md) | — |
+| 5 | **Velocity $100k Challenge winners:** six Auckland ventures, dated public snapshots and diligence questions | [Brief and sources](5-velocity-100k-winners/README.md) | [Open](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/screening-report.html) · [file](5-velocity-100k-winners/screening-report.html) |
 
-The engine generated the screening reports for cases 1–3 with `mcda report screening` and the
+The engine generated the screening reports for cases 1–3 and 5 with `mcda report screening` and the
 project and evidence files under [`examples/`](../examples/README.md). The engine generated cases 1
 and 3 on 17 November 2026. It regenerated case 2 on 2 December 2026 after the source replacements,
-and that report shows decision confidence by profile.
+and that report shows decision confidence by profile. Case 5 applies a venture rubric to the
+dated award records and keeps open ratings visible.
 To regenerate one, for example case 2:
 
 ```sh

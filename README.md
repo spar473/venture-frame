@@ -96,7 +96,8 @@ Six Auckland ventures at their 2025 and 2026 award announcements, with dated pub
 a follow-up view and a check of how coverage changes when the award stories are withheld.
 
 [Case brief and source register](cases/5-velocity-100k-winners/README.md) ·
-[Evidence ledger](cases/5-velocity-100k-winners/evidence.json)
+[Screening report](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/screening-report.html) ·
+[Worked example](examples/velocity_100k_winners/README.md)
 
 Cases 1–3 and 5 name real ventures using public information. They were not
 contacted and are not affiliated; nothing here is investment advice or a statement about any

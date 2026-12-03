@@ -12,6 +12,8 @@ Pollsport is a useful walkthrough. The university later confirmed its NextPlay n
 
 Selection was by podium placement. This case describes evidence coverage and diligence questions. Funding forecasts, comparisons with other finalists and estimating the effect of an award require a different study.
 
+[Screening report](screening-report.html) · [Worked example](../../examples/velocity_100k_winners/README.md) · [Draft rubric and assessment](../../examples/velocity_100k_winners/assessment.md)
+
 ## Award records
 
 | Cohort | Prizegiving | Public snapshot | Organiser |
@@ -192,6 +194,7 @@ From the repository root, run:
 
 ```sh
 python cases/5-velocity-100k-winners/build.py --check
+python examples/velocity_100k_winners/build.py --check
 ```
 
-Run the same command without the flag to rebuild the brief. The dated source and latest supported observation date must fall on or before the snapshot. Context-only claims stay out of the coverage calculation.
+Run the commands without the flag to rebuild the brief and screening files. The source date and latest observation date must fall on or before the snapshot. Context-only claims stay out of the coverage calculation.

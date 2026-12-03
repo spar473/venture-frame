@@ -8,6 +8,7 @@ The venture cases are presented in [`cases/`](../cases/README.md). Their project
 | [`nz_venture_screening`](nz_venture_screening/README.md) | 2. Venture screening |
 | [`nz_first_round_retrospective`](nz_first_round_retrospective/README.md) | 3. First-round retrospective |
 | [`external_proposals`](external_proposals/README.md) | 4. Model suggestions, reviewed by a person |
+| [`velocity_100k_winners`](velocity_100k_winners/README.md) | 5. Velocity $100k Challenge winners |
 
 [`vee_bridge`](vee_bridge/README.md) is not a case: it converts a Venture Evidence Explorer cohort
 audit into a version 2 reference set (proposed format) and writes it to `$MCDA_DATA`, outside the

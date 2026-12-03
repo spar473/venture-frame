@@ -1,0 +1,881 @@
+{
+  "schema_version": 1,
+  "project_fingerprint": "6e9feda5ce8d0d180897ac5bdbe435bbc9b96764bfa2e73fa86347287f0dc344",
+  "claims": [
+    {
+      "id": "ivf-decision-support-tool-founder_problem_fit",
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "founder_problem_fit",
+      "value": "Direct domain experience",
+      "unit": null,
+      "source": {
+        "name": "2025 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html",
+        "location": "Official prizegiving, three placements and reported product descriptions. Team quotes describe project status.",
+        "date": "2025-10-17",
+        "description": "The award story names an embryo-assessment PhD researcher and two medical-science investigators. See the first-place project profile.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "ivf-decision-support-tool-team_coverage",
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "team_coverage",
+      "value": "Complementary functions evidenced",
+      "unit": null,
+      "source": {
+        "name": "2025 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html",
+        "location": "Official prizegiving, three placements and reported product descriptions. Team quotes describe project status.",
+        "date": "2025-10-17",
+        "description": "Medical-science supervision and machine-learning development are documented. The source gives no delivery or sales organisation.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "ivf-decision-support-tool-problem_severity",
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "problem_severity",
+      "value": "Specific need described",
+      "unit": null,
+      "source": {
+        "name": "2025 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html",
+        "location": "Official prizegiving, three placements and reported product descriptions. Team quotes describe project status.",
+        "date": "2025-10-17",
+        "description": "The first-place profile identifies subjectivity and variability in the embryo assessment workflow.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "ivf-decision-support-tool-defensibility",
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "defensibility",
+      "value": "Specific difference described",
+      "unit": null,
+      "source": {
+        "name": "2025 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html",
+        "location": "Official prizegiving, three placements and reported product descriptions. Team quotes describe project status.",
+        "date": "2025-10-17",
+        "description": "The project describes combining imaging and cycle inputs, compared with manual image review. This is the team's rationale.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "ivf-decision-support-tool-buyer_clarity",
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "buyer_clarity",
+      "value": "User segment named",
+      "unit": null,
+      "source": {
+        "name": "2025 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html",
+        "location": "Official prizegiving, three placements and reported product descriptions. Team quotes describe project status.",
+        "date": "2025-10-17",
+        "description": "The account names embryologists as intended users, with clinic adoption still a diligence question.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "ivf-decision-support-tool-partnerships",
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "partnerships",
+      "value": "Named active collaboration",
+      "unit": null,
+      "source": {
+        "name": "2025 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html",
+        "location": "Official prizegiving, three placements and reported product descriptions. Team quotes describe project status.",
+        "date": "2025-10-17",
+        "description": "The university identifies Fertility Associates as a development collaborator.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "ivf-decision-support-tool-readiness",
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "readiness",
+      "value": "Prototype or component demonstrated",
+      "unit": null,
+      "source": {
+        "name": "Accurate machine learning model for human embryo morphokinetic stage detection",
+        "reference": "https://link.springer.com/article/10.1007/s10815-025-03585-4",
+        "location": "Published online before the 2025 cutoff. The November issue date is later. The methods and results cover stage detection on an open dataset.",
+        "date": "2025-08-20",
+        "description": "The published study tests the embryo-stage detection component on time-lapse data. See the study's methods and results.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "deployable-space-optics-founder_problem_fit",
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "founder_problem_fit",
+      "value": "Direct domain experience",
+      "unit": null,
+      "source": {
+        "name": "2025 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html",
+        "location": "Official prizegiving, three placements and reported product descriptions. Team quotes describe project status.",
+        "date": "2025-10-17",
+        "description": "The runner-up profile identifies direct aerospace mechanisms and engineering experience in the project team.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "deployable-space-optics-team_coverage",
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "team_coverage",
+      "value": "Complementary functions evidenced",
+      "unit": null,
+      "source": {
+        "name": "2025 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html",
+        "location": "Official prizegiving, three placements and reported product descriptions. Team quotes describe project status.",
+        "date": "2025-10-17",
+        "description": "The runner-up profile describes complementary engineering, structural dynamics and precision-machining capabilities.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "deployable-space-optics-problem_severity",
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "problem_severity",
+      "value": "Specific need described",
+      "unit": null,
+      "source": {
+        "name": "2025 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html",
+        "location": "Official prizegiving, three placements and reported product descriptions. Team quotes describe project status.",
+        "date": "2025-10-17",
+        "description": "The team describes limits on rigid baffles from launch volume and stray-light performance requirements.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "deployable-space-optics-defensibility",
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "defensibility",
+      "value": "Specific difference described",
+      "unit": null,
+      "source": {
+        "name": "2025 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html",
+        "location": "Official prizegiving, three placements and reported product descriptions. Team quotes describe project status.",
+        "date": "2025-10-17",
+        "description": "The team contrasts the compact deployable mechanism with a rigid baffle.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "deployable-space-optics-readiness",
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "readiness",
+      "value": "Prototype or component demonstrated",
+      "unit": null,
+      "source": {
+        "name": "Passive wire-driven deployable baffle for space debris monitoring",
+        "reference": "https://2025.smallsateurope.com/sessions-three/passive-wire-driven-deployable-baffle-for-space-debris-monitoring/",
+        "location": "Dated presentation and linked author paper. Covers models, flight units and ground qualification tests.",
+        "date": "2025-05-27",
+        "description": "The conference abstract reports ground tests on qualification and flight units. In-orbit qualification is still open.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "deployable-space-optics-buyer_clarity",
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "buyer_clarity",
+      "value": "User segment named",
+      "unit": null,
+      "source": {
+        "name": "Passive wire-driven deployable baffle for space debris monitoring",
+        "reference": "https://2025.smallsateurope.com/sessions-three/passive-wire-driven-deployable-baffle-for-space-debris-monitoring/",
+        "location": "Dated presentation and linked author paper. Covers models, flight units and ground qualification tests.",
+        "date": "2025-05-27",
+        "description": "The presentation identifies a small-satellite optics and space-debris monitoring application.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "deployable-space-optics-partnerships",
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "partnerships",
+      "value": "Named active collaboration",
+      "unit": null,
+      "source": {
+        "name": "Passive wire-driven deployable baffle for space debris monitoring",
+        "reference": "https://2025.smallsateurope.com/sessions-three/passive-wire-driven-deployable-baffle-for-space-debris-monitoring/",
+        "location": "Dated presentation and linked author paper. Covers models, flight units and ground qualification tests.",
+        "date": "2025-05-27",
+        "description": "The conference lists the Space Institute and a Vyoma co-author on the baffle work.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "pollsport-team_coverage",
+      "alternative_id": "pollsport",
+      "criterion_id": "team_coverage",
+      "value": "Complementary functions evidenced",
+      "unit": null,
+      "source": {
+        "name": "2025 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html",
+        "location": "Official prizegiving, three placements and reported product descriptions. Team quotes describe project status.",
+        "date": "2025-10-17",
+        "description": "The award profile identifies developers with science, engineering and business disciplines.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "pollsport-problem_severity",
+      "alternative_id": "pollsport",
+      "criterion_id": "problem_severity",
+      "value": "Specific need described",
+      "unit": null,
+      "source": {
+        "name": "2025 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html",
+        "location": "Official prizegiving, three placements and reported product descriptions. Team quotes describe project status.",
+        "date": "2025-10-17",
+        "description": "The profile describes a specific engagement opportunity for viewers during live sports.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "pollsport-readiness",
+      "alternative_id": "pollsport",
+      "criterion_id": "readiness",
+      "value": "Concept described",
+      "unit": null,
+      "source": {
+        "name": "2025 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html",
+        "location": "Official prizegiving, three placements and reported product descriptions. Team quotes describe project status.",
+        "date": "2025-10-17",
+        "description": "The public description explains live prediction, QR entry and leaderboards. Release and user testing are follow-up evidence.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "pollsport-buyer_clarity",
+      "alternative_id": "pollsport",
+      "criterion_id": "buyer_clarity",
+      "value": "User segment named",
+      "unit": null,
+      "source": {
+        "name": "2025 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html",
+        "location": "Official prizegiving, three placements and reported product descriptions. Team quotes describe project status.",
+        "date": "2025-10-17",
+        "description": "Live sports viewers are the user segment. Sponsor interest and willingness to pay require confirmation.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "scentsation-founder_problem_fit",
+      "alternative_id": "scentsation",
+      "criterion_id": "founder_problem_fit",
+      "value": "Direct domain experience",
+      "unit": null,
+      "source": {
+        "name": "2026 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Official event date, placements and team descriptions. Primary source for the reported offerings.",
+        "date": "2026-10-22",
+        "description": "The first-place profile describes Liam Smith working in supermarket operations as a duty manager.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "scentsation-team_coverage",
+      "alternative_id": "scentsation",
+      "criterion_id": "team_coverage",
+      "value": "One key function evidenced",
+      "unit": null,
+      "source": {
+        "name": "2026 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Official event date, placements and team descriptions. Primary source for the reported offerings.",
+        "date": "2026-10-22",
+        "description": "Retail operating exposure is documented. Technical and commercial team coverage is open.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "scentsation-problem_severity",
+      "alternative_id": "scentsation",
+      "criterion_id": "problem_severity",
+      "value": "Specific need described",
+      "unit": null,
+      "source": {
+        "name": "2026 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Official event date, placements and team descriptions. Primary source for the reported offerings.",
+        "date": "2026-10-22",
+        "description": "The founder describes an in-store merchandising opportunity tied to what shoppers notice.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "scentsation-readiness",
+      "alternative_id": "scentsation",
+      "criterion_id": "readiness",
+      "value": "Concept described",
+      "unit": null,
+      "source": {
+        "name": "2026 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Official event date, placements and team descriptions. Primary source for the reported offerings.",
+        "date": "2026-10-22",
+        "description": "The prizegiving description specifies the concept. A documented field trial remains open.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "scentsation-defensibility",
+      "alternative_id": "scentsation",
+      "criterion_id": "defensibility",
+      "value": "Specific difference described",
+      "unit": null,
+      "source": {
+        "name": "2026 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Official event date, placements and team descriptions. Primary source for the reported offerings.",
+        "date": "2026-10-22",
+        "description": "The concept restricts scent to a product display and proposes measuring the sales response.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "scentsation-buyer_clarity",
+      "alternative_id": "scentsation",
+      "criterion_id": "buyer_clarity",
+      "value": "User segment named",
+      "unit": null,
+      "source": {
+        "name": "2026 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Official event date, placements and team descriptions. Primary source for the reported offerings.",
+        "date": "2026-10-22",
+        "description": "The profile identifies shoppers as users and retailers and brands as possible beneficiaries.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "tango-founder_problem_fit",
+      "alternative_id": "tango",
+      "criterion_id": "founder_problem_fit",
+      "value": "Relevant background",
+      "unit": null,
+      "source": {
+        "name": "2026 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Official event date, placements and team descriptions. Primary source for the reported offerings.",
+        "date": "2026-10-22",
+        "description": "The award story identifies Valente's bioengineering research background and personal motivation.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "tango-problem_severity",
+      "alternative_id": "tango",
+      "criterion_id": "problem_severity",
+      "value": "Specific need described",
+      "unit": null,
+      "source": {
+        "name": "2026 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Official event date, placements and team descriptions. Primary source for the reported offerings.",
+        "date": "2026-10-22",
+        "description": "The team describes disruptive snoring as a shared sleep problem for couples.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "tango-readiness",
+      "alternative_id": "tango",
+      "criterion_id": "readiness",
+      "value": "Concept described",
+      "unit": null,
+      "source": {
+        "name": "2026 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Official event date, placements and team descriptions. Primary source for the reported offerings.",
+        "date": "2026-10-22",
+        "description": "The award article describes the paired sensor and prompt design. Prototype iteration is described in later coverage.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "tango-defensibility",
+      "alternative_id": "tango",
+      "criterion_id": "defensibility",
+      "value": "Specific difference described",
+      "unit": null,
+      "source": {
+        "name": "2026 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Official event date, placements and team descriptions. Primary source for the reported offerings.",
+        "date": "2026-10-22",
+        "description": "The team compares the paired design with approaches focused on the snorer.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "tango-buyer_clarity",
+      "alternative_id": "tango",
+      "criterion_id": "buyer_clarity",
+      "value": "User segment named",
+      "unit": null,
+      "source": {
+        "name": "2026 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Official event date, placements and team descriptions. Primary source for the reported offerings.",
+        "date": "2026-10-22",
+        "description": "The public profile identifies couples affected by one partner's snoring as the target users.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "automated-breast-mri-reporting-founder_problem_fit",
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "founder_problem_fit",
+      "value": "Direct domain experience",
+      "unit": null,
+      "source": {
+        "name": "2026 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Official event date, placements and team descriptions. Primary source for the reported offerings.",
+        "date": "2026-10-22",
+        "description": "The university identifies a breast MRI reporting team with radiology and bioengineering researchers.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "automated-breast-mri-reporting-team_coverage",
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "team_coverage",
+      "value": "Complementary functions evidenced",
+      "unit": null,
+      "source": {
+        "name": "2026 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Official event date, placements and team descriptions. Primary source for the reported offerings.",
+        "date": "2026-10-22",
+        "description": "The award profile documents complementary clinical and engineering roles.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "automated-breast-mri-reporting-problem_severity",
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "problem_severity",
+      "value": "Specific need described",
+      "unit": null,
+      "source": {
+        "name": "2026 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Official event date, placements and team descriptions. Primary source for the reported offerings.",
+        "date": "2026-10-22",
+        "description": "The profile describes a reporting and turnaround problem in high-risk breast screening.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "automated-breast-mri-reporting-readiness",
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "readiness",
+      "value": "Concept described",
+      "unit": null,
+      "source": {
+        "name": "2026 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Official event date, placements and team descriptions. Primary source for the reported offerings.",
+        "date": "2026-10-22",
+        "description": "The award article describes the intended product workflow. The related registration study evaluates a different question.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "automated-breast-mri-reporting-defensibility",
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "defensibility",
+      "value": "Specific difference described",
+      "unit": null,
+      "source": {
+        "name": "2026 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Official event date, placements and team descriptions. Primary source for the reported offerings.",
+        "date": "2026-10-22",
+        "description": "The team describes comparison with the patient's prior scan using a digital breast model.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "automated-breast-mri-reporting-buyer_clarity",
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "buyer_clarity",
+      "value": "User segment named",
+      "unit": null,
+      "source": {
+        "name": "2026 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Official event date, placements and team descriptions. Primary source for the reported offerings.",
+        "date": "2026-10-22",
+        "description": "Radiologists are the intended users. The source leaves procurement and the payer open.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    }
+  ]
+}
