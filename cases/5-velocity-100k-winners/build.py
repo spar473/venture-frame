@@ -233,13 +233,17 @@ def render(data):
     )
     for venture in ventures:
         cohort = cohorts[venture["year"]]
+        prize_source = cohort.get("prize_source", cohort["award_source"])
+        prize_citation = (
+            f" {citation(prize_source)}" if prize_source != cohort["award_source"] else ""
+        )
         lines.extend(
             [
                 "",
                 f"### {venture['year']} · {venture['name']}",
                 "",
                 (
-                    f"Place {venture['place']} · NZ${venture['prize_nzd']:,} · "
+                    f"Place {venture['place']} · NZ${venture['prize_nzd']:,}{prize_citation} · "
                     f"Snapshot {cohort['snapshot_on']} {citation(cohort['award_source'])}"
                 ),
                 "",

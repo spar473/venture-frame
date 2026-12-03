@@ -2,7 +2,7 @@
   "reviewed_on": "2026-12-03",
   "cohorts": [
     {"year": 2025, "award_on": "2025-10-15", "snapshot_on": "2025-10-17", "award_source": "velocity-2025"},
-    {"year": 2026, "award_on": "2026-10-21", "snapshot_on": "2026-10-22", "award_source": "velocity-2026"}
+    {"year": 2026, "award_on": "2026-10-21", "snapshot_on": "2026-10-22", "award_source": "velocity-2026", "prize_source": "velocity-2026-prizes"}
   ],
   "sources": [
     {
@@ -43,7 +43,7 @@
       "publisher": "University of Auckland Centre for Innovation and Entrepreneurship",
       "published_on": null,
       "url": "https://www.auckland.ac.nz/en/cie/programmes-workshops-events/all/start-up-interns.html",
-      "scope": "Wyldbloom internship section describes embryology monitoring, decision support and outreach. The live page gives no publication date."
+      "scope": "Wyldbloom internship section says the start-up helps embryologists make decisions about embryos and lists clinic research and outreach tasks for interns. The live page gives no publication date."
     },
     {
       "id": "optics-smallsat-2025",
@@ -121,9 +121,9 @@
       "id": "scentsation-trade-press",
       "title": "Could Supermarket Scents Boost Sales?",
       "publisher": "Supermarket News",
-      "published_on": null,
+      "published_on": "2026-10-27",
       "url": "https://supermarketnews.co.nz/news/could-supermarket-scent-boost-sales/",
-      "scope": "Retail trade coverage reproduces the award story and team comments. Treated as the same evidence, with no additional trial result."
+      "scope": "Retail trade coverage reproduces the award story and the founder's comments. Treated as the same evidence, with no additional trial result."
     },
     {
       "id": "abi-follow-up",
@@ -165,7 +165,7 @@
         {"field": "demonstration", "source": "ivf-stage-detection", "observed_by": "2025-08-20", "text": "The team published a stage-detection component evaluation on time-lapse embryo images. The study measured annotation performance."},
         {"source": "ivf-hatchery", "text": "The university later named Misaghi and Cree as Hatchery participants who won with the IVF decision tool."},
         {"source": "wyldbloom-team", "later_name": "WyldBloom", "identity_status": "Continuity lead", "text": "WyldBloom describes clinic software in the same area and lists overlapping team members. The product and entity link remains a lead."},
-        {"source": "wyldbloom-cie", "text": "CIE describes Wyldbloom's target clinic workflow and outreach. A rollout date and verified adoption remain open."}
+        {"source": "wyldbloom-cie", "text": "CIE's internship page lists Wyldbloom intern tasks: a list of IVF clinics and outreach emails to clinics. A rollout date and verified adoption remain open."}
       ]
     },
     {
@@ -179,7 +179,7 @@
       "claims": [
         {"field": "offering", "source": "velocity-2025", "observed_by": "2025-10-17", "text": "The venture proposed a telescopic optical baffle that can stow compactly for launch."},
         {"field": "offering", "source": "optics-smallsat-2025", "observed_by": "2025-05-27", "text": "The conference presentation independently describes the team's compact deployable baffle design."},
-        {"field": "audience", "source": "optics-smallsat-2025", "observed_by": "2025-05-27", "text": "The team's presentation describes a baffle for optical systems on small satellites used in space-debris monitoring."},
+        {"field": "audience", "source": "optics-smallsat-2025", "observed_by": "2025-05-27", "text": "The team's presentation describes a deployable baffle for telescopic optical instruments, presented under a space-debris monitoring title. The abstract extends earlier CubeSat work to larger instruments."},
         {"field": "demonstration", "source": "optics-smallsat-2025", "observed_by": "2025-05-27", "text": "The team reported building qualification and flight units and running ground vibration and thermal-vacuum tests."},
         {"source": "velocity-2025", "text": "The award story reported a planned launch. The launch and in-orbit deployment require separate evidence."},
         {"source": "optics-smallsat-2026", "text": "A subsequent conference abstract named Vyoma as the intended mission context for a second-generation baffle. Contract terms and on-orbit performance remain open."},
@@ -212,8 +212,8 @@
       "question": "Does the scent intervention cause a commercially meaningful increase in sales?",
       "request": "A store-level pilot with contemporaneous controls, SKU sales and margin, promotion and display logs, and a check for spillover to other aisles.",
       "claims": [
-        {"field": "offering", "source": "velocity-2026", "observed_by": "2026-10-22", "text": "Liam Smith described targeted scent around a single supermarket display and proposed measuring sales response."},
-        {"field": "audience", "source": "velocity-2026", "observed_by": "2026-10-22", "text": "The team described shoppers as users and retailers and brands as prospective beneficiaries."},
+        {"field": "offering", "source": "velocity-2026", "observed_by": "2026-10-22", "text": "Liam Smith described a subtle scent zone around a single product display, backed by sales data rather than guesswork."},
+        {"field": "audience", "source": "velocity-2026", "observed_by": "2026-10-22", "text": "The founder described benefits for shoppers, and for retailers and brands."},
         {"source": "scentsation-trade-press", "text": "Trade coverage echoes the university account. A named controlled store pilot and measured lift remain open."}
       ]
     },
@@ -241,7 +241,7 @@
       "request": "A reader-study protocol comparing existing reporting with assisted reporting, including time, substantive corrections, disagreements and any safety endpoints.",
       "claims": [
         {"field": "offering", "source": "velocity-2026", "observed_by": "2026-10-22", "text": "The team described drafting breast MRI reports from scan findings and comparisons with previous scans."},
-        {"field": "audience", "source": "velocity-2026", "observed_by": "2026-10-22", "text": "The intended users are radiologists reviewing breast MRI, with high-risk screening named as the use case."},
+        {"field": "audience", "source": "velocity-2026", "observed_by": "2026-10-22", "text": "The software helps radiologists read breast scans faster, and the team aims to help women at high risk of breast cancer receive scan results sooner."},
         {"source": "mri-registration", "text": "Overlapping researchers reported earlier image-registration experiments. The study tests a related component and does not establish product-level reporting performance."},
         {"source": "breast-gps", "text": "The university reported a related biopsy-localisation research grant. The named project is Breast GPS, so the funding is not assigned to this venture."},
         {"source": "abi-follow-up", "text": "The ABI account restates the intended reporting workflow. A reader-study result for the award project remains open."}

@@ -258,7 +258,7 @@
       "source": "optics-smallsat-2025",
       "observed_by": "2025-05-27",
       "criterion": "buyer_clarity",
-      "rationale": "The presentation identifies a small-satellite optics and space-debris monitoring application.",
+      "rationale": "The presentation title names space-debris monitoring. The abstract describes a baffle for telescopic optical instruments.",
       "rating": "User segment named"
     },
     {
@@ -338,7 +338,7 @@
       "source": "velocity-2026",
       "observed_by": "2026-10-22",
       "criterion": "defensibility",
-      "rationale": "The concept restricts scent to a product display and proposes measuring the sales response.",
+      "rationale": "The concept restricts scent to a single product display, which the founder says is backed by sales data rather than guesswork.",
       "rating": "Specific difference described"
     },
     {
@@ -346,7 +346,7 @@
       "source": "velocity-2026",
       "observed_by": "2026-10-22",
       "criterion": "buyer_clarity",
-      "rationale": "The profile identifies shoppers as users and retailers and brands as possible beneficiaries.",
+      "rationale": "The founder names shoppers, and retailers and brands, as the groups who benefit.",
       "rating": "User segment named"
     },
     {
@@ -394,7 +394,7 @@
       "source": "velocity-2026",
       "observed_by": "2026-10-22",
       "criterion": "founder_problem_fit",
-      "rationale": "The university identifies a breast MRI reporting team with radiology and bioengineering researchers.",
+      "rationale": "The university identifies a breast MRI reporting team of Auckland Bioengineering Institute and Faculty of Medical and Health Sciences researchers.",
       "rating": "Direct domain experience"
     },
     {
@@ -410,7 +410,7 @@
       "source": "velocity-2026",
       "observed_by": "2026-10-22",
       "criterion": "problem_severity",
-      "rationale": "The profile describes a reporting and turnaround problem in high-risk breast screening.",
+      "rationale": "The profile describes helping women at high risk of breast cancer receive scan results sooner.",
       "rating": "Specific need described"
     },
     {

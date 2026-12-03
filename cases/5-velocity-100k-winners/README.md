@@ -67,7 +67,7 @@ Place 1 · NZ$25,000 · Snapshot 2025-10-17 [1](https://www.auckland.ac.nz/en/ne
 
 - The university later named Misaghi and Cree as Hatchery participants who won with the IVF decision tool. [3](https://www.auckland.ac.nz/en/news/2026/08/25/research-innovation-hatchery-wins-award.html)
 - WyldBloom describes clinic software in the same area and lists overlapping team members. The product and entity link remains a lead. [4](https://app.wyldbloom.ai/)
-- CIE describes Wyldbloom's target clinic workflow and outreach. A rollout date and verified adoption remain open. [5](https://www.auckland.ac.nz/en/cie/programmes-workshops-events/all/start-up-interns.html)
+- CIE's internship page lists Wyldbloom intern tasks: a list of IVF clinics and outreach emails to clinics. A rollout date and verified adoption remain open. [5](https://www.auckland.ac.nz/en/cie/programmes-workshops-events/all/start-up-interns.html)
 
 **Diligence question.** Does the decision-support workflow improve how embryologists work across clinics?
 
@@ -81,7 +81,7 @@ Place 2 · NZ$15,000 · Snapshot 2025-10-17 [1](https://www.auckland.ac.nz/en/ne
 
 - The venture proposed a telescopic optical baffle that can stow compactly for launch. [1](https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html)
 - The conference presentation independently describes the team's compact deployable baffle design. [6](https://2025.smallsateurope.com/sessions-three/passive-wire-driven-deployable-baffle-for-space-debris-monitoring/)
-- The team's presentation describes a baffle for optical systems on small satellites used in space-debris monitoring. [6](https://2025.smallsateurope.com/sessions-three/passive-wire-driven-deployable-baffle-for-space-debris-monitoring/)
+- The team's presentation describes a deployable baffle for telescopic optical instruments, presented under a space-debris monitoring title. The abstract extends earlier CubeSat work to larger instruments. [6](https://2025.smallsateurope.com/sessions-three/passive-wire-driven-deployable-baffle-for-space-debris-monitoring/)
 - The team reported building qualification and flight units and running ground vibration and thermal-vacuum tests. [6](https://2025.smallsateurope.com/sessions-three/passive-wire-driven-deployable-baffle-for-space-debris-monitoring/)
 
 **Follow-up and related evidence**
@@ -116,12 +116,12 @@ Place 3 · NZ$5,000 · Snapshot 2025-10-17 [1](https://www.auckland.ac.nz/en/new
 
 ### 2026 · Scentsation
 
-Place 1 · NZ$30,000 · Snapshot 2026-10-22 [13](https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html)
+Place 1 · NZ$30,000 [14](https://www.auckland.ac.nz/en/cie/programmes-workshops-events/all/velocity-100k-challenge.html) · Snapshot 2026-10-22 [13](https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html)
 
 **At the snapshot**
 
-- Liam Smith described targeted scent around a single supermarket display and proposed measuring sales response. [13](https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html)
-- The team described shoppers as users and retailers and brands as prospective beneficiaries. [13](https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html)
+- Liam Smith described a subtle scent zone around a single product display, backed by sales data rather than guesswork. [13](https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html)
+- The founder described benefits for shoppers, and for retailers and brands. [13](https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html)
 
 **Follow-up and related evidence**
 
@@ -133,7 +133,7 @@ Place 1 · NZ$30,000 · Snapshot 2026-10-22 [13](https://www.auckland.ac.nz/en/n
 
 ### 2026 · Tango
 
-Place 2 · NZ$20,000 · Snapshot 2026-10-22 [13](https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html)
+Place 2 · NZ$20,000 [14](https://www.auckland.ac.nz/en/cie/programmes-workshops-events/all/velocity-100k-challenge.html) · Snapshot 2026-10-22 [13](https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html)
 
 **At the snapshot**
 
@@ -150,12 +150,12 @@ Place 2 · NZ$20,000 · Snapshot 2026-10-22 [13](https://www.auckland.ac.nz/en/n
 
 ### 2026 · Automated Breast MRI Reporting
 
-Place 3 · NZ$10,000 · Snapshot 2026-10-22 [13](https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html)
+Place 3 · NZ$10,000 [14](https://www.auckland.ac.nz/en/cie/programmes-workshops-events/all/velocity-100k-challenge.html) · Snapshot 2026-10-22 [13](https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html)
 
 **At the snapshot**
 
 - The team described drafting breast MRI reports from scan findings and comparisons with previous scans. [13](https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html)
-- The intended users are radiologists reviewing breast MRI, with high-risk screening named as the use case. [13](https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html)
+- The software helps radiologists read breast scans faster, and the team aims to help women at high risk of breast cancer receive scan results sooner. [13](https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html)
 
 **Follow-up and related evidence**
 
@@ -175,7 +175,7 @@ Place 3 · NZ$10,000 · Snapshot 2026-10-22 [13](https://www.auckland.ac.nz/en/n
 | 2 | [Accurate machine learning model for human embryo morphokinetic stage detection](https://link.springer.com/article/10.1007/s10815-025-03585-4) | Journal of Assisted Reproduction and Genetics | 2025-08-20 | Published online before the 2025 cutoff. The November issue date is later. The methods and results cover stage detection on an open dataset. |
 | 3 | [Research to Innovation Hatchery wins national entrepreneurship award](https://www.auckland.ac.nz/en/news/2026/08/25/research-innovation-hatchery-wins-award.html) | University of Auckland | 2026-08-25 | Names Hooman Misaghi and Lynsey Cree as participants who won the 2025 challenge with an IVF decision tool. |
 | 4 | [WyldBloom product and team](https://app.wyldbloom.ai/) | WyldBloom | Undated | Current product description and team. Public continuity lead based on overlapping people and scope. |
-| 5 | [Start-up Interns – Wyldbloom](https://www.auckland.ac.nz/en/cie/programmes-workshops-events/all/start-up-interns.html) | University of Auckland Centre for Innovation and Entrepreneurship | Undated | Wyldbloom internship section describes embryology monitoring, decision support and outreach. The live page gives no publication date. |
+| 5 | [Start-up Interns – Wyldbloom](https://www.auckland.ac.nz/en/cie/programmes-workshops-events/all/start-up-interns.html) | University of Auckland Centre for Innovation and Entrepreneurship | Undated | Wyldbloom internship section says the start-up helps embryologists make decisions about embryos and lists clinic research and outreach tasks for interns. The live page gives no publication date. |
 | 6 | [Passive wire-driven deployable baffle for space debris monitoring](https://2025.smallsateurope.com/sessions-three/passive-wire-driven-deployable-baffle-for-space-debris-monitoring/) | SmallSat Europe, presentation by Mattia Longato | 2025-05-27 | Dated presentation and linked author paper. Covers models, flight units and ground qualification tests. |
 | 7 | [Broadband vibration isolation in a deployable telescopic baffle](https://2026.smallsateurope.com/paper/broadband-vibration-isolation-in-a-deployable-telescopic-baffle-exploiting-post-buckling-thrust-tube-dynamics/) | SmallSat Europe, presentation by Mattia Longato | 2026-05-28 | Dated talk and abstract. Describes a second-generation baffle design for Vyoma's microsatellites. |
 | 8 | [Deployable Dynamics team and technology](https://www.deployabledynamics.net/about) | Deployable Dynamics | Undated | Current company self-description links team and baffle technology. Historical legal continuity remains open. |
@@ -185,7 +185,7 @@ Place 3 · NZ$10,000 · Snapshot 2026-10-22 [13](https://www.auckland.ac.nz/en/n
 | 12 | [NextPlay product site](https://nextplay.now/home) | NextPlay | Undated | Current product description and gameplay. No historical version is asserted. |
 | 13 | [2026 Velocity winners](https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html) | University of Auckland | 2026-10-22 | Official event date, placements and team descriptions. Primary source for the reported offerings. |
 | 14 | [Velocity $100k Challenge 2026 prize schedule](https://www.auckland.ac.nz/en/cie/programmes-workshops-events/all/velocity-100k-challenge.html) | University of Auckland Centre for Innovation and Entrepreneurship | Undated | Advertised NZ$30,000, NZ$20,000 and NZ$10,000 for first through third. Prize schedule metadata only. |
-| 15 | [Could Supermarket Scents Boost Sales?](https://supermarketnews.co.nz/news/could-supermarket-scent-boost-sales/) | Supermarket News | Undated | Retail trade coverage reproduces the award story and team comments. Treated as the same evidence, with no additional trial result. |
+| 15 | [Could Supermarket Scents Boost Sales?](https://supermarketnews.co.nz/news/could-supermarket-scent-boost-sales/) | Supermarket News | 2026-10-27 | Retail trade coverage reproduces the award story and the founder's comments. Treated as the same evidence, with no additional trial result. |
 | 16 | [Snoring solution leads ABI awards success](https://www.auckland.ac.nz/en/news/2026/10/28/snoring-success-leads-ABI-double-success-velocity.html) | University of Auckland | 2026-10-28 | Tango team comments on prototype iteration and the NZ$20,000 prize. Recaps the MRI reporting project. |
 | 17 | [Diffeomorphic multi-resolution deep learning registration for applications in breast MRI](https://arxiv.org/abs/2309.13777v1) | French et al., author manuscript at arXiv | 2023-09-24 | Related MRI registration experiments with overlapping researchers. Scope is image registration. |
 | 18 | [New funding supports four cancer research projects](https://www.auckland.ac.nz/en/news/2026/09/30/cancer-society-northland-auckland-grants-anthony-doyle-prasad-gamage-mike-hay-cherie-blenkiron-hayley-reynolds-giuseppe-sasso.html) | University of Auckland | 2026-09-30 | Names a related Breast GPS biopsy-localisation study and its research grant. Product and award identity remain separate. |
