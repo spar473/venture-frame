@@ -9,12 +9,31 @@ analysts make their criteria, evidence and judgements explicit before discussing
 to diligence. It brings together sourced ratings, partner preferences, sensitivity analysis and
 shareable screening reports in a local application.
 
-The latest worked case follows **six Velocity $100k Challenge winners from 2025 and 2026**.
-It connects public research to a venture diligence rubric, keeps unsupported ratings open and
-shows how those gaps affect the assessment.
+> Venture Frame screens and prioritises. Decision confidence is the share of draws under the
+> stated uncertainty in which a company finishes first, reaches a top rank or falls in a screening
+> class. Draws can vary weights, ratings or both. Investment recommendations, the chance of
+> investment or success, and forecasts of returns are outside the scope of the screen.
 
-[Product tour](#product-tour) · [Case studies](#case-studies) · [Getting started](#getting-started) ·
-[Methodology](#methodology) · [Scope and limitations](#scope-and-limitations)
+[Two ways in](#two-ways-in) · [Product tour](#product-tour) · [Case studies](#case-studies) ·
+[Getting started](#getting-started) · [Methodology](#methodology) ·
+[Scope and limitations](#scope-and-limitations)
+
+## Two ways in
+
+**Velocity winners (Case 5).** From dated public evidence to diligence questions, with open
+ratings kept visible. Six podium teams from the 2025 and 2026 Velocity $100k Challenge are rated
+against a venture rubric using only sources dated by each prize announcement.
+[Product tour](#product-tour) · [Brief and sources](cases/5-velocity-100k-winners/README.md) ·
+[Worked example](examples/velocity_100k_winners/README.md)
+
+**Venture screening (Case 2).** The full engine: ranking, partner profiles, decision confidence,
+too-close-to-call groups and the closest change. Eight NZ startups are screened from public
+information as of 4 November 2026 for a hypothetical seed/Series A fund.
+[Brief](cases/2-venture-screening/README.md) ·
+[Screening report](https://spar473.github.io/venture-frame/cases/2-venture-screening/screening-report.html) ·
+[Six-minute walkthrough](docs/vc-demo-walkthrough.md)
+
+![Screening summary of the venture study: rank and rank range, class and margin, mandate status, largest contributions, closest change and open questions for each company, with the six middle companies marked too close to separate](docs/images/screening-summary.png)
 
 ## What the application does
 
@@ -73,13 +92,14 @@ For a complete ranking, partner comparison and sensitivity walkthrough, use
 | --- | --- | --- |
 | **1 · Original deep-tech study** | Reproduce the author's September 2026 DECERNS study of four NZ deep-tech startups. Its numerical results anchor engine regression tests. | [Brief](cases/1-original-deep-tech-study/README.md) · [Report](https://spar473.github.io/venture-frame/cases/1-original-deep-tech-study/screening-report.html) |
 | **2 · Venture screening** | Eight NZ startups across six sectors, using public information as of 4 November 2026. Includes mandate checks, two partner profiles, three screening classes and 154 sourced claims. | [Brief](cases/2-venture-screening/README.md) · [Report](https://spar473.github.io/venture-frame/cases/2-venture-screening/screening-report.html) |
-| **3 · First-round retrospective** | Five NZ companies assessed around their first funding rounds, with AI-assisted draft ratings and later outcomes shown separately. | [Brief and snapshot rules](cases/3-first-round-retrospective/README.md) · [Report](https://spar473.github.io/venture-frame/cases/3-first-round-retrospective/screening-report.html) |
+| **3 · First-round retrospective** | Five NZ companies rated around their first funding rounds, using sources from 12 months before to 180 days after each anchor date and earlier captures of company websites. One later source, SatNews on 13 March 2023, was used only to establish Argo Navis Aerospace's funding stage for its 20 March 2021 snapshot. The showcase presents AI-assisted draft ratings alongside later outcomes. It does not test predictive validity. | [Brief and snapshot rules](cases/3-first-round-retrospective/README.md) · [Report](https://spar473.github.io/venture-frame/cases/3-first-round-retrospective/screening-report.html) |
 | **4 · Model suggestions, reviewed by a person** | Invented data demonstrates accepting, correcting or rejecting proposed ratings. Model confidence never becomes a criterion weight. | [Brief](cases/4-model-proposals-reviewed/README.md) |
 | **5 · Velocity $100k Challenge winners** | Six podium teams from 2025–2026, 18 public references, award-date snapshots, 35 draft assessments, 25 open ratings and two illustrative preference profiles. | [Brief and sources](cases/5-velocity-100k-winners/README.md) · [Worked example](examples/velocity_100k_winners/README.md) · [Report](cases/5-velocity-100k-winners/screening-report.html) |
 
 Cases 1–3 and 5 use public information about real ventures. The ventures were not contacted and
-are not affiliated with this project. Award placement records the competition result and does
-not establish investment merit.
+are not affiliated with this project. Nothing here is investment advice or a statement about any
+company beyond what its cited source says. Award placement records the competition result and
+does not establish investment merit.
 
 ## Getting started
 
