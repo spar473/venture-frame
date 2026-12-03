@@ -101,9 +101,12 @@ are not affiliated with this project. Nothing here is investment advice or a sta
 company beyond what its cited source says. Award placement records the competition result and
 does not establish investment merit.
 
-> The author led Velocity, the student entrepreneurship organisation that runs the challenge, as
-> CEO in 2026. This case uses public sources only and no information from running the programme.
-> The ventures were not contacted.
+> The author was CEO of the 2026 Velocity Student Leadership Committee, which presented the 2026
+> Velocity $100k Challenge with the University of Auckland's Centre for Innovation and
+> Entrepreneurship
+> [13](https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html).
+> This case uses public sources only and no information from running the programme. The ventures
+> were not contacted.
 
 ## Getting started
 

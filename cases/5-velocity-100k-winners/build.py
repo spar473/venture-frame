@@ -114,9 +114,11 @@ def render(data):
         "## Executive summary",
         "",
         (
-            "> The author led Velocity, the student entrepreneurship organisation that runs the "
-            "challenge, as CEO in 2026. This case uses public sources only and no information "
-            "from running the programme. The ventures were not contacted."
+            "> The author was CEO of the 2026 Velocity Student Leadership Committee, which "
+            "presented the 2026 Velocity $100k Challenge with the University of Auckland's "
+            f"Centre for Innovation and Entrepreneurship {citation('velocity-2026')}. This case "
+            "uses public sources only and no information from running the programme. The "
+            "ventures were not contacted."
         ),
         "",
         (
