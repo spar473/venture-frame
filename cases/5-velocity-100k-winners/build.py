@@ -148,6 +148,13 @@ def render(data):
             "estimating the effect of an award require a different study."
         ),
         "",
+        (
+            "IVF Decision Support Tool and Deployable Space Optics have the same draft rung on "
+            "all seven rated criteria, so their score bounds are identical. Award-date public "
+            "evidence is too coarse for this rubric to separate the two teams. This is a finding "
+            "about the evidence, not an error."
+        ),
+        "",
         "[Screening report](screening-report.html) · "
         "[Worked example](../../examples/velocity_100k_winners/README.md) · "
         "[Draft rubric and assessment](../../examples/velocity_100k_winners/assessment.md)",

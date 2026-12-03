@@ -13,6 +13,8 @@ Each score interval holds the draft ratings and the chosen profile fixed. The bu
 | Tango | 5/10 | 0.00–0.35 | 0.00–0.50 |
 | Automated Breast MRI Reporting | 6/10 | 0.15–0.40 | 0.10–0.50 |
 
+IVF Decision Support Tool and Deployable Space Optics have the same draft rung on all 7 rated criteria, so their score bounds are identical. Award-date public evidence is too coarse for this rubric to separate the teams. This is a finding about the evidence, not an error.
+
 ## Rubric
 
 | Group | Criterion | Rungs from lowest to highest |

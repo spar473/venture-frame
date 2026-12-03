@@ -156,6 +156,34 @@ def assessment(project: Project, rubric: dict[str, Any]) -> str:
         count = sum((venture.id, leaf.id) in index for leaf in leaves)
         values = [f"{lo:.2f}–{hi:.2f}" for lo, hi in (bounds[p.id][venture.id] for p in profiles)]
         lines.append(f"| {venture.name} | {count}/{len(leaves)} | " + " | ".join(values) + " |")
+    entered: dict[str, set[tuple[str, str]]] = {}
+    for rating in rubric["ratings"]:
+        entered.setdefault(rating["venture"], set()).add((rating["criterion"], rating["rating"]))
+    seen: list[str] = []
+    for venture in project.alternatives:
+        twins = [
+            other.name
+            for other in project.alternatives
+            if other.id != venture.id
+            and other.name not in seen
+            and entered.get(other.id) == entered.get(venture.id)
+        ]
+        if venture.name in seen or not twins:
+            continue
+        seen.extend([venture.name, *twins])
+        names = " and ".join([venture.name, *twins])
+        rated = len(entered.get(venture.id, ()))
+        lines.extend(
+            [
+                "",
+                (
+                    f"{names} have the same draft rung on all {rated} rated criteria, so their "
+                    "score bounds are identical. Award-date public evidence is too coarse for "
+                    "this rubric to separate the teams. This is a finding about the evidence, "
+                    "not an error."
+                ),
+            ]
+        )
     lines.extend(
         [
             "",
