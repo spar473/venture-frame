@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project_fingerprint": "6e9feda5ce8d0d180897ac5bdbe435bbc9b96764bfa2e73fa86347287f0dc344",
+  "project_fingerprint": "96086c4b30b3e98b0d74f5ea4367f208e1e5461dc6fc96ded5633e58ba79ab32",
   "claims": [
     {
       "id": "ivf-decision-support-tool-founder_problem_fit",
@@ -513,7 +513,7 @@
         "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
         "location": "Official event date, placements and team descriptions. Primary source for the reported offerings.",
         "date": "2026-10-22",
-        "description": "The founder describes an in-store merchandising opportunity tied to what shoppers notice.",
+        "description": "The founder presents scent as a new tool for retailers to influence what shoppers notice and buy.",
         "classification": "unknown"
       },
       "origin": {
@@ -738,7 +738,7 @@
         "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
         "location": "Official event date, placements and team descriptions. Primary source for the reported offerings.",
         "date": "2026-10-22",
-        "description": "The university identifies a breast MRI reporting team of Auckland Bioengineering Institute and Faculty of Medical and Health Sciences researchers.",
+        "description": "The university identifies a breast MRI reporting team of Auckland Bioengineering Institute and Faculty of Medical and Health Sciences researchers. Team member Dr Thiranja Prasad Babarenda Gamage, an ABI senior research fellow, co-authored a 2023 breast MRI image-registration study. Also supported by: Diffeomorphic multi-resolution deep learning registration for applications in breast MRI (2023-09-24, https://arxiv.org/abs/2309.13777v1).",
         "classification": "unknown"
       },
       "origin": {
@@ -756,14 +756,14 @@
       "id": "automated-breast-mri-reporting-team_coverage",
       "alternative_id": "automated-breast-mri-reporting",
       "criterion_id": "team_coverage",
-      "value": "Complementary functions evidenced",
+      "value": "One key function evidenced",
       "unit": null,
       "source": {
         "name": "2026 Velocity winners",
         "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
         "location": "Official event date, placements and team descriptions. Primary source for the reported offerings.",
         "date": "2026-10-22",
-        "description": "The award profile documents complementary clinical and engineering roles.",
+        "description": "The award article names researchers from bioengineering and from medical and health sciences; no commercial or clinical delivery role is described.",
         "classification": "unknown"
       },
       "origin": {

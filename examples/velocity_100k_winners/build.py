@@ -72,6 +72,17 @@ def build_inputs(data: dict[str, Any], rubric: dict[str, Any]) -> tuple[Project,
         source = sources[rating["source"]]
         if not case["dated_at_cutoff"](source["published_on"], rating["observed_by"], cutoff):
             raise ValueError(f"Assessment for {alt}/{criterion} needs evidence by {cutoff}.")
+        description = rating["rationale"]
+        for support_id in rating.get("also_supported_by", []):
+            support = sources[support_id]
+            if not case["dated_at_cutoff"](
+                support["published_on"], support["published_on"], cutoff
+            ):
+                raise ValueError(f"Assessment for {alt}/{criterion} needs evidence by {cutoff}.")
+            description += (
+                f" Also supported by: {support['title']} "
+                f"({support['published_on']}, {support['url']})."
+            )
         cell = (alt, criterion)
         value = rating["rating"]
         if cell in assessed_cells or value not in criteria[criterion]:
@@ -89,7 +100,7 @@ def build_inputs(data: dict[str, Any], rubric: dict[str, Any]) -> tuple[Project,
                     name=source["title"],
                     reference=source["url"],
                     date=date.fromisoformat(source["published_on"]),
-                    description=rating["rationale"],
+                    description=description,
                     location=source["scope"],
                 ),
                 origin=ORIGIN,

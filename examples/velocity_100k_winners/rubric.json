@@ -322,7 +322,7 @@
       "source": "velocity-2026",
       "observed_by": "2026-10-22",
       "criterion": "problem_severity",
-      "rationale": "The founder describes an in-store merchandising opportunity tied to what shoppers notice.",
+      "rationale": "The founder presents scent as a new tool for retailers to influence what shoppers notice and buy.",
       "rating": "Specific need described"
     },
     {
@@ -394,7 +394,10 @@
       "source": "velocity-2026",
       "observed_by": "2026-10-22",
       "criterion": "founder_problem_fit",
-      "rationale": "The university identifies a breast MRI reporting team of Auckland Bioengineering Institute and Faculty of Medical and Health Sciences researchers.",
+      "rationale": "The university identifies a breast MRI reporting team of Auckland Bioengineering Institute and Faculty of Medical and Health Sciences researchers. Team member Dr Thiranja Prasad Babarenda Gamage, an ABI senior research fellow, co-authored a 2023 breast MRI image-registration study.",
+      "also_supported_by": [
+        "mri-registration"
+      ],
       "rating": "Direct domain experience"
     },
     {
@@ -402,8 +405,8 @@
       "source": "velocity-2026",
       "observed_by": "2026-10-22",
       "criterion": "team_coverage",
-      "rationale": "The award profile documents complementary clinical and engineering roles.",
-      "rating": "Complementary functions evidenced"
+      "rationale": "The award article names researchers from bioengineering and from medical and health sciences; no commercial or clinical delivery role is described.",
+      "rating": "One key function evidenced"
     },
     {
       "venture": "automated-breast-mri-reporting",
