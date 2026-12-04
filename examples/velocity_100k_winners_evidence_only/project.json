@@ -2,7 +2,7 @@
   "schema_version": 7,
   "id": "velocity_100k_winners_evidence_only",
   "title": "Velocity winners: evidence-only view",
-  "description": "A demonstration of the workflow on the Velocity ratings that public award-day sources support: only the criteria and ventures for which every cell has an entered rating. It is not a ranking of the six winners, it leaves out traction and market size, and award placement is not investment merit. Removing groups moves their weight share to the groups that remain, so this is not the case's full weighting.",
+  "description": "A demonstration of the workflow on the Velocity ratings that public award-day sources support: only the criteria and ventures for which every cell has an entered rating. It is not a ranking of the six winners, it leaves out traction and market size, and award placement is not investment merit. Removing groups moves their weight share to the groups that remain, so this is not the case's full weighting. Not ranked yet: Pollsport (later NextPlay; the rename is a follow-up lead), with no rating yet for Founder–problem expertise; Differentiation and defensibility.",
   "decision_maker": "Illustrative diligence team",
   "alternatives": [
     {
@@ -18,6 +18,11 @@
     {
       "id": "scentsation",
       "name": "Scentsation",
+      "metadata": {}
+    },
+    {
+      "id": "tango",
+      "name": "Tango",
       "metadata": {}
     },
     {
@@ -307,6 +312,36 @@
     },
     {
       "alternative_id": "scentsation",
+      "criterion_id": "buyer_clarity",
+      "value": "User segment named"
+    },
+    {
+      "alternative_id": "tango",
+      "criterion_id": "founder_problem_fit",
+      "value": "Relevant background"
+    },
+    {
+      "alternative_id": "tango",
+      "criterion_id": "team_coverage",
+      "value": "One key function evidenced"
+    },
+    {
+      "alternative_id": "tango",
+      "criterion_id": "problem_severity",
+      "value": "Specific need described"
+    },
+    {
+      "alternative_id": "tango",
+      "criterion_id": "readiness",
+      "value": "Concept described"
+    },
+    {
+      "alternative_id": "tango",
+      "criterion_id": "defensibility",
+      "value": "Specific difference described"
+    },
+    {
+      "alternative_id": "tango",
       "criterion_id": "buyer_clarity",
       "value": "User segment named"
     },

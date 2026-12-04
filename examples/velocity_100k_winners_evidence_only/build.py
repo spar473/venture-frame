@@ -10,6 +10,7 @@ import argparse
 import json
 from datetime import date
 from pathlib import Path
+from typing import Any
 
 from mcda_studio.domain.evidence import EvidenceDossier
 from mcda_studio.domain.preferences import AnalysisConfiguration, Elicitation, GroupElicitation
@@ -44,6 +45,41 @@ def complete_case(project: Project) -> tuple[list[str], list[str]]:
     return criteria, ventures
 
 
+def not_ranked(source: Project, ledger: dict[str, Any]) -> list[dict[str, str]]:
+    """The winners left out of the view, each with what it lacks and what the case would ask next.
+
+    Names, missing cells, the diligence question and the evidence request all come from the main
+    project and the case ledger.
+    """
+    criteria, ventures = complete_case(source)
+    index = source.performance_index()
+    names = {node.id: node.name for node in source.criteria}
+    snapshots = {c["year"]: c["snapshot_on"] for c in ledger["cohorts"]}
+    entries = {v["id"]: v for v in ledger["ventures"]}
+    out = []
+    for alt in source.alternatives:
+        if alt.id in ventures:
+            continue
+        entry = entries[alt.id]
+        later = next((c["later_name"] for c in entry["claims"] if "later_name" in c), None)
+        display = (
+            alt.name
+            if later is None
+            else f"{alt.name} (later {later}; the rename is a follow-up lead)"
+        )
+        out.append(
+            {
+                "name": alt.name,
+                "display": display,
+                "missing": "; ".join(names[c] for c in criteria if (alt.id, c) not in index),
+                "question": entry["question"],
+                "request": entry["request"],
+                "snapshot": snapshots[entry["year"]],
+            }
+        )
+    return out
+
+
 def strict_orders(project: Project) -> dict[str, list[GroupElicitation]]:
     """Per profile, the groups whose swing ratings are all different, best first."""
     tree = project.tree()
@@ -61,21 +97,37 @@ def strict_orders(project: Project) -> dict[str, list[GroupElicitation]]:
     return orders
 
 
-def build(source: Project, dossier: EvidenceDossier) -> tuple[Project, EvidenceDossier]:
+def description(waiting: list[dict[str, str]]) -> str:
+    text = (
+        "A demonstration of the workflow on the Velocity ratings that public award-day sources "
+        "support: only the criteria and ventures for which every cell has an entered rating. "
+    )
+    text += (
+        "It is not a ranking of the six winners, it leaves out traction and market size, and "
+        "award placement is not investment merit. "
+        if waiting
+        else "It is a ranking on award-day evidence only, not of the teams, it leaves out "
+        "traction and market size, and award placement is not investment merit. "
+    )
+    text += (
+        "Removing groups moves their weight share to the groups that remain, so this is not the "
+        "case's full weighting."
+    )
+    for item in waiting:
+        text += f" Not ranked yet: {item['display']}, with no rating yet for {item['missing']}."
+    return text
+
+
+def build(
+    source: Project, dossier: EvidenceDossier, ledger: dict[str, Any]
+) -> tuple[Project, EvidenceDossier]:
     criteria, ventures = complete_case(source)
     tree = source.tree()
     project = source.model_copy(
         update={
             "id": PROJECT_ID,
             "title": TITLE,
-            "description": (
-                "A demonstration of the workflow on the Velocity ratings that public award-day "
-                "sources support: only the criteria and ventures for which every cell has an "
-                "entered rating. It is not a ranking of the six winners, it leaves out traction "
-                "and market size, and award placement is not investment merit. Removing groups "
-                "moves their weight share to the groups that remain, so this is not the case's "
-                "full weighting."
-            ),
+            "description": description(not_ranked(source, ledger)),
         },
         deep=True,
     )
@@ -120,17 +172,33 @@ def ranking_only_shares(project: Project) -> dict[str, dict[str, float] | None]:
     return shares
 
 
-def notes(project: Project) -> list[str]:
+def notes(project: Project, waiting: list[dict[str, str]]) -> list[str]:
     names = {alt.id: alt.name for alt in project.alternatives}
     shares = ranking_only_shares(project)
     lines = [
         "Evidence-only view: a workflow demonstration on the ratings that public award-day "
-        "sources support. It is not a ranking of the six winners and leaves out traction and "
-        "market size. Award placement is not investment merit; nothing here judges the teams.",
+        "sources support. "
+        + (
+            "It is not a ranking of the six winners and leaves out traction and market size. "
+            if waiting
+            else "It is a ranking on award-day evidence only, not of the teams, and leaves out "
+            "traction and market size. "
+        )
+        + "Award placement is not investment merit; nothing here judges the teams.",
         "Kept: criteria rated for more than half the ventures, then ventures rated on every kept "
         "criterion. Removed groups pass their weight share to the groups that remain, so this is "
         "not the case's full weighting.",
     ]
+    for item in waiting:
+        lines.append(
+            f"Not ranked yet: {item['display']}. No rating yet for: {item['missing']}. The engine "
+            "ranks only complete rows, and a missing rating is never zero."
+        )
+        lines.append(f"The case's diligence question for {item['name']}: {item['question']}")
+        lines.append(
+            f"Evidence to request: {item['request']} A new rating needs a public source dated "
+            f"by {item['snapshot']}."
+        )
     for profile in project.weight_profiles:
         first = shares[profile.id]
         if first is None:
@@ -157,12 +225,12 @@ def artifacts() -> dict[Path, str]:
     source = repository.load(SOURCE / "project.json")
     dossier = EvidenceDossier.model_validate_json((SOURCE / "evidence.json").read_bytes())
     ledger = json.loads((CASE / "evidence.json").read_text(encoding="utf-8"))
-    project, derived = build(source, dossier)
+    project, derived = build(source, dossier, ledger)
     report = screening_report(
         project,
         dossier=derived,
         generated_on=date.fromisoformat(ledger["reviewed_on"]),
-        notes=notes(project),
+        notes=notes(project, not_ranked(source, ledger)),
     )
     return {
         HERE / "project.json": to_json_text(project),

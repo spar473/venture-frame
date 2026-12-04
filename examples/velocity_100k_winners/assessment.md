@@ -1,6 +1,6 @@
 # Velocity draft assessment
 
-The public sources support 35 of 60 draft ratings across the six ventures.
+The public sources support 36 of 60 draft ratings across the six ventures.
 
 Each score interval holds the draft ratings and the chosen profile fixed. The builder runs Venture Frame's additive model twice, placing each open rating at the lowest rung for the lower bound and highest rung for the upper bound. These are conditional scenario bounds. The project retains the open cells and the main screening summary waits for enough ratings.
 
@@ -10,7 +10,7 @@ Each score interval holds the draft ratings and the chosen profile fixed. The bu
 | Deployable Space Optics | 7/10 | 0.22–0.43 | 0.12–0.47 |
 | Pollsport | 4/10 | 0.05–0.63 | 0.05–0.60 |
 | Scentsation | 6/10 | 0.10–0.35 | 0.05–0.45 |
-| Tango | 5/10 | 0.00–0.35 | 0.00–0.50 |
+| Tango | 6/10 | 0.00–0.25 | 0.00–0.40 |
 | Automated Breast MRI Reporting | 6/10 | 0.10–0.35 | 0.05–0.45 |
 
 IVF Decision Support Tool and Deployable Space Optics have the same draft rung on all 7 rated criteria, so their score bounds are identical. Award-date public evidence is too coarse for this rubric to separate the teams. This is a finding about the evidence, not an error.
@@ -38,5 +38,5 @@ Scentsation and Automated Breast MRI Reporting have the same draft rung on all 6
 - **Deployable Space Optics.** Addressable market and growth, Customer validation, Milestone delivery.
 - **Pollsport.** Founder–problem expertise, Differentiation and defensibility, Addressable market and growth, Customer validation, Milestone delivery, Strategic partnerships.
 - **Scentsation.** Addressable market and growth, Customer validation, Milestone delivery, Strategic partnerships.
-- **Tango.** Team coverage, Addressable market and growth, Customer validation, Milestone delivery, Strategic partnerships.
+- **Tango.** Addressable market and growth, Customer validation, Milestone delivery, Strategic partnerships.
 - **Automated Breast MRI Reporting.** Addressable market and growth, Customer validation, Milestone delivery, Strategic partnerships.
