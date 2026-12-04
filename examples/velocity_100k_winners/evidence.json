@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project_fingerprint": "96086c4b30b3e98b0d74f5ea4367f208e1e5461dc6fc96ded5633e58ba79ab32",
+  "project_fingerprint": "b556e37d7a3666a12d0992d6aafb506bcec24fe55d136006a017efbd1ca1ba95",
   "claims": [
     {
       "id": "ivf-decision-support-tool-founder_problem_fit",
@@ -614,6 +614,31 @@
         "location": "Official event date, placements and team descriptions. Primary source for the reported offerings.",
         "date": "2026-10-22",
         "description": "The award story identifies the ABI PhD student's bioengineering research background and personal motivation.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "tango-team_coverage",
+      "alternative_id": "tango",
+      "criterion_id": "team_coverage",
+      "value": "One key function evidenced",
+      "unit": null,
+      "source": {
+        "name": "2026 Velocity winners",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Official event date, placements and team descriptions. Primary source for the reported offerings.",
+        "date": "2026-10-22",
+        "description": "The award article names the team's ABI research assistant and doctoral candidate and two further team members (ABI); no commercial or clinical delivery role is described.",
         "classification": "unknown"
       },
       "origin": {

@@ -57,9 +57,9 @@ def test_draft_ratings_leave_missing_data_open_and_keep_the_snapshot_dates() -> 
     assert dossier.project_fingerprint == project.fingerprint()
     assert project.tree().child_ids(None) == ["team", "problem_solution", "market", "traction"]
     assert len(project.tree().leaves()) == 10
-    assert len(project.performances) == 35
+    assert len(project.performances) == 36
     # One cell is backed by two sources: the award article and the 2023 arXiv study.
-    assert len(dossier.claims) == 36
+    assert len(dossier.claims) == 37
     assert len({claim.source.reference for claim in dossier.claims}) == 5
     mri = [
         claim
@@ -80,7 +80,8 @@ def test_draft_ratings_leave_missing_data_open_and_keep_the_snapshot_dates() -> 
     )
     assert all(claim.review is None for claim in dossier.claims)
     assert ("pollsport", "customer_validation") not in project.performance_index()
-    assert ("tango", "team_coverage") not in project.performance_index()
+    assert ("pollsport", "founder_problem_fit") not in project.performance_index()
+    assert ("pollsport", "defensibility") not in project.performance_index()
     for profile in project.weight_profiles:
         configuration = project.analysis.model_copy(update={"weight_profile_id": profile.id})
         summary = screening_summary(project, configuration, dossier)
@@ -119,3 +120,20 @@ def test_a_supporting_source_must_also_clear_the_cutoff() -> None:
     build_inputs = runpy.run_path(str(EXAMPLE / "build.py"))["build_inputs"]
     with pytest.raises(ValueError, match="needs evidence by 2026-10-22"):
         build_inputs(ledger, rubric)
+
+
+def test_tango_team_coverage_rests_on_a_source_dated_by_its_cutoff() -> None:
+    project = JsonProjectRepository().load(EXAMPLE / "project.json")
+    dossier = EvidenceDossier.model_validate_json((EXAMPLE / "evidence.json").read_bytes())
+    ledger = json.loads(BUILD.with_name("evidence.json").read_text(encoding="utf-8"))
+    cutoff = date.fromisoformat(
+        next(c["snapshot_on"] for c in ledger["cohorts"] if c["year"] == 2026)
+    )
+    assert project.performance_index()[("tango", "team_coverage")] == "One key function evidenced"
+    (claim,) = [
+        c
+        for c in dossier.claims
+        if (c.alternative_id, c.criterion_id) == ("tango", "team_coverage")
+    ]
+    assert claim.source.date <= cutoff
+    assert claim.review is None  # AI-proposed and awaiting a person's review

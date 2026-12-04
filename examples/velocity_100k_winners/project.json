@@ -474,6 +474,11 @@
     },
     {
       "alternative_id": "tango",
+      "criterion_id": "team_coverage",
+      "value": "One key function evidenced"
+    },
+    {
+      "alternative_id": "tango",
       "criterion_id": "problem_severity",
       "value": "Specific need described"
     },
