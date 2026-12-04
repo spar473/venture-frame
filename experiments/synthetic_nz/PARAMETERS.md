@@ -1,0 +1,81 @@
+Synthetic NZ venture panel: invented ventures, founders and investors with planted rules. This checks methods and pipelines. It says nothing about any real company, investor or fund.
+
+# Parameters (registered before generator code)
+
+No recovery output has been seen. Values are not estimates of a real NZ venture population. Probabilities are normalised when used. Plausible ranges are sensitivity ranges, not confidence intervals. All model controls live in config.py.
+
+| Parameter | Value | Basis | Reason | Plausible range |
+|---|---|---|---|---|
+| `seed` | `2026120502` | assumption | Requested independent root seed | fixed |
+| `ventures` | `1500` | assumption | Requested watcher population | 1000..2000 |
+| `fixture_ventures` | `120` | assumption | Small external fixture below cap 200 | 50..200 |
+| `start` | `"2020-01-01"` | assumption | Requested active-since boundary | fixed |
+| `end` | `"2025-12-31"` | assumption | Avoid retrospective 2026 information | fixed |
+| `founded_start` | `"2012-01-01"` | assumption | Requested founding window | fixed |
+| `stages` | `["Pre-seed", "Seed", "Series A", "Series B+"]` | R01 | Consolidate proof/pre-seed and seed/pre-A | fixed |
+| `entry_stage_p` | `[0.58, 0.29, 0.1, 0.03]` | assumption | Long tail of tiny firms | each +/- .1, renormalise |
+| `sector_p` | `[0.34, 0.07, 0.04, 0.03, 0.13, 0.05, 0.08, 0.12, 0.03, 0.025, 0.025, 0.025, 0.02, 0.015]` | assumption | Vocabulary order; tracked population not funded deals | each +/- .05, renormalise |
+| `regions` | `["Northland", "Auckland", "Waikato", "Bay of Plenty", "Gisborne", "Hawke's Bay", "Taranaki", "Manawatu-Whanganui", "Wellington", "Tasman", "Nelson", "Marlborough", "West Coast", "Canterbury", "Otago", "Southland"]` | R07 | NZ region labels | fixed |
+| `region_p` | `[0.01, 0.5, 0.05, 0.04, 0.005, 0.015, 0.015, 0.025, 0.17, 0.005, 0.01, 0.005, 0.005, 0.1, 0.035, 0.01]` | assumption | Large-city concentration with regional tail | each +/- .05 |
+| `trait_corr` | `[[1, 0.25, 0.2, 0.3], [0.25, 1, 0.35, 0.25], [0.2, 0.35, 1, 0.4], [0.3, 0.25, 0.4, 1]]` | assumption | Correlated substance dimensions | off-diagonal .1.. .5, positive definite |
+| `trait_sd` | `0.8` | assumption | Logistic normal heterogeneity | .5..1.2 |
+| `sector_shift` | `0.12` | assumption | Small signed sector effects | 0.. .25 |
+| `criterion_noise` | `0.12` | assumption | Within-group variation | .05.. .25 |
+| `pr_beta` | `[2, 3]` | assumption | PR effort independent of substance | positive shape 1..5 |
+| `quiet_probability` | `0.22` | assumption | Quiet but active ventures exist | .1.. .4 |
+| `founder_counts` | `[1, 2, 3]` | assumption | Small founding teams | 1..4 |
+| `founder_count_p` | `[0.4, 0.45, 0.15]` | assumption | Small-team long tail | each +/- .1 |
+| `funding_base` | `[0.09, 0.13, 0.1, 0.06]` | assumption | Annual next-priced-round hazards; noisy graduation |  .03.. .25 |
+| `closure_base` | `[0.1, 0.08, 0.055, 0.035]` | R06 | Assumed VC hazards below broad-enterprise disappearance |  .02.. .18 |
+| `exit_base` | `[0.006, 0.012, 0.025, 0.04]` | assumption | Rare early exits |  .002.. .08 |
+| `funding_coef` | `[0.15, 0.35, 0.3, 0.4]` | R09 | Assumed small positive log-hazard effects | 0.. .8 |
+| `closure_coef` | `[-0.25, -0.15, -0.1, -0.35]` | assumption | Small protective effects | -.8..0 |
+| `exit_coef` | `[0.1, 0.15, 0.25, 0.3]` | assumption | Small positive effects | 0.. .8 |
+| `frailty_sd` | `0.45` | assumption | Unobserved noisy hazards | .2.. .8 |
+| `annual_funding_multiplier` | `[0.85, 1.2, 1.0, 0.85, 1.0, 1.1]` | assumption | 2020..25 macro variation; not a reconstructed time series | .5..1.5 |
+| `round_medians` | `[500000, 1500000, 6000000, 18000000]` | R04 | Assumed stage medians, only magnitude informed by new-deal mean |  .2m..1m; .7m..3m; 3m..12m; 10m..40m |
+| `round_log_sd` | `0.85` | assumption | Heavy right tail | .5..1.2 |
+| `grant_median` | `100000` | assumption | Smaller non-priced support | 25000..300000 |
+| `activity_rate` | `[0.7, 1.1, 1.7, 2.2]` | assumption | Annual Poisson non-funding intensity | .2..4 |
+| `activity_traction_effect` | `0.8` | assumption | Traction lifts activity | 0..1.5 |
+| `quiet_rate_multiplier` | `0.12` | assumption | Quiet firms still get one qualifying update | .05.. .3 |
+| `event_types` | `["grant", "product_update", "customer_win", "hire", "press", "partnership", "pivot", "downsize"]` | assumption | Requested update vocabulary | fixed |
+| `event_type_p` | `[0.07, 0.23, 0.2, 0.13, 0.13, 0.13, 0.06, 0.05]` | assumption | More operating updates than grants | each +/- .05 |
+| `report_intercept` | `-0.4` | assumption | Imperfect public visibility | -1.5.. .5 |
+| `report_stage_effect` | `0.35` | assumption | Larger rounds more visible |  .1.. .7 |
+| `report_pr_effect` | `1.2` | assumption | PR biases evidence |  .5..2 |
+| `report_sector_effect` | `0.15` | assumption | Sector coverage differences | 0.. .4 |
+| `closure_reporting_multiplier` | `0.35` | assumption | Quiet closures often unreported | .1.. .6 |
+| `selection_multiplier` | `0.45` | assumption | Not advanced -> less observation after gate | .2.. .8 |
+| `lag_median_days` | `35` | assumption | Individual reporting lag not identified by report release dates | 7..180 |
+| `lag_log_sd` | `0.9` | assumption | Long disclosure tail | .3..1.3 |
+| `source_types` | `["media", "company site", "registry", "fund portfolio page", "report"]` | assumption | Requested public source classes | fixed |
+| `source_p` | `[0.27, 0.4, 0.08, 0.15, 0.1]` | assumption | Self-reported evidence common | each +/- .1 |
+| `source_quality_p` | `[0.25, 0.5, 0.25]` | assumption | Low/medium/high mixture | each +/- .1 |
+| `judgement_probability` | `0.18` | assumption | Some cells judgement only | .05.. .35 |
+| `judgement_noise` | `0.22` | assumption | Judgement is noisy and PR-influenced | .1.. .35 |
+| `evidence_opportunity_p` | `0.5` | assumption | Evidence snippets on half the criteria per reported activity | .2.. .8 |
+| `informative_rate` | `0.25` | assumption | Requested base information regime | fixed .25 |
+| `sparse_rate` | `0.08` | assumption | Requested sparse information regime | fixed .08 |
+| `unknown_live` | `0.28` | assumption | Lost public follow-up without terminal event | .1.. .5 |
+| `unknown_closed` | `0.78` | assumption | Closure-dependent MNAR, before quiet increment | .5.. .95 |
+| `unknown_quiet_extra` | `0.12` | assumption | Quiet cases even less observed | 0.. .2 |
+| `decider_weights` | `[[0.4, 0.25, 0.2, 0.15], [0.15, 0.2, 0.25, 0.4], [0.25, 0.35, 0.25, 0.15]]` | R08/R09 | Assumed heterogeneous synthetic partner profiles | simplex, each .1.. .5 |
+| `decision_beta` | `6.0` | assumption | Noisy logistic score response | 3..10 |
+| `decision_alpha` | `-0.4` | assumption | Many watch/pass calls | -1.5..0 |
+| `capacity` | `[30, 24, 18]` | assumption | Per-decider maximum advances per semiannual gate | 10..50 |
+| `considered_p` | `0.75` | assumption | Selection into screened cohort | .4..1 |
+| `reconsider_pass_p` | `0.35` | assumption | Previously passed firms appear less often | .1.. .7 |
+| `name_syllables` | `["zavi", "quro", "xel", "nufi", "bexo", "vuli", "qami", "zuto", "fyra", "noxa", "wyvi", "pazu"]` | assumption | Artificial syllabic identifiers, no real-name seeds | fixed |
+| `name_distance` | `2` | assumption | Requested accent/case-insensitive edit-distance exclusion | fixed |
+| `recovery_seed` | `2026120503` | assumption | Pre-registered analysis RNG | fixed |
+| `classifier_C` | `[0.1, 1, 10]` | assumption | Inner-fold choice, never tune generator | fixed |
+| `classifier_folds` | `[3, 3]` | assumption | Outer/inner grouped folds | fixed |
+| `recovery_l1_bar` | `0.3` | assumption | Diagnostic weight recovery limit, no tuning | fixed |
+| `dd11_ratio_bar` | `0.5` | assumption | Requested half-baseline bar by question 15 | fixed |
+| `dd11_questions` | `15` | assumption | Requested pre-registered endpoint | fixed |
+| `high_attrition_multiplier` | `1.8` | assumption | Stress preset on closure hazard | 1.4..2.4 |
+
+Presets: base uses the table; sparse-evidence changes only informative_rate to 0.08; high-attrition multiplies closure hazards by 1.8. Build emits a paired 25%/8% experiment for every preset.
+
+Held out before any run: 2025 funded count 166 +/-30% (R03), clean/health 2024 funded share .28 +/- .10 (R01). Annual counts in 2019..2023 and stage medians remain assumptions; 2019 is outside generated tracking horizon. No parameter calibration after recovery is permitted.
