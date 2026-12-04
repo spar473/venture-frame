@@ -79,3 +79,7 @@ No recovery output has been seen. Values are not estimates of a real NZ venture 
 Presets: base uses the table; sparse-evidence changes only informative_rate to 0.08; high-attrition multiplies closure hazards by 1.8. Build emits a paired 25%/8% experiment for every preset.
 
 Held out before any run: 2025 funded count 166 +/-30% (R03), clean/health 2024 funded share .28 +/- .10 (R01). Annual counts in 2019..2023 and stage medians remain assumptions; 2019 is outside generated tracking horizon. No parameter calibration after recovery is permitted.
+
+Additional controls registered before first build: stage_progress_probability=.65 (assumption, range .4.. .9); founder_exit_scale=.15 (assumption, .05.. .25); founder_startup_scale=1.5 (assumption, .5..2.5); name_syllable_count=4 (fixed). Priced rounds can repeat their current stage; after funding maturity progresses probabilistically. Seed next-priced-round is therefore broader than seed-to-A graduation.
+
+Recovery controls before first fit: choice_prior_kappa=10 (assumption; uses Layer 2 weak-prior default, range 1..47), classifier_max_iter=1000 (solver limit; not a statistical target). Risk interval metadata added to truth to permit correctly integrated time-varying stage/year exposure; no random draws or hazards changed.
