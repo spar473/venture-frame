@@ -64,7 +64,9 @@ or 4 rungs.
 
 <sub>On screen: the main Velocity project, with its evidence dossier loaded.</sub><br>
 **What it does:** lists each sourced claim, its date and its review status.<br>
-**Result:** 35 unreviewed claims citing 4 sources, all dated on or before their cutoffs.
+**Result:** 36 unreviewed claims citing 5 sources, all dated on or before their cutoffs. Each of
+the 35 ratings has a claim; Automated Breast MRI Reporting's founder–problem expertise also cites
+a 2023 arXiv study whose authors match team members by name.
 
 ### Step 4 · Measurements
 
@@ -81,8 +83,8 @@ milestone delivery have no rating for any venture.
 
 <sub>On screen: the main Velocity project.</sub><br>
 **What it does:** turns missing ratings and unreviewed evidence into a diligence agenda.<br>
-**Result:** 95 questions: 25 blocking (the open ratings, such as IVF Decision Support Tool's
-market size) and 70 on evidence quality. The engine withholds the main project's ranking until
+**Result:** 96 questions: 25 blocking (the open ratings, such as IVF Decision Support Tool's
+market size) and 71 on evidence quality. The engine withholds the main project's ranking until
 every cell is rated.
 
 ### Step 6 · Evidence-only view

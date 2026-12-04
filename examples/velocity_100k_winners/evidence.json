@@ -738,7 +738,32 @@
         "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
         "location": "Official event date, placements and team descriptions. Primary source for the reported offerings.",
         "date": "2026-10-22",
-        "description": "The university identifies a breast MRI reporting team of Auckland Bioengineering Institute and Faculty of Medical and Health Sciences researchers. Team member Dr Thiranja Prasad Babarenda Gamage, an ABI senior research fellow, co-authored a 2023 breast MRI image-registration study. Also supported by: Diffeomorphic multi-resolution deep learning registration for applications in breast MRI (2023-09-24, https://arxiv.org/abs/2309.13777v1).",
+        "description": "The university identifies a breast MRI reporting team of Auckland Bioengineering Institute and Faculty of Medical and Health Sciences researchers. Team member Dr Thiranja Prasad Babarenda Gamage, an ABI senior research fellow, co-authored a 2023 breast MRI image-registration study; the match to the team is by name.",
+        "classification": "unknown"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Case 5 draft rubric assessment",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "automated-breast-mri-reporting-founder_problem_fit-2",
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "founder_problem_fit",
+      "value": "Direct domain experience",
+      "unit": null,
+      "source": {
+        "name": "Diffeomorphic multi-resolution deep learning registration for applications in breast MRI",
+        "reference": "https://arxiv.org/abs/2309.13777v1",
+        "location": "Related MRI registration experiments with overlapping researchers. Scope is image registration.",
+        "date": "2023-09-24",
+        "description": "Co-authors Thiranja P. Babarenda Gamage, Martyn P. Nash, Poul M. Nielsen, Gonzalo D. Maso Talou and Anthony J. Doyle share names with researchers the award article names on the team; the match is by name only. The study reports breast MRI image registration, a related component, not the reporting product.",
         "classification": "unknown"
       },
       "origin": {

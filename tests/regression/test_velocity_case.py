@@ -57,7 +57,21 @@ def test_draft_ratings_leave_missing_data_open_and_keep_the_snapshot_dates() -> 
     assert dossier.project_fingerprint == project.fingerprint()
     assert project.tree().child_ids(None) == ["team", "problem_solution", "market", "traction"]
     assert len(project.tree().leaves()) == 10
-    assert len(project.performances) == len(dossier.claims) == 35
+    assert len(project.performances) == 35
+    # One cell is backed by two sources: the award article and the 2023 arXiv study.
+    assert len(dossier.claims) == 36
+    assert len({claim.source.reference for claim in dossier.claims}) == 5
+    mri = [
+        claim
+        for claim in dossier.claims
+        if (claim.alternative_id, claim.criterion_id)
+        == ("automated-breast-mri-reporting", "founder_problem_fit")
+    ]
+    assert [claim.source.reference for claim in mri] == [
+        "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "https://arxiv.org/abs/2309.13777v1",
+    ]
+    assert {claim.value for claim in mri} == {"Direct domain experience"}
     assert project.performance_index() == {
         (claim.alternative_id, claim.criterion_id): claim.value for claim in dossier.claims
     }
@@ -94,4 +108,14 @@ def test_a_rating_cannot_promote_a_source_published_after_its_cutoff() -> None:
     rubric["ratings"][0]["source"] = "ivf-hatchery"
     build_inputs = runpy.run_path(str(EXAMPLE / "build.py"))["build_inputs"]
     with pytest.raises(ValueError, match="needs evidence by 2025-10-17"):
+        build_inputs(ledger, rubric)
+
+
+def test_a_supporting_source_must_also_clear_the_cutoff() -> None:
+    ledger = json.loads(BUILD.with_name("evidence.json").read_text(encoding="utf-8"))
+    rubric = json.loads((EXAMPLE / "rubric.json").read_text(encoding="utf-8"))
+    supported = next(r for r in rubric["ratings"] if r.get("also_supported_by"))
+    supported["also_supported_by"][0]["source"] = "abi-follow-up"  # published 2026-10-28
+    build_inputs = runpy.run_path(str(EXAMPLE / "build.py"))["build_inputs"]
+    with pytest.raises(ValueError, match="needs evidence by 2026-10-22"):
         build_inputs(ledger, rubric)

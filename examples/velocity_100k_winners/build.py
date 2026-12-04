@@ -69,43 +69,39 @@ def build_inputs(data: dict[str, Any], rubric: dict[str, Any]) -> tuple[Project,
     for rating in rubric["ratings"]:
         alt, criterion = rating["venture"], rating["criterion"]
         cutoff = date.fromisoformat(cohorts[ventures[alt]["year"]]["snapshot_on"])
-        source = sources[rating["source"]]
-        if not case["dated_at_cutoff"](source["published_on"], rating["observed_by"], cutoff):
-            raise ValueError(f"Assessment for {alt}/{criterion} needs evidence by {cutoff}.")
-        description = rating["rationale"]
-        for support_id in rating.get("also_supported_by", []):
-            support = sources[support_id]
-            if not case["dated_at_cutoff"](
-                support["published_on"], support["published_on"], cutoff
-            ):
-                raise ValueError(f"Assessment for {alt}/{criterion} needs evidence by {cutoff}.")
-            description += (
-                f" Also supported by: {support['title']} "
-                f"({support['published_on']}, {support['url']})."
-            )
         cell = (alt, criterion)
         value = rating["rating"]
         if cell in assessed_cells or value not in criteria[criterion]:
             raise ValueError(f"Duplicate or invalid assessment for {alt}/{criterion}.")
         assessed_cells.add(cell)
         project = ps.set_performance(project, alt, criterion, value)
-        claims.append(
-            Claim(
-                id=f"{alt}-{criterion}",
-                alternative_id=alt,
-                criterion_id=criterion,
-                value=value,
-                unit=None,
-                source=Source(
-                    name=source["title"],
-                    reference=source["url"],
-                    date=date.fromisoformat(source["published_on"]),
-                    description=description,
-                    location=source["scope"],
-                ),
-                origin=ORIGIN,
+        # One claim per source: the rating's own source, then any further sources backing the
+        # same cell with the same value, each under the same date checks.
+        backing = [(rating["source"], rating["observed_by"], rating["rationale"], "")]
+        for number, support in enumerate(rating.get("also_supported_by", []), start=2):
+            published = sources[support["source"]]["published_on"]
+            backing.append((support["source"], published, support["rationale"], f"-{number}"))
+        for source_id, observed_by, rationale, suffix in backing:
+            source = sources[source_id]
+            if not case["dated_at_cutoff"](source["published_on"], observed_by, cutoff):
+                raise ValueError(f"Assessment for {alt}/{criterion} needs evidence by {cutoff}.")
+            claims.append(
+                Claim(
+                    id=f"{alt}-{criterion}{suffix}",
+                    alternative_id=alt,
+                    criterion_id=criterion,
+                    value=value,
+                    unit=None,
+                    source=Source(
+                        name=source["title"],
+                        reference=source["url"],
+                        date=date.fromisoformat(source["published_on"]),
+                        description=rationale,
+                        location=source["scope"],
+                    ),
+                    origin=ORIGIN,
+                )
             )
-        )
     return project, EvidenceDossier(project_fingerprint=project.fingerprint(), claims=claims)
 
 

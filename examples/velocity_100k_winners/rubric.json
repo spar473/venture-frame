@@ -394,9 +394,12 @@
       "source": "velocity-2026",
       "observed_by": "2026-10-22",
       "criterion": "founder_problem_fit",
-      "rationale": "The university identifies a breast MRI reporting team of Auckland Bioengineering Institute and Faculty of Medical and Health Sciences researchers. Team member Dr Thiranja Prasad Babarenda Gamage, an ABI senior research fellow, co-authored a 2023 breast MRI image-registration study.",
+      "rationale": "The university identifies a breast MRI reporting team of Auckland Bioengineering Institute and Faculty of Medical and Health Sciences researchers. Team member Dr Thiranja Prasad Babarenda Gamage, an ABI senior research fellow, co-authored a 2023 breast MRI image-registration study; the match to the team is by name.",
       "also_supported_by": [
-        "mri-registration"
+        {
+          "source": "mri-registration",
+          "rationale": "Co-authors Thiranja P. Babarenda Gamage, Martyn P. Nash, Poul M. Nielsen, Gonzalo D. Maso Talou and Anthony J. Doyle share names with researchers the award article names on the team; the match is by name only. The study reports breast MRI image registration, a related component, not the reporting product."
+        }
       ],
       "rating": "Direct domain experience"
     },
