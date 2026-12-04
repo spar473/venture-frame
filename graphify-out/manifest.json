@@ -4236,9 +4236,9 @@
     "semantic_hash": "a4cb2c0f09ef2ddc7c02a39bc46ef918"
   },
   "README.md": {
-    "mtime": 1796372397.269103,
-    "seen": 1796372474.187071,
-    "ast_hash": "afa05c8a46308d8e5aa57c9b7d724119",
+    "mtime": 1796374633.9929805,
+    "seen": 1796374722.830681,
+    "ast_hash": "c79cd99b451f0e7071c548c24d5dc061",
     "semantic_hash": ""
   },
   "cases/1-original-deep-tech-study/README.md": {
@@ -4626,9 +4626,9 @@
     "semantic_hash": ""
   },
   "examples/README.md": {
-    "mtime": 1796372397.2693977,
-    "seen": 1796372474.187139,
-    "ast_hash": "8a4004afb4d837261aef689ada40f700",
+    "mtime": 1796374633.9934812,
+    "seen": 1796374722.830761,
+    "ast_hash": "8c0ee4afdb55f3154df0249d705adcfe",
     "semantic_hash": ""
   },
   "examples/classifier_benchmark/README.md": {
@@ -5010,8 +5010,8 @@
     "semantic_hash": ""
   },
   "cases/5-velocity-100k-winners/report-preview.png": {
-    "mtime": 1796372353.8012516,
-    "seen": 1796372474.1871622,
+    "mtime": 1796374679.223182,
+    "seen": 1796374722.830786,
     "ast_hash": "76941d25c8b9702d27e9244b78d5572e",
     "semantic_hash": ""
   },
@@ -5106,75 +5106,81 @@
     "semantic_hash": ""
   },
   "cases/5-velocity-100k-winners/december-2026/RESEARCH.md": {
-    "mtime": 1796372425.5421677,
-    "seen": 1796372474.187078,
-    "ast_hash": "9fb6b7ebe35bec6a9cc5baa451081215",
-    "semantic_hash": ""
-  },
-  "examples/velocity_100k_winners_december_2026/all_winners/evidence.json": {
-    "mtime": 1796372309.737207,
-    "seen": 1796372474.186642,
-    "ast_hash": "9887a713ede12ac87f7a82c1dffeef78",
-    "semantic_hash": ""
-  },
-  "examples/velocity_100k_winners_december_2026/all_winners/project.json": {
-    "mtime": 1796372309.7371004,
-    "seen": 1796372474.186643,
-    "ast_hash": "23bddb68f5810d51e38572187a6c68ec",
+    "mtime": 1796374645.0939002,
+    "seen": 1796374722.830688,
+    "ast_hash": "4c9f4686cc4c56ebcf6f3000d6630674",
     "semantic_hash": ""
   },
   "examples/velocity_100k_winners_december_2026/build.py": {
-    "mtime": 1796372309.2415764,
-    "seen": 1796372474.186644,
-    "ast_hash": "5f13007622f06696d4270299201210f6",
+    "mtime": 1796374577.9287946,
+    "seen": 1796374722.830216,
+    "ast_hash": "8046a2661946afb8bc12ed199646bd29",
     "semantic_hash": ""
   },
   "examples/velocity_100k_winners_december_2026/evidence.json": {
-    "mtime": 1796372309.7370026,
-    "seen": 1796372474.186644,
-    "ast_hash": "0cacc745ede6758eff917bef69c4095d",
+    "mtime": 1796374578.46664,
+    "seen": 1796374722.830217,
+    "ast_hash": "db69f1eda4be5c0374791a4dcc36a5ca",
     "semantic_hash": ""
   },
   "examples/velocity_100k_winners_december_2026/inputs.json": {
-    "mtime": 1796372131.6042387,
-    "seen": 1796372474.186645,
-    "ast_hash": "457b41b21b66ab051572b8234140d5a0",
+    "mtime": 1796374557.088489,
+    "seen": 1796374722.830217,
+    "ast_hash": "a4dd9b09dfc4f7b2878c42e10be02e49",
     "semantic_hash": ""
   },
   "examples/velocity_100k_winners_december_2026/project.json": {
-    "mtime": 1796372309.7367063,
-    "seen": 1796372474.186645,
-    "ast_hash": "3985fbc9c2134a033a989c5b9b5c05cc",
+    "mtime": 1796374578.466458,
+    "seen": 1796374722.830218,
+    "ast_hash": "729699f186ac1df0e372d79bb0987274",
     "semantic_hash": ""
   },
   "tests/regression/test_velocity_december.py": {
-    "mtime": 1796372294.562747,
-    "seen": 1796372474.1870148,
-    "ast_hash": "144171e0e7ae8afcb8aab85a0d74ba10",
+    "mtime": 1796374592.8941014,
+    "seen": 1796374722.830621,
+    "ast_hash": "d66eaef5ba493f4f276c0ff6460cab87",
     "semantic_hash": ""
   },
   "cases/5-velocity-100k-winners/december-2026/all-winners-report.html": {
-    "mtime": 1796372309.7373967,
-    "seen": 1796372474.187078,
-    "ast_hash": "35aa9da642a80d6d99ccf58ae10f0272",
+    "mtime": 1796374578.4670885,
+    "seen": 1796374722.830689,
+    "ast_hash": "c49fd5d351074d614966d024316b3323",
     "semantic_hash": ""
   },
   "cases/5-velocity-100k-winners/december-2026/screening-report.html": {
-    "mtime": 1796372309.7373037,
-    "seen": 1796372474.187079,
-    "ast_hash": "22bd78292b8b08b53e9e348436620ad7",
+    "mtime": 1796374578.466978,
+    "seen": 1796374722.8306901,
+    "ast_hash": "b027970d0751fc9b7a6f730069b50750",
     "semantic_hash": ""
   },
   "examples/velocity_100k_winners_december_2026/README.md": {
-    "mtime": 1796372381.5298364,
-    "seen": 1796372474.18715,
-    "ast_hash": "31fdc53190534019d2071b063ec52899",
+    "mtime": 1796374611.0442781,
+    "seen": 1796374722.8307729,
+    "ast_hash": "2691780e2713d369c6eada164e4c179b",
     "semantic_hash": ""
   },
   "docs/images/readme/december-2026-all-winners.jpg": {
-    "mtime": 1796372360.8248403,
-    "seen": 1796372474.1871629,
-    "ast_hash": "c71bb332b265910d8321871d5be7e9c8",
+    "mtime": 1796374679.4910667,
+    "seen": 1796374722.8307872,
+    "ast_hash": "25e9d975216887d91353f3dacc76a625",
+    "semantic_hash": ""
+  },
+  "examples/velocity_100k_winners_december_2026_all_winners/evidence.json": {
+    "mtime": 1796374578.4668655,
+    "seen": 1796374722.830219,
+    "ast_hash": "efa50d1b99c91f45b96cee6b9335a568",
+    "semantic_hash": ""
+  },
+  "examples/velocity_100k_winners_december_2026_all_winners/project.json": {
+    "mtime": 1796374578.466762,
+    "seen": 1796374722.83022,
+    "ast_hash": "f31a6118ba549201ea946c49c377bf8f",
+    "semantic_hash": ""
+  },
+  "examples/velocity_100k_winners_december_2026_all_winners/README.md": {
+    "mtime": 1796374621.1630185,
+    "seen": 1796374722.830774,
+    "ast_hash": "2c451854b7dc115cf550e872873e12ac",
     "semantic_hash": ""
   },
   "frontend/package-lock.json": {
