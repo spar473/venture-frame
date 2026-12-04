@@ -13,7 +13,7 @@ evidence and every call shown with how close it is.
 > class. Draws can vary weights, ratings or both. Investment recommendations, the chance of
 > investment or success, and forecasts of returns are outside the scope of the screen.
 
-![Results screen of the Velocity all-winners evidence view: IVF Decision Support Tool and Deployable Space Optics share first place at 0.3125, Pollsport is third at 0.1875, and Scentsation, Tango and Automated Breast MRI Reporting tie at 0.0000; each row shows its closest change, and decision confidence under ranking-only weights is 100% first for the leading pair](docs/images/readme/step-08-results.jpg)
+![Current Velocity analyst screen with all six ventures, full-weight score ranges and explicit unknowns](docs/images/readme/current-results.jpg)
 
 [Step by step](#venture-screening-step-by-step) · [Case studies](#case-studies) ·
 [Getting started](#getting-started) · [Methodology](#methodology) ·
@@ -31,6 +31,91 @@ evidence and every call shown with how close it is.
   [Case 2 brief](cases/2-venture-screening/README.md) shows them.
 
 ## Venture screening, step by step
+
+The current [Velocity analyst assessment](examples/velocity_100k_winners_analyst_2026/README.md)
+screens all six 2025-2026 winners for a hypothetical **generalist pre-seed/seed fund** as of
+4 December 2026. It retains all nine criteria, **38 draft judgements and 16 explicit unknowns**.
+[Commercial research](cases/5-velocity-100k-winners/december-2026/ANALYST-REVIEW.md) supplies
+buyers, alternatives, hypotheses and falsifiers. All ratings remain unreviewed proposals; programme
+involvement is disclosed in the case brief.
+
+### 1 · Start with the decision and rubric
+
+Add **Venture screening: Velocity winners (analyst assessment)** from **Projects → Examples…**.
+The Model tab keeps four branches: Team, Problem and solution, Market, Traction. Problem severity
+is separate from customer commitment; comparative advantage is separate from maturity.
+
+![The current analyst model with its full criteria structure](docs/images/readme/current-model.jpg)
+
+### 2 · Inspect the evidence
+
+Load the example's [evidence dossier](examples/velocity_100k_winners_analyst_2026/evidence.json)
+in **Evidence**. Every entered rating has a source, an analyst rationale, a date basis and source
+classification. A self-reported trial is visible as such; it is not a paid renewal.
+
+![The current analyst evidence workspace](docs/images/readme/current-evidence.jpg)
+
+### 3 · Make unknowns explicit
+
+**Measurements** labels unresolved cells **Unknown — evidence needed**. Scalable economics and
+reachable opportunity remain unknown for every venture. Missing information is neither zero nor
+an excuse to delete a criterion. Open Questions carries the gaps into diligence.
+
+![Measurements with explicit unknown labels](docs/images/readme/current-measurements.jpg)
+
+### 4 · State the trade-offs
+
+**Judgement** exposes the default Generalist profile: Team **25%**, Problem and solution **30%**,
+Market **25%**, Traction **20%**. Technical (**30/35/15/20**) and Commercial (**20/25/30/25**)
+are alternative preference scenarios. These exact swings are illustrative analyst proposals under
+the owner's selected mandate; no partner elicitation is claimed.
+
+![The generalist weight profile in Judgement](docs/images/readme/current-weights.jpg)
+
+### 5 · Read ranges before claiming an order
+
+**Results** shows an attainable score range, entered-weight coverage and unknown criteria for all
+six. Each range varies only unknown ratings across their qualitative scales, retaining the full
+weights and entered ratings. It is not a confidence interval or probability of success.
+
+| Venture | Generalist range | Covered weight |
+| --- | ---: | ---: |
+| IVF Decision Support Tool | 0.3325–0.4825 | 85% |
+| Deployable Space Optics | 0.4075–0.5575 | 85% |
+| NextPlay (Pollsport) | 0.2450–0.5450 | 70% |
+| Scentsation | 0.1750–0.4450 | 73% |
+| Tango | 0.2200–0.4900 | 73% |
+| Automated Breast MRI Reporting | 0.2000–0.4700 | 73% |
+
+**No strict pairwise order is certified under Generalist.** Under Technical, Space Optics is above
+Scentsation and Breast MRI for every unknown completion, conditional on the entered ratings.
+Changing an entered rating can remove that relation. Do not rank by interval midpoints.
+
+![All six ventures with score ranges at the generalist weights](docs/images/readme/current-results.jpg)
+
+### 6 · Turn the assessment into a diligence action
+
+Each venture has a commercial thesis, published-evidence summary, main falsifier, proposed action
+and evidence request. IVF, Space Optics and NextPlay have focused diligence leads; the other three
+have specific validation work. These are analyst actions, not a numerical ranking.
+
+![Commercial assessment and concrete diligence requests](docs/images/readme/current-brief.jpg)
+
+### 7 · Export the same assessment
+
+**Download screening report** retains every profile's ranges and all six briefs. The standalone
+[current report](cases/5-velocity-100k-winners/analyst-2026/screening-report.html) also includes
+source claims and open questions. It does not require a completed point ranking.
+
+![The current report with full-criteria bounds](docs/images/readme/current-report.jpg)
+
+The earlier award-day tour below is preserved as a historical workflow demonstration. Its reduced
+view and zero scores are not the current analyst assessment.
+
+<details>
+<summary>Historical award-day tour and reduced comparison</summary>
+
+## Historical award-day walkthrough
 
 Every screen below is the Velocity $100k Challenge winners case (Case 5). Two projects are used:
 the **main project**, with 36 of 60 ratings entered, and the **all-winners evidence view**, a
@@ -176,6 +261,50 @@ ranks all six winners and says why the three at the bottom score 0. The
 [main Case 5 report](cases/5-velocity-100k-winners/screening-report.html) withholds the ranking
 under both profiles while 24 ratings are open.
 
+
+</details>
+
+## Award day vs December 2026
+
+The [current analyst review](cases/5-velocity-100k-winners/december-2026/ANALYST-REVIEW.md)
+adds six commercial assessments: buyers, alternatives, opportunity hypotheses, risks and the
+evidence that would change a diligence decision. Its [model audit](cases/5-velocity-100k-winners/december-2026/MODEL-AUDIT.md)
+shows why the reduced view below is insufficient for that decision: it keeps 4 of 13 criteria
+and redistributes their weights. These briefs use new research observed on 4 December; the
+numerical snapshots and screenshots below remain the earlier frozen build.
+
+![Screening summary of the Velocity December 2026 all-winners report: under Technical, IVF Decision Support Tool, Deployable Space Optics and Pollsport tie first at 0.3125, and Scentsation, Tango and Automated Breast MRI Reporting score 0](docs/images/readme/december-2026-all-winners.jpg)
+
+**Award day** (all-winners evidence view, Technical): IVF Decision Support Tool and Deployable Space Optics tie first at 0.3125, Pollsport is third at 0.1875, and the other three score 0.<br>
+**December 2026** (all-winners view, Technical): Pollsport joins the tie at 0.3125 after its readiness rises one rung; no sector criterion enters, so nothing else moves.
+
+The [December 2026 snapshot](examples/velocity_100k_winners_december_2026/README.md) tries three
+Sector conditions criteria: segment growth, funding climate and path-to-market burden. **These
+are conditions in each venture's market as of 4 December 2026, not a forecast of its performance,
+its chance of success or returns.** Segment size is recorded as context and not scored.
+
+**None met the evidence bar for all six winners**, so the
+[December all-winners view](examples/velocity_100k_winners_december_2026_all_winners/README.md)
+keeps the award-day criteria:
+
+- **Segment growth:** there's no independent second source for Scentsation's growth.
+- **Funding climate:** no period-on-period funding reports were found for scent marketing or
+  sleep devices.
+- **Path-to-market burden:** in that build, the regulator pages were unreadable for IVF Decision Support Tool,
+  Deployable Space Optics and Automated Breast MRI Reporting.
+
+The later analyst review reads the TGA guidance and distinguishes available regulatory rules
+from unresolved product classification. It also reads NextPlay's live KiwiNet profile; this does
+not establish what the earlier archive capture contained.
+
+Had segment growth entered, it would have been the only sector criterion in the view, carrying the
+whole Sector conditions weight, and it would have put Automated Breast MRI Reporting first under
+the Commercial profile on a single growth band. All the sector ratings stay in the full December
+project. Sources and quotes are in the
+[research notes](cases/5-velocity-100k-winners/december-2026/RESEARCH.md); the reports are the
+[December snapshot report](cases/5-velocity-100k-winners/december-2026/screening-report.html) and
+the [December all-winners report](cases/5-velocity-100k-winners/december-2026/all-winners-report.html).
+
 ## Case studies
 
 | Case | Brief | Report |
@@ -184,7 +313,7 @@ under both profiles while 24 ratings are open.
 | **2 · Venture screening: eight NZ startups**, public information as of 4 November 2026 | [Brief](cases/2-venture-screening/README.md) | [Open](https://spar473.github.io/venture-frame/cases/2-venture-screening/screening-report.html) |
 | **3 · Venture screening: five NZ first rounds**, sources from 12 months before to 180 days after each anchor date; one later source (SatNews, 13 March 2023) used only for Argo Navis Aerospace's stage; AI-assisted draft ratings beside later outcomes; it does not test predictive validity | [Brief](cases/3-first-round-retrospective/README.md) | [Open](https://spar473.github.io/venture-frame/cases/3-first-round-retrospective/screening-report.html) |
 | **4 · Model suggestions, reviewed by a person** (invented data) | [Brief](cases/4-model-proposals-reviewed/README.md) | — |
-| **5 · Venture screening: Velocity $100k Challenge winners (2025–2026)**, dated public snapshots and diligence questions | [Brief and sources](cases/5-velocity-100k-winners/README.md) | [Open](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/screening-report.html) · [all-winners evidence view](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/evidence-only-report.html) |
+| **5 · Venture screening: Velocity $100k Challenge winners (2025–2026)**, current analyst assessment with full-weight uncertainty, plus historical snapshots | [Brief and sources](cases/5-velocity-100k-winners/README.md) | [Current analyst report](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/analyst-2026/screening-report.html) · [award-day archive](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/screening-report.html) · [all-winners evidence view](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/evidence-only-report.html) · [December 2026 all-winners view](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/december-2026/all-winners-report.html) |
 
 Cases 1–3 and 5 use public information about real ventures. The ventures were not contacted and
 are not affiliated with this project (see the author's
@@ -223,8 +352,8 @@ npm --prefix frontend run build
 ```
 
 The application opens at <http://127.0.0.1:8765>. For the tour, choose **Examples…** and add
-**Velocity winners: early venture diligence** and **Velocity winners: all-winners evidence view**, then
-load the main project's [evidence dossier](examples/velocity_100k_winners/evidence.json) in
+**Venture screening: Velocity winners (analyst assessment)**, then
+load its [evidence dossier](examples/velocity_100k_winners_analyst_2026/evidence.json) in
 **Evidence**. For a screen with mandate checks and classes, select **Venture screening** on the
 start page to open Case 2.
 
@@ -238,6 +367,7 @@ Windows, on your `PATH`):
 python cases/5-velocity-100k-winners/build.py --check
 python examples/velocity_100k_winners/build.py --check
 python examples/velocity_100k_winners_evidence_only/build.py --check
+python examples/velocity_100k_winners_december_2026/build.py --check
 mcda evaluate examples/nz_venture_screening/project.json             # ranking and contributions
 mcda sensitivity examples/nz_venture_screening/project.json --all    # exact crossovers
 mcda feasibility examples/nz_venture_screening/project.json          # mandate checks
@@ -265,7 +395,8 @@ displays what the engine computes, and the application never calls a model.
 
 ## Testing and reproducibility
 
-Measured on 4 December 2026 on this branch (Python 3.12, macOS):
+The following recorded baseline predates the analyst-screen update (4 December 2026,
+Python 3.12, macOS). Current validation is reported in the pull request:
 
 - **Tests:** 2811 passed, 21 skipped (native Windows only) and 10 slow tests deselected in the
   non-slow Python suite (`pytest -m "not slow"`, 7 min 6 s).
@@ -274,7 +405,7 @@ Measured on 4 December 2026 on this branch (Python 3.12, macOS):
 - **Mutation anchors:** 766 of 766 anchors valid (`scripts/mutation_check.py --check-anchors`).
   The full mutation run is local and is not part of CI.
 - **Golden reports:** the Case 2 and supplier-qualification reports are regenerated byte for byte
-  in the test suite, and all three Case 5 builders pass `--check`.
+  in the test suite. Case 5 now has five builders, including the current analyst assessment.
 
 CI runs the Python and frontend checks on Linux and native Windows, plus browser workflows, slow
 statistical tests and cross-platform byte-identity comparisons. See
@@ -282,7 +413,8 @@ statistical tests and cross-platform byte-identity comparisons. See
 
 ## Scope and limitations
 
-- **AI-assisted inputs.** Case 5's 36 draft ratings and Case 3's ratings were drafted with AI
+- **AI-assisted inputs.** The current Case 5 has 38 draft ratings; its award-day archive has 36.
+  These and Case 3's ratings were drafted with AI
   assistance and await human review. Model output enters only as a proposal that a person accepts,
   corrects or rejects.
 - **Judgement-only ratings.** In Case 2, 71 of 128 scored ratings rest on judgement alone.

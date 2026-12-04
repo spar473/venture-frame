@@ -1,0 +1,661 @@
+{
+  "snapshot_on": "2026-12-04",
+  "full": {
+    "project": "velocity_100k_winners_december_2026",
+    "leaves": 13,
+    "rated": 48,
+    "total": 78,
+    "profiles": [
+      {
+        "id": "technical",
+        "weights": {
+          "founder_problem_fit": 0.16666666666666666,
+          "team_coverage": 0.08333333333333333,
+          "problem_severity": 0.05555555555555555,
+          "readiness": 0.16666666666666666,
+          "defensibility": 0.1111111111111111,
+          "buyer_clarity": 0.041666666666666664,
+          "market_opportunity": 0.041666666666666664,
+          "customer_validation": 0.06666666666666667,
+          "milestone_delivery": 0.06666666666666667,
+          "partnerships": 0.03333333333333333,
+          "segment_growth": 0.03333333333333333,
+          "funding_climate": 0.03333333333333333,
+          "path_to_market": 0.1
+        },
+        "rows": [
+          {
+            "id": "ivf-decision-support-tool",
+            "name": "IVF Decision Support Tool",
+            "rated_cells": 9,
+            "missing": [
+              "market_opportunity",
+              "customer_validation",
+              "milestone_delivery",
+              "path_to_market"
+            ],
+            "covered_weight": 0.725,
+            "lower": 0.19722222222222222,
+            "upper": 0.4722222222222222
+          },
+          {
+            "id": "deployable-space-optics",
+            "name": "Deployable Space Optics",
+            "rated_cells": 9,
+            "missing": [
+              "market_opportunity",
+              "customer_validation",
+              "milestone_delivery",
+              "path_to_market"
+            ],
+            "covered_weight": 0.725,
+            "lower": 0.23055555555555554,
+            "upper": 0.5055555555555555
+          },
+          {
+            "id": "pollsport",
+            "name": "Pollsport",
+            "rated_cells": 7,
+            "missing": [
+              "founder_problem_fit",
+              "defensibility",
+              "market_opportunity",
+              "customer_validation",
+              "milestone_delivery",
+              "partnerships"
+            ],
+            "covered_weight": 0.5138888888888888,
+            "lower": 0.19722222222222222,
+            "upper": 0.6833333333333333
+          },
+          {
+            "id": "scentsation",
+            "name": "Scentsation",
+            "rated_cells": 7,
+            "missing": [
+              "market_opportunity",
+              "customer_validation",
+              "milestone_delivery",
+              "partnerships",
+              "segment_growth",
+              "funding_climate"
+            ],
+            "covered_weight": 0.725,
+            "lower": 0.13333333333333333,
+            "upper": 0.4083333333333333
+          },
+          {
+            "id": "tango",
+            "name": "Tango",
+            "rated_cells": 8,
+            "missing": [
+              "market_opportunity",
+              "customer_validation",
+              "milestone_delivery",
+              "partnerships",
+              "funding_climate"
+            ],
+            "covered_weight": 0.7583333333333333,
+            "lower": 0.06666666666666667,
+            "upper": 0.30833333333333335
+          },
+          {
+            "id": "automated-breast-mri-reporting",
+            "name": "Automated Breast MRI Reporting",
+            "rated_cells": 8,
+            "missing": [
+              "market_opportunity",
+              "customer_validation",
+              "milestone_delivery",
+              "partnerships",
+              "path_to_market"
+            ],
+            "covered_weight": 0.6916666666666667,
+            "lower": 0.11666666666666667,
+            "upper": 0.425
+          }
+        ],
+        "strict_dominance": []
+      },
+      {
+        "id": "commercial",
+        "weights": {
+          "founder_problem_fit": 0.07692307692307693,
+          "team_coverage": 0.07692307692307693,
+          "problem_severity": 0.07692307692307693,
+          "readiness": 0.038461538461538464,
+          "defensibility": 0.038461538461538464,
+          "buyer_clarity": 0.15384615384615385,
+          "market_opportunity": 0.07692307692307693,
+          "customer_validation": 0.11538461538461538,
+          "milestone_delivery": 0.07692307692307693,
+          "partnerships": 0.038461538461538464,
+          "segment_growth": 0.09230769230769231,
+          "funding_climate": 0.09230769230769231,
+          "path_to_market": 0.046153846153846156
+        },
+        "rows": [
+          {
+            "id": "ivf-decision-support-tool",
+            "name": "IVF Decision Support Tool",
+            "rated_cells": 9,
+            "missing": [
+              "market_opportunity",
+              "customer_validation",
+              "milestone_delivery",
+              "path_to_market"
+            ],
+            "covered_weight": 0.6846153846153846,
+            "lower": 0.13589743589743591,
+            "upper": 0.4512820512820513
+          },
+          {
+            "id": "deployable-space-optics",
+            "name": "Deployable Space Optics",
+            "rated_cells": 9,
+            "missing": [
+              "market_opportunity",
+              "customer_validation",
+              "milestone_delivery",
+              "path_to_market"
+            ],
+            "covered_weight": 0.6846153846153846,
+            "lower": 0.22820512820512823,
+            "upper": 0.5435897435897437
+          },
+          {
+            "id": "pollsport",
+            "name": "Pollsport",
+            "rated_cells": 7,
+            "missing": [
+              "founder_problem_fit",
+              "defensibility",
+              "market_opportunity",
+              "customer_validation",
+              "milestone_delivery",
+              "partnerships"
+            ],
+            "covered_weight": 0.576923076923077,
+            "lower": 0.21282051282051284,
+            "upper": 0.635897435897436
+          },
+          {
+            "id": "scentsation",
+            "name": "Scentsation",
+            "rated_cells": 7,
+            "missing": [
+              "market_opportunity",
+              "customer_validation",
+              "milestone_delivery",
+              "partnerships",
+              "segment_growth",
+              "funding_climate"
+            ],
+            "covered_weight": 0.5076923076923077,
+            "lower": 0.06153846153846154,
+            "upper": 0.5538461538461539
+          },
+          {
+            "id": "tango",
+            "name": "Tango",
+            "rated_cells": 8,
+            "missing": [
+              "market_opportunity",
+              "customer_validation",
+              "milestone_delivery",
+              "partnerships",
+              "funding_climate"
+            ],
+            "covered_weight": 0.6000000000000001,
+            "lower": 0.06923076923076923,
+            "upper": 0.46923076923076923
+          },
+          {
+            "id": "automated-breast-mri-reporting",
+            "name": "Automated Breast MRI Reporting",
+            "rated_cells": 8,
+            "missing": [
+              "market_opportunity",
+              "customer_validation",
+              "milestone_delivery",
+              "partnerships",
+              "path_to_market"
+            ],
+            "covered_weight": 0.6461538461538462,
+            "lower": 0.13076923076923078,
+            "upper": 0.4846153846153846
+          }
+        ],
+        "strict_dominance": []
+      },
+      {
+        "id": "thin_evidence",
+        "weights": {
+          "founder_problem_fit": 0.1818181818181818,
+          "team_coverage": 0.0909090909090909,
+          "problem_severity": 0.030303030303030304,
+          "readiness": 0.0909090909090909,
+          "defensibility": 0.06060606060606061,
+          "buyer_clarity": 0.09090909090909091,
+          "market_opportunity": 0.09090909090909091,
+          "customer_validation": 0.03636363636363636,
+          "milestone_delivery": 0.03636363636363636,
+          "partnerships": 0.01818181818181818,
+          "segment_growth": 0.05454545454545454,
+          "funding_climate": 0.05454545454545454,
+          "path_to_market": 0.16363636363636364
+        },
+        "rows": [
+          {
+            "id": "ivf-decision-support-tool",
+            "name": "IVF Decision Support Tool",
+            "rated_cells": 9,
+            "missing": [
+              "market_opportunity",
+              "customer_validation",
+              "milestone_delivery",
+              "path_to_market"
+            ],
+            "covered_weight": 0.6727272727272727,
+            "lower": 0.1939393939393939,
+            "upper": 0.5212121212121212
+          },
+          {
+            "id": "deployable-space-optics",
+            "name": "Deployable Space Optics",
+            "rated_cells": 9,
+            "missing": [
+              "market_opportunity",
+              "customer_validation",
+              "milestone_delivery",
+              "path_to_market"
+            ],
+            "covered_weight": 0.6727272727272727,
+            "lower": 0.24848484848484845,
+            "upper": 0.5757575757575757
+          },
+          {
+            "id": "pollsport",
+            "name": "Pollsport",
+            "rated_cells": 7,
+            "missing": [
+              "founder_problem_fit",
+              "defensibility",
+              "market_opportunity",
+              "customer_validation",
+              "milestone_delivery",
+              "partnerships"
+            ],
+            "covered_weight": 0.5757575757575757,
+            "lower": 0.23939393939393938,
+            "upper": 0.6636363636363636
+          },
+          {
+            "id": "scentsation",
+            "name": "Scentsation",
+            "rated_cells": 7,
+            "missing": [
+              "market_opportunity",
+              "customer_validation",
+              "milestone_delivery",
+              "partnerships",
+              "segment_growth",
+              "funding_climate"
+            ],
+            "covered_weight": 0.709090909090909,
+            "lower": 0.17272727272727273,
+            "upper": 0.4636363636363636
+          },
+          {
+            "id": "tango",
+            "name": "Tango",
+            "rated_cells": 8,
+            "missing": [
+              "market_opportunity",
+              "customer_validation",
+              "milestone_delivery",
+              "partnerships",
+              "funding_climate"
+            ],
+            "covered_weight": 0.7636363636363636,
+            "lower": 0.10909090909090909,
+            "upper": 0.34545454545454546
+          },
+          {
+            "id": "automated-breast-mri-reporting",
+            "name": "Automated Breast MRI Reporting",
+            "rated_cells": 8,
+            "missing": [
+              "market_opportunity",
+              "customer_validation",
+              "milestone_delivery",
+              "partnerships",
+              "path_to_market"
+            ],
+            "covered_weight": 0.6545454545454545,
+            "lower": 0.14545454545454545,
+            "upper": 0.4909090909090909
+          }
+        ],
+        "strict_dominance": []
+      }
+    ]
+  },
+  "view": {
+    "project": "velocity_100k_winners_december_2026_all_winners",
+    "leaves": 4,
+    "rated": 24,
+    "total": 24,
+    "profiles": [
+      {
+        "id": "technical",
+        "weights": {
+          "team_coverage": 0.375,
+          "problem_severity": 0.125,
+          "readiness": 0.375,
+          "buyer_clarity": 0.125
+        },
+        "rows": [
+          {
+            "id": "ivf-decision-support-tool",
+            "name": "IVF Decision Support Tool",
+            "rated_cells": 4,
+            "missing": [],
+            "covered_weight": 1.0,
+            "lower": 0.3125,
+            "upper": 0.3125
+          },
+          {
+            "id": "deployable-space-optics",
+            "name": "Deployable Space Optics",
+            "rated_cells": 4,
+            "missing": [],
+            "covered_weight": 1.0,
+            "lower": 0.3125,
+            "upper": 0.3125
+          },
+          {
+            "id": "pollsport",
+            "name": "Pollsport",
+            "rated_cells": 4,
+            "missing": [],
+            "covered_weight": 1.0,
+            "lower": 0.3125,
+            "upper": 0.3125
+          },
+          {
+            "id": "scentsation",
+            "name": "Scentsation",
+            "rated_cells": 4,
+            "missing": [],
+            "covered_weight": 1.0,
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          {
+            "id": "tango",
+            "name": "Tango",
+            "rated_cells": 4,
+            "missing": [],
+            "covered_weight": 1.0,
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          {
+            "id": "automated-breast-mri-reporting",
+            "name": "Automated Breast MRI Reporting",
+            "rated_cells": 4,
+            "missing": [],
+            "covered_weight": 1.0,
+            "lower": 0.0,
+            "upper": 0.0
+          }
+        ],
+        "strict_dominance": [
+          [
+            "ivf-decision-support-tool",
+            "scentsation"
+          ],
+          [
+            "ivf-decision-support-tool",
+            "tango"
+          ],
+          [
+            "ivf-decision-support-tool",
+            "automated-breast-mri-reporting"
+          ],
+          [
+            "deployable-space-optics",
+            "scentsation"
+          ],
+          [
+            "deployable-space-optics",
+            "tango"
+          ],
+          [
+            "deployable-space-optics",
+            "automated-breast-mri-reporting"
+          ],
+          [
+            "pollsport",
+            "scentsation"
+          ],
+          [
+            "pollsport",
+            "tango"
+          ],
+          [
+            "pollsport",
+            "automated-breast-mri-reporting"
+          ]
+        ]
+      },
+      {
+        "id": "commercial",
+        "weights": {
+          "team_coverage": 0.2857142857142857,
+          "problem_severity": 0.19047619047619047,
+          "readiness": 0.09523809523809523,
+          "buyer_clarity": 0.42857142857142855
+        },
+        "rows": [
+          {
+            "id": "ivf-decision-support-tool",
+            "name": "IVF Decision Support Tool",
+            "rated_cells": 4,
+            "missing": [],
+            "covered_weight": 1.0,
+            "lower": 0.1746031746031746,
+            "upper": 0.1746031746031746
+          },
+          {
+            "id": "deployable-space-optics",
+            "name": "Deployable Space Optics",
+            "rated_cells": 4,
+            "missing": [],
+            "covered_weight": 1.0,
+            "lower": 0.1746031746031746,
+            "upper": 0.1746031746031746
+          },
+          {
+            "id": "pollsport",
+            "name": "Pollsport",
+            "rated_cells": 4,
+            "missing": [],
+            "covered_weight": 1.0,
+            "lower": 0.1746031746031746,
+            "upper": 0.1746031746031746
+          },
+          {
+            "id": "scentsation",
+            "name": "Scentsation",
+            "rated_cells": 4,
+            "missing": [],
+            "covered_weight": 1.0,
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          {
+            "id": "tango",
+            "name": "Tango",
+            "rated_cells": 4,
+            "missing": [],
+            "covered_weight": 1.0,
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          {
+            "id": "automated-breast-mri-reporting",
+            "name": "Automated Breast MRI Reporting",
+            "rated_cells": 4,
+            "missing": [],
+            "covered_weight": 1.0,
+            "lower": 0.0,
+            "upper": 0.0
+          }
+        ],
+        "strict_dominance": [
+          [
+            "ivf-decision-support-tool",
+            "scentsation"
+          ],
+          [
+            "ivf-decision-support-tool",
+            "tango"
+          ],
+          [
+            "ivf-decision-support-tool",
+            "automated-breast-mri-reporting"
+          ],
+          [
+            "deployable-space-optics",
+            "scentsation"
+          ],
+          [
+            "deployable-space-optics",
+            "tango"
+          ],
+          [
+            "deployable-space-optics",
+            "automated-breast-mri-reporting"
+          ],
+          [
+            "pollsport",
+            "scentsation"
+          ],
+          [
+            "pollsport",
+            "tango"
+          ],
+          [
+            "pollsport",
+            "automated-breast-mri-reporting"
+          ]
+        ]
+      },
+      {
+        "id": "thin_evidence",
+        "weights": {
+          "team_coverage": 0.42857142857142855,
+          "problem_severity": 0.07142857142857142,
+          "readiness": 0.21428571428571427,
+          "buyer_clarity": 0.2857142857142857
+        },
+        "rows": [
+          {
+            "id": "ivf-decision-support-tool",
+            "name": "IVF Decision Support Tool",
+            "rated_cells": 4,
+            "missing": [],
+            "covered_weight": 1.0,
+            "lower": 0.2857142857142857,
+            "upper": 0.2857142857142857
+          },
+          {
+            "id": "deployable-space-optics",
+            "name": "Deployable Space Optics",
+            "rated_cells": 4,
+            "missing": [],
+            "covered_weight": 1.0,
+            "lower": 0.2857142857142857,
+            "upper": 0.2857142857142857
+          },
+          {
+            "id": "pollsport",
+            "name": "Pollsport",
+            "rated_cells": 4,
+            "missing": [],
+            "covered_weight": 1.0,
+            "lower": 0.2857142857142857,
+            "upper": 0.2857142857142857
+          },
+          {
+            "id": "scentsation",
+            "name": "Scentsation",
+            "rated_cells": 4,
+            "missing": [],
+            "covered_weight": 1.0,
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          {
+            "id": "tango",
+            "name": "Tango",
+            "rated_cells": 4,
+            "missing": [],
+            "covered_weight": 1.0,
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          {
+            "id": "automated-breast-mri-reporting",
+            "name": "Automated Breast MRI Reporting",
+            "rated_cells": 4,
+            "missing": [],
+            "covered_weight": 1.0,
+            "lower": 0.0,
+            "upper": 0.0
+          }
+        ],
+        "strict_dominance": [
+          [
+            "ivf-decision-support-tool",
+            "scentsation"
+          ],
+          [
+            "ivf-decision-support-tool",
+            "tango"
+          ],
+          [
+            "ivf-decision-support-tool",
+            "automated-breast-mri-reporting"
+          ],
+          [
+            "deployable-space-optics",
+            "scentsation"
+          ],
+          [
+            "deployable-space-optics",
+            "tango"
+          ],
+          [
+            "deployable-space-optics",
+            "automated-breast-mri-reporting"
+          ],
+          [
+            "pollsport",
+            "scentsation"
+          ],
+          [
+            "pollsport",
+            "tango"
+          ],
+          [
+            "pollsport",
+            "automated-breast-mri-reporting"
+          ]
+        ]
+      }
+    ]
+  }
+}

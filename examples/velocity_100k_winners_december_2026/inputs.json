@@ -1,0 +1,417 @@
+{
+  "snapshot_on": "2026-12-04",
+  "scope": "Sector conditions describe the market each venture faces as of 4 December 2026. They are not a forecast of the venture's performance, its chance of success or returns.",
+  "group": {
+    "id": "sector",
+    "name": "Sector conditions",
+    "criteria": [
+      {
+        "id": "segment_growth",
+        "name": "Segment growth",
+        "levels": [
+          "Under 5% a year",
+          "5–15% a year",
+          "Over 15% a year"
+        ]
+      },
+      {
+        "id": "funding_climate",
+        "name": "Funding climate",
+        "levels": [
+          "Falling",
+          "Flat (within ±15%)",
+          "Rising"
+        ]
+      },
+      {
+        "id": "path_to_market",
+        "name": "Path-to-market burden",
+        "levels": [
+          "High: premarket medical-device clearance, or space qualification and launch",
+          "Moderate: consumer-device, wellness-claim, certification, or prize-promotion or gambling rules",
+          "Low: no product clearance"
+        ]
+      }
+    ]
+  },
+  "profiles": {
+    "technical": {
+      "judgements": {
+        "sector": 2,
+        "segment_growth": 1,
+        "funding_climate": 1,
+        "path_to_market": 3
+      }
+    },
+    "commercial": {
+      "judgements": {
+        "sector": 3,
+        "segment_growth": 2,
+        "funding_climate": 2,
+        "path_to_market": 1
+      }
+    },
+    "thin_evidence": {
+      "name": "Thin-evidence screen (market and team first; the owner's judgement, not a partner's)",
+      "leaf_judgements_from": "technical",
+      "judgements": {
+        "team": 3,
+        "sector": 3,
+        "problem_solution": 2,
+        "market": 2,
+        "traction": 1
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "fmi-embryo-ai",
+      "title": "AI-powered embryo selection market",
+      "publisher": "Future Market Insights",
+      "url": "https://www.futuremarketinsights.com/reports/ai-powered-embryo-selection-market",
+      "published_on": "2025-12-02",
+      "segment": "AI-powered embryo selection: platforms, software and analytics.",
+      "quality": "Low: market-research page, method not disclosed."
+    },
+    {
+      "id": "intel-embryo-dst",
+      "title": "AI-based embryo decision support tools market",
+      "publisher": "Intel Market Research",
+      "url": "https://www.intelmarketresearch.com/ai-based-embryo-decision-support-tools-2025-2032-658-6008",
+      "published_on": "2025-08-03",
+      "segment": "AI-based embryo decision support tools for IVF clinics and hospitals.",
+      "quality": "Low: market-research page, method not disclosed."
+    },
+    {
+      "id": "mm-ssa",
+      "title": "Space situational awareness market",
+      "publisher": "MarketsandMarkets",
+      "url": "https://www.marketsandmarkets.com/PressReleases/space-situational-awareness.asp",
+      "published_on": "2026-02-16",
+      "segment": "Space situational awareness: capabilities, solutions, object types and end users.",
+      "quality": "Low: market-research page, method not disclosed."
+    },
+    {
+      "id": "fbi-ssa",
+      "title": "Space situational awareness market",
+      "publisher": "Fortune Business Insights",
+      "url": "https://www.fortunebusinessinsights.com/space-situational-awareness-market-105446",
+      "published_on": "2026-11-16",
+      "segment": "Space situational awareness by offering, object (including debris) and end user.",
+      "quality": "Low: market-research page, method not disclosed."
+    },
+    {
+      "id": "mm-sports-tech",
+      "title": "Sports technology market",
+      "publisher": "MarketsandMarkets",
+      "url": "https://www.marketsandmarkets.com/PressReleases/sports-technology.asp",
+      "published_on": "2025-02-25",
+      "segment": "Sports technology: wearables, smart stadium, analytics, cameras and more.",
+      "quality": "Low: market-research page, method not disclosed; broad segment."
+    },
+    {
+      "id": "gmi-fan-engagement",
+      "title": "Fan engagement platform market",
+      "publisher": "Global Market Insights",
+      "url": "https://www.gminsights.com/industry-analysis/fan-engagement-platform-market",
+      "published_on": "2026-11-01",
+      "date_note": "The page shows November 2026 without a day; the first of the month is recorded.",
+      "segment": "Fan engagement platform licences, SaaS and services.",
+      "quality": "Low: market-research page, method not disclosed."
+    },
+    {
+      "id": "sns-anti-snoring",
+      "title": "Anti-snoring devices market (SNS Insider via GlobeNewswire)",
+      "publisher": "SNS Insider",
+      "url": "https://rss.globenewswire.com/news-release/2026/01/20/3221818/0/en/Anti-snoring-Devices-Market-Projected-to-Reach-USD-2-16-Billion-by-2033-Driven-by-Rising-Sleep-Disorder-Prevalence-SNS-Insider.html",
+      "published_on": "2026-01-20",
+      "segment": "Anti-snoring devices, including mandibular advancement and tongue devices.",
+      "quality": "Low: market-research release, method not disclosed."
+    },
+    {
+      "id": "mm-anti-snoring",
+      "title": "Anti-snoring devices market",
+      "publisher": "MarketsandMarkets",
+      "url": "https://www.marketsandmarkets.com/PressReleases/anti-snoring-devices.asp",
+      "published_on": "2025-01-22",
+      "segment": "Anti-snoring devices: oral appliances, nasal devices and position control.",
+      "quality": "Low: market-research page, method not disclosed."
+    },
+    {
+      "id": "fbi-breast-ai",
+      "title": "AI in breast imaging market",
+      "publisher": "Fortune Business Insights",
+      "url": "https://www.fortunebusinessinsights.com/ai-in-breast-imaging-market-117578",
+      "published_on": "2026-11-16",
+      "segment": "AI in breast imaging across modalities, including breast MRI.",
+      "quality": "Low: market-research page, method not disclosed."
+    },
+    {
+      "id": "mm-radiology-ai",
+      "title": "Radiology AI market",
+      "publisher": "MarketsandMarkets",
+      "url": "https://www.marketsandmarkets.com/PressReleases/radiology-ai.asp",
+      "published_on": "2025-11-20",
+      "segment": "All radiology AI, including women's health imaging.",
+      "quality": "Low: market-research page, method not disclosed; broader segment."
+    },
+    {
+      "id": "svb-womens-health",
+      "title": "Women's health startup venture investment (SVB report, via BioPharma Dive)",
+      "publisher": "BioPharma Dive",
+      "url": "https://www.biopharmadive.com/news/womens-health-startups-venture-investment-svb-report/828632/",
+      "published_on": "2026-08-25",
+      "segment": "Women's health companies: therapeutics, devices and health technologies.",
+      "quality": "Medium: bank report through trade press; broader than fertility AI."
+    },
+    {
+      "id": "seraphim-q3-2026",
+      "title": "Seraphim reports $20.8 billion in private space investment in Q3 2026",
+      "publisher": "New Space Economy",
+      "url": "https://newspaceeconomy.ca/2026/10/14/seraphim-reports-20-8-billion-in-private-space-investment-3q-2026/",
+      "published_on": "2026-10-14",
+      "segment": "Private space investment, global (Seraphim tracker).",
+      "quality": "Medium: secondary report of a VC tracker that states its method."
+    },
+    {
+      "id": "drake-star-2025",
+      "title": "Global Sports Tech 2025: landmark year for sports tech",
+      "publisher": "Drake Star",
+      "url": "https://www.drakestar.com/news/sports-tech-market-2025-landmark-year-for-sports-tech-200b-deal-value",
+      "published_on": "2026-01-29",
+      "segment": "Sports tech private financings, global.",
+      "quality": "Medium: adviser report; no method on the page."
+    },
+    {
+      "id": "nmp-imaging-ai",
+      "title": "Medical imaging AI funding deals",
+      "publisher": "New Market Pitch",
+      "url": "https://newmarketpitch.com/blogs/news/medical-imaging-ai-funding-deals",
+      "published_on": "2026-11-17",
+      "segment": "Medical imaging AI private rounds of US$300k or more.",
+      "quality": "Low: aggregator with internal inconsistencies."
+    },
+    {
+      "id": "dia-gambling-rules",
+      "title": "The rules for running a gambling activity",
+      "publisher": "Department of Internal Affairs (New Zealand)",
+      "url": "https://www.dia.govt.nz/Services-Casino-and-Non-Casino-Gaming-The-Rules-for-Running-a-Gambling-Activity",
+      "published_on": null,
+      "observed_on": "2026-12-04",
+      "segment": "Gambling activities, including prize competitions, under the Gambling Act 2003.",
+      "quality": "High: regulator page; undated."
+    },
+    {
+      "id": "dia-sales-promotions",
+      "title": "Gambling Fact Sheet 9: Sales Promotions",
+      "publisher": "Department of Internal Affairs (New Zealand)",
+      "url": "https://www.dia.govt.nz/Gambling-Fact-Sheet-9---Sales-Promotions",
+      "published_on": null,
+      "observed_on": "2026-12-04",
+      "segment": "Sales promotions with prizes in New Zealand.",
+      "quality": "High: regulator page; undated."
+    },
+    {
+      "id": "consumer-nz-hsno",
+      "title": "600 calls to Poison Centre about reed diffusers",
+      "publisher": "Consumer NZ",
+      "url": "https://consumer.org.nz/consumer-rights-and-campaigns/product-safety/600-calls-to-poison-centre-about-reed-diffusers",
+      "published_on": "2024-07-24",
+      "segment": "Fragrance liquids as hazardous substances under the HSNO Act (New Zealand).",
+      "quality": "Secondary: consumer body citing the HSNO Act; the EPA labelling page returned no text."
+    },
+    {
+      "id": "fda-general-wellness",
+      "title": "General Wellness: Policy for Low Risk Devices",
+      "publisher": "US Food and Drug Administration",
+      "url": "https://www.fda.gov/media/90652/download",
+      "published_on": "2026-01-06",
+      "segment": "Low-risk general wellness products in the United States.",
+      "quality": "High: regulator guidance (nonbinding)."
+    },
+    {
+      "id": "moh-devices-briefing",
+      "title": "Briefing: Regulatory settings for medical devices (H2026079100)",
+      "publisher": "Ministry of Health (New Zealand)",
+      "url": "https://www.health.govt.nz/system/files/2026-06/H2026079100-Briefing-Regulatory-settings-for-medical-devices.pdf",
+      "published_on": "2026-02-26",
+      "segment": "Medical devices in New Zealand.",
+      "quality": "High: government briefing."
+    }
+  ],
+  "ratings": [
+    {
+      "venture": "ivf-decision-support-tool",
+      "criterion": "segment_growth",
+      "rating": "5–15% a year",
+      "source": "fmi-embryo-ai",
+      "rationale": "11% CAGR 2025–2035: \"set to rise at a CAGR of 11% during the forecast period\".",
+      "also_supported_by": [
+        {
+          "source": "intel-embryo-dst",
+          "rationale": "5.4% CAGR: \"exhibiting a CAGR of 5.4% during the forecast period\"."
+        }
+      ]
+    },
+    {
+      "venture": "deployable-space-optics",
+      "criterion": "segment_growth",
+      "rating": "5–15% a year",
+      "source": "mm-ssa",
+      "rationale": "10.0% CAGR 2025–2030: \"to USD 2.79 billion by 2030, at a CAGR of 10.0%\".",
+      "also_supported_by": [
+        {
+          "source": "fbi-ssa",
+          "rationale": "11.02% CAGR 2026–2034: \"registering a CAGR of 11.02% over the forecast period\"."
+        }
+      ]
+    },
+    {
+      "venture": "pollsport",
+      "criterion": "segment_growth",
+      "rating": "5–15% a year",
+      "source": "mm-sports-tech",
+      "rationale": "14.9% CAGR 2025–2030: \"grow at a CAGR of 14.9% from 2025 to 2030\". The lower band is used: fan engagement platforms are at 15.08%.",
+      "also_supported_by": []
+    },
+    {
+      "venture": "tango",
+      "criterion": "segment_growth",
+      "rating": "5–15% a year",
+      "source": "sns-anti-snoring",
+      "rationale": "9.06% CAGR 2026–2033: \"at a CAGR of 9.06% during the forecast period of 2026-2033\".",
+      "also_supported_by": [
+        {
+          "source": "mm-anti-snoring",
+          "rationale": "9.8% CAGR to 2029: \"at a growth rate of CAGR of 9.8% during the forecasted period\"."
+        }
+      ]
+    },
+    {
+      "venture": "automated-breast-mri-reporting",
+      "criterion": "segment_growth",
+      "rating": "Over 15% a year",
+      "source": "fbi-breast-ai",
+      "rationale": "29.45% CAGR 2026–2034: \"CAGR of 29.45% from 2026 to 2034\".",
+      "also_supported_by": [
+        {
+          "source": "mm-radiology-ai",
+          "rationale": "24.5% CAGR for all radiology AI: \"at a CAGR of 24.5%\"."
+        }
+      ]
+    },
+    {
+      "venture": "ivf-decision-support-tool",
+      "criterion": "funding_climate",
+      "rating": "Falling",
+      "source": "svb-womens-health",
+      "rationale": "\"plummeted from $3.2 billion in 2024 to around $2 billion in 2025\". The lower band is used against rising US digital health funding (Rock Health, H1 2026).",
+      "also_supported_by": []
+    },
+    {
+      "venture": "deployable-space-optics",
+      "criterion": "funding_climate",
+      "rating": "Rising",
+      "source": "seraphim-q3-2026",
+      "rationale": "\"reports $20.8 billion in private space investment during the third quarter of 2026\", against $7.4 billion in Q2 2026.",
+      "also_supported_by": []
+    },
+    {
+      "venture": "pollsport",
+      "criterion": "funding_climate",
+      "rating": "Rising",
+      "source": "drake-star-2025",
+      "rationale": "\"A record $14.3B was raised across 500 private placements\" in 2025; value more than doubled while deal count fell.",
+      "also_supported_by": []
+    },
+    {
+      "venture": "automated-breast-mri-reporting",
+      "criterion": "funding_climate",
+      "rating": "Falling",
+      "source": "nmp-imaging-ai",
+      "rationale": "\"We tracked 43 deals raising at least $716M year to date\", against at least $1.0B in the same period of 2025.",
+      "also_supported_by": []
+    },
+    {
+      "venture": "pollsport",
+      "criterion": "path_to_market",
+      "rating": "Moderate: consumer-device, wellness-claim, certification, or prize-promotion or gambling rules",
+      "source": "dia-gambling-rules",
+      "rationale": "Prize competitions need no licence unless limits are exceeded: \"You will not need a licence from the Department of Internal Affairs unless\". No product clearance.",
+      "also_supported_by": [
+        {
+          "source": "dia-sales-promotions",
+          "rationale": "Promotion rules apply: \"Conditions cannot be changed once the competition has started.\""
+        }
+      ]
+    },
+    {
+      "venture": "scentsation",
+      "criterion": "path_to_market",
+      "rating": "Moderate: consumer-device, wellness-claim, certification, or prize-promotion or gambling rules",
+      "source": "consumer-nz-hsno",
+      "rationale": "Fragrance liquids fall under HSNO labelling: \"ensure that their products comply with the HSNO labelling rules\". No product approval was found.",
+      "also_supported_by": []
+    },
+    {
+      "venture": "tango",
+      "criterion": "path_to_market",
+      "rating": "Moderate: consumer-device, wellness-claim, certification, or prize-promotion or gambling rules",
+      "source": "fda-general-wellness",
+      "rationale": "Sleep is a general wellness claim: \"Claims to promote sleep management, such as to track sleep trends\". Disease claims would take it out.",
+      "also_supported_by": [
+        {
+          "source": "moh-devices-briefing",
+          "rationale": "New Zealand: \"There are currently no pre-market approvals required for medical devices.\""
+        }
+      ]
+    }
+  ],
+  "open": [
+    {
+      "venture": "scentsation",
+      "criterion": "segment_growth",
+      "reason": "Only one market-research page (PW Consulting, 10.25%) is independent; Verified Market Reports' independence from Verified Market Research isn't established."
+    },
+    {
+      "venture": "scentsation",
+      "criterion": "funding_climate",
+      "reason": "No funding report for scent marketing or in-store sensory marketing was found."
+    },
+    {
+      "venture": "tango",
+      "criterion": "funding_climate",
+      "reason": "No funding report comparing periods for sleep or snoring devices was found."
+    },
+    {
+      "venture": "ivf-decision-support-tool",
+      "criterion": "path_to_market",
+      "reason": "The TGA software and clinical decision support pages timed out, so the Australian classification was not read."
+    },
+    {
+      "venture": "deployable-space-optics",
+      "criterion": "path_to_market",
+      "reason": "No regulator page on payload permits or space qualification could be read (MBIE pages empty, legislation site refused)."
+    },
+    {
+      "venture": "automated-breast-mri-reporting",
+      "criterion": "path_to_market",
+      "reason": "The TGA pages timed out, and no page read states the rule for breast MRI reporting software."
+    }
+  ],
+  "venture_changes": [
+    {
+      "venture": "pollsport",
+      "criterion": "readiness",
+      "rating": "Prototype or component demonstrated",
+      "source": "nextplay-play",
+      "observed_on": "2026-12-03",
+      "rationale": "A public NextPlay app listing was visible on 3 December 2026 (undated page; observed date). The University of Auckland confirms NextPlay is Pollsport (14 October 2026)."
+    }
+  ],
+  "not_used": [
+    "Scentsation growth: PW Consulting gives 10.25% a year; Verified Market Reports (9.3%) is not counted as independent of Verified Market Research, so growth is open.",
+    "KiwiNet 2026 finalists page (Pollsport's 2025 live-streamer trials): the Internet Archive reports a capture dated 15 August 2026, but the capture could not be opened in this session, so readiness stays at the app-listing rung and customer validation stays open.",
+    "Tango's 28 October 2026 article reports prototype iteration, not a demonstration, so readiness stays at the lowest rung."
+  ]
+}

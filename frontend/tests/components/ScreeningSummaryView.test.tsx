@@ -23,6 +23,25 @@ const cells = (name: string) => {
 };
 
 describe("the screening summary table", () => {
+  it("shows bounds and analyst text without inventing a rank or interpreting an unknown as zero", () => {
+    const partial: ScreeningSummary = { ...summary, status: "unavailable", rows: [], reason: "Ranking unavailable: 1 measurement(s) are missing.",
+      bounds: { status: "available", reason: "", basis: "Unknowns keep their weight; these ranges are not probabilities.", weight_profile_id: "commercial_traction", scenario_id: null,
+        rows: [{ alternative_id: "hectre", name: "Hectre", lower: 0.2, upper: 0.7, covered_weight: 0.5, rated_cells: 1, total_cells: 2, missing_criteria: ["missing-economics"], above: [] }] } };
+    const withBrief = structuredClone(project);
+    const first = withBrief.alternatives[0];
+    if (!first) throw new Error("fixture needs an alternative");
+    first.metadata.screening = { thesis: "<script>is plain text</script>", request: "Ask for unit economics" };
+    render(<ScreeningSummaryView summary={partial} project={withBrief}/>);
+    const table = screen.getByRole("table", { name: "Attainable score ranges" });
+    expect(table).toHaveTextContent("0.2000 to 0.7000");
+    expect(table).toHaveTextContent("50.0%");
+    expect(table).toHaveTextContent("missing-economics");
+    expect(within(table).queryByRole("columnheader", { name: "Rank" })).not.toBeInTheDocument();
+    expect(screen.getByText("<script>is plain text</script>")).toBeInTheDocument();
+    expect(screen.getByText(/Ask for unit economics/)).toBeInTheDocument();
+    expect(document.querySelector("script")).toBeNull();
+  });
+
   it("lays out the engine's rows in its order with every column", () => {
     render(<ScreeningSummaryView summary={summary} project={project}/>);
     expect(rows().map((r) => within(r).getByRole("rowheader").textContent)).toEqual(summary.rows.map((r) => r.name));

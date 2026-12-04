@@ -1,5 +1,9 @@
 # Venture screening: a six-minute guided tour
 
+For the current Velocity analyst case, use the [README walkthrough](../README.md#venture-screening-step-by-step).
+It demonstrates all-six full-weight ranges and commercial briefs with unknown evidence. This
+separate Case 2 tour demonstrates completed rankings, mandate checks and decision confidence.
+
 A guided click path through [case 2, venture screening](../cases/2-venture-screening/README.md):
 what to click, what each screen shows, and where its limits are. Numbers are the study's as built and re-checked on 7 November 2026, shown at the Analyst view's
 three decimals (Builder view shows four); if the study is rebuilt they may move.

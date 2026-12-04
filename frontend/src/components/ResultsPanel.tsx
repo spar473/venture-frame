@@ -151,7 +151,9 @@ export function ResultsPanel({ project, context, validation, onSelectCriterion, 
       {panels.shown.length > 0 && panels.missing.length > 0 && <p className="muted small" aria-label="Views not offered">{info?.label ?? method} does not offer: {panels.missing.map(p => p.label).join(", ")}.</p>}
     </details>}
     {missingSetup && <p role="status">{info?.label ?? method} is not set up for this study. {onOpenTab && <button type="button" onClick={() => onOpenTab(method === "ahp" ? "pairwise" : method === "promethee2" ? "outranking" : "classes")}>Open setup</button>}</p>}
-    {evaluation.status === "blocked" && !missingSetup && <p role="status">The selected model has {evaluation.errors} validation error(s); complete it before analysing or exporting.</p>}
+    {evaluation.status === "blocked" && !missingSetup && <p role="status">{screening.status === "ready" && screening.result.bounds?.status === "available"
+      ? "Point ranking is unavailable while ratings are unknown. The ranges above retain every criterion; the screening report includes them."
+      : `The selected model has ${String(evaluation.errors)} validation error(s); complete it before analysing or exporting.`}</p>}
     {evaluation.status === "loading" && <p role="status">Calculating completed analysis…</p>}
     {evaluation.status === "error" && (missingSetup ? <p role="status">{info?.label ?? method} is not set up for this study. Configure its inputs in Builder view.</p> : <><p role="alert">{evaluation.message}</p>
       <button type="button" onClick={evaluation.retry}>Retry analysis</button></>)}

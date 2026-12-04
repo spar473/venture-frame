@@ -24,6 +24,7 @@ EXAMPLES = {
     "supplier_qualification",
     "infrastructure_procurement",
     "nz_venture_screening",
+    "velocity_100k_winners_analyst_2026",
 }
 EXPECTED = [0.7226678550207962, 0.6599105426568632, 0.5985654393128845, 0.5733847765581512]
 

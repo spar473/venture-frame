@@ -258,7 +258,7 @@ export const api = {
     return { blob: await response.blob(), filename };
   },
   // Read-only: one self-contained HTML screening report. Python writes every number.
-  exportScreeningReport: async (body: { project: Project; configuration: AnalysisConfiguration; dossier?: unknown }, expectedFingerprint: string, signal?: AbortSignal) => {
+  exportScreeningReport: async (body: { project: Project; configuration: AnalysisConfiguration; dossier?: unknown; include_incomplete_bounds?: boolean }, expectedFingerprint: string, signal?: AbortSignal) => {
     const response = await fetch("/api/screening-report", { method: "POST", signal,
       headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     if (!response.ok) throw await parseError(response);

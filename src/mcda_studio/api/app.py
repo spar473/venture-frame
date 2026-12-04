@@ -625,6 +625,7 @@ def _router(examples_dir: Path | None, frontend: Path | None) -> APIRouter:
             req.profile_ids,
             req.generated_on,
             req.notes,
+            include_incomplete_bounds=req.include_incomplete_bounds,
         )
         return Response(
             content=html,

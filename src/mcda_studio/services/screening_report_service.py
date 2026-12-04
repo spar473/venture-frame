@@ -408,6 +408,7 @@ def screening_report(
     profile_ids: list[str] | None = None,
     generated_on: date | None = None,
     notes: list[str] | None = None,
+    include_incomplete_bounds: bool = False,
 ) -> str:
     """The report for one project revision. Read-only; the same inputs give the same bytes."""
     extra = clean_notes(notes)
@@ -482,6 +483,29 @@ def screening_report(
         body.append(f"<h3>{_e(name)}</h3>")
         if summary.status != "available":
             body.append(f"<p>{_e(summary.reason)}</p>")
+            if include_incomplete_bounds and summary.bounds is not None:
+                bounds = summary.bounds
+                body.append(
+                    f"<p>{_e(bounds.basis if bounds.status == 'available' else bounds.reason)}</p>"
+                )
+                if bounds.status == "available":
+                    body.append(
+                        "<table><thead><tr><th>Venture</th><th>Attainable score range</th>"
+                        "<th>Entered ratings</th><th>Covered weight</th><th>Unknown criteria</th>"
+                        "<th>Guaranteed above</th></tr></thead><tbody>"
+                    )
+                    criteria = {n.id: n.name for n in project.criteria}
+                    for bound_row in bounds.rows:
+                        unknown = ", ".join(criteria[c] for c in bound_row.missing_criteria)
+                        above = ", ".join(names[a] for a in bound_row.above) or "None certified"
+                        body.append(
+                            f"<tr><th>{_e(bound_row.name)}</th>"
+                            f"<td>{bound_row.lower:.4f} to {bound_row.upper:.4f}</td>"
+                            f"<td>{bound_row.rated_cells}/{bound_row.total_cells}</td>"
+                            f"<td>{bound_row.covered_weight:.1%}</td>"
+                            f"<td>{_e(unknown)}</td><td>{_e(above)}</td></tr>"
+                        )
+                    body.append("</tbody></table>")
             continue
         bands = screening_robustness(
             project, requested.model_copy(update={"weight_profile_id": profile_id})
@@ -493,6 +517,22 @@ def screening_report(
         if bands.available and bands.rows:
             confidence.append((name, bands))
     body.append(f'<p class="muted">{_e(primary.label)}</p>')
+    if include_incomplete_bounds:
+        for alternative in project.alternatives:
+            assessment = alternative.metadata.get("screening")
+            if not isinstance(assessment, dict):
+                continue
+            body.append(f"<h2>{_e(alternative.name)}: analyst assessment</h2>")
+            for field, label in (
+                ("thesis", "Commercial thesis"),
+                ("evidence", "Published evidence"),
+                ("risk", "Main falsifier"),
+                ("action", "Proposed diligence action"),
+                ("request", "Evidence to request"),
+            ):
+                value = assessment.get(field)
+                if isinstance(value, str):
+                    body.append(f"<p><strong>{label}:</strong> {_e(value)}</p>")
 
     # Decision confidence per profile, from the same draws as the rank ranges
     if confidence:

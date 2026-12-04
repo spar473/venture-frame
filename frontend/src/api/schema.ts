@@ -2937,6 +2937,27 @@ export interface components {
             /** Upper */
             upper: number;
         };
+        /** BoundsRow */
+        BoundsRow: {
+            /** Above */
+            above: string[];
+            /** Alternative Id */
+            alternative_id: string;
+            /** Covered Weight */
+            covered_weight: number;
+            /** Lower */
+            lower: number;
+            /** Missing Criteria */
+            missing_criteria: string[];
+            /** Name */
+            name: string;
+            /** Rated Cells */
+            rated_cells: number;
+            /** Total Cells */
+            total_cells: number;
+            /** Upper */
+            upper: number;
+        };
         /** BreakEven */
         BreakEven: {
             /** Challengers */
@@ -9294,6 +9315,33 @@ export interface components {
             /** Winner Differs From Baseline */
             winner_differs_from_baseline: boolean;
         };
+        /** ScreeningBounds */
+        ScreeningBounds: {
+            /**
+             * Basis
+             * @default Attainable score ranges at the selected fixed weights: each unknown qualitative rating can independently take any level on its stated scale. Entered ratings are held fixed, including unreviewed proposals. These are not confidence intervals, ranks or probabilities. Coverage is the weight attached to entered ratings, not source reliability.
+             */
+            basis: string;
+            /**
+             * Reason
+             * @default
+             */
+            reason: string;
+            /**
+             * Rows
+             * @default []
+             */
+            rows: components["schemas"]["BoundsRow"][];
+            /** Scenario Id */
+            scenario_id: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "available" | "unavailable";
+            /** Weight Profile Id */
+            weight_profile_id: string | null;
+        };
         /** ScreeningDetails */
         ScreeningDetails: {
             alternative: components["schemas"]["AlternativeScreeningDetail"] | null;
@@ -9338,6 +9386,11 @@ export interface components {
             dossier?: components["schemas"]["EvidenceDossier-Input"] | null;
             /** Generated On */
             generated_on?: string | null;
+            /**
+             * Include Incomplete Bounds
+             * @default false
+             */
+            include_incomplete_bounds: boolean;
             /** Notes */
             notes?: string[] | null;
             /** Profile Ids */
@@ -9410,6 +9463,7 @@ export interface components {
         };
         /** ScreeningSummary */
         ScreeningSummary: {
+            bounds?: components["schemas"]["ScreeningBounds"] | null;
             /**
              * Columns
              * @default []

@@ -2878,6 +2878,69 @@
         "title": "BoundaryContact",
         "type": "object"
       },
+      "BoundsRow": {
+        "additionalProperties": false,
+        "properties": {
+          "above": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,63}$",
+              "type": "string"
+            },
+            "title": "Above",
+            "type": "array"
+          },
+          "alternative_id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,63}$",
+            "title": "Alternative Id",
+            "type": "string"
+          },
+          "covered_weight": {
+            "title": "Covered Weight",
+            "type": "number"
+          },
+          "lower": {
+            "title": "Lower",
+            "type": "number"
+          },
+          "missing_criteria": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,63}$",
+              "type": "string"
+            },
+            "title": "Missing Criteria",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "rated_cells": {
+            "title": "Rated Cells",
+            "type": "integer"
+          },
+          "total_cells": {
+            "title": "Total Cells",
+            "type": "integer"
+          },
+          "upper": {
+            "title": "Upper",
+            "type": "number"
+          }
+        },
+        "required": [
+          "alternative_id",
+          "name",
+          "lower",
+          "upper",
+          "covered_weight",
+          "rated_cells",
+          "total_cells",
+          "missing_criteria",
+          "above"
+        ],
+        "title": "BoundsRow",
+        "type": "object"
+      },
       "BreakEven": {
         "additionalProperties": false,
         "properties": {
@@ -21645,6 +21708,71 @@
         "title": "ScenarioOutcome",
         "type": "object"
       },
+      "ScreeningBounds": {
+        "additionalProperties": false,
+        "properties": {
+          "basis": {
+            "default": "Attainable score ranges at the selected fixed weights: each unknown qualitative rating can independently take any level on its stated scale. Entered ratings are held fixed, including unreviewed proposals. These are not confidence intervals, ranks or probabilities. Coverage is the weight attached to entered ratings, not source reliability.",
+            "title": "Basis",
+            "type": "string"
+          },
+          "reason": {
+            "default": "",
+            "title": "Reason",
+            "type": "string"
+          },
+          "rows": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/BoundsRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "scenario_id": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,63}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scenario Id"
+          },
+          "status": {
+            "enum": [
+              "available",
+              "unavailable"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "weight_profile_id": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,63}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight Profile Id"
+          }
+        },
+        "required": [
+          "status",
+          "reason",
+          "basis",
+          "weight_profile_id",
+          "scenario_id",
+          "rows"
+        ],
+        "title": "ScreeningBounds",
+        "type": "object"
+      },
       "ScreeningDetails": {
         "additionalProperties": false,
         "properties": {
@@ -21849,6 +21977,11 @@
               }
             ],
             "title": "Generated On"
+          },
+          "include_incomplete_bounds": {
+            "default": false,
+            "title": "Include Incomplete Bounds",
+            "type": "boolean"
           },
           "notes": {
             "anyOf": [
@@ -22119,6 +22252,16 @@
       "ScreeningSummary": {
         "additionalProperties": false,
         "properties": {
+          "bounds": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScreeningBounds"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "columns": {
             "default": [],
             "items": {

@@ -18,6 +18,12 @@ IVF Decision Support Tool and Deployable Space Optics have the same draft rung o
 
 [Screening report](screening-report.html) · [Worked example](../../examples/velocity_100k_winners/README.md) · [Draft rubric and assessment](../../examples/velocity_100k_winners/assessment.md)
 
+## Current analyst review
+
+Start with the [current analyst screening report](analyst-2026/screening-report.html) and [revised project](../../examples/velocity_100k_winners_analyst_2026/README.md): all six ventures, nine criteria, Generalist/Technical/Commercial profiles, full-weight score ranges and proposed diligence actions. This is the primary current assessment; the award-day and first December projects below are historical snapshots.
+
+The [4 December analyst review](december-2026/ANALYST-REVIEW.md) adds a commercial thesis, competing alternatives, buyer hypotheses, falsifiers and next diligence actions for all six ventures. It explains the differences from the original study and reports newly read competitor, customer-mission and regulatory sources. The [model audit](december-2026/MODEL-AUDIT.md) keeps the full weights and shows how missing ratings limit conclusions. This research update does not change the frozen numerical snapshots below.
+
 ## All-winners evidence view
 
 **Velocity winners: all-winners evidence view** is a second project built only from ratings that exist. It keeps the criteria rated for every venture, so all six winners appear: four criteria (team coverage, problem significance, solution viability and readiness, and buyer and route to market). The rule was chosen so that all six winners appear, at the cost of leaving out traction and market size, founder expertise and differentiation. Pollsport (later NextPlay; the rename is a follow-up lead) is in because its two open cells are for criteria the view drops; the view fills no open cell. Its weights are the two profiles' swing ratings for the kept criteria, so the removed groups' share moves to what remains and this is not the case's full weighting. It ranks all six winners on the four criteria every winner has award-day evidence for; it is not a judgement of the teams, and award placement is not investment merit. IVF Decision Support Tool and Deployable Space Optics tie, and Scentsation, Tango and Automated Breast MRI Reporting tie at 0: every kept rating of those three is the lowest rung, so that is a low score on existing ratings, not a missing value.

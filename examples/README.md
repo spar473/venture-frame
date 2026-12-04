@@ -4,12 +4,15 @@ The venture cases are presented in [`cases/`](../cases/README.md). Their project
 
 | Folder | Case |
 | --- | --- |
+| [`velocity_100k_winners_analyst_2026`](velocity_100k_winners_analyst_2026/README.md) | 5. Current analyst assessment: all six winners, full criteria, explicit unknowns and three preference profiles |
 | [`nz_deeptech_vc`](nz_deeptech_vc/README.md) | 1. Venture screening: four NZ deep-tech startups |
 | [`nz_venture_screening`](nz_venture_screening/README.md) | 2. Venture screening: eight NZ startups |
 | [`nz_first_round_retrospective`](nz_first_round_retrospective/README.md) | 3. Venture screening: five NZ first rounds |
 | [`external_proposals`](external_proposals/README.md) | 4. Model suggestions, reviewed by a person |
 | [`velocity_100k_winners`](velocity_100k_winners/README.md) | 5. Venture screening: Velocity $100k Challenge winners (2025–2026) |
 | [`velocity_100k_winners_evidence_only`](velocity_100k_winners_evidence_only/README.md) | 5. Velocity winners: all-winners evidence view (derived from the folder above; all six winners on the four criteria every winner has a rating for; not a judgement of the teams) |
+| [`velocity_100k_winners_december_2026`](velocity_100k_winners_december_2026/README.md) | 5. Velocity winners: December 2026 snapshot (the award-day project plus later evidence and a Sector conditions group; sector conditions are not a forecast) |
+| [`velocity_100k_winners_december_2026_all_winners`](velocity_100k_winners_december_2026_all_winners/README.md) | 5. Velocity winners: December 2026 all-winners view (derived from the folder above; no sector criterion is rated for all six, so it keeps the four award-day criteria; not a judgement of the teams) |
 
 [`vee_bridge`](vee_bridge/README.md) is not a case: it converts a Venture Evidence Explorer cohort
 audit into a version 2 reference set (proposed format) and writes it to `$MCDA_DATA`, outside the

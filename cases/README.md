@@ -3,13 +3,17 @@
 The cases include three screening reports, a proposal-review workflow, and a point-in-time
 study of six Velocity $100k Challenge winners.
 
+**Current Velocity entry:** [the analyst assessment](5-velocity-100k-winners/analyst-2026/screening-report.html)
+retains all six ventures and all nine criteria, with full-weight uncertainty and six commercial
+briefs. The award-day and first December reports in the table remain historical snapshots.
+
 | # | Case | Brief | Screening report |
 | --- | --- | --- | --- |
 | 1 | **Venture screening: four NZ deep-tech startups:** the original deep-tech study, the September 2026 study this project reproduces | [Brief](1-original-deep-tech-study/README.md) | [Open](https://spar473.github.io/venture-frame/cases/1-original-deep-tech-study/screening-report.html) · [file](1-original-deep-tech-study/screening-report.html) |
 | 2 | **Venture screening: eight NZ startups:** two partner weightings, a fund mandate | [Brief](2-venture-screening/README.md) | [Open](https://spar473.github.io/venture-frame/cases/2-venture-screening/screening-report.html) · [file](2-venture-screening/screening-report.html) |
 | 3 | **Venture screening: five NZ first rounds:** a first-round retrospective of five companies, beside what happened next | [Brief](3-first-round-retrospective/README.md) | [Open](https://spar473.github.io/venture-frame/cases/3-first-round-retrospective/screening-report.html) · [file](3-first-round-retrospective/screening-report.html) |
 | 4 | **Model suggestions, reviewed by a person:** how a classifier can propose ratings without deciding them (invented data) | [Brief](4-model-proposals-reviewed/README.md) | — |
-| 5 | **Venture screening: Velocity $100k Challenge winners (2025–2026):** six Auckland ventures, dated public snapshots and diligence questions | [Brief and sources](5-velocity-100k-winners/README.md) | [Open](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/screening-report.html) · [file](5-velocity-100k-winners/screening-report.html) · all-winners evidence view: [Open](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/evidence-only-report.html) · [file](5-velocity-100k-winners/evidence-only-report.html) |
+| 5 | **Venture screening: Velocity $100k Challenge winners (2025–2026):** six Auckland ventures, dated public snapshots and diligence questions | [Brief and sources](5-velocity-100k-winners/README.md) | [Open](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/screening-report.html) · [file](5-velocity-100k-winners/screening-report.html) · all-winners evidence view: [Open](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/evidence-only-report.html) · [file](5-velocity-100k-winners/evidence-only-report.html) · December 2026 all-winners view: [Open](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/december-2026/all-winners-report.html) · [file](5-velocity-100k-winners/december-2026/all-winners-report.html) |
 
 The engine generated the screening reports for cases 1–3 and 5 with `mcda report screening` and the
 project and evidence files under [`examples/`](../examples/README.md). The engine generated cases 1
