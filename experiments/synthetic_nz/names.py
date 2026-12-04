@@ -9,6 +9,8 @@ import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
+from .config import CONFIG
+
 
 def normalize(name: str) -> str:
     return "".join(
@@ -34,6 +36,7 @@ def within_two(a: str, b: str) -> bool:
 
 class NameGuard:
     def __init__(self, reference: Path):
+        self.syllable_count = CONFIG["name_syllable_count"]
         if not reference.is_dir():
             raise ValueError("VEE reference clone is required for name safety")
         names: set[str] = set()
@@ -114,7 +117,7 @@ class NameGuard:
 
     def invent(self, rng, syllables: list[str], kind: str) -> str:
         while True:
-            token = "".join(rng.choice(syllables, size=4))
+            token = "".join(rng.choice(syllables, size=self.syllable_count))
             candidate = f"Synth{kind} {token.title()}"
             if self.safe(candidate):
                 self.used.add(normalize(candidate))

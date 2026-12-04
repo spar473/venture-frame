@@ -78,7 +78,9 @@ def simulate(config, seed, reference):
     ventures, founders, investors = [], [], []
     traits, all_events, assessments = {}, [], {}
     risk_intervals = []
-    n_investors = max(12, int(math.sqrt(c["ventures"]) * 2))
+    n_investors = max(
+        c["investor_min"], int(c["ventures"] ** c["investor_exponent"] * c["investor_scale"])
+    )
     for i in range(n_investors):
         investors.append(
             dict(
@@ -95,7 +97,11 @@ def simulate(config, seed, reference):
         )
         entry = max(start, born)
         entry += timedelta(
-            days=int(rng["population"].integers(max(1, min(180, (end - entry).days - 1))))
+            days=int(
+                rng["population"].integers(
+                    max(1, min(c["tracking_delay_cap_days"], (end - entry).days - 1))
+                )
+            )
         )
         sector = pick(rng["population"], sectors, c["sector_p"])
         stage = int(pick(rng["population"], list(range(4)), c["entry_stage_p"]))
@@ -140,19 +146,17 @@ def simulate(config, seed, reference):
                     venture_id=vid,
                     name=guard.invent(rng["names"], c["name_syllables"], "Person"),
                     role=["commercial", "technical", "domain"][j],
-                    education_band=pick(
-                        rng["founders"], ["secondary", "undergraduate", "postgraduate", "doctorate"]
-                    ),
-                    qs_rank_bucket=pick(
-                        rng["founders"], ["1-100", "101-500", "501+", "unranked_or_unknown"]
-                    ),
+                    education_band=pick(rng["founders"], c["education_bands"]),
+                    qs_rank_bucket=pick(rng["founders"], c["qs_buckets"]),
                     prior_exit_count=str(
-                        rng["founders"].binomial(2, float(values[0]) * c["founder_exit_scale"])
+                        rng["founders"].binomial(
+                            c["founder_exit_trials"], float(values[0]) * c["founder_exit_scale"]
+                        )
                     ),
                     prior_startup_count=str(
                         rng["founders"].poisson(float(values[0]) * c["founder_startup_scale"])
                     ),
-                    experience_band=pick(rng["founders"], ["0-4 years", "5-9 years", "10+ years"]),
+                    experience_band=pick(rng["founders"], c["experience_bands"]),
                 )
             )
         events = [
@@ -174,7 +178,7 @@ def simulate(config, seed, reference):
                 [
                     c["funding_base"][stage]
                     * c["annual_funding_multiplier"][cursor.year - start.year],
-                    c["closure_base"][stage] * c.get("closure_multiplier", 1),
+                    c["closure_base"][stage] * c["closure_multiplier"],
                     c["exit_base"][stage],
                 ]
             )
@@ -609,7 +613,10 @@ def build(out: Path, seed=CONFIG["seed"], n=None, preset="base", reference=REFER
             raise ValueError("At least one venture required")
         config["ventures"] = n
     shared, truth, opportunities, judgments, gates = simulate(config, seed, reference)
-    for rate, directory in ((0.25, "panel-v1-info25"), (0.08, "panel-v1-info08")):
+    for rate, directory in (
+        (CONFIG["informative_rate"], "panel-v1-info25"),
+        (CONFIG["sparse_rate"], "panel-v1-info08"),
+    ):
         tables, flags, links = panel(shared, opportunities, judgments, gates, rate)
         for name, rows in tables.items():
             schema = json.loads(
@@ -619,6 +626,11 @@ def build(out: Path, seed=CONFIG["seed"], n=None, preset="base", reference=REFER
             write_csv(out / directory / f"{name}.csv", rows, fields)
         write_json(out / "truth" / f"snippets-{directory}.json", flags)
         write_json(out / "truth" / f"links-{directory}.json", links)
+    truth["preset"] = {
+        "name": preset,
+        "focus_panel": "panel-v1-info08" if preset == "sparse-evidence" else "panel-v1-info25",
+    }
+    truth["runtime"] = {"numpy": np.__version__, "python": __import__("sys").version.split()[0]}
     for name, value in truth.items():
         write_json(out / "truth" / f"{name}.json", value)
     write_json(

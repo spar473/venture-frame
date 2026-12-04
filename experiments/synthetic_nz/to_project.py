@@ -7,7 +7,8 @@ import json
 from pathlib import Path
 
 from .build import rubric
-from .common import LABEL, OUTPUT_ROOT, REPO, read_csv, read_json, validate_output, write_json
+from .common import LABEL, OUTPUT_ROOT, REPO, read_csv, validate_output, write_json
+from .text import rating_from_text
 
 
 def definitions():
@@ -71,38 +72,46 @@ def build_project(root, gate="2025-12-31", panel="panel-v1-info25"):
         )
     )
     evidence = {s["snippet_id"]: s for s in read_csv(folder / "evidence.csv")}
-    links = read_json(root / "truth" / f"links-{panel}.json")
+    public_by_cell = {}
+    for snippet in evidence.values():
+        if snippet["reported_date"] <= gate:
+            spec = specs[snippet["criterion_id"]]
+            rating = rating_from_text(snippet["text"], spec)
+            if rating != "missing":
+                key = snippet["venture_id"], snippet["criterion_id"], rating
+                public_by_cell.setdefault(key, []).append(snippet)
     claims = []
-    for link in links:
-        key = link["venture_id"], link["criterion_id"]
-        if link["as_of_date"] != gate or key not in values:
+    for row in rows:
+        if row["evidence_origin"] != "reported" or row["rung_or_missing"] == "missing":
             continue
-        for sid in link["snippet_ids"]:
-            s = evidence[sid]
-            assert s["reported_date"] <= gate
-            spec = next(c for c in criteria if c["id"] == key[1])
-            claims.append(
-                Claim(
-                    id=sid,
-                    alternative_id=key[0],
-                    criterion_id=key[1],
-                    value=values[key],
-                    unit=spec["scale"]["unit"],
-                    source=Source(
-                        name="Invented public snippet",
-                        reference=f"synthetic:{sid}",
-                        date=s["reported_date"],
-                        description=LABEL + " " + s["text"],
-                        classification="unknown",
-                    ),
-                    origin=Origin(
-                        kind="tool",
-                        proposed_by="Synthetic generator",
-                        tool_id="synthetic-nz",
-                        tool_version="1",
-                    ),
-                )
+        key = row["venture_id"], row["criterion_id"]
+        matches = public_by_cell.get((*key, row["rung_or_missing"]), [])
+        if not matches:
+            raise ValueError("Reported observation has no matching public template assertion")
+        snippet = max(matches, key=lambda s: (s["reported_date"], s["snippet_id"]))
+        spec = next(c for c in criteria if c["id"] == key[1])
+        claims.append(
+            Claim(
+                id=snippet["snippet_id"],
+                alternative_id=key[0],
+                criterion_id=key[1],
+                value=values[key],
+                unit=spec["scale"]["unit"],
+                source=Source(
+                    name="Invented public snippet",
+                    reference=f"synthetic:{snippet['snippet_id']}",
+                    date=snippet["reported_date"],
+                    description=LABEL + " " + snippet["text"],
+                    classification="unknown",
+                ),
+                origin=Origin(
+                    kind="tool",
+                    proposed_by="Synthetic generator",
+                    tool_id="synthetic-nz",
+                    tool_version="1",
+                ),
             )
+        )
     dossier = EvidenceDossier(project_fingerprint=project.fingerprint(), claims=claims)
     target = validate_output(root / "project" / f"{panel}-{gate}.json")
     target.parent.mkdir(parents=True, exist_ok=True)

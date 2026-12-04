@@ -165,3 +165,20 @@ CONFIG.update(
 )
 
 CONFIG.update({"choice_prior_kappa": 10.0, "classifier_max_iter": 1000})
+
+PRESETS["sparse-evidence"]["informative_rate"] = CONFIG["sparse_rate"]
+PRESETS["high-attrition"]["closure_multiplier"] = CONFIG["high_attrition_multiplier"]
+
+CONFIG.update(
+    {
+        "closure_multiplier": 1.0,
+        "tracking_delay_cap_days": 180,
+        "investor_min": 12,
+        "investor_scale": 2,
+        "investor_exponent": 0.5,
+        "founder_exit_trials": 2,
+        "education_bands": ["secondary", "undergraduate", "postgraduate", "doctorate"],
+        "qs_buckets": ["1-100", "101-500", "501+", "unranked_or_unknown"],
+        "experience_bands": ["0-4 years", "5-9 years", "10+ years"],
+    }
+)

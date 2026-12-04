@@ -103,3 +103,17 @@ def test_edit_distance_is_exact_for_near_names():
     assert within_two("cafe", "cafe")
     assert within_two("cafe", "caffee")
     assert not within_two("cafe", "synthventurequrozavixel")
+
+
+def test_public_template_assertions_reproduce_ratings_without_truth(generated):
+    from experiments.synthetic_nz.build import rubric
+    from experiments.synthetic_nz.text import rating_from_text
+
+    specs = {c["id"]: c for c in rubric()}
+    root = generated[0]
+    for panel in ("panel-v1-info25", "panel-v1-info08"):
+        flags = {x["snippet_id"]: x for x in read_json(root / "truth" / f"snippets-{panel}.json")}
+        for row in load_panel(root, panel)["evidence"]:
+            parsed = rating_from_text(row["text"], specs[row["criterion_id"]])
+            truth = flags[row["snippet_id"]]
+            assert parsed == (truth["true_rung"] if truth["informative"] else "missing")

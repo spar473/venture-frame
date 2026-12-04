@@ -26,14 +26,14 @@ No recovery output has been seen. Values are not estimates of a real NZ venture 
 | `founder_counts` | `[1, 2, 3]` | assumption | Small founding teams | 1..4 |
 | `founder_count_p` | `[0.4, 0.45, 0.15]` | assumption | Small-team long tail | each +/- .1 |
 | `funding_base` | `[0.09, 0.13, 0.1, 0.06]` | assumption | Annual next-priced-round hazards; noisy graduation |  .03.. .25 |
-| `closure_base` | `[0.1, 0.08, 0.055, 0.035]` | R06 | Assumed VC hazards below broad-enterprise disappearance |  .02.. .18 |
+| `closure_base` | `[0.1, 0.08, 0.055, 0.035]` | assumption (R06 sanity bound) | Assumed VC hazards below broad-enterprise disappearance |  .02.. .18 |
 | `exit_base` | `[0.006, 0.012, 0.025, 0.04]` | assumption | Rare early exits |  .002.. .08 |
-| `funding_coef` | `[0.15, 0.35, 0.3, 0.4]` | R09 | Assumed small positive log-hazard effects | 0.. .8 |
+| `funding_coef` | `[0.15, 0.35, 0.3, 0.4]` | assumption (R09 qualitative direction) | Assumed small positive log-hazard effects | 0.. .8 |
 | `closure_coef` | `[-0.25, -0.15, -0.1, -0.35]` | assumption | Small protective effects | -.8..0 |
 | `exit_coef` | `[0.1, 0.15, 0.25, 0.3]` | assumption | Small positive effects | 0.. .8 |
 | `frailty_sd` | `0.45` | assumption | Unobserved noisy hazards | .2.. .8 |
 | `annual_funding_multiplier` | `[0.85, 1.2, 1.0, 0.85, 1.0, 1.1]` | assumption | 2020..25 macro variation; not a reconstructed time series | .5..1.5 |
-| `round_medians` | `[500000, 1500000, 6000000, 18000000]` | R04 | Assumed stage medians, only magnitude informed by new-deal mean |  .2m..1m; .7m..3m; 3m..12m; 10m..40m |
+| `round_medians` | `[500000, 1500000, 6000000, 18000000]` | assumption (R04 magnitude only) | Assumed stage medians, only magnitude informed by new-deal mean |  .2m..1m; .7m..3m; 3m..12m; 10m..40m |
 | `round_log_sd` | `0.85` | assumption | Heavy right tail | .5..1.2 |
 | `grant_median` | `100000` | assumption | Smaller non-priced support | 25000..300000 |
 | `activity_rate` | `[0.7, 1.1, 1.7, 2.2]` | assumption | Annual Poisson non-funding intensity | .2..4 |
@@ -60,7 +60,7 @@ No recovery output has been seen. Values are not estimates of a real NZ venture 
 | `unknown_live` | `0.28` | assumption | Lost public follow-up without terminal event | .1.. .5 |
 | `unknown_closed` | `0.78` | assumption | Closure-dependent MNAR, before quiet increment | .5.. .95 |
 | `unknown_quiet_extra` | `0.12` | assumption | Quiet cases even less observed | 0.. .2 |
-| `decider_weights` | `[[0.4, 0.25, 0.2, 0.15], [0.15, 0.2, 0.25, 0.4], [0.25, 0.35, 0.25, 0.15]]` | R08/R09 | Assumed heterogeneous synthetic partner profiles | simplex, each .1.. .5 |
+| `decider_weights` | `[[0.4, 0.25, 0.2, 0.15], [0.15, 0.2, 0.25, 0.4], [0.25, 0.35, 0.25, 0.15]]` | assumption (R08/R09 qualitative heterogeneity) | Assumed heterogeneous synthetic partner profiles | simplex, each .1.. .5 |
 | `decision_beta` | `6.0` | assumption | Noisy logistic score response | 3..10 |
 | `decision_alpha` | `-0.4` | assumption | Many watch/pass calls | -1.5..0 |
 | `capacity` | `[30, 24, 18]` | assumption | Per-decider maximum advances per semiannual gate | 10..50 |
@@ -83,3 +83,28 @@ Held out before any run: 2025 funded count 166 +/-30% (R03), clean/health 2024 f
 Additional controls registered before first build: stage_progress_probability=.65 (assumption, range .4.. .9); founder_exit_scale=.15 (assumption, .05.. .25); founder_startup_scale=1.5 (assumption, .5..2.5); name_syllable_count=4 (fixed). Priced rounds can repeat their current stage; after funding maturity progresses probabilistically. Seed next-priced-round is therefore broader than seed-to-A graduation.
 
 Recovery controls before first fit: choice_prior_kappa=10 (assumption; uses Layer 2 weak-prior default, range 1..47), classifier_max_iter=1000 (solver limit; not a statistical target). Risk interval metadata added to truth to permit correctly integrated time-varying stage/year exposure; no random draws or hazards changed.
+
+| Additional parameter | Value | Basis | Reason | Plausible range |
+|---|---|---|---|---|
+| stage_progress_probability | .65 | assumption | Repeated stages allow bridges | .4.. .9 |
+| founder_exit_scale | .15 | assumption | Binomial prior exits weakly depend on team | .05.. .25 |
+| founder_startup_scale | 1.5 | assumption | Poisson prior startups weakly depend on team | .5..2.5 |
+| name_syllable_count | 4 | assumption | Artificial identity length | fixed |
+| choice_prior_kappa | 10 | assumption / existing Layer 2 default | Weak diagnostic prior | 1..47 |
+| classifier_max_iter | 1000 | assumption | Solver iteration limit | fixed |
+
+Preset semantics: both paired panels are always produced. sparse-evidence selects the 8% panel as the focus in truth/preset.json; high-attrition changes only the closure multiplier for both panels. Rates are read from config.py, never inferred from results. Numeric literals for calendar units, four group dimensions, stage caps and one-based rubric indices are structural conventions rather than estimated parameters.
+
+| Extracted existing control (value unchanged) | Value | Basis | Reason | Plausible range |
+|---|---|---|---|---|
+| closure_multiplier | 1 | assumption | Base stress multiplier | 1..2.4 |
+| tracking_delay_cap_days | 180 | assumption | Intake lag after birth/start | 30..365 |
+| investor_min | 12 | assumption | Small fixtures have multiple investor types | 8..30 |
+| investor_scale | 2 | assumption | Investor population scales with sqrt(N) | 1..4 |
+| investor_exponent | .5 | assumption | Sublinear investor count | .3.. .7 |
+| founder_exit_trials | 2 | assumption | Upper bound of prior-exit count | 1..4 |
+| education_bands | secondary/undergraduate/postgraduate/doctorate, uniform | assumption | Synthetic metadata, no empirical identity signal | fixed |
+| qs_buckets | 1-100/101-500/501+/unranked_or_unknown, uniform | assumption | Synthetic metadata, not actual QS data | fixed |
+| experience_bands | 0-4/5-9/10+ years, uniform | assumption | Synthetic metadata | fixed |
+
+These controls were moved from inline defaults to config after the first diagnostics without changing their values. No outcome, hazard, coefficient, selection, text or recovery threshold was tuned.
