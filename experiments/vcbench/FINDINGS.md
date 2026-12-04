@@ -132,9 +132,51 @@ a sentence embedding blurs. Inner CV picked the largest C in the declared grid i
 so a weaker penalty might score a little higher; the grid is not widened after results. SetFit
 was stopped for compute before any result (PROTOCOL deviation 2).
 
-## Verdict so far (rungs 1-3)
+## Verdict after rung 3 (superseded below)
 
 No model beats the TF-IDF + logistic regression baseline under the pre-registered bar. The
 closest are the TF-IDF SVM variants and the combined model (intervals straddle zero). Nothing is
 exported (section 9 exports only a model that beats the baseline). No multiplicity correction
 applies and none was needed, since nothing passed.
+
+## Rung 4: zero-shot NLI (DeBERTa-v3-large zeroshot v2.0)
+
+`MoritzLaurer/deberta-v3-large-zeroshot-v2.0` (MIT; revision `cf44676c`), used as its card
+documents: premise = prose, hypothesis = each fixed wording H1-H4 (PROTOCOL 7.4), score =
+P(entailment). Nothing fitted; 18,000 pairs scored once locally on MPS in 48 minutes (about
+0.16 s per founder per hypothesis). The harness fits only the threshold and the temperature in
+each training fold.
+
+| Model | AP | F0.5 | AUC | Recall @10% | Brier (cal.) | ECE (cal.) | Δ AP vs baseline [95% CI] | Beats? |
+|---|---|---|---|---|---|---|---|---|
+| NLI, mean of H1-H4 (the rung's score) | 0.143 ± 0.002 | 0.173 ± 0.004 | 0.576 | 0.160 | 0.164 | 0.239 | −0.147 [−0.187, −0.111] | no |
+| H1 only | 0.137 ± 0.002 | 0.172 | 0.555 | 0.164 | 0.114 | 0.110 | — | — |
+| H2 only | 0.149 ± 0.001 | 0.149 | 0.609 | 0.170 | 0.081 | 0.006 | — | — |
+| H3 only | 0.119 ± 0.001 | 0.139 | 0.554 | 0.148 | 0.250 | 0.410 | — | — |
+| H4 only | 0.136 ± 0.002 | 0.137 | 0.596 | 0.160 | 0.251 | 0.411 | — | — |
+| NLI mean, grouped folds | 0.144 ± 0.001 | 0.174 | 0.576 | 0.161 | 0.164 | 0.239 | — | — |
+
+**Paraphrase sensitivity across the four wordings:** mean per-founder standard deviation of the
+entailment probability 0.39; mean score per wording 0.12 (H1), 0.003 (H2), 0.59 (H3), 0.73 (H4);
+pairwise Spearman 0.22 to 0.56; AP range across wordings 0.030 (0.119 to 0.149).
+
+**Reading.** Zero-shot NLI ranks founders barely better than chance (AUC 0.58) and worse than
+industry alone (AP 0.167). The four wordings disagree strongly: what the model "believes" about
+the same founder depends on how the question is phrased (scores centred at 0.003 for one wording
+and 0.73 for another, rank correlations as low as 0.22). The calibrated ECE stays high (0.24 for
+the mean, 0.41 for H3 and H4) because the protocol's temperature has no bias term and cannot move
+scores centred far above the 9% base rate. That is a limit of the declared calibration, which is
+not changed after results. This matches the DD12 lesson: general entailment models do not read
+rubric-level evidence out of short profiles.
+
+## Rung 5: Laya as shipped. Not run
+
+The checkpoint is documented for use only through the `laya` package, which is outside the
+approved package list. Skipped under the handover rule (PROTOCOL deviation 4). Rung 6 (fine-tuned
+Laya) depends on it and was not prepared.
+
+## Verdict (rungs 1-5)
+
+No rung beats the TF-IDF + logistic regression baseline under the pre-registered bar; nothing is
+exported. The best non-TF-IDF text rung is bge-small + LR (AP 0.249), which is the third model
+in the step 4 checks.

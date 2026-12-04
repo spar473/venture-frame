@@ -262,3 +262,15 @@ owner's decision.
   are shuffled, and the SetFit sampler draws with a seeded generator. Tests now check that
   features and scores do not change when the rows are permuted.
 
+
+### Deviation 4 (5 Dec 2026): rung 5 (Laya as shipped) not run: package outside the approved list
+
+- **What.** Rung 5 was not run, and rung 6 (fine-tuned Laya) depends on it.
+- **Why.** The model card documents use only through the `laya` Python package
+  (`laya.load(...)`, `agent.predict(state, questions)`); the question schema is defined in that
+  package's documentation, not on the card. Installing it adds laya 0.5.12, vegaml 0.20.8,
+  cryptography, cffi and pycparser (all open licences), none of which is in the approved package
+  list (B2). The handover rule is: a rung that needs a package outside B2 or B3 is skipped and the
+  reason recorded. The weights were not downloaded. Licence recorded: Apache-2.0, revision
+  4d97aac55f30519d9a992818523e81cd33eedc94.
+- **When.** Before any Laya result (none exists).
