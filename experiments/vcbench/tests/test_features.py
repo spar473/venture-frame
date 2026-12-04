@@ -2,6 +2,7 @@
 
 import math
 
+import numpy as np
 import pytest
 
 import features as ft
@@ -78,3 +79,10 @@ def test_matrix_shape_and_order() -> None:
     m = ft.feature_matrix([row(), row(jobs_json="[]")])
     assert m.shape == (2, len(ft.FEATURE_NAMES))
     assert len(set(ft.FEATURE_NAMES)) == len(ft.FEATURE_NAMES)
+
+
+def test_feature_rows_do_not_depend_on_position() -> None:
+    rows = [row(jobs_json="[]"), row(), row(ipos="[]", acquisitions="[]")]
+    m = ft.feature_matrix(rows)
+    m_rev = ft.feature_matrix(rows[::-1])
+    assert np.array_equal(m[::-1], m_rev, equal_nan=True)

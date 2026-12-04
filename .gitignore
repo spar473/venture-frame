@@ -50,3 +50,14 @@ graphify-out/.graphify_labels.json.sig
 graphify-out/.graphify_labels.pending.json
 graphify-out/.graphify_partition_cache.json
 graphify-out/.rebuild.lock
+
+# Research experiments (experiments/): training output and model weights never enter the repo.
+# The loader and SetFit code write to $MCDA_DATA; these patterns are a second line of defence.
+experiments/checkpoints/
+experiments/**/checkpoints/
+experiments/**/*.safetensors
+experiments/**/*.bin
+experiments/**/*.pt
+experiments/**/*.pth
+experiments/**/*.onnx
+experiments/**/*.npy

@@ -248,3 +248,17 @@ owner's decision.
 - **Not done instead.** No reduced design (fewer repeats, a fixed size, fewer contrastive
   iterations) was substituted, because each would change the protocol. Options are listed for
   the owner in the handoff.
+
+### Deviation 3 (5 Dec 2026): row position is never a feature
+
+- **What changed.** Added to the feature rules of section 2: *the row position of a founder in
+  either file, and anything derived from file order (row index, block, neighbours, order of first
+  appearance), is never a feature, a grouping key, a sampling key or a tie-break.* Only
+  label-independent keys (such as the SHA-256 of `founder_uuid`) may order founders.
+- **Why.** The public file is ordered by label in blocks (deviation 1), so any use of position is
+  label leakage.
+- **When.** Before any rung 4 or later result, and before any step 4 check. No earlier model used
+  position: the structured features are per-row transforms, text models read only the prose, folds
+  are shuffled, and the SetFit sampler draws with a seeded generator. Tests now check that
+  features and scores do not change when the rows are permuted.
+

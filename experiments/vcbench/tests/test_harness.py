@@ -233,3 +233,15 @@ def test_setfit_never_writes_checkpoints_inside_the_repo(
     monkeypatch.setenv("MCDA_DATA", str(load.REPO_ROOT / "experiments"))
     with pytest.raises(load.InsideRepositoryError):
         setfit_args(1, 16, 20)
+
+
+@pytest.mark.parametrize("make", [StructLR, TfidfLR, PriorIndustry])
+def test_scores_do_not_depend_on_row_position(make) -> None:  # type: ignore[no-untyped-def]
+    """Deviation 3: permuting the rows permutes the scores and changes nothing else."""
+    data = invented(300)
+    perm = np.random.default_rng(7).permutation(300)
+    shuffled = data.subset(perm)
+    tr = np.arange(200)
+    a = make().fit(data, perm[tr], 0).score(data, perm[200:])
+    b = make().fit(shuffled, tr, 0).score(shuffled, np.arange(200, 300))
+    assert np.allclose(a, b)

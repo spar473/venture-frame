@@ -166,3 +166,19 @@ def test_the_vcbench_loader_refuses_paths_inside_the_checkout(tmp_path: Path) ->
         cwd=tmp_path,
     )
     assert result.stdout.split() == ["refused"] * (len(paths) - 1) + ["accepted"]
+
+
+def test_training_output_and_weights_under_experiments_are_gitignored() -> None:
+    probes = [
+        "experiments/checkpoints/checkpoint-1/model.safetensors",
+        "experiments/vcbench/checkpoints/checkpoint-1/optimizer.pt",
+        "experiments/vcbench/weights.bin",
+        "experiments/vcbench/embeddings.npy",
+    ]
+    result = subprocess.run(
+        ["git", "-C", str(ROOT), "check-ignore", *probes],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+    assert sorted(result.stdout.split()) == sorted(probes)
