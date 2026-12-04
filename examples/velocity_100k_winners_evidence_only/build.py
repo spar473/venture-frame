@@ -141,8 +141,13 @@ def notes(project: Project) -> list[str]:
         else:
             listed = "; ".join(f"{names[alt]} {share:.0%}" for alt, share in first.items())
             lines.append(
-                f"{profile.name}, ranking-only weights: share of draws in first place (ties count "
-                f"for each): {listed}. Not probabilities of success."
+                f"{profile.name}, Ranking only proposal: first-place share of draws, ties counted "
+                f"for each: {listed}. Not probabilities of success."
+            )
+            lines.append(
+                "These shares use the Judgement tab's Ranking only weight proposal (every split "
+                "that keeps the stated order). The project stores no weight uncertainty, so the "
+                "decision-confidence sections below show none."
             )
     return lines
 

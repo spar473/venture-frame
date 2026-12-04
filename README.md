@@ -137,7 +137,12 @@ used as the weight uncertainty, 10,000 draws, seed 0.</sub><br>
 three. A share of draws, never a probability of success.<br>
 **Result:** IVF Decision Support Tool and Deployable Space Optics are first in 100% of draws (tied
 in every draw); Scentsation and Automated Breast MRI Reporting in 0%. The leading pair are at or
-above the other two on every kept criterion, so no positive weighting changes the order.
+above the other two on every kept criterion, so no positive weighting changes the order.<br>
+**To get this screen:** the evidence-only project stores no weight uncertainty. Open it, select the
+Technical and execution emphasis profile, and in **Judgement** choose **Use as the weight
+uncertainty** under the **Ranking only** proposal; then open **Results**. The footnote "uncertainty
+stated in the project" then refers to that applied proposal. The capture script does the same in
+a temporary store.
 
 ### Step 10 · Report
 
@@ -160,7 +165,8 @@ both profiles while 25 ratings are open).
 | **5 · Venture screening: Velocity $100k Challenge winners (2025–2026)**, dated public snapshots and diligence questions | [Brief and sources](cases/5-velocity-100k-winners/README.md) | [Open](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/screening-report.html) · [evidence-only view](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/evidence-only-report.html) |
 
 Cases 1–3 and 5 use public information about real ventures. The ventures were not contacted and
-are not affiliated with this project. Nothing here is investment advice or a statement about any
+are not affiliated with this project (see the author's
+[disclosure](#scope-and-limitations)). Nothing here is investment advice or a statement about any
 company beyond what its cited source says. Award placement records the competition result and
 does not establish investment merit.
 
@@ -239,8 +245,8 @@ displays what the engine computes, and the application never calls a model.
 
 Measured on 4 December 2026 on this branch (Python 3.12, macOS):
 
-- **Tests:** 2805 passed, 21 skipped (native Windows only) and 10 slow tests deselected in the
-  non-slow Python suite (`pytest -m "not slow"`, 9 min 15 s).
+- **Tests:** 2806 passed, 21 skipped (native Windows only) and 10 slow tests deselected in the
+  non-slow Python suite (`pytest -m "not slow"`, 11 min 34 s).
 - **Byte identity:** 969 of 969 engine outputs byte-identical to `main` at `adf8054`,
   from `scripts/byte_identity.py`.
 - **Mutation anchors:** 766 of 766 anchors valid (`scripts/mutation_check.py --check-anchors`).

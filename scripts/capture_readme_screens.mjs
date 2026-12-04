@@ -92,7 +92,7 @@ async function bringToTop(locator) {
   await locator.first().page().waitForTimeout(400);
 }
 
-async function shot(page, file) {
+async function shot(page, file, clip) {
   // Keep the model-checks panel closed so no raw error IDs show.
   const hide = page.getByText("Hide details", { exact: true });
   if (await hide.count()) {
@@ -100,7 +100,7 @@ async function shot(page, file) {
     await page.waitForTimeout(300);
   }
   const path = join(OUT, file);
-  await page.screenshot({ path, type: "jpeg", quality: 82 });
+  await page.screenshot({ path, type: "jpeg", quality: 82, ...(clip ? { clip } : {}) });
   console.log(`saved ${path}`);
 }
 
@@ -166,7 +166,11 @@ try {
   await page.getByRole("button", { name: /Compare decision confidence/ }).first().click();
   await settle(page);
   await bringToTop(page.getByText("What each proposal does to the decision", { exact: true }));
-  await shot(page, "step-07-judgement.jpg");
+  // End the image above Break-even weights: with an exact tie its last sentence is incomplete.
+  const breakEven = await page.getByText("Break-even weights", { exact: true }).first().boundingBox();
+  await shot(page, "step-07-judgement.jpg", {
+    x: 0, y: 0, width: VIEWPORT.width, height: Math.min(VIEWPORT.height, Math.floor(breakEven.y) - 12),
+  });
 
   // Use the ranking-only proposal as the weight uncertainty (temporary store only).
   await page.getByRole("button", { name: "Use as the weight uncertainty" }).first().click();

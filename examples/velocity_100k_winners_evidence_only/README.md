@@ -73,6 +73,14 @@ profiles' orders. In the app's **Judgement** tab, **Compare decision confidence*
 stated swing weights (no variation) beside ranking-only for the selected profile. Decision
 confidence is a share of weight draws, never a probability of success.
 
+To see decision confidence on **Results**, select Technical and execution emphasis, open
+**Judgement** and choose **Use as the weight uncertainty** under the **Ranking only** proposal,
+then open **Results**. Its footnote, "uncertainty stated in the project", then refers to that
+applied proposal. You can undo it. The
+[evidence-only report](../../cases/5-velocity-100k-winners/evidence-only-report.html) is built
+from the stored project, so its decision-confidence sections show no stated uncertainty; its
+"Read this first" notes give the Ranking only shares and say which proposal they use.
+
 There are no screening classes and no mandate, because the Velocity case defines neither.
 
 ## Open it in Venture Frame
