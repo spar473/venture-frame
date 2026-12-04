@@ -28,3 +28,20 @@ def test_laya_requirements_are_exact_and_hashed() -> None:
     names = {ln.split("==")[0] for ln in lines}
     assert names == {"laya", "vegaml", "cryptography", "cffi", "pycparser"}
     assert all("==" in ln and "--hash=sha256:" in ln for ln in lines)
+
+
+def test_fold_plan_matches_the_outer_folds_and_partitions_them() -> None:
+    import numpy as np
+    from test_harness import invented
+
+    import evaluate as ev
+    import laya_finetune
+
+    data = invented(300)
+    plan = laya_finetune.fold_plan(data)
+    outer = ev.outer_splits(data, 0)
+    for f, (tr, te) in zip(plan, outer, strict=True):
+        assert np.array_equal(f["test"], te)
+        assert sorted([*f["train"], *f["calib"]]) == sorted(tr.tolist())
+        assert abs(len(f["calib"]) - 0.1 * len(tr)) <= 1
+    assert sorted(np.concatenate([f["test"] for f in plan]).tolist()) == list(range(300))

@@ -409,6 +409,31 @@ def cmd_laya_sensitivity(_: argparse.Namespace) -> None:
     print(json.dumps(out, indent=2))
 
 
+def cmd_kaggle_folds(_: argparse.Namespace) -> None:
+    import laya_finetune
+
+    folder = out_root() / "laya_ft"
+    folder.mkdir(exist_ok=True)
+    path = folder / "folds_repeat0.csv"
+    laya_finetune.export_folds(build_data(), path)
+    print(f"wrote {path} (stays in $MCDA_DATA; uploading is Kevin's decision)")
+
+
+def cmd_laya_ft(args: argparse.Namespace) -> None:
+    import laya_finetune
+    from text import device
+
+    data = build_data()
+    folder = out_root() / "laya_ft"
+    folder.mkdir(exist_ok=True)
+    scores = folder / "scores_repeat0.csv"
+    if args.checkpoints:
+        laya_finetune.score_checkpoints(data, Path(args.checkpoints), scores, device())
+    out = laya_finetune.evaluate_returned(data, scores, out_root() / "ref_tfidf_lr" / "scores.csv")
+    write_json(folder / "summary.json", out)
+    print(json.dumps({k: v for k, v in out.items() if k != "folds"}, indent=2, default=str))
+
+
 def cmd_nli_sensitivity(_: argparse.Namespace) -> None:
     """Paraphrase sensitivity across H1-H4 (PROTOCOL 7.4)."""
     from scipy.stats import spearmanr
@@ -677,6 +702,10 @@ def main(argv: list[str] | None = None) -> None:
     laya_p.add_argument("--batch-size", type=int, default=16)
     laya_p.set_defaults(func=cmd_laya)
     sub.add_parser("laya-sensitivity").set_defaults(func=cmd_laya_sensitivity)
+    sub.add_parser("kaggle-folds").set_defaults(func=cmd_kaggle_folds)
+    ft = sub.add_parser("laya-ft")
+    ft.add_argument("--checkpoints", default="", help="folder holding fold_0 .. fold_4")
+    ft.set_defaults(func=cmd_laya_ft)
     chk = sub.add_parser("check")
     chk.add_argument(
         "check", choices=["ablation", "paraphrase", "swaps", "calibration", "subgroups", "time"]

@@ -6,7 +6,7 @@ extend = "../pyproject.toml"
 extend-ignore = ["N802", "N803", "N806"]
 
 [lint.isort]
-known-local-folder = ["load", "evaluate", "features", "models", "text", "checks", "run_ladder", "nli", "step4", "laya_rung"]
+known-local-folder = ["load", "evaluate", "features", "models", "text", "checks", "run_ladder", "nli", "step4", "laya_rung", "laya_finetune"]
 
 [lint.per-file-ignores]
 # Report dictionaries are kept one per line for readability.
