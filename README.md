@@ -1,113 +1,174 @@
 # Venture Frame
 
+**Decision support for early-stage venture screening.** Venture Frame helps an investment team
+decide which companies deserve the next due-diligence slots, with every rating tied to dated
+evidence and every call shown with how close it is.
+
 [![CI](https://github.com/spar473/venture-frame/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/spar473/venture-frame/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)
-
-**Decision support for early-stage venture screening.** Venture Frame helps an investment team
-decide which companies deserve the next due-diligence slots. It shows each partner's reasoning,
-the evidence behind every rating, and how close each call is.
 
 > Venture Frame screens and prioritises. Decision confidence is the share of draws under the
 > stated uncertainty in which a company finishes first, reaches a top rank or falls in a screening
 > class. Draws can vary weights, ratings or both. Investment recommendations, the chance of
 > investment or success, and forecasts of returns are outside the scope of the screen.
 
-[Case studies](#case-studies) · [Product tour](#product-tour) · [Getting started](#getting-started) ·
-[Methodology](#methodology) · [Scope and limitations](#scope-and-limitations)
+![Results screen of the Velocity evidence-only view: IVF Decision Support Tool and Deployable Space Optics share first place at 0.2708, Scentsation and Automated Breast MRI Reporting tie third at 0.1250, each row shows its closest change, and decision confidence under ranking-only weights is 100% first for the leading pair](docs/images/readme/step-08-results.jpg)
 
-![Screening summary of the venture study: rank and rank range, class and margin, mandate status, largest contributions, closest change and open questions for each company, with the six middle companies marked too close to separate](docs/images/screening-summary.png)
+[Step by step](#venture-screening-step-by-step) · [Case studies](#case-studies) ·
+[Getting started](#getting-started) · [Methodology](#methodology) ·
+[Testing](#testing-and-reproducibility) · [Scope and limitations](#scope-and-limitations)
 
-## Overview
+## What it does
 
-A fund sees far more companies than it can diligence, and the choice of which to look at next is
-usually made in conversation. Partners weigh criteria differently, some facts are disputed or out
-of date, and it is rarely clear how close the decision was. Venture Frame turns that conversation
-into an explicit, inspectable model:
+- **Criteria and rubrics:** a criteria tree with written rubric rungs and partner swing weights.
+- **Sourced evidence:** each rating linked to a dated, cited claim with its review status.
+- **Open cells stay open:** missing ratings are never zero, and they become diligence questions.
+- **Decision confidence:** shares of draws, too-close-to-call groups and the closest change.
+- **Shareable reports:** one self-contained HTML file per screen.
+- **Mandate checks and screening classes** also exist (stage, geography and sector rules beside
+  the ranking, and classes such as *Prioritise for diligence*); the
+  [Case 2 brief](cases/2-venture-screening/README.md) shows them.
 
-| Capability | What it gives the team |
-| --- | --- |
-| **Mandate screening** | Stage, geography and sector requirements, shown beside the ranking. No score can offset a failure. |
-| **Partner profiles** | Each partner's weighting produces its own ranking, side by side. Nothing is averaged. |
-| **Prioritisation classes** | *Prioritise for diligence / Monitor / Not now*, with each company's margin to the next class. |
-| **Decision sensitivity** | The exact weight change that would reorder two companies or move one across a class boundary, and which ranks are too close to separate under the stated uncertainty. |
-| **Sourced evidence** | Every rating is linked to a dated, cited claim. Disputed and outdated claims stay visible. |
-| **Method cross-checks** | Sampled uncertainty analysis and a non-compensatory method, each reported separately. |
-| **Shareable reports** | A single self-contained HTML file per screen, readable without installing anything. |
+## Venture screening, step by step
+
+Every screen below is the Velocity $100k Challenge winners case (Case 5). Two projects are used:
+the **main project**, with 35 of 60 ratings entered, and the **evidence-only view**, a second,
+clearly labelled project that keeps only the criteria and ventures for which every cell has an
+entered rating. The evidence-only view is a demonstration of the workflow on the ratings that
+public award-day sources support. It is not a ranking of the six winners, it leaves out traction
+and market size, award placement is not investment merit, and nothing here judges the teams
+([author disclosure](cases/5-velocity-100k-winners/README.md#executive-summary)).
+
+### Step 1 · Projects
+
+![Projects page listing Velocity winners: evidence-only view, complete with 4 alternatives and 6 criteria, and Velocity winners: early venture diligence, with 6 alternatives, 10 criteria and 25 cells to fix](docs/images/readme/step-01-projects.jpg)
+
+<sub>On screen: both Velocity projects, added with **Examples…**.</sub><br>
+**What it does:** start a blank screen, open a starter, or import a project file.<br>
+**Result:** the main project has 6 ventures, 10 criteria and 2 weight profiles, with 25 cells to
+fix; the evidence-only view has 4 ventures and 6 criteria and is complete.
+
+### Step 2 · Model
+
+![Model outline of the main Velocity project with Solution viability and readiness selected, showing its four written rungs from Concept described to Deployment evidenced](docs/images/readme/step-02-model.jpg)
+
+<sub>On screen: the main Velocity project.</sub><br>
+**What it does:** shows the criteria tree and each criterion's written rubric rungs.<br>
+**Result:** 4 groups (Team, Problem and solution, Market, Traction) and 10 criteria, each with 3
+or 4 rungs.
+
+### Step 3 · Evidence
+
+![Evidence workspace with the Velocity dossier loaded and Scentsation's claims open, each unreviewed, with its proposed rung, source, date and rationale](docs/images/readme/step-03-evidence.jpg)
+
+<sub>On screen: the main Velocity project, with its evidence dossier loaded.</sub><br>
+**What it does:** lists each sourced claim, its date and its review status.<br>
+**Result:** 36 unreviewed claims citing 5 sources, all dated on or before their cutoffs. Each of
+the 35 ratings has a claim; Automated Breast MRI Reporting's founder–problem expertise also cites
+a 2023 arXiv study whose authors match team members by name.
+
+### Step 4 · Measurements
+
+![Measurements grid for the six Velocity ventures, with open cells shown empty and highlighted](docs/images/readme/step-04-measurements.jpg)
+
+<sub>On screen: the main Velocity project.</sub><br>
+**What it does:** holds the rating grid; an unknown cell stays empty.<br>
+**Result:** 35 of 60 ratings entered and 25 left open. Addressable market, customer validation and
+milestone delivery have no rating for any venture.
+
+### Step 5 · Open questions
+
+![Open Questions for the main Velocity project, starting with IVF Decision Support Tool's missing ratings for addressable market, customer validation and milestone delivery](docs/images/readme/step-05-open-questions.jpg)
+
+<sub>On screen: the main Velocity project.</sub><br>
+**What it does:** turns missing ratings and unreviewed evidence into a diligence agenda.<br>
+**Result:** 96 questions: 25 blocking (the open ratings, such as IVF Decision Support Tool's
+market size) and 71 on evidence quality. The engine withholds the main project's ranking until
+every cell is rated.
+
+### Step 6 · Evidence-only view
+
+![Model outline of the Velocity evidence-only view with its project description: Team, Problem and solution and Market groups with six criteria, four alternatives and two weight profiles](docs/images/readme/step-06-evidence-only.jpg)
+
+<sub>On screen: the evidence-only view.</sub><br>
+**What it does:** a derived project, built by
+[a script](examples/velocity_100k_winners_evidence_only/build.py) from the main project, keeps
+each criterion rated for more than half the ventures, then each venture rated on every kept
+criterion. Every rating is copied from the main project, and nothing is invented.<br>
+**Result:** 6 criteria and 4 ventures, 24 cells. Dropped: the whole Traction group, addressable
+market, Pollsport (no founder or differentiation rating) and Tango (no team coverage rating).
+
+### Step 7 · Weights and judgement
+
+![Judgement tab of the evidence-only view for the Technical and execution emphasis profile: no stated uncertainty now, and under ranking only IVF Decision Support Tool and Deployable Space Optics are first in 100% of draws](docs/images/readme/step-07-judgement.jpg)
+
+<sub>On screen: the evidence-only view, Technical and execution emphasis.</sub><br>
+**What it does:** compares decision confidence under the stated swing weights (no variation)
+with **ranking only**: every split of the weights that keeps the profile's stated order. The
+order is recorded only where the swing ratings are strictly ordered, because the engine allows no
+ties in a ranking.<br>
+**Result:** both profiles keep their swing ratings for the kept criteria. Removing Traction moves
+its share to the remaining groups, so this is not the case's full weighting: Technical becomes
+Team 3/8, Problem and solution 4/8, Market 1/8. Under ranking only, IVF Decision Support Tool and
+Deployable Space Optics are first in 100% of draws. Every group in the Commercial and traction
+emphasis profile has tied swing ratings, so it has no ranking-only proposal.
+
+### Step 8 · Results
+
+![Results of the evidence-only view: IVF Decision Support Tool and Deployable Space Optics share first place at 0.2708, Scentsation and Automated Breast MRI Reporting tie third at 0.1250, each marked too close to separate](docs/images/readme/step-08-results.jpg)
+
+<sub>On screen: the evidence-only view, Technical and execution emphasis.</sub><br>
+**What it does:** shows ranks, rank ranges, overall values, largest contributions and the closest
+change.<br>
+**Result:** two exact ties. IVF Decision Support Tool and Deployable Space Optics (0.2708) share
+first place, and Scentsation and Automated Breast MRI Reporting (0.1250) share third. Under
+Commercial and traction emphasis the values are 0.1667 and 0.0714, with the same ties. Each pair
+has identical ratings on all six criteria. Award-day evidence is too coarse to separate those
+teams; this is a finding about the evidence, not an error.
+
+### Step 9 · Decision confidence and sensitivity
+
+![Decision confidence of the evidence-only view under ranking-only weights: IVF Decision Support Tool and Deployable Space Optics first in 100% of draws, Scentsation and Automated Breast MRI Reporting in 0%, all four in the top three, above the overall-value chart](docs/images/readme/step-09-decision-confidence.jpg)
+
+<sub>On screen: the evidence-only view, Technical and execution emphasis, ranking-only weights
+used as the weight uncertainty, 10,000 draws, seed 0.</sub><br>
+**What it does:** reports the share of weight draws in which each venture is first or in the top
+three. A share of draws, never a probability of success.<br>
+**Result:** IVF Decision Support Tool and Deployable Space Optics are first in 100% of draws (tied
+in every draw); Scentsation and Automated Breast MRI Reporting in 0%. The leading pair are at or
+above the other two on every kept criterion, so no positive weighting changes the order.<br>
+**To get this screen:** the evidence-only project stores no weight uncertainty. Open it, select the
+Technical and execution emphasis profile, and in **Judgement** choose **Use as the weight
+uncertainty** under the **Ranking only** proposal; then open **Results**. The footnote "uncertainty
+stated in the project" then refers to that applied proposal. The capture script does the same in
+a temporary store.
+
+### Step 10 · Report
+
+![Top of the Velocity evidence-only screening report: description, read-this-first notes on what was kept, the ranking-only shares and the start of the screening summary](docs/images/readme/step-10-report.jpg)
+
+<sub>On screen: the committed evidence-only report.</sub><br>
+**What it does:** exports the current inputs, gaps and results as one self-contained HTML file.<br>
+**Result:** [evidence-only report](cases/5-velocity-100k-winners/evidence-only-report.html) ·
+[main Case 5 report](cases/5-velocity-100k-winners/screening-report.html) (ranking withheld under
+both profiles while 25 ratings are open).
 
 ## Case studies
 
-Four worked cases, from the study that started the project to the newest work: three screening
-reports generated by the engine, plus a proposal-review workflow. Each has a one-page brief.
+| Case | Brief | Report |
+| --- | --- | --- |
+| **1 · Venture screening: four NZ deep-tech startups**, the author's September 2026 DECERNS study reproduced; its numbers anchor the engine's regression tests | [Brief](cases/1-original-deep-tech-study/README.md) | [Open](https://spar473.github.io/venture-frame/cases/1-original-deep-tech-study/screening-report.html) |
+| **2 · Venture screening: eight NZ startups**, public information as of 4 November 2026 | [Brief](cases/2-venture-screening/README.md) | [Open](https://spar473.github.io/venture-frame/cases/2-venture-screening/screening-report.html) |
+| **3 · Venture screening: five NZ first rounds**, sources from 12 months before to 180 days after each anchor date; one later source (SatNews, 13 March 2023) used only for Argo Navis Aerospace's stage; AI-assisted draft ratings beside later outcomes; it does not test predictive validity | [Brief](cases/3-first-round-retrospective/README.md) | [Open](https://spar473.github.io/venture-frame/cases/3-first-round-retrospective/screening-report.html) |
+| **4 · Model suggestions, reviewed by a person** (invented data) | [Brief](cases/4-model-proposals-reviewed/README.md) | — |
+| **5 · Venture screening: Velocity $100k Challenge winners (2025–2026)**, dated public snapshots and diligence questions | [Brief and sources](cases/5-velocity-100k-winners/README.md) | [Open](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/screening-report.html) · [evidence-only view](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/evidence-only-report.html) |
 
-### 1. The original deep-tech study
-
-<img src="cases/1-original-deep-tech-study/report-preview.png" alt="Top of the deep-tech study screening report" width="300" align="right">
-
-Four New Zealand deep-tech startups ranked for a hypothetical seed fund. This is the author's
-September 2026 study, first carried out in DECERNS. Venture Frame was built to reproduce it from
-scratch, and its numbers now serve as the engine's main regression test.
-
-[Brief](cases/1-original-deep-tech-study/README.md) ·
-[Screening report](https://spar473.github.io/venture-frame/cases/1-original-deep-tech-study/screening-report.html)
-
-<br clear="right">
-
-### 2. Venture screening
-
-<img src="cases/2-venture-screening/report-preview.png" alt="Top of the venture screening report" width="300" align="right">
-
-Eight real NZ startups across six sectors, rated from public information as of 4 November 2026
-for a hypothetical seed/Series A fund. It has a mandate check, two partner weightings, three
-classes and 154 sourced claims, and it is the case the [product tour](#product-tour) walks through.
-
-[Brief](cases/2-venture-screening/README.md) ·
-[Screening report](https://spar473.github.io/venture-frame/cases/2-venture-screening/screening-report.html) ·
-[Six-minute walkthrough](docs/vc-demo-walkthrough.md)
-
-<br clear="right">
-
-### 3. First-round retrospective
-
-<img src="cases/3-first-round-retrospective/report-preview.png" alt="Top of the first-round retrospective report" width="300" align="right">
-
-Five NZ companies rated around their first funding rounds, using sources from 12 months before
-to 180 days after each anchor date and earlier captures of company websites. One later source,
-SatNews on 13 March 2023, was used only to establish Argo Navis Aerospace's funding stage for its
-20 March 2021 snapshot. The showcase presents AI-assisted draft ratings alongside later outcomes.
-It does not test predictive validity.
-
-[Brief](cases/3-first-round-retrospective/README.md) ·
-[Screening report](https://spar473.github.io/venture-frame/cases/3-first-round-retrospective/screening-report.html)
-
-<br clear="right">
-
-### 4. Model suggestions, reviewed by a person
-
-How a classifier can propose ratings from source text without ever deciding them. Every
-suggestion is accepted, corrected or rejected by an analyst, and confidence never becomes a
-weight. The worked example uses invented data.
-
-[Brief](cases/4-model-proposals-reviewed/README.md)
-
-The companies in cases 1–3 are real and named from public information only. They were not
-contacted and are not affiliated; nothing here is investment advice or a statement about any
-company beyond what its cited source says.
-
-## Product tour
-
-The screening workflow, in the order an analyst uses it, on case 2:
-
-| | |
-| --- | --- |
-| ![Start page with the starter projects](docs/images/start-page.png) | ![Requirements check: Hnry fails the stage mandate and keeps its place beside the ranking](docs/images/requirements.png) |
-| **1 · Open a case.** Start from a worked example or a blank project. Then read the screening summary (shown at the top of this page). | **2 · Check the mandate.** A company outside the fund's mandate is flagged beside its rank, never hidden. |
-| ![Company detail: requirements, every scored contribution, the closest change and the sourced rubric ratings for one company](docs/images/company-drawer.png) | ![Partner comparison: two weight profiles side by side, each with its own ranking and classes and no combined ranking](docs/images/partner-comparison.png) |
-| **3 · Inspect a company.** Every scored contribution, the closest change, and the rubric level and source behind each rating. | **4 · Compare partners.** Two weightings side by side, and the places each company moves between them. |
-| ![Sensitivity: exact crossover weights as the weight on Traction changes](docs/images/sensitivity.png) | ![What-if weights: temporary raw swing ratings re-rank only the screening summary and ranking chart](docs/images/what-if.png) |
-| **5 · Test sensitivity.** The exact weight at which the ranking or a class changes, and who swaps. | **6 · Try a what-if.** A temporary, unsaved reweighting. Reset returns to the saved reading. |
-| ![Compare: every method's own reading of the same model, side by side](docs/images/compare.png) | |
-| **7 · Cross-check methods.** Each method's reading side by side, with its own reasons. There is no blended score. | |
+Cases 1–3 and 5 use public information about real ventures. The ventures were not contacted and
+are not affiliated with this project (see the author's
+[disclosure](#scope-and-limitations)). Nothing here is investment advice or a statement about any
+company beyond what its cited source says. Award placement records the competition result and
+does not establish investment merit.
 
 ## Getting started
 
@@ -139,123 +200,85 @@ npm --prefix frontend run build
 .venv\Scripts\mcda serve --open
 ```
 
-The application opens at <http://127.0.0.1:8765>. Select **Venture screening** on the start page
-to open case 2. The server listens on the local machine only and has no authentication. The
+The application opens at <http://127.0.0.1:8765>. For the tour, choose **Examples…** and add
+**Velocity winners: early venture diligence** and **Velocity winners: evidence-only view**, then
+load the main project's [evidence dossier](examples/velocity_100k_winners/evidence.json) in
+**Evidence**. For a screen with mandate checks and classes, select **Venture screening** on the
+start page to open Case 2.
+
+The server listens on the local machine only and has no authentication. The
 [user guide](docs/user-guide.md) covers every screen.
 
 The same engine is available from the command line (with `.venv/bin`, or `.venv\Scripts` on
 Windows, on your `PATH`):
 
 ```sh
+python cases/5-velocity-100k-winners/build.py --check
+python examples/velocity_100k_winners/build.py --check
+python examples/velocity_100k_winners_evidence_only/build.py --check
 mcda evaluate examples/nz_venture_screening/project.json             # ranking and contributions
 mcda sensitivity examples/nz_venture_screening/project.json --all    # exact crossovers
-mcda compare-methods examples/nz_venture_screening/project.json      # every method side by side
+mcda feasibility examples/nz_venture_screening/project.json          # mandate checks
 mcda report screening examples/nz_venture_screening/project.json \
   --evidence examples/nz_venture_screening/evidence.json -o report.html
 ```
 
 ## Methodology
 
-A screen is defined by its criteria (for example team, problem, market and traction), a value
-scale for each criterion with a written rubric, and each partner's swing weights. The engine then
-applies several established multi-criteria decision analysis methods. Each method is reported on
-its own terms; no consensus score is formed.
+A screen is a criteria tree, a value scale with a written rubric for each criterion, and each
+partner's swing weights. The Python engine applies multi-attribute value theory with
+value-based sorting, one-way sensitivity, SMAA-2, PROMETHEE II and AHP. Each method is reported
+on its own terms and no consensus score is formed. Values in [0, 1] express preference under
+stated weights; they are not probabilities, forecasts or expected returns. The interface only
+displays what the engine computes, and the application never calls a model.
 
-| Method | Question it answers |
-| --- | --- |
-| Multi-attribute value theory (MAVT) with swing weighting | How do the companies rank under each partner's stated preferences? |
-| Value-based sorting | Which class does each company fall in, and how far is it from the boundary? |
-| One-way sensitivity | At exactly what weight does the ranking or a class change? |
-| SMAA-2 | How often does each company take each rank when ratings and weights vary within stated ranges? |
-| PROMETHEE II | Does the order hold when strong criteria cannot simply compensate for weak ones? |
-| AHP | What do pairwise judgements imply, as an alternative way of eliciting priorities? |
+[Mathematical specification](docs/mathematics/specification.md) ·
+[Method limitations](docs/mathematics/method-limitations.md) ·
+[Robustness bands](docs/design/robustness-bands.md) ·
+[Structured judgement](docs/design/structured-judgement.md) ·
+[Screening summary](docs/design/screening-summary.md) ·
+[Feasibility check](docs/design/feasibility-check.md) ·
+[Evidence workspace](docs/design/evidence-workspace.md) ·
+[Architecture](docs/architecture/overview.md)
 
-Values lie in [0, 1] and express preference under stated weights. They are not probabilities,
-forecasts or expected returns. The [mathematical specification](docs/mathematics/specification.md)
-gives every formula, and [method limitations](docs/mathematics/method-limitations.md) explains
-when each method misleads.
+## Testing and reproducibility
 
-The [Venture Evidence Explorer (VEE) bridge](examples/vee_bridge/README.md) converts VEE's entry
-cohort into reference cases. Its ratings remain proposed until a person reviews them against
-the Venture Frame rubric at the snapshot date; outcome calibration is gated on that reviewed
-coverage. Real cohort data stays outside this repository.
+Measured on 4 December 2026 on this branch (Python 3.12, macOS):
 
-## Architecture
+- **Tests:** 2806 passed, 21 skipped (native Windows only) and 10 slow tests deselected in the
+  non-slow Python suite (`pytest -m "not slow"`, 11 min 34 s).
+- **Byte identity:** 969 of 969 engine outputs byte-identical to `main` at `adf8054`,
+  from `scripts/byte_identity.py`.
+- **Mutation anchors:** 766 of 766 anchors valid (`scripts/mutation_check.py --check-anchors`).
+  The full mutation run is local and is not part of CI.
+- **Golden reports:** the Case 2 and supplier-qualification reports are regenerated byte for byte
+  in the test suite, and all three Case 5 builders pass `--check`.
 
-```mermaid
-flowchart LR
-    P["Project file<br/>criteria, ratings, weights"] --> E["Python engine<br/>MAVT, sorting, SMAA-2,<br/>PROMETHEE II, AHP"]
-    D["Evidence dossier<br/>sourced claims"] --> E
-    E --> A["Local API<br/>FastAPI"] --> U["Web interface<br/>React, display only"]
-    E --> C["Command line"]
-    E --> R["HTML screening report"]
-    M["Model runner<br/>outside the application"] -. proposals .-> H["Analyst review"] --> P
-```
-
-- **One source of numbers.** All calculation happens in the Python engine. The interface only
-  displays results.
-- **Judgements are stored, results are derived.** Viewing a profile or method never changes the
-  saved project.
-- **Offline by design.** The application never calls a model or an external service. Model output
-  enters only as proposals that a person reviews, and the model never sees the analyst's ratings.
-- **Domain-neutral engine.** Venture content lives entirely in the example data. This is why
-  `examples/` also contains non-venture projects used by the test suite.
-
-## Verification
-
-On 17 November 2026 the full local test run on this repository passed:
-
-- 2,364 Python tests, 573 frontend unit tests and 134 browser tests;
-- Ruff, strict mypy and the production build;
-- byte-identical checks on 969 historical numerical and export outputs, matching the manifest
-  recorded on macOS and Linux on 16 November 2026;
-- byte-identical wheels from two build routes, and an installed smoke test.
-
-Each method is checked against an independent oracle written without the engine, including
-published PROMETHEE II and AHP examples reproduced in exact fractions. See
-[testing](docs/development/testing.md) for the commands.
+CI runs the Python and frontend checks on Linux and native Windows, plus browser workflows, slow
+statistical tests and cross-platform byte-identity comparisons. See
+[testing](docs/development/testing.md) for every command.
 
 ## Scope and limitations
 
-- **Prototype status.** Built and tested by one author. No external user study has been run yet.
-- **Public information only.** Ratings rest on what was publicly visible at the stated dates, so
-  a company with little public presence scores lower than an equally strong one with more
-  coverage.
-- **No outcome validation.** Case 3 sets five first rounds beside what happened next, but five
-  selected cases cannot establish predictive value.
-- **No model accuracy claims.** Model suggestions are proposals only. A second, blind human rating
-  of case 2 is required before any model can be scored, and it has not yet been made.
+- **AI-assisted inputs.** Case 5's 35 draft ratings and Case 3's ratings were drafted with AI
+  assistance and await human review. Model output enters only as a proposal that a person accepts,
+  corrects or rejects.
+- **Judgement-only ratings.** In Case 2, 71 of 128 scored ratings rest on judgement alone.
+- **Public evidence has gaps.** Missing information is not weak performance; open cells stay open.
+- **Scores express preferences.** Values, classes and shares of draws depend on the stated rubric,
+  weights and uncertainty. They do not estimate investment success or returns.
+- **Research prototype.** Built and tested by one author. No external user study has been run, and
+  five first-round cases and a winners-only cohort cannot establish predictive validity.
+- **Disclosure.** The author was CEO of the 2026 Velocity Student Leadership Committee, which
+  presented the 2026 Velocity $100k Challenge with the University of Auckland's Centre for
+  Innovation and Entrepreneurship
+  [13](https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html).
+  This case uses public sources only and no information from running the programme. The ventures
+  were not contacted.
+- **Origin.** The project grew out of the author's September 2026 DECERNS study (Case 1). It is not
+  affiliated with, endorsed by or derived from DECERNS.
 
-Further limits are listed in [known limitations](docs/development/known-limitations.md).
-
-## Documentation
-
-| Topic | Location |
-| --- | --- |
-| Using the application | [User guide](docs/user-guide.md) |
-| Case studies | [cases/](cases/README.md) |
-| Mathematics | [Specification](docs/mathematics/specification.md) · [Method limitations](docs/mathematics/method-limitations.md) |
-| Architecture and file format | [Overview](docs/architecture/overview.md) · [Project schema](docs/architecture/project-schema.md) |
-| HTTP API | [API contract](docs/api/contract.md) · [OpenAPI](docs/api/openapi.json) |
-| Feature specifications | [Design notes](docs/design/) |
-| Testing | [Testing](docs/development/testing.md) |
-
-Venture Frame is built on the domain-neutral `mcda_studio` engine (CLI `mcda`).
-
-## Origin
-
-Venture Frame grew out of the author's study *Prioritising New Zealand Deep-Tech Startups for
-Venture Capital Due Diligence* (September 2026), carried out in DECERNS (case 1). The report is
-not distributed here; [its citation and a summary](docs/reference/original-study/) are. The
-project is not affiliated with, endorsed by or derived from DECERNS, and contains no DECERNS code,
-assets or file formats. [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) credits data sources,
-open-source dependencies and AI assistance.
-
-## Feedback
-
-Feedback from investors and analysts is especially welcome: what a screen like this gets wrong in
-practice, what is missing, and what you would remove. Please open an issue.
-
-## Licence
-
-Released under the [MIT licence](LICENSE). Third-party names and software keep their own terms.
+Further limits: [known limitations](docs/development/known-limitations.md).
+[ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) credits data sources, open-source dependencies and AI
+assistance. Released under the [MIT licence](LICENSE); third-party names and software keep their
+own terms. Venture Frame is built on the domain-neutral `mcda_studio` engine (CLI `mcda`).

@@ -1,0 +1,251 @@
+{
+  "reviewed_on": "2026-12-03",
+  "cohorts": [
+    {"year": 2025, "award_on": "2025-10-15", "snapshot_on": "2025-10-17", "award_source": "velocity-2025"},
+    {"year": 2026, "award_on": "2026-10-21", "snapshot_on": "2026-10-22", "award_source": "velocity-2026", "prize_source": "velocity-2026-prizes"}
+  ],
+  "sources": [
+    {
+      "id": "velocity-2025",
+      "title": "2025 Velocity winners",
+      "publisher": "University of Auckland",
+      "published_on": "2025-10-17",
+      "url": "https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html",
+      "scope": "Official prizegiving, three placements and reported product descriptions. Team quotes describe project status."
+    },
+    {
+      "id": "ivf-stage-detection",
+      "title": "Accurate machine learning model for human embryo morphokinetic stage detection",
+      "publisher": "Journal of Assisted Reproduction and Genetics",
+      "published_on": "2025-08-20",
+      "url": "https://link.springer.com/article/10.1007/s10815-025-03585-4",
+      "scope": "Published online before the 2025 cutoff. The November issue date is later. The methods and results cover stage detection on an open dataset."
+    },
+    {
+      "id": "ivf-hatchery",
+      "title": "Research to Innovation Hatchery wins national entrepreneurship award",
+      "publisher": "University of Auckland",
+      "published_on": "2026-08-25",
+      "url": "https://www.auckland.ac.nz/en/news/2026/08/25/research-innovation-hatchery-wins-award.html",
+      "scope": "Names Hooman Misaghi and Lynsey Cree as participants who won the 2025 challenge with an IVF decision tool."
+    },
+    {
+      "id": "wyldbloom-team",
+      "title": "WyldBloom product and team",
+      "publisher": "WyldBloom",
+      "published_on": null,
+      "url": "https://app.wyldbloom.ai/",
+      "scope": "Current product description and team. Public continuity lead based on overlapping people and scope."
+    },
+    {
+      "id": "wyldbloom-cie",
+      "title": "Start-up Interns – Wyldbloom",
+      "publisher": "University of Auckland Centre for Innovation and Entrepreneurship",
+      "published_on": null,
+      "url": "https://www.auckland.ac.nz/en/cie/programmes-workshops-events/all/start-up-interns.html",
+      "scope": "Wyldbloom internship section says the start-up helps embryologists make decisions about embryos and lists clinic research and outreach tasks for interns. The live page gives no publication date."
+    },
+    {
+      "id": "optics-smallsat-2025",
+      "title": "Passive wire-driven deployable baffle for space debris monitoring",
+      "publisher": "SmallSat Europe, presentation by Mattia Longato",
+      "published_on": "2025-05-27",
+      "url": "https://2025.smallsateurope.com/sessions-three/passive-wire-driven-deployable-baffle-for-space-debris-monitoring/",
+      "scope": "Dated presentation and linked author paper. Covers models, flight units and ground qualification tests."
+    },
+    {
+      "id": "optics-smallsat-2026",
+      "title": "Broadband vibration isolation in a deployable telescopic baffle",
+      "publisher": "SmallSat Europe, presentation by Mattia Longato",
+      "published_on": "2026-05-28",
+      "url": "https://2026.smallsateurope.com/paper/broadband-vibration-isolation-in-a-deployable-telescopic-baffle-exploiting-post-buckling-thrust-tube-dynamics/",
+      "scope": "Dated talk and abstract. Describes a second-generation baffle design for Vyoma's microsatellites."
+    },
+    {
+      "id": "deployable-dynamics",
+      "title": "Deployable Dynamics team and technology",
+      "publisher": "Deployable Dynamics",
+      "published_on": null,
+      "url": "https://www.deployabledynamics.net/about",
+      "scope": "Current company self-description links team and baffle technology. Historical legal continuity remains open."
+    },
+    {
+      "id": "nextplay-uoa",
+      "title": "Innovation recognised at University of Auckland Blues Awards",
+      "publisher": "University of Auckland",
+      "published_on": "2026-10-14",
+      "url": "https://www.auckland.ac.nz/en/news/2026/10/14/innovation-recognised-at-uoa-blues-awards.html",
+      "scope": "Explicitly links NextPlay to Pollsport, the 2025 Velocity prize and Venture Lab participation."
+    },
+    {
+      "id": "nextplay-kiwinet",
+      "title": "2026 KiwiNet research commercialisation awards finalists",
+      "publisher": "KiwiNet",
+      "published_on": null,
+      "url": "https://kiwinet.org.nz/Awards/Awards2026Finalists",
+      "scope": "Omar Mourad profile reports streamer trials in 2025. Within-year trial dates and independent metrics remain open."
+    },
+    {
+      "id": "nextplay-play",
+      "title": "NextPlay public app listing",
+      "publisher": "NextPlay on Google Play",
+      "published_on": null,
+      "url": "https://play.google.com/store/apps/details?id=now.nextplay.app",
+      "scope": "A public listing was visible during review. The listing update date cannot establish first release, retention or paid usage."
+    },
+    {
+      "id": "nextplay-site",
+      "title": "NextPlay product site",
+      "publisher": "NextPlay",
+      "published_on": null,
+      "url": "https://nextplay.now/home",
+      "scope": "Current product description and gameplay. No historical version is asserted."
+    },
+    {
+      "id": "velocity-2026",
+      "title": "2026 Velocity winners",
+      "publisher": "University of Auckland",
+      "published_on": "2026-10-22",
+      "url": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+      "scope": "Official event date, placements and team descriptions. Primary source for the reported offerings."
+    },
+    {
+      "id": "velocity-2026-prizes",
+      "title": "Velocity $100k Challenge 2026 prize schedule",
+      "publisher": "University of Auckland Centre for Innovation and Entrepreneurship",
+      "published_on": null,
+      "url": "https://www.auckland.ac.nz/en/cie/programmes-workshops-events/all/velocity-100k-challenge.html",
+      "scope": "Advertised NZ$30,000, NZ$20,000 and NZ$10,000 for first through third. Prize schedule metadata only."
+    },
+    {
+      "id": "scentsation-trade-press",
+      "title": "Could Supermarket Scents Boost Sales?",
+      "publisher": "Supermarket News",
+      "published_on": "2026-10-27",
+      "url": "https://supermarketnews.co.nz/news/could-supermarket-scent-boost-sales/",
+      "scope": "Retail trade coverage reproduces the award story and the founder's comments. Treated as the same evidence, with no additional trial result."
+    },
+    {
+      "id": "abi-follow-up",
+      "title": "Snoring solution leads ABI awards success",
+      "publisher": "University of Auckland",
+      "published_on": "2026-10-28",
+      "url": "https://www.auckland.ac.nz/en/news/2026/10/28/snoring-success-leads-ABI-double-success-velocity.html",
+      "scope": "Tango team comments on prototype iteration and the NZ$20,000 prize. Recaps the MRI reporting project."
+    },
+    {
+      "id": "mri-registration",
+      "title": "Diffeomorphic multi-resolution deep learning registration for applications in breast MRI",
+      "publisher": "French et al., author manuscript at arXiv",
+      "published_on": "2023-09-24",
+      "url": "https://arxiv.org/abs/2309.13777v1",
+      "scope": "Related MRI registration experiments with overlapping researchers. Scope is image registration."
+    },
+    {
+      "id": "breast-gps",
+      "title": "New funding supports four cancer research projects",
+      "publisher": "University of Auckland",
+      "published_on": "2026-09-30",
+      "url": "https://www.auckland.ac.nz/en/news/2026/09/30/cancer-society-northland-auckland-grants-anthony-doyle-prasad-gamage-mike-hay-cherie-blenkiron-hayley-reynolds-giuseppe-sasso.html",
+      "scope": "Names a related Breast GPS biopsy-localisation study and its research grant. Product and award identity remain separate."
+    }
+  ],
+  "ventures": [
+    {
+      "id": "ivf-decision-support-tool",
+      "name": "IVF Decision Support Tool",
+      "year": 2025,
+      "place": 1,
+      "prize_nzd": 25000,
+      "question": "Does the decision-support workflow improve how embryologists work across clinics?",
+      "request": "A clinic evaluation protocol with the existing workflow as comparator, time per case, agreement on embryo assessment and any planned clinical endpoints.",
+      "claims": [
+        {"field": "offering", "source": "velocity-2025", "observed_by": "2025-10-17", "text": "The university described an AI-assisted decision tool that combines embryo imaging and cycle information."},
+        {"field": "audience", "source": "velocity-2025", "observed_by": "2025-10-17", "text": "The intended setting is IVF, and the university named Fertility Associates as a development collaborator."},
+        {"field": "demonstration", "source": "ivf-stage-detection", "observed_by": "2025-08-20", "text": "The team published a stage-detection component evaluation on time-lapse embryo images. The study measured annotation performance."},
+        {"source": "ivf-hatchery", "text": "The university later named Misaghi and Cree as Hatchery participants who won with the IVF decision tool."},
+        {"source": "wyldbloom-team", "later_name": "WyldBloom", "identity_status": "Continuity lead", "text": "WyldBloom describes clinic software in the same area and lists overlapping team members. The product and entity link remains a lead."},
+        {"source": "wyldbloom-cie", "text": "CIE's internship page lists Wyldbloom intern tasks: a list of IVF clinics and outreach emails to clinics. A rollout date and verified adoption remain open."}
+      ]
+    },
+    {
+      "id": "deployable-space-optics",
+      "name": "Deployable Space Optics",
+      "year": 2025,
+      "place": 2,
+      "prize_nzd": 15000,
+      "question": "How much technical and commercial risk remains between ground qualification and paid mission use?",
+      "request": "A mission or payload identifier, deployment and optical acceptance evidence, and the buyer's signed test or procurement milestone.",
+      "claims": [
+        {"field": "offering", "source": "velocity-2025", "observed_by": "2025-10-17", "text": "The venture proposed a telescopic optical baffle that can stow compactly for launch."},
+        {"field": "offering", "source": "optics-smallsat-2025", "observed_by": "2025-05-27", "text": "The conference presentation independently describes the team's compact deployable baffle design."},
+        {"field": "audience", "source": "optics-smallsat-2025", "observed_by": "2025-05-27", "text": "The team's presentation describes a deployable baffle for telescopic optical instruments, presented under a space-debris monitoring title. The abstract extends earlier CubeSat work to larger instruments."},
+        {"field": "demonstration", "source": "optics-smallsat-2025", "observed_by": "2025-05-27", "text": "The team reported building qualification and flight units and running ground vibration and thermal-vacuum tests."},
+        {"source": "velocity-2025", "text": "The award story reported a planned launch. The launch and in-orbit deployment require separate evidence."},
+        {"source": "optics-smallsat-2026", "text": "A subsequent conference abstract named Vyoma as the intended mission context for a second-generation baffle. Contract terms and on-orbit performance remain open."},
+        {"source": "deployable-dynamics", "later_name": "Deployable Dynamics", "identity_status": "Continuity lead", "text": "Deployable Dynamics publicly lists overlapping people and a related baffle offering. The legal-entity and product handoff remain to be confirmed."}
+      ]
+    },
+    {
+      "id": "pollsport",
+      "name": "Pollsport",
+      "year": 2025,
+      "place": 3,
+      "prize_nzd": 5000,
+      "question": "Does audience engagement repeat across events, and can it support sponsor or broadcaster renewals?",
+      "request": "Event-level cohort and repeat-use records, paid sponsor renewals, and the terms or conversion evidence for a second broadcaster or creator.",
+      "claims": [
+        {"field": "offering", "source": "velocity-2025", "observed_by": "2025-10-17", "text": "The university described a live sports prediction game with real-time prompts and sponsor-backed prizes."},
+        {"field": "audience", "source": "velocity-2025", "observed_by": "2025-10-17", "text": "The intended users were viewers following live sports broadcasts."},
+        {"source": "nextplay-uoa", "later_name": "NextPlay", "identity_status": "Confirmed by the university", "text": "The University of Auckland explicitly links the NextPlay name to the same 2025 Pollsport award and Venture Lab participation."},
+        {"field": "external_use", "source": "nextplay-kiwinet", "observed_by": "2025-12-31", "text": "KiwiNet describes 2025 live streamer trials. Trial dates within the year, retention and paid use are unverified."},
+        {"field": "release", "source": "nextplay-play", "observed_by": "2026-12-03", "text": "A public NextPlay app listing was visible during the review. First release date, active usage and revenue remain open."},
+        {"source": "nextplay-site", "text": "The product's own site describes its current prediction game. It provides the team's account of how the product works."}
+      ]
+    },
+    {
+      "id": "scentsation",
+      "name": "Scentsation",
+      "year": 2026,
+      "place": 1,
+      "prize_nzd": 30000,
+      "question": "Does the scent intervention cause a commercially meaningful increase in sales?",
+      "request": "A store-level pilot with contemporaneous controls, SKU sales and margin, promotion and display logs, and a check for spillover to other aisles.",
+      "claims": [
+        {"field": "offering", "source": "velocity-2026", "observed_by": "2026-10-22", "text": "The founder described a subtle scent zone around a single product display, backed by sales data rather than guesswork."},
+        {"field": "audience", "source": "velocity-2026", "observed_by": "2026-10-22", "text": "The founder described benefits for shoppers, and for retailers and brands."},
+        {"source": "scentsation-trade-press", "text": "Trade coverage echoes the university account. A named controlled store pilot and measured lift remain open."}
+      ]
+    },
+    {
+      "id": "tango",
+      "name": "Tango",
+      "year": 2026,
+      "place": 2,
+      "prize_nzd": 20000,
+      "question": "Can both partners use the device over multiple nights with useful prompts and tolerable false alerts?",
+      "request": "A multi-night paired-user feasibility study that records use, comfort, prompt accuracy and dropout against an independently annotated reference.",
+      "claims": [
+        {"field": "offering", "source": "velocity-2026", "observed_by": "2026-10-22", "text": "The team described two nose pads, with one sensing disruptive snoring and triggering a vibration in the other."},
+        {"field": "audience", "source": "velocity-2026", "observed_by": "2026-10-22", "text": "The intended users are couples affected by one partner's snoring."},
+        {"field": "demonstration", "source": "abi-follow-up", "observed_by": "2026-10-28", "text": "In the follow-up, the team's ABI PhD student reported ongoing prototype iteration. Performance and trial results remain open."}
+      ]
+    },
+    {
+      "id": "automated-breast-mri-reporting",
+      "name": "Automated Breast MRI Reporting",
+      "year": 2026,
+      "place": 3,
+      "prize_nzd": 10000,
+      "question": "Would a radiologist spend less time reporting while retaining acceptable quality in the intended workflow?",
+      "request": "A reader-study protocol comparing existing reporting with assisted reporting, including time, substantive corrections, disagreements and any safety endpoints.",
+      "claims": [
+        {"field": "offering", "source": "velocity-2026", "observed_by": "2026-10-22", "text": "The team described drafting breast MRI reports from scan findings and comparisons with previous scans."},
+        {"field": "audience", "source": "velocity-2026", "observed_by": "2026-10-22", "text": "The software helps radiologists read breast scans faster, and the team aims to help women at high risk of breast cancer receive scan results sooner."},
+        {"source": "mri-registration", "text": "Overlapping researchers reported earlier image-registration experiments. The study tests a related component and does not establish product-level reporting performance."},
+        {"source": "breast-gps", "text": "The university reported a related biopsy-localisation research grant. The named project is Breast GPS, so the funding is not assigned to this venture."},
+        {"source": "abi-follow-up", "text": "The ABI account restates the intended reporting workflow. A reader-study result for the award project remains open."}
+      ]
+    }
+  ]
+}

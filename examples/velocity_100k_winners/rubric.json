@@ -1,0 +1,447 @@
+{
+  "groups": [
+    {
+      "id": "team",
+      "name": "Team",
+      "criteria": [
+        {
+          "id": "founder_problem_fit",
+          "name": "Founder–problem expertise",
+          "levels": [
+            "Relevant background",
+            "Direct domain experience",
+            "Proven delivery in the domain"
+          ]
+        },
+        {
+          "id": "team_coverage",
+          "name": "Team coverage",
+          "levels": [
+            "One key function evidenced",
+            "Complementary functions evidenced",
+            "Delivery and commercial coverage evidenced"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "problem_solution",
+      "name": "Problem and solution",
+      "criteria": [
+        {
+          "id": "problem_severity",
+          "name": "Problem significance",
+          "levels": [
+            "Specific need described",
+            "Need corroborated by users",
+            "Burden measured in the target setting"
+          ]
+        },
+        {
+          "id": "readiness",
+          "name": "Solution viability and readiness",
+          "levels": [
+            "Concept described",
+            "Prototype or component demonstrated",
+            "Product tested in intended setting",
+            "Deployment evidenced"
+          ]
+        },
+        {
+          "id": "defensibility",
+          "name": "Differentiation and defensibility",
+          "levels": [
+            "Specific difference described",
+            "Advantage benchmarked",
+            "Durability or protection evidenced"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "market",
+      "name": "Market",
+      "criteria": [
+        {
+          "id": "buyer_clarity",
+          "name": "Buyer and route to market",
+          "levels": [
+            "User segment named",
+            "Target payer and route identified",
+            "Buyer decision pathway evidenced"
+          ]
+        },
+        {
+          "id": "market_opportunity",
+          "name": "Addressable market and growth",
+          "levels": [
+            "Segment quantified",
+            "Sizing and growth corroborated",
+            "Reachable opportunity triangulated"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traction",
+      "name": "Traction",
+      "criteria": [
+        {
+          "id": "customer_validation",
+          "name": "Customer validation",
+          "levels": [
+            "Documented customer discovery",
+            "Outside users tested the product",
+            "Repeat use or paid uptake evidenced"
+          ]
+        },
+        {
+          "id": "milestone_delivery",
+          "name": "Milestone delivery",
+          "levels": [
+            "Dated delivery milestone evidenced",
+            "External acceptance evidenced",
+            "Repeated delivery against plan"
+          ]
+        },
+        {
+          "id": "partnerships",
+          "name": "Strategic partnerships",
+          "levels": [
+            "Named active collaboration",
+            "Partner committed to a delivery pathway",
+            "Repeat delivery through partners"
+          ]
+        }
+      ]
+    }
+  ],
+  "profiles": {
+    "technical": {
+      "name": "Technical and execution emphasis",
+      "judgements": {
+        "team": 3,
+        "problem_solution": 4,
+        "market": 1,
+        "traction": 2,
+        "founder_problem_fit": 2,
+        "team_coverage": 1,
+        "problem_severity": 1,
+        "readiness": 3,
+        "defensibility": 2,
+        "buyer_clarity": 1,
+        "market_opportunity": 1,
+        "customer_validation": 2,
+        "milestone_delivery": 2,
+        "partnerships": 1
+      }
+    },
+    "commercial": {
+      "name": "Commercial and traction emphasis",
+      "judgements": {
+        "team": 2,
+        "problem_solution": 2,
+        "market": 3,
+        "traction": 3,
+        "founder_problem_fit": 1,
+        "team_coverage": 1,
+        "problem_severity": 2,
+        "readiness": 1,
+        "defensibility": 1,
+        "buyer_clarity": 2,
+        "market_opportunity": 1,
+        "customer_validation": 3,
+        "milestone_delivery": 2,
+        "partnerships": 1
+      }
+    }
+  },
+  "ratings": [
+    {
+      "venture": "ivf-decision-support-tool",
+      "source": "velocity-2025",
+      "observed_by": "2025-10-17",
+      "criterion": "founder_problem_fit",
+      "rationale": "The award story names an embryo-assessment PhD researcher and two medical-science investigators. See the first-place project profile.",
+      "rating": "Direct domain experience"
+    },
+    {
+      "venture": "ivf-decision-support-tool",
+      "source": "velocity-2025",
+      "observed_by": "2025-10-17",
+      "criterion": "team_coverage",
+      "rationale": "Medical-science supervision and machine-learning development are documented. The source gives no delivery or sales organisation.",
+      "rating": "Complementary functions evidenced"
+    },
+    {
+      "venture": "ivf-decision-support-tool",
+      "source": "velocity-2025",
+      "observed_by": "2025-10-17",
+      "criterion": "problem_severity",
+      "rationale": "The first-place profile identifies subjectivity and variability in the embryo assessment workflow.",
+      "rating": "Specific need described"
+    },
+    {
+      "venture": "ivf-decision-support-tool",
+      "source": "velocity-2025",
+      "observed_by": "2025-10-17",
+      "criterion": "defensibility",
+      "rationale": "The project describes combining imaging and cycle inputs, compared with manual image review. This is the team's rationale.",
+      "rating": "Specific difference described"
+    },
+    {
+      "venture": "ivf-decision-support-tool",
+      "source": "velocity-2025",
+      "observed_by": "2025-10-17",
+      "criterion": "buyer_clarity",
+      "rationale": "The account names embryologists as intended users, with clinic adoption still a diligence question.",
+      "rating": "User segment named"
+    },
+    {
+      "venture": "ivf-decision-support-tool",
+      "source": "velocity-2025",
+      "observed_by": "2025-10-17",
+      "criterion": "partnerships",
+      "rationale": "The university identifies Fertility Associates as a development collaborator.",
+      "rating": "Named active collaboration"
+    },
+    {
+      "venture": "ivf-decision-support-tool",
+      "source": "ivf-stage-detection",
+      "observed_by": "2025-08-20",
+      "criterion": "readiness",
+      "rationale": "The published study tests the embryo-stage detection component on time-lapse data. See the study's methods and results.",
+      "rating": "Prototype or component demonstrated"
+    },
+    {
+      "venture": "deployable-space-optics",
+      "source": "velocity-2025",
+      "observed_by": "2025-10-17",
+      "criterion": "founder_problem_fit",
+      "rationale": "The runner-up profile identifies direct aerospace mechanisms and engineering experience in the project team.",
+      "rating": "Direct domain experience"
+    },
+    {
+      "venture": "deployable-space-optics",
+      "source": "velocity-2025",
+      "observed_by": "2025-10-17",
+      "criterion": "team_coverage",
+      "rationale": "The runner-up profile describes complementary engineering, structural dynamics and precision-machining capabilities.",
+      "rating": "Complementary functions evidenced"
+    },
+    {
+      "venture": "deployable-space-optics",
+      "source": "velocity-2025",
+      "observed_by": "2025-10-17",
+      "criterion": "problem_severity",
+      "rationale": "The team describes limits on rigid baffles from launch volume and stray-light performance requirements.",
+      "rating": "Specific need described"
+    },
+    {
+      "venture": "deployable-space-optics",
+      "source": "velocity-2025",
+      "observed_by": "2025-10-17",
+      "criterion": "defensibility",
+      "rationale": "The team contrasts the compact deployable mechanism with a rigid baffle.",
+      "rating": "Specific difference described"
+    },
+    {
+      "venture": "deployable-space-optics",
+      "source": "optics-smallsat-2025",
+      "observed_by": "2025-05-27",
+      "criterion": "readiness",
+      "rationale": "The conference abstract reports ground tests on qualification and flight units. In-orbit qualification is still open.",
+      "rating": "Prototype or component demonstrated"
+    },
+    {
+      "venture": "deployable-space-optics",
+      "source": "optics-smallsat-2025",
+      "observed_by": "2025-05-27",
+      "criterion": "buyer_clarity",
+      "rationale": "The presentation title names space-debris monitoring. The abstract describes a baffle for telescopic optical instruments.",
+      "rating": "User segment named"
+    },
+    {
+      "venture": "deployable-space-optics",
+      "source": "optics-smallsat-2025",
+      "observed_by": "2025-05-27",
+      "criterion": "partnerships",
+      "rationale": "The conference lists the Space Institute and a Vyoma co-author on the baffle work.",
+      "rating": "Named active collaboration"
+    },
+    {
+      "venture": "pollsport",
+      "source": "velocity-2025",
+      "observed_by": "2025-10-17",
+      "criterion": "team_coverage",
+      "rationale": "The award profile identifies developers with science, engineering and business disciplines.",
+      "rating": "Complementary functions evidenced"
+    },
+    {
+      "venture": "pollsport",
+      "source": "velocity-2025",
+      "observed_by": "2025-10-17",
+      "criterion": "problem_severity",
+      "rationale": "The profile describes a specific engagement opportunity for viewers during live sports.",
+      "rating": "Specific need described"
+    },
+    {
+      "venture": "pollsport",
+      "source": "velocity-2025",
+      "observed_by": "2025-10-17",
+      "criterion": "readiness",
+      "rationale": "The public description explains live prediction, QR entry and leaderboards. Release and user testing are follow-up evidence.",
+      "rating": "Concept described"
+    },
+    {
+      "venture": "pollsport",
+      "source": "velocity-2025",
+      "observed_by": "2025-10-17",
+      "criterion": "buyer_clarity",
+      "rationale": "Live sports viewers are the user segment. Sponsor interest and willingness to pay require confirmation.",
+      "rating": "User segment named"
+    },
+    {
+      "venture": "scentsation",
+      "source": "velocity-2026",
+      "observed_by": "2026-10-22",
+      "criterion": "founder_problem_fit",
+      "rationale": "The first-place profile describes the founder working in supermarket operations as a duty manager.",
+      "rating": "Direct domain experience"
+    },
+    {
+      "venture": "scentsation",
+      "source": "velocity-2026",
+      "observed_by": "2026-10-22",
+      "criterion": "team_coverage",
+      "rationale": "Retail operating exposure is documented. Technical and commercial team coverage is open.",
+      "rating": "One key function evidenced"
+    },
+    {
+      "venture": "scentsation",
+      "source": "velocity-2026",
+      "observed_by": "2026-10-22",
+      "criterion": "problem_severity",
+      "rationale": "The founder presents scent as a new tool for retailers to influence what shoppers notice and buy.",
+      "rating": "Specific need described"
+    },
+    {
+      "venture": "scentsation",
+      "source": "velocity-2026",
+      "observed_by": "2026-10-22",
+      "criterion": "readiness",
+      "rationale": "The prizegiving description specifies the concept. A documented field trial remains open.",
+      "rating": "Concept described"
+    },
+    {
+      "venture": "scentsation",
+      "source": "velocity-2026",
+      "observed_by": "2026-10-22",
+      "criterion": "defensibility",
+      "rationale": "The concept restricts scent to a single product display, which the founder says is backed by sales data rather than guesswork.",
+      "rating": "Specific difference described"
+    },
+    {
+      "venture": "scentsation",
+      "source": "velocity-2026",
+      "observed_by": "2026-10-22",
+      "criterion": "buyer_clarity",
+      "rationale": "The founder names shoppers, and retailers and brands, as the groups who benefit.",
+      "rating": "User segment named"
+    },
+    {
+      "venture": "tango",
+      "source": "velocity-2026",
+      "observed_by": "2026-10-22",
+      "criterion": "founder_problem_fit",
+      "rationale": "The award story identifies the ABI PhD student's bioengineering research background and personal motivation.",
+      "rating": "Relevant background"
+    },
+    {
+      "venture": "tango",
+      "source": "velocity-2026",
+      "observed_by": "2026-10-22",
+      "criterion": "problem_severity",
+      "rationale": "The team describes disruptive snoring as a shared sleep problem for couples.",
+      "rating": "Specific need described"
+    },
+    {
+      "venture": "tango",
+      "source": "velocity-2026",
+      "observed_by": "2026-10-22",
+      "criterion": "readiness",
+      "rationale": "The award article describes the paired sensor and prompt design. Prototype iteration is described in later coverage.",
+      "rating": "Concept described"
+    },
+    {
+      "venture": "tango",
+      "source": "velocity-2026",
+      "observed_by": "2026-10-22",
+      "criterion": "defensibility",
+      "rationale": "The team compares the paired design with approaches focused on the snorer.",
+      "rating": "Specific difference described"
+    },
+    {
+      "venture": "tango",
+      "source": "velocity-2026",
+      "observed_by": "2026-10-22",
+      "criterion": "buyer_clarity",
+      "rationale": "The public profile identifies couples affected by one partner's snoring as the target users.",
+      "rating": "User segment named"
+    },
+    {
+      "venture": "automated-breast-mri-reporting",
+      "source": "velocity-2026",
+      "observed_by": "2026-10-22",
+      "criterion": "founder_problem_fit",
+      "rationale": "The university identifies a breast MRI reporting team of Auckland Bioengineering Institute and Faculty of Medical and Health Sciences researchers. Team member Dr Thiranja Prasad Babarenda Gamage, an ABI senior research fellow, co-authored a 2023 breast MRI image-registration study; the match to the team is by name.",
+      "also_supported_by": [
+        {
+          "source": "mri-registration",
+          "rationale": "Co-authors Thiranja P. Babarenda Gamage, Martyn P. Nash, Poul M. Nielsen, Gonzalo D. Maso Talou and Anthony J. Doyle share names with researchers the award article names on the team; the match is by name only. The study reports breast MRI image registration, a related component, not the reporting product."
+        }
+      ],
+      "rating": "Direct domain experience"
+    },
+    {
+      "venture": "automated-breast-mri-reporting",
+      "source": "velocity-2026",
+      "observed_by": "2026-10-22",
+      "criterion": "team_coverage",
+      "rationale": "The award article names researchers from bioengineering and from medical and health sciences; no commercial or clinical delivery role is described.",
+      "rating": "One key function evidenced"
+    },
+    {
+      "venture": "automated-breast-mri-reporting",
+      "source": "velocity-2026",
+      "observed_by": "2026-10-22",
+      "criterion": "problem_severity",
+      "rationale": "The profile describes helping women at high risk of breast cancer receive scan results sooner.",
+      "rating": "Specific need described"
+    },
+    {
+      "venture": "automated-breast-mri-reporting",
+      "source": "velocity-2026",
+      "observed_by": "2026-10-22",
+      "criterion": "readiness",
+      "rationale": "The award article describes the intended product workflow. The related registration study evaluates a different question.",
+      "rating": "Concept described"
+    },
+    {
+      "venture": "automated-breast-mri-reporting",
+      "source": "velocity-2026",
+      "observed_by": "2026-10-22",
+      "criterion": "defensibility",
+      "rationale": "The team describes comparison with the patient's prior scan using a digital breast model.",
+      "rating": "Specific difference described"
+    },
+    {
+      "venture": "automated-breast-mri-reporting",
+      "source": "velocity-2026",
+      "observed_by": "2026-10-22",
+      "criterion": "buyer_clarity",
+      "rationale": "Radiologists are the intended users. The source leaves procurement and the payer open.",
+      "rating": "User segment named"
+    }
+  ]
+}
