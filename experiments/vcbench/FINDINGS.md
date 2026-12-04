@@ -71,3 +71,17 @@ The handover's secondary TF-IDF figures reproduce: precision in the top decile 0
 **Reading.** The prose-only TF-IDF model is the strongest reference. Industry alone takes AP from
 0.090 to 0.167, so a model that only learnt industry would be visible next to that row. Adding the
 structured features to TF-IDF does not help (Δ −0.003, interval straddles 0).
+
+## Rung 1: industry prior and structured features (tuned inside training folds)
+
+| Model | Grid (inner AP picks) | Chosen (25 folds) | AP | F0.5 | AUC | Recall @10% | Brier (cal.) | ECE (cal.) | Δ AP vs baseline [95% CI] | Beats? |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Industry prior | m = 20 (fixed) | — | 0.167 ± 0.002 | 0.207 ± 0.012 | 0.666 | 0.229 | 0.079 | 0.012 | −0.123 [−0.160, −0.092] | no |
+| Structured LR | C ∈ {0.01, 0.1, 1, 10} | C=1 ×13, C=10 ×12 | 0.248 ± 0.004 | 0.263 ± 0.008 | 0.736 | 0.293 | 0.077 | 0.024 | −0.042 [−0.075, −0.011] | no |
+| Structured gradient boosting | lr ∈ {0.05, 0.1} × leaves ∈ {15, 31}, 200 iterations | lr=0.05, leaves=15 ×25 | 0.212 ± 0.011 | 0.242 ± 0.013 | 0.708 | 0.269 | 0.080 | 0.029 | −0.077 [−0.110, −0.046] | no |
+| Structured GB, grouped folds | same | — | 0.213 ± 0.005 | 0.240 ± 0.018 | 0.713 | 0.271 | 0.080 | 0.030 | — | — |
+
+**Reading.** Structured features clearly beat the industry prior (AP 0.248 against 0.167) but
+fall short of prose TF-IDF; tuning changes little against the fixed-setting step 2 rows. Gradient
+boosting stays below logistic regression, consistent with about 324 positives per training fold.
+No rung 1 model beats the baseline.
