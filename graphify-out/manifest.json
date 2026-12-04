@@ -4236,9 +4236,9 @@
     "semantic_hash": "a4cb2c0f09ef2ddc7c02a39bc46ef918"
   },
   "README.md": {
-    "mtime": 1796304324.7809613,
-    "seen": 1796304326.701843,
-    "ast_hash": "8fcf80ddc74186fb4a175e7185803ee9",
+    "mtime": 1796343392.9386945,
+    "seen": 1796343394.529842,
+    "ast_hash": "194485aa4628de3039b4fc7e6417f8d6",
     "semantic_hash": ""
   },
   "cases/1-original-deep-tech-study/README.md": {
@@ -4284,9 +4284,9 @@
     "semantic_hash": "abaf24dbdd6b5d553db7a4a4dc826b56"
   },
   "cases/README.md": {
-    "mtime": 1796303950.9944587,
-    "seen": 1796304318.483045,
-    "ast_hash": "efb3eefc069bc592253e7f8a8fc670c9",
+    "mtime": 1796343386.4214656,
+    "seen": 1796343394.529856,
+    "ast_hash": "efa6e6008356e8e66dda3e4e981c96c1",
     "semantic_hash": ""
   },
   "docs/README.md": {
@@ -4626,9 +4626,9 @@
     "semantic_hash": ""
   },
   "examples/README.md": {
-    "mtime": 1796303950.9947803,
-    "seen": 1796304318.483107,
-    "ast_hash": "39cda3dc4004666e30becaee244c7522",
+    "mtime": 1796343386.4217362,
+    "seen": 1796343394.529967,
+    "ast_hash": "3958a0d7115fcbe625791d74f4038a56",
     "semantic_hash": ""
   },
   "examples/classifier_benchmark/README.md": {
@@ -4938,9 +4938,9 @@
     "semantic_hash": ""
   },
   "cases/5-velocity-100k-winners/build.py": {
-    "mtime": 1796303106.9535499,
-    "seen": 1796303113.024853,
-    "ast_hash": "b3b061aeca96bc6a137d75a9e9166aad",
+    "mtime": 1796343386.4212005,
+    "seen": 1796343394.528981,
+    "ast_hash": "06676a133757226b2de4adb94eb6bf20",
     "semantic_hash": ""
   },
   "cases/5-velocity-100k-winners/evidence.json": {
@@ -4956,33 +4956,33 @@
     "semantic_hash": ""
   },
   "cases/5-velocity-100k-winners/README.md": {
-    "mtime": 1796303106.9968176,
-    "seen": 1796303113.026091,
-    "ast_hash": "a052134c5bea5fb31f7fc7743df79515",
+    "mtime": 1796343386.4208496,
+    "seen": 1796343394.529852,
+    "ast_hash": "bfe2be7e7bffca36d728371ad1b9ddef",
     "semantic_hash": ""
   },
   "examples/velocity_100k_winners/build.py": {
-    "mtime": 1796300224.1100132,
-    "seen": 1796300249.953046,
-    "ast_hash": "b227882c687721b7e762f56b584aa892",
+    "mtime": 1796342129.9906964,
+    "seen": 1796342158.178716,
+    "ast_hash": "6534c9032c2b4020cbe76b6fa020c885",
     "semantic_hash": ""
   },
   "examples/velocity_100k_winners/evidence.json": {
-    "mtime": 1796303095.8815863,
-    "seen": 1796303099.7985642,
-    "ast_hash": "50db7a738c0d141c1c94ff2b6c262f18",
+    "mtime": 1796342138.5749667,
+    "seen": 1796342158.178717,
+    "ast_hash": "a9c36a2253444706ece5905d42f88611",
     "semantic_hash": ""
   },
   "examples/velocity_100k_winners/project.json": {
-    "mtime": 1796303095.8812232,
-    "seen": 1796303099.7985651,
-    "ast_hash": "ffe35ba415fa12dcc84f796c77389bfa",
+    "mtime": 1796342138.5747342,
+    "seen": 1796342158.178717,
+    "ast_hash": "f6452bffe4803d0037c5fd213e04da7e",
     "semantic_hash": ""
   },
   "cases/5-velocity-100k-winners/screening-report.html": {
-    "mtime": 1796303095.8818398,
-    "seen": 1796303099.7993019,
-    "ast_hash": "da31663d08b29f2f77cfa59fa99ce0c0",
+    "mtime": 1796342138.5753279,
+    "seen": 1796342158.179157,
+    "ast_hash": "d22b6b2042ecd2a09bb80a14709f966b",
     "semantic_hash": ""
   },
   "examples/velocity_100k_winners/README.md": {
@@ -4992,93 +4992,117 @@
     "semantic_hash": ""
   },
   "examples/velocity_100k_winners/rubric.json": {
-    "mtime": 1796303095.2531397,
-    "seen": 1796303099.7985659,
-    "ast_hash": "1d70b20d4d290f47f35acdc1016648d6",
+    "mtime": 1796342121.9703016,
+    "seen": 1796342158.1787179,
+    "ast_hash": "17bf768ccb800b14903761812305e39b",
     "semantic_hash": ""
   },
   "examples/velocity_100k_winners/assessment.md": {
-    "mtime": 1796303095.8817043,
-    "seen": 1796303099.799416,
-    "ast_hash": "e34611009f5c29049413297e60c6a576",
+    "mtime": 1796342138.5751395,
+    "seen": 1796342158.179233,
+    "ast_hash": "3368f02d93b8c387858837415190e7b1",
     "semantic_hash": ""
   },
   "scripts/capture_readme_screens.mjs": {
-    "mtime": 1796303683.2922323,
-    "seen": 1796303765.11132,
-    "ast_hash": "850c575e0247fd67507316d8022d6503",
+    "mtime": 1796343386.2699363,
+    "seen": 1796343394.529427,
+    "ast_hash": "7da72ac6afc296e2d6c529cdbe386226",
     "semantic_hash": ""
   },
   "cases/5-velocity-100k-winners/report-preview.png": {
-    "mtime": 1796303715.9663672,
-    "seen": 1796303765.111667,
+    "mtime": 1796342719.8938334,
+    "seen": 1796342739.565346,
     "ast_hash": "3cdc86c62b8503542aed4f5eaf755e5c",
     "semantic_hash": ""
   },
-  "docs/images/readme/hero-screening-summary.jpg": {
-    "mtime": 1796303693.0859675,
-    "seen": 1796303765.11167,
-    "ast_hash": "e612212332492396db0171a380c6fe20",
-    "semantic_hash": ""
-  },
   "docs/images/readme/step-01-projects.jpg": {
-    "mtime": 1796303694.38182,
-    "seen": 1796303765.111671,
-    "ast_hash": "ee6199b5b61a7e5f66671e95367c6817",
+    "mtime": 1796343386.2557194,
+    "seen": 1796343394.530006,
+    "ast_hash": "ea7154007edad7f2e277a003e36ce1dd",
     "semantic_hash": ""
   },
   "docs/images/readme/step-02-model.jpg": {
-    "mtime": 1796303696.9671054,
-    "seen": 1796303765.111671,
-    "ast_hash": "23641971fe2ad7a24a96b11c1a4f63e7",
-    "semantic_hash": ""
-  },
-  "docs/images/readme/step-03-mandate.jpg": {
-    "mtime": 1796303699.0846765,
-    "seen": 1796303765.1116722,
-    "ast_hash": "42ee42e03c2ef2d32d2c5c1a129cfda6",
-    "semantic_hash": ""
-  },
-  "docs/images/readme/step-04-evidence.jpg": {
-    "mtime": 1796303702.6437798,
-    "seen": 1796303765.111673,
-    "ast_hash": "72b81f3202e8ba997f0d014365b121c1",
-    "semantic_hash": ""
-  },
-  "docs/images/readme/step-05-measurements.jpg": {
-    "mtime": 1796303703.4358578,
-    "seen": 1796303765.111673,
-    "ast_hash": "29c51c2ee9ff2e60fe50981fa7369d72",
-    "semantic_hash": ""
-  },
-  "docs/images/readme/step-06-judgement.jpg": {
-    "mtime": 1796303707.8004146,
-    "seen": 1796303765.111674,
-    "ast_hash": "8af70faaa600872ddf0ddfd90b7c5dc9",
-    "semantic_hash": ""
-  },
-  "docs/images/readme/step-07-open-questions.jpg": {
-    "mtime": 1796303709.446674,
-    "seen": 1796303765.1116748,
-    "ast_hash": "4139b0618ad425955119b845487ed981",
+    "mtime": 1796343386.2576187,
+    "seen": 1796343394.5300071,
+    "ast_hash": "93d85075e40bdbff1f333c23e124c771",
     "semantic_hash": ""
   },
   "docs/images/readme/step-08-results.jpg": {
-    "mtime": 1796303710.2102492,
-    "seen": 1796303765.1116748,
-    "ast_hash": "5e47b395bfb90763d1be2d2ec1409d33",
+    "mtime": 1796343386.2660546,
+    "seen": 1796343394.530014,
+    "ast_hash": "c8c5f802caa4255b51ebf768c1cac7a4",
     "semantic_hash": ""
   },
   "docs/images/readme/step-09-decision-confidence.jpg": {
-    "mtime": 1796303713.3618512,
-    "seen": 1796303765.111676,
-    "ast_hash": "3808505034ff2427bb30df66b3249bff",
+    "mtime": 1796343386.2682624,
+    "seen": 1796343394.530015,
+    "ast_hash": "4e50ec00a88157e499c8d7cbdf969067",
     "semantic_hash": ""
   },
   "docs/images/readme/step-10-report.jpg": {
-    "mtime": 1796303714.682455,
-    "seen": 1796303765.111676,
-    "ast_hash": "b87e6e713981913a584edb336b39efea",
+    "mtime": 1796343386.2694955,
+    "seen": 1796343394.5300171,
+    "ast_hash": "e9ee0b63f2262f95618d9b9d5fb362ef",
+    "semantic_hash": ""
+  },
+  "examples/velocity_100k_winners_evidence_only/build.py": {
+    "mtime": 1796343386.1605022,
+    "seen": 1796343394.529114,
+    "ast_hash": "9160e9c27ef454d7b5e94907ec7d9981",
+    "semantic_hash": ""
+  },
+  "examples/velocity_100k_winners_evidence_only/project.json": {
+    "mtime": 1796342345.8449528,
+    "seen": 1796342448.274164,
+    "ast_hash": "d5230f96c1eb74c059b95e2445d4e4b0",
+    "semantic_hash": ""
+  },
+  "tests/regression/test_velocity_evidence_only.py": {
+    "mtime": 1796342373.043852,
+    "seen": 1796342448.274558,
+    "ast_hash": "cc68f60e44c616294b24788c511406f0",
+    "semantic_hash": ""
+  },
+  "cases/5-velocity-100k-winners/evidence-only-report.html": {
+    "mtime": 1796342345.8451097,
+    "seen": 1796342448.274624,
+    "ast_hash": "df304759145140da473c6bd16610f652",
+    "semantic_hash": ""
+  },
+  "examples/velocity_100k_winners_evidence_only/README.md": {
+    "mtime": 1796342431.2181585,
+    "seen": 1796342448.274704,
+    "ast_hash": "5bbacfd648256e73682f496828c3e07e",
+    "semantic_hash": ""
+  },
+  "docs/images/readme/step-03-evidence.jpg": {
+    "mtime": 1796343386.2584593,
+    "seen": 1796343394.530009,
+    "ast_hash": "39c81bd22dd8de1f2462d4529dab5a84",
+    "semantic_hash": ""
+  },
+  "docs/images/readme/step-04-measurements.jpg": {
+    "mtime": 1796343386.2596903,
+    "seen": 1796343394.5300102,
+    "ast_hash": "004dbc70c5e8b3b3610f3594b571c737",
+    "semantic_hash": ""
+  },
+  "docs/images/readme/step-05-open-questions.jpg": {
+    "mtime": 1796343386.2606184,
+    "seen": 1796343394.530011,
+    "ast_hash": "57aec04c836259462d5ddb40e9dd44be",
+    "semantic_hash": ""
+  },
+  "docs/images/readme/step-06-evidence-only.jpg": {
+    "mtime": 1796343386.2622466,
+    "seen": 1796343394.530012,
+    "ast_hash": "153548a040ede44537f581e815cdc947",
+    "semantic_hash": ""
+  },
+  "docs/images/readme/step-07-judgement.jpg": {
+    "mtime": 1796343386.2649589,
+    "seen": 1796343394.5300128,
+    "ast_hash": "8d40f79892c8439d204b497c412720e2",
     "semantic_hash": ""
   },
   "frontend/package-lock.json": {
