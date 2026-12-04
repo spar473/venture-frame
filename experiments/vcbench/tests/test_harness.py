@@ -194,3 +194,10 @@ def test_paired_bootstrap_detects_a_clearly_better_model() -> None:
     out = ev.paired_bootstrap(y, good, bad, n_boot=200)
     assert out["beats_baseline"] and out["ci95"][0] > 0
     assert not ev.paired_bootstrap(y, bad, good, n_boot=200)["beats_baseline"]
+
+
+def test_gradient_boosting_survives_a_column_missing_in_all_training_rows() -> None:
+    data = invented(200)
+    data.X[:150, 1] = np.nan
+    model = StructGB(max_iter=10).fit(data, np.arange(150), 0)
+    assert model.score(data, np.arange(150, 200)).shape == (50,)

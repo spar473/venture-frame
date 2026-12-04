@@ -105,13 +105,15 @@ class StructGB:
 
     def _matrix(self, data: Data, idx: np.ndarray) -> np.ndarray:
         codes = self.ordinal.transform(data.industry[idx].reshape(-1, 1))
-        return np.hstack([data.X[idx], codes])
+        return np.hstack([data.X[idx][:, self.keep_cols], codes])
 
     def fit(self, data: Data, idx: np.ndarray, seed: int) -> StructGB:
         self.ordinal = OrdinalEncoder(handle_unknown="use_encoded_value", unknown_value=np.nan)
         self.ordinal.fit(data.industry[idx].reshape(-1, 1))
-        n_num = data.X.shape[1]
-        mask = np.r_[np.zeros(n_num, bool), True]
+        # A column with no observed value in the training rows carries nothing and breaks the
+        # histogram binning; it is dropped for this fit only (decided on training rows).
+        self.keep_cols = ~np.isnan(data.X[idx]).all(axis=0)
+        mask = np.r_[np.zeros(int(self.keep_cols.sum()), bool), True]
         self.clf = HistGradientBoostingClassifier(
             categorical_features=mask, early_stopping=False, random_state=seed, **self.params
         )
