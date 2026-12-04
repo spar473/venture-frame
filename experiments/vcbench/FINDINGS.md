@@ -169,22 +169,56 @@ scores centred far above the 9% base rate. That is a limit of the declared calib
 not changed after results. This matches the DD12 lesson: general entailment models do not read
 rubric-level evidence out of short profiles.
 
-## Rung 5: Laya as shipped. Not run
+## Rung 5: Laya as shipped (run 5 Dec 2026 after Kevin's approval; deviation 4 addendum)
 
-The checkpoint is documented for use only through the `laya` package, which is outside the
-approved package list. Skipped under the handover rule (PROTOCOL deviation 4). Rung 6 (fine-tuned
-Laya) depends on it and was not prepared.
+`convaiinnovations/laya-typed-decisions` (Apache-2.0, revision `4d97aac`) via `laya` 0.5.12,
+installed only in `experiments/.venv` from hash-pinned wheels. Loaded from the local snapshot with
+`vegaml=False`. State = the prose; four `noul` questions = the rung 4 wordings with the fixed
+prefix; score = P(yes), the rung's score the mean over the four. 18,000 decisions scored locally on
+MPS in 31 minutes with the network denied by a macOS sandbox profile; 0 founders truncated
+(1,024-token limit).
+
+| Model | AP | F0.5 | AUC | Recall @10% | ECE raw → calibrated | Brier raw → calibrated | Δ AP vs baseline [95% CI] | Beats? |
+|---|---|---|---|---|---|---|---|---|
+| Laya, mean of Q1-Q4 (the rung's score) | 0.105 ± 0.001 | 0.094 ± 0.008 | 0.535 | 0.125 | 0.306 → 0.134 | 0.180 → 0.120 | −0.185 [−0.226, −0.151] | no |
+| Q1 only | 0.101 | 0.095 | 0.515 | 0.114 | → 0.234 | → 0.171 | — | — |
+| Q2 only | 0.118 | 0.122 | 0.559 | 0.141 | → 0.074 | → 0.095 | — | — |
+| Q3 only | 0.099 | 0.109 | 0.519 | 0.102 | → 0.259 | → 0.181 | — | — |
+| Q4 only | 0.096 | 0.113 | 0.524 | 0.093 | → 0.243 | → 0.174 | — | — |
+
+**Prediction set, abstain, route:** not produced by this checkpoint. The package returns these only
+from its separate vegaml engine, which reads with a different model outside the approved list; no
+stand-in was built. Abstain rate and set size are therefore not reported.
+
+**Wording sensitivity:** mean per-founder SD 0.08; mean P(yes) 0.29 to 0.45 across questions;
+Spearman 0.65 to 0.78; AP range 0.022.
+
+**Reading.** Laya as shipped ranks founders close to chance (AUC 0.54, AP 0.105 against a 0.09
+base rate), below zero-shot NLI and well below the industry prior. Its answers are more consistent
+across wordings than NLI's, but consistently uninformative here. The card's warning holds: raw ECE
+0.31, and the protocol's temperature halves it but cannot fix scores centred far above the base
+rate. As the card says, this checkpoint is a specialist for four synthetic workflows.
+
+## Rung 6: Laya fine-tuned. Prepared, not run
+
+`$MCDA_DATA/vcbench/laya_finetune_kaggle.ipynb`, adapted from the card's linked notebook. It
+fine-tunes one checkpoint per outer fold of repeat 0, from the rung 5 checkpoint, on Q2 with
+label = success. Folds come from `run_ladder.py kaggle-folds`, and returned checkpoints are scored
+locally (network denied) with `run_ladder.py laya-ft`. Not uploaded and not run. Kevin decides
+whether the VCBench terms allow a private Kaggle dataset, and whether to accept two stated
+differences from PROTOCOL 4 for this rung (repeat 0 only; threshold and temperature from a 10%
+calibration part instead of inner CV).
 
 ## Verdict (rungs 1-5)
 
-No rung beats the TF-IDF + logistic regression baseline under the pre-registered bar; nothing is
-exported. The best non-TF-IDF text rung is bge-small + LR (AP 0.249), which is the third model
-in the step 4 checks.
+Rung 5 ran after Kevin's approval (above) and does not change the verdict. No rung beats the TF-IDF + logistic regression baseline under the pre-registered bar; nothing is
+exported. The best embedding / NLI / Laya rung is bge-small + LR (AP 0.249; NLI 0.143, Laya 0.105), which
+is the third model in the step 4 checks.
 
 ## Step 4: checks on the TF-IDF baseline, structured LR and bge-small + LR
 
 The third model is the best of the embedding / NLI / Laya rungs by mean AP (bge-small + LR, 0.249;
-NLI 0.143; Laya not run). Fixed inputs (ablation groups, templates, swap pairs) were committed in
+NLI 0.143; Laya 0.105). Fixed inputs (ablation groups, templates, swap pairs) were committed in
 `checks.py` before any check ran. Sensitivity checks refit each outer fold of repeat 0 with the
 main run's selected setting, threshold and temperature; the refits reproduce the main run's scores
 exactly (max difference 0.0). Tables and readings: `$MCDA_DATA/vcbench/out/checks/`.
@@ -198,6 +232,11 @@ exactly (max difference 0.0). Tables and readings: `$MCDA_DATA/vcbench/out/check
 | Company size | −0.006 [−0.015, +0.005] | −0.006 [−0.014, +0.003] | +0.005 [−0.005, +0.014] |
 | **Industry** | **−0.053 [−0.077, −0.029]** | **−0.036 [−0.059, −0.014]** | **−0.054 [−0.081, −0.026]** |
 | Prior exits (142 founders have any) | −0.006 [−0.015, +0.004] | −0.003 [−0.019, +0.013] | −0.002 [−0.015, +0.011] |
+
+The ablations remove each group from the prose and the structured fields together. Checked on
+the public file after ablation: no industry sentence, backticked job industry, education section,
+QS rank, employer size or exit sentence is left. In 27 of 4,500 founders the industry's words also
+appear inside a job title (26) or field of study (1); those are role content and were kept.
 
 ### 4.2 Paraphrase and format (same model, threshold and founders; layout changed only)
 
