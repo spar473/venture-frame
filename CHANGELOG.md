@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### Venture screening with unknown evidence
+
+- A current Velocity analyst assessment keeps six ventures and nine criteria, 38 sourced draft
+  judgements, 16 explained unknowns and Generalist/Technical/Commercial weight profiles.
+- Results now shows attainable fixed-weight ranges for incomplete qualitative models, entered-weight
+  coverage and conditional pairwise order. Missing cells are never saved as defaults or removed.
+- The report download includes ranges and commercial briefs. Old reports retain their default
+  output; the new report content is opt-in. Stored project schema and normal MAVT maths are unchanged.
+- Updated research, README tour and current report; award-day and first December models stay fixed.
+  Design: [Velocity analyst screen](docs/design/velocity-analyst-screen.md).
+
 ### The true conviction prior and samples in SMAA-2 (schema 8)
 
 - **The conviction prior.** `mcda calibrate prior` draws a profile's weights from Dirichlet(κ·w0)

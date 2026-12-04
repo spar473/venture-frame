@@ -45,7 +45,10 @@ export function ScreeningSummaryView({ summary, project, hideOpenQuestions = fal
 }) {
   const exploration = useCompanyExploration();
   const analyst = useIsAnalystView();
-  if (summary.status === "unavailable") return <p role="status" aria-label="Screening summary unavailable">{summary.reason}</p>;
+  if (summary.status === "unavailable") return <>
+    <p role="status" aria-label="Screening summary unavailable">{summary.reason}</p>
+    {summary.bounds && <IncompleteScreening summary={summary} project={project}/>}
+  </>;
   const names: ChangeNames = {
     alternatives: Object.fromEntries(project.alternatives.map((a) => [a.id, a.name])),
     classes: Object.fromEntries((project.sorting?.classes ?? []).map((c) => [c.id, c.name])),
@@ -86,5 +89,41 @@ export function ScreeningSummaryView({ summary, project, hideOpenQuestions = fal
     <Caveat id="screening" caption="Preference values under this profile; not probabilities or predictions.">{summary.label} {summary.fragility_definition}
       {!hideOpenQuestions && summary.project_open_questions ? ` ${String(summary.project_open_questions)} open question(s) concern the whole project.` : ""}</Caveat>
     {absent.length > 0 && <p className="muted small" aria-label="Summary columns not shown">Not shown: {absent.map((c) => `${COLUMN_LABELS[c.column]} (${c.reason})`).join("; ")}</p>}
+    <AnalystAssessments project={project}/>
   </div>;
+}
+
+function IncompleteScreening({ summary, project }: { summary: ScreeningSummary; project: Project }) {
+  const bounds = summary.bounds;
+  if (!bounds) return null;
+  if (bounds.status !== "available") return <p>{bounds.reason}</p>;
+  const criteria = Object.fromEntries(project.criteria.map(node => [node.id, node.name]));
+  const names = Object.fromEntries(project.alternatives.map(a => [a.id, a.name]));
+  return <section aria-label="Screening with unknown ratings">
+    <h4>Screening with unknown ratings</h4>
+    <p>{bounds.basis}</p>
+    <div className="table-scroll" tabIndex={0}><table className="grid" aria-label="Attainable score ranges">
+      <thead><tr><th>Alternative</th><th>Attainable score range</th><th>Entered ratings</th><th>Covered weight</th><th>Unknown criteria</th><th>Guaranteed above</th></tr></thead>
+      <tbody>{bounds.rows.map(row => <tr key={row.alternative_id}>
+        <th scope="row">{row.name}</th><td><ValueText value={row.lower}/> to <ValueText value={row.upper}/></td>
+        <td>{row.rated_cells}/{row.total_cells}</td><td>{(row.covered_weight * 100).toFixed(1)}%</td>
+        <td>{row.missing_criteria.map(id => criteria[id] ?? id).join(", ") || "None"}</td>
+        <td>{row.above.map(id => names[id] ?? id).join(", ") || "None certified"}</td>
+      </tr>)}</tbody>
+    </table></div>
+    <AnalystAssessments project={project}/>
+  </section>;
+}
+
+function AnalystAssessments({ project }: { project: Project }) {
+  return <>{project.alternatives.map(alternative => {
+      const raw: unknown = alternative.metadata.screening;
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+      const assessment = raw as Record<string, unknown>;
+      const fields: [string, string][] = [["thesis", "Commercial thesis"], ["evidence", "Published evidence"], ["risk", "Main falsifier"], ["action", "Proposed diligence action"], ["request", "Evidence to request"]];
+      return <article className="analyst-brief" key={alternative.id} aria-label={`${alternative.name} analyst assessment`}>
+        <h4>{alternative.name}</h4>
+        {fields.map(([field, label]) => typeof assessment[field] === "string" ? <p key={field}><strong>{label}:</strong> {assessment[field]}</p> : null)}
+      </article>;
+    })}</>;
 }

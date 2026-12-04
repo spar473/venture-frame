@@ -102,7 +102,7 @@ export function MeasurementsPanel({ project, validation, busy, apply, focusCell,
           )
         }
       >
-        <option value="">—</option>
+        <option value="">Unknown — evidence needed</option>
         {scale.labels.map((l) => (
           <option key={l} value={l}>
             {l}

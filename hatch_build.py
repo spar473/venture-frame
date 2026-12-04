@@ -14,6 +14,7 @@ EXAMPLES = (
     "supplier_qualification",
     "infrastructure_procurement",
     "nz_venture_screening",
+    "velocity_100k_winners_analyst_2026",
 )
 
 
@@ -90,7 +91,9 @@ class ReleaseAssetsHook(BuildHookInterface):
             included[str(frontend)] = "mcda_studio/_frontend"
             included[str(manifest)] = "mcda_studio/_build_info.json"
             for name in EXAMPLES:
-                for filename in ("project.json", "README.md"):
+                for filename in ("project.json", "README.md", "evidence.json"):
+                    if not (root / "examples" / name / filename).is_file():
+                        continue
                     included[str(root / "examples" / name / filename)] = (
                         f"mcda_studio/_examples/{name}/{filename}"
                     )

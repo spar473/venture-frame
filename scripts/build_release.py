@@ -18,6 +18,7 @@ EXAMPLES = (
     "supplier_selection",
     "supplier_qualification",
     "infrastructure_procurement",
+    "velocity_100k_winners_analyst_2026",
 )
 
 

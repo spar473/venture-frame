@@ -23,7 +23,7 @@ export function ScreeningReportButton({ project, context, dossier, trial }: {
     const mine = new AbortController(); controller.current = mine;
     setBusy(true); setError(null);
     try {
-      const file = await api.exportScreeningReport({ project: structuredClone(project), configuration: context.configuration, ...(dossier ? { dossier } : {}) }, context.fingerprint, mine.signal);
+      const file = await api.exportScreeningReport({ project: structuredClone(project), configuration: context.configuration, include_incomplete_bounds: true, ...(dossier ? { dossier } : {}) }, context.fingerprint, mine.signal);
       if (mine.signal.aborted || !guard.permits(ticket) || controller.current !== mine) return;
       saveDownload(file.blob, file.filename);
     } catch (failure: unknown) {

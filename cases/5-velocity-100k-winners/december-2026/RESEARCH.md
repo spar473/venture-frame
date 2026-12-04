@@ -1,5 +1,11 @@
 # Velocity winners: December 2026 snapshot — research notes
 
+**Later review on 4 December:** [the analyst review](ANALYST-REVIEW.md) adds six commercial briefs,
+competitor and downstream-customer research, the live KiwiNet observations, and readable TGA
+guidance. Its [model audit](MODEL-AUDIT.md) diagnoses the reduced comparison. This file preserves
+the earlier research/build record; statements below about unreadable pages describe those attempts,
+not the result of the later review. The later review does not overwrite the numerical snapshot.
+
 Snapshot date: **4 December 2026**. Research run on 4 December 2026. Sections R1–R3 are the Phase
 R checkpoint as written before the owner's review. The [Phase B update](#phase-b-update) records
 the owner's edits, the retried pages and the ratings the project uses, which are in

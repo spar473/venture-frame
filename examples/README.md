@@ -4,6 +4,7 @@ The venture cases are presented in [`cases/`](../cases/README.md). Their project
 
 | Folder | Case |
 | --- | --- |
+| [`velocity_100k_winners_analyst_2026`](velocity_100k_winners_analyst_2026/README.md) | 5. Current analyst assessment: all six winners, full criteria, explicit unknowns and three preference profiles |
 | [`nz_deeptech_vc`](nz_deeptech_vc/README.md) | 1. Venture screening: four NZ deep-tech startups |
 | [`nz_venture_screening`](nz_venture_screening/README.md) | 2. Venture screening: eight NZ startups |
 | [`nz_first_round_retrospective`](nz_first_round_retrospective/README.md) | 3. Venture screening: five NZ first rounds |

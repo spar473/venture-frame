@@ -1,0 +1,956 @@
+{
+  "schema_version": 1,
+  "project_fingerprint": "407525a13c6e3b4303373fb4db9c720b71ec631f2a944cbc7a7ab2d5f5e0c799",
+  "claims": [
+    {
+      "id": "ivf-decision-support-tool-expertise-0",
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "expertise",
+      "value": "Direct target-domain experience",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: 2025 award projects",
+        "reference": "https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html",
+        "location": "Published: 2025-10-17; observed: 2026-12-04",
+        "date": "2025-10-17",
+        "description": "Judgement. Named clinical-science and machine-learning researchers give direct target-domain expertise; delivery and sales capacity are not established.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "ivf-decision-support-tool-coverage-0",
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "coverage",
+      "value": "Complementary functions; key gaps remain",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: 2025 award projects",
+        "reference": "https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html",
+        "location": "Published: 2025-10-17; observed: 2026-12-04",
+        "date": "2025-10-17",
+        "description": "Judgement. Named clinical-science and machine-learning researchers give direct target-domain expertise; delivery and sales capacity are not established.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "deployable-space-optics-expertise-0",
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "expertise",
+      "value": "Senior comparable domain delivery",
+      "unit": null,
+      "source": {
+        "name": "Deployable Dynamics team and products",
+        "reference": "https://www.deployabledynamics.net/about",
+        "location": "Published: undated; observed: 2026-12-04",
+        "date": "2026-12-04",
+        "description": "Judgement. The current company biography reports senior spacecraft structures and mechanisms delivery, with technical founders and advisory capacity. Commercial sales coverage remains unverified.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "deployable-space-optics-coverage-0",
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "coverage",
+      "value": "Complementary functions; key gaps remain",
+      "unit": null,
+      "source": {
+        "name": "Deployable Dynamics team and products",
+        "reference": "https://www.deployabledynamics.net/about",
+        "location": "Published: undated; observed: 2026-12-04",
+        "date": "2026-12-04",
+        "description": "Judgement. The current company biography reports senior spacecraft structures and mechanisms delivery, with technical founders and advisory capacity. Commercial sales coverage remains unverified.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "pollsport-expertise-0",
+      "alternative_id": "pollsport",
+      "criterion_id": "expertise",
+      "value": "Relevant training or adjacent experience",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: 2025 award projects",
+        "reference": "https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html",
+        "location": "Published: 2025-10-17; observed: 2026-12-04",
+        "date": "2025-10-17",
+        "description": "Judgement. Named engineering, science and business students cover complementary functions. Academic disciplines do not establish prior comparable commercial delivery.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "pollsport-coverage-0",
+      "alternative_id": "pollsport",
+      "criterion_id": "coverage",
+      "value": "Complementary functions; key gaps remain",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: 2025 award projects",
+        "reference": "https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html",
+        "location": "Published: 2025-10-17; observed: 2026-12-04",
+        "date": "2025-10-17",
+        "description": "Judgement. Named engineering, science and business students cover complementary functions. Academic disciplines do not establish prior comparable commercial delivery.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "scentsation-expertise-0",
+      "alternative_id": "scentsation",
+      "criterion_id": "expertise",
+      "value": "Direct target-domain experience",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: 2026 award projects",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Published: 2026-10-22; observed: 2026-12-04",
+        "date": "2026-10-22",
+        "description": "Judgement. The founder is a supermarket duty manager with direct retail context. Only one core founder/function is evidenced.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "scentsation-coverage-0",
+      "alternative_id": "scentsation",
+      "criterion_id": "coverage",
+      "value": "One core function evidenced",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: 2026 award projects",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Published: 2026-10-22; observed: 2026-12-04",
+        "date": "2026-10-22",
+        "description": "Judgement. The founder is a supermarket duty manager with direct retail context. Only one core founder/function is evidenced.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "tango-expertise-0",
+      "alternative_id": "tango",
+      "criterion_id": "expertise",
+      "value": "Direct target-domain experience",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: Tango prototype and MRI follow-up",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/28/snoring-success-leads-ABI-double-success-velocity.html",
+        "location": "Published: 2026-10-28; observed: 2026-12-04",
+        "date": "2026-10-28",
+        "description": "Judgement. ABI research and named behavioural/clinical advisers establish domain and complementary functions; full-time operating coverage is not established.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "tango-coverage-0",
+      "alternative_id": "tango",
+      "criterion_id": "coverage",
+      "value": "Complementary functions; key gaps remain",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: Tango prototype and MRI follow-up",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/28/snoring-success-leads-ABI-double-success-velocity.html",
+        "location": "Published: 2026-10-28; observed: 2026-12-04",
+        "date": "2026-10-28",
+        "description": "Judgement. ABI research and named behavioural/clinical advisers establish domain and complementary functions; full-time operating coverage is not established.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "automated-breast-mri-reporting-expertise-0",
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "expertise",
+      "value": "Direct target-domain experience",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: 2026 award projects",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Published: 2026-10-22; observed: 2026-12-04",
+        "date": "2026-10-22",
+        "description": "Judgement. Named clinical and engineering researchers establish direct domain and complementary expertise; a commercial delivery organisation is not established.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "automated-breast-mri-reporting-coverage-0",
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "coverage",
+      "value": "Complementary functions; key gaps remain",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: 2026 award projects",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Published: 2026-10-22; observed: 2026-12-04",
+        "date": "2026-10-22",
+        "description": "Judgement. Named clinical and engineering researchers establish direct domain and complementary expertise; a commercial delivery organisation is not established.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "ivf-decision-support-tool-need-0",
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "need",
+      "value": "Material workflow or user burden corroborated",
+      "unit": null,
+      "source": {
+        "name": "HRA: VISA embryo-selection study results",
+        "reference": "https://www.hra.nhs.uk/planning-and-improving-research/application-summaries/research-summaries/evaluating-ida-on-day-5/",
+        "location": "Published: undated; observed: 2026-12-04",
+        "date": "2026-12-04",
+        "description": "Judgement. The competitor trial measures a material manual assessment workflow and time reduction, supporting the existence of an efficiency problem. It does not validate this venture or quantify its obtainable savings.",
+        "classification": "independent"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "deployable-space-optics-need-0",
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "need",
+      "value": "Material workflow or user burden corroborated",
+      "unit": null,
+      "source": {
+        "name": "SmallSat Europe 2026: baffle qualification and Vyoma context",
+        "reference": "https://2026.smallsateurope.com/paper/broadband-vibration-isolation-in-a-deployable-telescopic-baffle-exploiting-post-buckling-thrust-tube-dynamics/",
+        "location": "Published: 2026-05-28; observed: 2026-12-04",
+        "date": "2026-05-28",
+        "description": "Judgement. The technical abstract sets out launch-volume, stray-light and vibration constraints and the trade-offs in existing architectures; this supports a material engineering problem, not proven buyer willingness to pay.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "pollsport-need-0",
+      "alternative_id": "pollsport",
+      "criterion_id": "need",
+      "value": "Recurring use case described; material burden unmeasured",
+      "unit": null,
+      "source": {
+        "name": "KiwiNet: NextPlay live finalist profile",
+        "reference": "https://kiwinet.org.nz/Awards/Awards2026Finalists",
+        "location": "Published: undated; observed: 2026-12-04",
+        "date": "2026-12-04",
+        "description": "Judgement. Reported external use supports a recurring live-sports engagement use case. No quantified budget-holder pain or inadequacy of current alternatives is established.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "scentsation-need-0",
+      "alternative_id": "scentsation",
+      "criterion_id": "need",
+      "value": "Recurring use case described; material burden unmeasured",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: 2026 award projects",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Published: 2026-10-22; observed: 2026-12-04",
+        "date": "2026-10-22",
+        "description": "Judgement. The founder describes a recurring retail merchandising use case. Measured economic burden and inadequacy of alternatives are unestablished.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "tango-need-0",
+      "alternative_id": "tango",
+      "criterion_id": "need",
+      "value": "Recurring use case described; material burden unmeasured",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: Tango prototype and MRI follow-up",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/28/snoring-success-leads-ABI-double-success-velocity.html",
+        "location": "Published: 2026-10-28; observed: 2026-12-04",
+        "date": "2026-10-28",
+        "description": "Judgement. The team describes recurring disruption for couples. No target-population burden measurement is supplied; the rating does not borrow OSA prevalence for a consumer wearable.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "automated-breast-mri-reporting-need-0",
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "need",
+      "value": "Recurring use case described; material burden unmeasured",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: 2026 award projects",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Published: 2026-10-22; observed: 2026-12-04",
+        "date": "2026-10-22",
+        "description": "Judgement. A reporting-efficiency use case is described, but the target workflow burden and incremental value over current software are not independently quantified.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "ivf-decision-support-tool-advantage-0",
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "advantage",
+      "value": "Specific distinguishing proposition described",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: 2025 award projects",
+        "reference": "https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html",
+        "location": "Published: 2025-10-17; observed: 2026-12-04",
+        "date": "2025-10-17",
+        "description": "Judgement. Combining imaging and cycle inputs supplies a specific proposition. Superiority over incumbent embryo evaluation is not demonstrated.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "deployable-space-optics-advantage-0",
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "advantage",
+      "value": "Relevant comparative technical benefit demonstrated",
+      "unit": null,
+      "source": {
+        "name": "SmallSat Europe 2026: baffle qualification and Vyoma context",
+        "reference": "https://2026.smallsateurope.com/paper/broadband-vibration-isolation-in-a-deployable-telescopic-baffle-exploiting-post-buckling-thrust-tube-dynamics/",
+        "location": "Published: 2026-05-28; observed: 2026-12-04",
+        "date": "2026-05-28",
+        "description": "Judgement. The abstract reports comparative vibration attenuation and qualification in the described architecture. This is author-reported technical benefit, not independent customer acceptance or economic advantage.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "scentsation-advantage-0",
+      "alternative_id": "scentsation",
+      "criterion_id": "advantage",
+      "value": "Specific distinguishing proposition described",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: 2026 award projects",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Published: 2026-10-22; observed: 2026-12-04",
+        "date": "2026-10-22",
+        "description": "Judgement. A local product-display scent zone is a specific proposition; causal sales lift and durable protection are not established.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "tango-advantage-0",
+      "alternative_id": "tango",
+      "criterion_id": "advantage",
+      "value": "Specific distinguishing proposition described",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: Tango prototype and MRI follow-up",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/28/snoring-success-leads-ABI-double-success-velocity.html",
+        "location": "Published: 2026-10-28; observed: 2026-12-04",
+        "date": "2026-10-28",
+        "description": "Judgement. Partner-triggered feedback is a specific design proposition. No comparative multi-night benefit is reported.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "automated-breast-mri-reporting-advantage-0",
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "advantage",
+      "value": "Specific distinguishing proposition described",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: 2026 award projects",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Published: 2026-10-22; observed: 2026-12-04",
+        "date": "2026-10-22",
+        "description": "Judgement. Digital-twin measurement and prior-scan comparison are a specific proposition. The Philips comparator prevents treating generic reporting automation as established novelty.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "ivf-decision-support-tool-buyer-0",
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "buyer",
+      "value": "Named buyer engages in development or evaluation",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: 2025 award projects",
+        "reference": "https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html",
+        "location": "Published: 2025-10-17; observed: 2026-12-04",
+        "date": "2025-10-17",
+        "description": "Judgement. Analyst assessment of the buyer pathway, not a confirmed sale: Clinic workflow savings, consistency and reporting may support a first sale even without superior pregnancy outcomes. Clinic licensing and per-cycle fees are hypotheses, not observed pricing. Named co-development/evaluation context exists, but budget authority and signed purchasing terms are unverified.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "deployable-space-optics-buyer-0",
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "buyer",
+      "value": "Named buyer engages in development or evaluation",
+      "unit": null,
+      "source": {
+        "name": "SmallSat Europe 2026: baffle qualification and Vyoma context",
+        "reference": "https://2026.smallsateurope.com/paper/broadband-vibration-isolation-in-a-deployable-telescopic-baffle-exploiting-post-buckling-thrust-tube-dynamics/",
+        "location": "Published: 2026-05-28; observed: 2026-12-04",
+        "date": "2026-05-28",
+        "description": "Judgement. Analyst assessment of the buyer pathway, not a confirmed sale: Compact, reliable optical baffles may win repeat component design-ins. Reachable revenue depends on eligible missions and unit/service economics, not total space-sector spending. Named co-development/evaluation context exists, but budget authority and signed purchasing terms are unverified.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "pollsport-buyer-0",
+      "alternative_id": "pollsport",
+      "criterion_id": "buyer",
+      "value": "Payer role and channel hypothesis specified",
+      "unit": null,
+      "source": {
+        "name": "KiwiNet: NextPlay live finalist profile",
+        "reference": "https://kiwinet.org.nz/Awards/Awards2026Finalists",
+        "location": "Published: undated; observed: 2026-12-04",
+        "date": "2026-12-04",
+        "description": "Judgement. Analyst assessment of the buyer pathway, not a confirmed sale: Creator/event distribution could support sponsor-funded activations or host software fees. Neither the pricing model nor renewal economics is verified. The dossier names a payer-role/channel hypothesis; commitment and procurement are unverified.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "scentsation-buyer-0",
+      "alternative_id": "scentsation",
+      "criterion_id": "buyer",
+      "value": "Payer role and channel hypothesis specified",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: 2026 award projects",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Published: 2026-10-22; observed: 2026-12-04",
+        "date": "2026-10-22",
+        "description": "Judgement. Analyst assessment of the buyer pathway, not a confirmed sale: A retailer or brand might pay for targeted scent if it creates attributable incremental category profit after service costs. The payer and fee remain hypotheses. The dossier names a payer-role/channel hypothesis; commitment and procurement are unverified.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "tango-buyer-0",
+      "alternative_id": "tango",
+      "criterion_id": "buyer",
+      "value": "Payer role and channel hypothesis specified",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: Tango prototype and MRI follow-up",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/28/snoring-success-leads-ABI-double-success-velocity.html",
+        "location": "Published: 2026-10-28; observed: 2026-12-04",
+        "date": "2026-10-28",
+        "description": "Judgement. Analyst assessment of the buyer pathway, not a confirmed sale: Partner-triggered snoring feedback could differentiate a couples wearable if two users adhere and both sleep better. Direct consumer and referral channels are unverified alternatives. The dossier names a payer-role/channel hypothesis; commitment and procurement are unverified.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "automated-breast-mri-reporting-buyer-0",
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "buyer",
+      "value": "Payer role and channel hypothesis specified",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: 2026 award projects",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Published: 2026-10-22; observed: 2026-12-04",
+        "date": "2026-10-22",
+        "description": "Judgement. Analyst assessment of the buyer pathway, not a confirmed sale: A radiology provider may pay for more efficient longitudinal reporting if the digital-twin workflow improves on existing tools after correction and integration costs. The dossier names a payer-role/channel hypothesis; commitment and procurement are unverified.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "ivf-decision-support-tool-maturity-0",
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "maturity",
+      "value": "Component or lab qualification demonstrated",
+      "unit": null,
+      "source": {
+        "name": "Accurate machine learning model for human embryo morphokinetic stage detection",
+        "reference": "https://link.springer.com/article/10.1007/s10815-025-03585-4",
+        "location": "Published: 2025-08-20; observed: 2026-12-04",
+        "date": "2025-08-20",
+        "description": "Judgement. Use the dated component evaluation from the original ledger as additional support; this is component/lab maturity, not product clinical validation.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "deployable-space-optics-maturity-0",
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "maturity",
+      "value": "Component or lab qualification demonstrated",
+      "unit": null,
+      "source": {
+        "name": "SmallSat Europe 2025: deployable baffle technical abstract",
+        "reference": "https://2025.smallsateurope.com/sessions-three/passive-wire-driven-deployable-baffle-for-space-debris-monitoring/",
+        "location": "Published: 2025-05-27; observed: 2026-12-04",
+        "date": "2025-05-27",
+        "description": "Judgement. Reported qualification and flight assemblies establish component/lab maturity; exact accepted on-orbit supplier hardware remains unverified.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "pollsport-maturity-0",
+      "alternative_id": "pollsport",
+      "criterion_id": "maturity",
+      "value": "Outside users tested the product in its intended setting",
+      "unit": null,
+      "source": {
+        "name": "KiwiNet: NextPlay live finalist profile",
+        "reference": "https://kiwinet.org.nz/Awards/Awards2026Finalists",
+        "location": "Published: undated; observed: 2026-12-04",
+        "date": "2026-12-04",
+        "description": "Judgement. The live profile reports outside streamers trialling the product in its intended setting. This is self-reported, observed on the snapshot date; no historical archive date is assigned.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "scentsation-maturity-0",
+      "alternative_id": "scentsation",
+      "criterion_id": "maturity",
+      "value": "Concept described",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: 2026 award projects",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Published: 2026-10-22; observed: 2026-12-04",
+        "date": "2026-10-22",
+        "description": "Judgement. A concept is described; no reviewed source establishes a built and tested product. This rates the documented maturity only.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "tango-maturity-0",
+      "alternative_id": "tango",
+      "criterion_id": "maturity",
+      "value": "Prototype development reported",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: Tango prototype and MRI follow-up",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/28/snoring-success-leads-ABI-double-success-velocity.html",
+        "location": "Published: 2026-10-28; observed: 2026-12-04",
+        "date": "2026-10-28",
+        "description": "Judgement. The source explicitly reports ongoing prototype iteration. This new rubric distinguishes prototype development from demonstrated performance.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "automated-breast-mri-reporting-maturity-0",
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "maturity",
+      "value": "Concept described",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: 2026 award projects",
+        "reference": "https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html",
+        "location": "Published: 2026-10-22; observed: 2026-12-04",
+        "date": "2026-10-22",
+        "description": "Judgement. The proposed workflow is described, but related research is not treated as a demonstration of this product.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "ivf-decision-support-tool-validation-0",
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "validation",
+      "value": "Named active co-development or evaluation relationship",
+      "unit": null,
+      "source": {
+        "name": "University of Auckland: 2025 award projects",
+        "reference": "https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html",
+        "location": "Published: 2025-10-17; observed: 2026-12-04",
+        "date": "2025-10-17",
+        "description": "Judgement. Fertility Associates is named as a development collaborator. This meets co-development, not a paid pilot or a validated clinical endpoint.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "deployable-space-optics-validation-0",
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "validation",
+      "value": "Named active co-development or evaluation relationship",
+      "unit": null,
+      "source": {
+        "name": "SmallSat Europe 2026: baffle qualification and Vyoma context",
+        "reference": "https://2026.smallsateurope.com/paper/broadband-vibration-isolation-in-a-deployable-telescopic-baffle-exploiting-post-buckling-thrust-tube-dynamics/",
+        "location": "Published: 2026-05-28; observed: 2026-12-04",
+        "date": "2026-05-28",
+        "description": "Judgement. The abstract describes work for Vyoma and includes buyer-side authorship. It supports an active development relationship, not disclosed signed procurement terms.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    },
+    {
+      "id": "pollsport-validation-0",
+      "alternative_id": "pollsport",
+      "criterion_id": "validation",
+      "value": "Outside users participated in product trials",
+      "unit": null,
+      "source": {
+        "name": "KiwiNet: NextPlay live finalist profile",
+        "reference": "https://kiwinet.org.nz/Awards/Awards2026Finalists",
+        "location": "Published: undated; observed: 2026-12-04",
+        "date": "2026-12-04",
+        "description": "Judgement. The observed live profile reports external streamer trials. Trial participation is separate from technical maturity and does not establish repeat paid uptake.",
+        "classification": "self_reported"
+      },
+      "origin": {
+        "kind": "tool",
+        "proposed_by": "Public-information analyst screen",
+        "tool_id": "codex",
+        "tool_version": null
+      },
+      "review": null,
+      "uncertainty_lower": null,
+      "uncertainty_upper": null,
+      "outdated": false
+    }
+  ]
+}

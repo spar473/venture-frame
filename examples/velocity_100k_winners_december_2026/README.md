@@ -1,5 +1,12 @@
 # Velocity winners: December 2026 snapshot
 
+For the fuller commercial assessment, read the
+[4 December analyst review](../../cases/5-velocity-100k-winners/december-2026/ANALYST-REVIEW.md)
+and [model audit](../../cases/5-velocity-100k-winners/december-2026/MODEL-AUDIT.md). They add current
+research and explain the numerical snapshot's limitations; the fixed inputs described below are
+preserved. In particular, later access to TGA guidance resolves the fetch problem, while the
+ventures' intended-use classifications still need diligence.
+
 The six Velocity winners as of **4 December 2026**: the award-day ratings, later venture evidence
 dated by the snapshot, and a new **Sector conditions** group. The award-day projects are not
 changed; [build.py](build.py) copies the

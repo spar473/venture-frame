@@ -54,6 +54,7 @@ include = [
     "/examples/starter_templates", "/examples/external_proposals", "/examples/market_research",
     "/examples/classifier_benchmark", "/docs/schemas",
     "/examples/velocity_100k_winners", "/cases/5-velocity-100k-winners",
+    "/examples/velocity_100k_winners_analyst_2026",
     "/examples/*/README.md", "/examples/*/build.py", "/examples/*/expected*.json",
     "/frontend/src", "/frontend/public", "/frontend/scripts", "/frontend/tests",
     "/frontend/e2e", "/frontend/*.json", "/frontend/*.ts", "/frontend/*.js",

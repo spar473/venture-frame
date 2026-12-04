@@ -201,6 +201,7 @@ class ReferenceCasesValidateRequest(DomainModel):
 
 
 class ScreeningReportRequest(EvaluateDraftRequest):
+    include_incomplete_bounds: bool = False
     dossier: EvidenceDossier | None = None
     profile_ids: Annotated[list[Id], Field(max_length=50)] | None = None
     generated_on: date | None = None

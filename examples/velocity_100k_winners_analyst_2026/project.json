@@ -1,0 +1,683 @@
+{
+  "schema_version": 7,
+  "id": "velocity_100k_winners_analyst_2026",
+  "title": "Venture screening: Velocity winners (analyst assessment)",
+  "description": "Six 2025-2026 Velocity podium ventures, public information observed by 4 December 2026. Generalist New Zealand pre-seed/seed diligence mandate. All ratings and exact weights are illustrative analyst proposals, not reviewed company facts or a partner's elicited preferences. Unknowns retain their original weight. Broad sector forecasts are context, not company TAM or a forecast of success. Proposed diligence actions are judgements, not numerical ranks. The author led Velocity's 2026 student committee; only public information is used. No ventures were contacted. The two cohorts have unequal time since award.",
+  "decision_maker": "Hypothetical generalist pre-seed / seed diligence team",
+  "alternatives": [
+    {
+      "id": "ivf-decision-support-tool",
+      "name": "IVF Decision Support Tool",
+      "metadata": {
+        "screening": {
+          "thesis": "Clinic workflow savings, consistency and reporting may support a first sale even without superior pregnancy outcomes. Clinic licensing and per-cycle fees are hypotheses, not observed pricing.",
+          "evidence": "The award account names Misaghi, Cree and Knowlton and development with Fertility Associates. The current WyldBloom product description is a continuity lead; legal/IP handoff remains unverified.",
+          "risk": "Cross-clinic performance, existing bundled tools or integration and validation costs could defeat the workflow economics. A collaborator is not automatically a payer.",
+          "action": "Advance focused clinic-workflow and buyer diligence; this is an analyst judgement, not a numerical rank.",
+          "request": "Site-held-out comparison, correction time, compatible clinic count, pilot budget, data/IP rights, intended-use regulatory plan and capital to next milestone."
+        }
+      }
+    },
+    {
+      "id": "deployable-space-optics",
+      "name": "Deployable Space Optics",
+      "metadata": {
+        "screening": {
+          "thesis": "Compact, reliable optical baffles may win repeat component design-ins. Reachable revenue depends on eligible missions and unit/service economics, not total space-sector spending.",
+          "evidence": "Dated abstracts report flight assemblies, ground qualification and work for Vyoma. Vyoma reports mission operations. The exact flown part, supplier acceptance and receipts are not established.",
+          "risk": "Bespoke engineering, a concentrated mission pipeline, qualification delays and cash before acceptance can prevent scalable margins.",
+          "action": "Advance technical acceptance and customer diligence; do not transfer Vyoma mission success into a supplier revenue claim.",
+          "request": "Part-to-mission traceability, optical/deployment acceptance, paid milestones, NRE versus unit revenue, production cost and second-customer procurement pathway."
+        }
+      }
+    },
+    {
+      "id": "pollsport",
+      "name": "NextPlay (Pollsport)",
+      "metadata": {
+        "screening": {
+          "thesis": "Creator/event distribution could support sponsor-funded activations or host software fees. Neither the pricing model nor renewal economics is verified.",
+          "evidence": "The university confirms the rename. KiwiNet reports MVP development and streamer trials; the live profile also gives unverified user/growth claims and says monetisation is being developed.",
+          "risk": "Event spikes, reward dependence and established engagement platforms may limit retention and sponsor renewals. The live profile is not audited analytics.",
+          "action": "Advance event-cohort and monetisation diligence. Readiness is supported by reported use; recurring commercial demand remains unknown.",
+          "request": "Unique and repeat users across independent events, engagement without large prizes, sponsor cash collected, paid renewals and contribution after prizes, support and data costs."
+        }
+      }
+    },
+    {
+      "id": "scentsation",
+      "name": "Scentsation",
+      "metadata": {
+        "screening": {
+          "thesis": "A retailer or brand might pay for targeted scent if it creates attributable incremental category profit after service costs. The payer and fee remain hypotheses.",
+          "evidence": "The award account describes the retail-experienced founder and product-display scent proposition. ScentAir establishes an incumbent service alternative, not Scentsation sales lift.",
+          "risk": "Price/display confounding, category cannibalisation, scent spillover, shopper objections and maintenance could erase the benefit.",
+          "action": "Controlled retail validation before a stronger commercial call; absence of published trials is not a finding of poor product performance.",
+          "request": "Controlled store/SKU pilot with promotion logs, basket/category margin, complaints, installed service costs, data access and a named budget holder."
+        }
+      }
+    },
+    {
+      "id": "tango",
+      "name": "Tango",
+      "metadata": {
+        "screening": {
+          "thesis": "Partner-triggered snoring feedback could differentiate a couples wearable if two users adhere and both sleep better. Direct consumer and referral channels are unverified alternatives.",
+          "evidence": "The ABI account reports connected nose pads and prototype iteration with named researchers and advisers. It does not report demonstrated multi-night performance.",
+          "risk": "False prompts, adhesion, comfort, battery life, returns and two-person dropout could defeat a good sensor. Medical and wellness claims have different implications.",
+          "action": "Paired-user feasibility and manufacturing validation before commercial prioritisation.",
+          "request": "Consecutive-night use and dropout, partner awakenings, annotated false prompts, skin effects, pair-level landed margin, returns, tooling cost and claim-specific regulatory plan."
+        }
+      }
+    },
+    {
+      "id": "automated-breast-mri-reporting",
+      "name": "Automated Breast MRI Reporting",
+      "metadata": {
+        "screening": {
+          "thesis": "A radiology provider may pay for more efficient longitudinal reporting if the digital-twin workflow improves on existing tools after correction and integration costs.",
+          "evidence": "The university names the team and describes the intended workflow. Philips already offers automated/structured MRI reporting; the specific proposed advantage has no reviewed reader-study result.",
+          "risk": "Incumbent functionality, correction burden, consequential errors or integration cost could eliminate the advantage. Related research funding is not assigned to this venture.",
+          "action": "Competitive benchmark and reader study before strengthening the venture thesis; a broad AI market growth band does not establish attractiveness.",
+          "request": "Comparison with existing reporting tools, total time including corrections, substantive errors, registration failures, budget-owning pilot partner, data/IP rights and regulatory intended use."
+        }
+      }
+    }
+  ],
+  "criteria": [
+    {
+      "id": "team",
+      "name": "Team",
+      "parent_id": null,
+      "order": 0,
+      "description": "",
+      "scale": null,
+      "value_function": null
+    },
+    {
+      "id": "expertise",
+      "name": "Domain and delivery expertise",
+      "parent_id": "team",
+      "order": 0,
+      "description": "",
+      "scale": {
+        "type": "ordinal",
+        "unit": null,
+        "lower": null,
+        "upper": null,
+        "anchor_mode": "fixed",
+        "labels": [
+          "Relevant exposure",
+          "Relevant training or adjacent experience",
+          "Direct target-domain experience",
+          "Senior comparable domain delivery",
+          "Repeated comparable commercial delivery"
+        ]
+      },
+      "value_function": {
+        "kind": "qualitative",
+        "mapping": {
+          "Relevant exposure": 0.0,
+          "Relevant training or adjacent experience": 0.25,
+          "Direct target-domain experience": 0.5,
+          "Senior comparable domain delivery": 0.75,
+          "Repeated comparable commercial delivery": 1.0
+        }
+      }
+    },
+    {
+      "id": "coverage",
+      "name": "Team coverage",
+      "parent_id": "team",
+      "order": 1,
+      "description": "",
+      "scale": {
+        "type": "ordinal",
+        "unit": null,
+        "lower": null,
+        "upper": null,
+        "anchor_mode": "fixed",
+        "labels": [
+          "One core function evidenced",
+          "Complementary functions; key gaps remain",
+          "Named technical, domain and commercial leads",
+          "Next-stage operating roles covered",
+          "Cross-functional delivery demonstrated"
+        ]
+      },
+      "value_function": {
+        "kind": "qualitative",
+        "mapping": {
+          "One core function evidenced": 0.0,
+          "Complementary functions; key gaps remain": 0.25,
+          "Named technical, domain and commercial leads": 0.5,
+          "Next-stage operating roles covered": 0.75,
+          "Cross-functional delivery demonstrated": 1.0
+        }
+      }
+    },
+    {
+      "id": "problem_solution",
+      "name": "Problem and solution",
+      "parent_id": null,
+      "order": 1,
+      "description": "",
+      "scale": null,
+      "value_function": null
+    },
+    {
+      "id": "need",
+      "name": "Problem significance",
+      "parent_id": "problem_solution",
+      "order": 0,
+      "description": "",
+      "scale": {
+        "type": "ordinal",
+        "unit": null,
+        "lower": null,
+        "upper": null,
+        "anchor_mode": "fixed",
+        "labels": [
+          "Limited or infrequent consequence established",
+          "Recurring use case described; material burden unmeasured",
+          "Material workflow or user burden corroborated",
+          "Large persistent burden; important alternatives inadequate",
+          "Severe structural unmet need with inadequate alternatives"
+        ]
+      },
+      "value_function": {
+        "kind": "qualitative",
+        "mapping": {
+          "Limited or infrequent consequence established": 0.0,
+          "Recurring use case described; material burden unmeasured": 0.25,
+          "Material workflow or user burden corroborated": 0.5,
+          "Large persistent burden; important alternatives inadequate": 0.75,
+          "Severe structural unmet need with inadequate alternatives": 1.0
+        }
+      }
+    },
+    {
+      "id": "advantage",
+      "name": "Comparative solution advantage",
+      "parent_id": "problem_solution",
+      "order": 1,
+      "description": "",
+      "scale": {
+        "type": "ordinal",
+        "unit": null,
+        "lower": null,
+        "upper": null,
+        "anchor_mode": "fixed",
+        "labels": [
+          "Benchmark shows no material advantage",
+          "Specific distinguishing proposition described",
+          "Relevant comparative technical benefit demonstrated",
+          "Benefit validated in target customer workflow",
+          "Durable advantage with scalable economic benefit"
+        ]
+      },
+      "value_function": {
+        "kind": "qualitative",
+        "mapping": {
+          "Benchmark shows no material advantage": 0.0,
+          "Specific distinguishing proposition described": 0.25,
+          "Relevant comparative technical benefit demonstrated": 0.5,
+          "Benefit validated in target customer workflow": 0.75,
+          "Durable advantage with scalable economic benefit": 1.0
+        }
+      }
+    },
+    {
+      "id": "market",
+      "name": "Market",
+      "parent_id": null,
+      "order": 2,
+      "description": "",
+      "scale": null,
+      "value_function": null
+    },
+    {
+      "id": "buyer",
+      "name": "Buyer and route to market",
+      "parent_id": "market",
+      "order": 0,
+      "description": "",
+      "scale": {
+        "type": "ordinal",
+        "unit": null,
+        "lower": null,
+        "upper": null,
+        "anchor_mode": "fixed",
+        "labels": [
+          "User segment only",
+          "Payer role and channel hypothesis specified",
+          "Named buyer engages in development or evaluation",
+          "Budget authority and procurement route confirmed",
+          "Repeatable buyer acquisition evidenced"
+        ]
+      },
+      "value_function": {
+        "kind": "qualitative",
+        "mapping": {
+          "User segment only": 0.0,
+          "Payer role and channel hypothesis specified": 0.25,
+          "Named buyer engages in development or evaluation": 0.5,
+          "Budget authority and procurement route confirmed": 0.75,
+          "Repeatable buyer acquisition evidenced": 1.0
+        }
+      }
+    },
+    {
+      "id": "economics",
+      "name": "Scalable unit economics",
+      "parent_id": "market",
+      "order": 1,
+      "description": "",
+      "scale": {
+        "type": "ordinal",
+        "unit": null,
+        "lower": null,
+        "upper": null,
+        "anchor_mode": "fixed",
+        "labels": [
+          "Measured negative contribution without a credible improvement route",
+          "Costed route to positive contribution",
+          "Positive pilot contribution after delivery costs",
+          "Repeatable positive contribution at several customers",
+          "Scalable margins with demonstrated acquisition payback"
+        ]
+      },
+      "value_function": {
+        "kind": "qualitative",
+        "mapping": {
+          "Measured negative contribution without a credible improvement route": 0.0,
+          "Costed route to positive contribution": 0.25,
+          "Positive pilot contribution after delivery costs": 0.5,
+          "Repeatable positive contribution at several customers": 0.75,
+          "Scalable margins with demonstrated acquisition payback": 1.0
+        }
+      }
+    },
+    {
+      "id": "opportunity",
+      "name": "Reachable opportunity",
+      "parent_id": "market",
+      "order": 2,
+      "description": "",
+      "scale": {
+        "type": "ordinal",
+        "unit": null,
+        "lower": null,
+        "upper": null,
+        "anchor_mode": "fixed",
+        "labels": [
+          "Evidence of a small limited beachhead",
+          "Buyer population and revenue unit quantified",
+          "Reachable opportunity triangulated against alternatives",
+          "Expansion from the beachhead corroborated",
+          "Large reachable market with demonstrated access"
+        ]
+      },
+      "value_function": {
+        "kind": "qualitative",
+        "mapping": {
+          "Evidence of a small limited beachhead": 0.0,
+          "Buyer population and revenue unit quantified": 0.25,
+          "Reachable opportunity triangulated against alternatives": 0.5,
+          "Expansion from the beachhead corroborated": 0.75,
+          "Large reachable market with demonstrated access": 1.0
+        }
+      }
+    },
+    {
+      "id": "traction",
+      "name": "Traction",
+      "parent_id": null,
+      "order": 3,
+      "description": "",
+      "scale": null,
+      "value_function": null
+    },
+    {
+      "id": "maturity",
+      "name": "Technical execution maturity",
+      "parent_id": "traction",
+      "order": 0,
+      "description": "",
+      "scale": {
+        "type": "ordinal",
+        "unit": null,
+        "lower": null,
+        "upper": null,
+        "anchor_mode": "fixed",
+        "labels": [
+          "Concept described",
+          "Prototype development reported",
+          "Component or lab qualification demonstrated",
+          "Outside users tested the product in its intended setting",
+          "Repeated operational delivery evidenced"
+        ]
+      },
+      "value_function": {
+        "kind": "qualitative",
+        "mapping": {
+          "Concept described": 0.0,
+          "Prototype development reported": 0.25,
+          "Component or lab qualification demonstrated": 0.5,
+          "Outside users tested the product in its intended setting": 0.75,
+          "Repeated operational delivery evidenced": 1.0
+        }
+      }
+    },
+    {
+      "id": "validation",
+      "name": "External customer commitment",
+      "parent_id": "traction",
+      "order": 1,
+      "description": "",
+      "scale": {
+        "type": "ordinal",
+        "unit": null,
+        "lower": null,
+        "upper": null,
+        "anchor_mode": "fixed",
+        "labels": [
+          "Documented user discovery",
+          "Named active co-development or evaluation relationship",
+          "Outside users participated in product trials",
+          "Paid or contracted customer deployment",
+          "Repeat paid uptake or renewals evidenced"
+        ]
+      },
+      "value_function": {
+        "kind": "qualitative",
+        "mapping": {
+          "Documented user discovery": 0.0,
+          "Named active co-development or evaluation relationship": 0.25,
+          "Outside users participated in product trials": 0.5,
+          "Paid or contracted customer deployment": 0.75,
+          "Repeat paid uptake or renewals evidenced": 1.0
+        }
+      }
+    }
+  ],
+  "performances": [
+    {
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "expertise",
+      "value": "Direct target-domain experience"
+    },
+    {
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "coverage",
+      "value": "Complementary functions; key gaps remain"
+    },
+    {
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "expertise",
+      "value": "Senior comparable domain delivery"
+    },
+    {
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "coverage",
+      "value": "Complementary functions; key gaps remain"
+    },
+    {
+      "alternative_id": "pollsport",
+      "criterion_id": "expertise",
+      "value": "Relevant training or adjacent experience"
+    },
+    {
+      "alternative_id": "pollsport",
+      "criterion_id": "coverage",
+      "value": "Complementary functions; key gaps remain"
+    },
+    {
+      "alternative_id": "scentsation",
+      "criterion_id": "expertise",
+      "value": "Direct target-domain experience"
+    },
+    {
+      "alternative_id": "scentsation",
+      "criterion_id": "coverage",
+      "value": "One core function evidenced"
+    },
+    {
+      "alternative_id": "tango",
+      "criterion_id": "expertise",
+      "value": "Direct target-domain experience"
+    },
+    {
+      "alternative_id": "tango",
+      "criterion_id": "coverage",
+      "value": "Complementary functions; key gaps remain"
+    },
+    {
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "expertise",
+      "value": "Direct target-domain experience"
+    },
+    {
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "coverage",
+      "value": "Complementary functions; key gaps remain"
+    },
+    {
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "need",
+      "value": "Material workflow or user burden corroborated"
+    },
+    {
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "need",
+      "value": "Material workflow or user burden corroborated"
+    },
+    {
+      "alternative_id": "pollsport",
+      "criterion_id": "need",
+      "value": "Recurring use case described; material burden unmeasured"
+    },
+    {
+      "alternative_id": "scentsation",
+      "criterion_id": "need",
+      "value": "Recurring use case described; material burden unmeasured"
+    },
+    {
+      "alternative_id": "tango",
+      "criterion_id": "need",
+      "value": "Recurring use case described; material burden unmeasured"
+    },
+    {
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "need",
+      "value": "Recurring use case described; material burden unmeasured"
+    },
+    {
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "advantage",
+      "value": "Specific distinguishing proposition described"
+    },
+    {
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "advantage",
+      "value": "Relevant comparative technical benefit demonstrated"
+    },
+    {
+      "alternative_id": "scentsation",
+      "criterion_id": "advantage",
+      "value": "Specific distinguishing proposition described"
+    },
+    {
+      "alternative_id": "tango",
+      "criterion_id": "advantage",
+      "value": "Specific distinguishing proposition described"
+    },
+    {
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "advantage",
+      "value": "Specific distinguishing proposition described"
+    },
+    {
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "buyer",
+      "value": "Named buyer engages in development or evaluation"
+    },
+    {
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "buyer",
+      "value": "Named buyer engages in development or evaluation"
+    },
+    {
+      "alternative_id": "pollsport",
+      "criterion_id": "buyer",
+      "value": "Payer role and channel hypothesis specified"
+    },
+    {
+      "alternative_id": "scentsation",
+      "criterion_id": "buyer",
+      "value": "Payer role and channel hypothesis specified"
+    },
+    {
+      "alternative_id": "tango",
+      "criterion_id": "buyer",
+      "value": "Payer role and channel hypothesis specified"
+    },
+    {
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "buyer",
+      "value": "Payer role and channel hypothesis specified"
+    },
+    {
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "maturity",
+      "value": "Component or lab qualification demonstrated"
+    },
+    {
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "maturity",
+      "value": "Component or lab qualification demonstrated"
+    },
+    {
+      "alternative_id": "pollsport",
+      "criterion_id": "maturity",
+      "value": "Outside users tested the product in its intended setting"
+    },
+    {
+      "alternative_id": "scentsation",
+      "criterion_id": "maturity",
+      "value": "Concept described"
+    },
+    {
+      "alternative_id": "tango",
+      "criterion_id": "maturity",
+      "value": "Prototype development reported"
+    },
+    {
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "maturity",
+      "value": "Concept described"
+    },
+    {
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "validation",
+      "value": "Named active co-development or evaluation relationship"
+    },
+    {
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "validation",
+      "value": "Named active co-development or evaluation relationship"
+    },
+    {
+      "alternative_id": "pollsport",
+      "criterion_id": "validation",
+      "value": "Outside users participated in product trials"
+    }
+  ],
+  "weight_profiles": [
+    {
+      "id": "generalist",
+      "name": "Generalist pre-seed / seed",
+      "method": "swing",
+      "judgements": {
+        "team": 25.0,
+        "problem_solution": 30.0,
+        "market": 25.0,
+        "traction": 20.0,
+        "expertise": 3.0,
+        "coverage": 2.0,
+        "need": 1.0,
+        "advantage": 1.0,
+        "buyer": 2.0,
+        "economics": 2.0,
+        "opportunity": 1.0,
+        "maturity": 2.0,
+        "validation": 3.0
+      },
+      "elicitation": {
+        "elicited_by": "Illustrative analyst proposal",
+        "elicited_on": "2026-12-04",
+        "note": "Owner selected the generalist mandate. Exact swing weights are disclosed analyst scenarios; no partner elicitation is claimed.",
+        "groups": []
+      }
+    },
+    {
+      "id": "technical",
+      "name": "Technical delivery scenario",
+      "method": "swing",
+      "judgements": {
+        "team": 30.0,
+        "problem_solution": 35.0,
+        "market": 15.0,
+        "traction": 20.0,
+        "expertise": 3.0,
+        "coverage": 2.0,
+        "need": 1.0,
+        "advantage": 1.0,
+        "buyer": 2.0,
+        "economics": 2.0,
+        "opportunity": 1.0,
+        "maturity": 2.0,
+        "validation": 3.0
+      },
+      "elicitation": {
+        "elicited_by": "Illustrative analyst proposal",
+        "elicited_on": "2026-12-04",
+        "note": "Owner selected the generalist mandate. Exact swing weights are disclosed analyst scenarios; no partner elicitation is claimed.",
+        "groups": []
+      }
+    },
+    {
+      "id": "commercial",
+      "name": "Commercial evidence scenario",
+      "method": "swing",
+      "judgements": {
+        "team": 20.0,
+        "problem_solution": 25.0,
+        "market": 30.0,
+        "traction": 25.0,
+        "expertise": 3.0,
+        "coverage": 2.0,
+        "need": 1.0,
+        "advantage": 1.0,
+        "buyer": 2.0,
+        "economics": 2.0,
+        "opportunity": 1.0,
+        "maturity": 2.0,
+        "validation": 3.0
+      },
+      "elicitation": {
+        "elicited_by": "Illustrative analyst proposal",
+        "elicited_on": "2026-12-04",
+        "note": "Owner selected the generalist mandate. Exact swing weights are disclosed analyst scenarios; no partner elicitation is claimed.",
+        "groups": []
+      }
+    }
+  ],
+  "scenarios": [],
+  "analysis": {
+    "method": "mavt",
+    "weight_profile_id": null,
+    "scenario_id": null,
+    "parameters": {}
+  }
+}

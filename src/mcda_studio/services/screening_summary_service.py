@@ -10,6 +10,8 @@ summary with its reason, never a row of zeros.
 import math
 from typing import Literal
 
+from pydantic import Field
+
 from mcda_studio.domain.common import DomainModel, Id
 from mcda_studio.domain.errors import AnalysisLimitError, McdaError, ValidationFailed
 from mcda_studio.domain.evidence import EvidenceDossier
@@ -21,6 +23,7 @@ from mcda_studio.methods.mavt import sensitivity as one_way
 from mcda_studio.methods.mavt.aggregation import TIE_TOL, prepare_mavt
 from mcda_studio.methods.sorting import sensitivity as class_sensitivity
 from mcda_studio.services import analysis_service, feasibility_service, questions_service
+from mcda_studio.services.screening_bounds_service import ScreeningBounds, screening_bounds
 from mcda_studio.services.sensitivity_eligibility import eligible_nodes, node_global_weight
 
 #: Fragility is computed for at most this many criterion nodes, the Open Questions bound.
@@ -119,6 +122,7 @@ class ScreeningSummary(DomainModel):
     project_open_questions: int | None = None
     excluded_criteria: list[Id] = []  # weighted zero, so never varied for fragility
     limitations: list[str] = LIMITATIONS
+    bounds: ScreeningBounds | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 def _unavailable(
@@ -143,6 +147,9 @@ def _unavailable(
         status="unavailable",
         reason=reason,
         issue_codes=codes,
+        bounds=screening_bounds(project, configuration)
+        if codes and all(code == "MISSING_MEASUREMENT" for code in codes)
+        else None,
     )
 
 

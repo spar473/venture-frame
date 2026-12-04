@@ -52,3 +52,23 @@ def test_an_unknown_project_is_404_and_an_invalid_model_is_unavailable(client: T
     result = client.post("/api/screening-summary", json={"project": project}).json()
     assert result["status"] == "unavailable" and result["rows"] == []
     assert result["reason"] == "Ranking unavailable: 1 measurement(s) are missing."
+
+
+def test_partial_analyst_screen_exposes_bounds_and_exports_without_library_writes(client):
+    project = dump(repo.load(EXAMPLES / "velocity_100k_winners_analyst_2026/project.json"))
+    before = client.get("/api/projects").json()
+    result = client.post("/api/screening-summary", json={"project": project}).json()
+    assert result["rows"] == [] and result["bounds"]["status"] == "available"
+    assert len(result["bounds"]["rows"]) == 6
+    assert abs(result["bounds"]["rows"][0]["lower"] - 0.3325) < 1e-12
+    exported = client.post(
+        "/api/screening-report",
+        json={
+            "project": project,
+            "include_incomplete_bounds": True,
+        },
+    )
+    assert exported.status_code == 200
+    assert "0.3325 to 0.4825" in exported.text
+    assert "Commercial thesis" in exported.text and "Evidence to request" in exported.text
+    assert client.get("/api/projects").json() == before

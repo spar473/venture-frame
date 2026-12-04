@@ -161,6 +161,22 @@ def render(data):
         "[Worked example](../../examples/velocity_100k_winners/README.md) · "
         "[Draft rubric and assessment](../../examples/velocity_100k_winners/assessment.md)",
         "",
+        "## Current analyst review",
+        "",
+        "Start with the [current analyst screening report](analyst-2026/screening-report.html) "
+        "and [revised project](../../examples/velocity_100k_winners_analyst_2026/README.md): "
+        "all six ventures, nine criteria, Generalist/Technical/Commercial profiles, full-weight "
+        "score ranges and proposed diligence actions. This is the primary current assessment; "
+        "the award-day and first December projects below are historical snapshots.",
+        "",
+        "The [4 December analyst review](december-2026/ANALYST-REVIEW.md) adds a commercial "
+        "thesis, competing alternatives, buyer hypotheses, falsifiers and next diligence actions "
+        "for all six ventures. It explains the differences from the original study and reports "
+        "newly read competitor, customer-mission and regulatory sources. The "
+        "[model audit](december-2026/MODEL-AUDIT.md) keeps the full weights and shows how missing "
+        "ratings limit conclusions. This research update does not change the frozen numerical "
+        "snapshots below.",
+        "",
         "## All-winners evidence view",
         "",
         (

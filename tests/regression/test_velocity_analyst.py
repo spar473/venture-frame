@@ -1,0 +1,90 @@
+"""Current analyst screen retains all ventures, unknowns and disclosed judgements."""
+
+import json
+import runpy
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from mcda_studio.domain.evidence import EvidenceDossier
+from mcda_studio.services.screening_summary_service import screening_summary
+from mcda_studio.storage.json_repository import JsonProjectRepository
+
+ROOT = Path(__file__).resolve().parents[2]
+HERE = ROOT / "examples/velocity_100k_winners_analyst_2026"
+
+
+def test_build_and_source_coverage():
+    subprocess.run([sys.executable, str(HERE / "build.py"), "--check"], check=True)
+    project = JsonProjectRepository().load(HERE / "project.json")
+    dossier = EvidenceDossier.model_validate_json((HERE / "evidence.json").read_bytes())
+    data = json.loads((HERE / "inputs.json").read_text())
+    assert len(project.alternatives) == 6 and len(project.tree().leaves()) == 9
+    assert len(project.performances) == 38 and len(data["open"]) == 16
+    assert {(c.alternative_id, c.criterion_id) for c in dossier.claims} == set(
+        project.performance_index()
+    )
+    assert all(
+        c.review is None
+        and c.origin.kind == "tool"
+        and c.source.description.startswith("Judgement.")
+        for c in dossier.claims
+    )
+    assert dossier.project_fingerprint == project.fingerprint()
+    assert all(c.source.date.isoformat() <= data["snapshot_on"] for c in dossier.claims)
+    assert all(a.metadata["screening"]["request"] for a in project.alternatives)
+    # The new example never calls the complete-case reduction or discards a branch.
+    assert set(n.id for n in project.criteria if n.parent_id is None) == {
+        "team",
+        "problem_solution",
+        "market",
+        "traction",
+    }
+    assert {o["criterion"] for o in data["open"]} == {
+        "economics",
+        "opportunity",
+        "advantage",
+        "validation",
+    }
+
+
+def test_generalist_bounds_against_independent_direct_sum():
+    project = JsonProjectRepository().load(HERE / "project.json")
+    result = screening_summary(project)
+    assert result.bounds and result.bounds.status == "available" and result.rows == []
+    # Independent global weights and rung arithmetic; no shared normaliser/evaluator.
+    weights = {
+        "expertise": 0.15,
+        "coverage": 0.10,
+        "need": 0.15,
+        "advantage": 0.15,
+        "buyer": 0.10,
+        "economics": 0.10,
+        "opportunity": 0.05,
+        "maturity": 0.08,
+        "validation": 0.12,
+    }
+    data = json.loads((HERE / "inputs.json").read_text())
+    for row in result.bounds.rows:
+        known = [r for r in data["ratings"] if r["venture"] == row.alternative_id]
+        lower = sum(weights[r["criterion"]] * (r["rung"] - 1) / 4 for r in known)
+        covered = sum(weights[r["criterion"]] for r in known)
+        assert abs(row.lower - lower) < 1e-12
+        assert abs(row.upper - (lower + 1 - covered)) < 1e-12
+        assert not row.above
+
+
+@pytest.mark.parametrize("corruption", ["date", "silent_cell"])
+def test_sources_after_cutoff_and_silent_cells_are_rejected(tmp_path, monkeypatch, corruption):
+    module = runpy.run_path(str(HERE / "build.py"))
+    data = json.loads((HERE / "inputs.json").read_text())
+    if corruption == "date":
+        data["sources"][0]["published_on"] = "2027-01-01"
+    else:
+        data["open"].pop()
+    (tmp_path / "inputs.json").write_text(json.dumps(data))
+    monkeypatch.setitem(module["build"].__globals__, "HERE", tmp_path)
+    with pytest.raises(ValueError, match="Source after cutoff|Every cell"):
+        module["build"]()

@@ -11,7 +11,8 @@ export function useScreeningSummary(project: Project, context: AnalysisContext, 
   const load = useCallback(async (signal: AbortSignal) => {
     const result = await api.screeningSummary(project, context.configuration, signal, dossier ?? undefined);
     if (result.project_fingerprint !== context.fingerprint || canonical(result.configuration) !== canonical(context.configuration) ||
-        (result.status === "available" && (result.weight_profile_id !== context.resolvedProfileId || result.scenario_id !== context.scenarioId))) {
+        (result.status === "available" && (result.weight_profile_id !== context.resolvedProfileId || result.scenario_id !== context.scenarioId)) ||
+        (result.bounds?.status === "available" && (result.bounds.weight_profile_id !== context.resolvedProfileId || result.bounds.scenario_id !== context.scenarioId))) {
       throw new Error("Screening summary does not match the selected revision and configuration.");
     }
     return result;
