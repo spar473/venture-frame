@@ -6,8 +6,9 @@ Uses a tiny invented fixture (fixtures/invented_public.csv); never VCBench rows.
 import os
 from pathlib import Path
 
-import load
 import pytest
+
+import load
 
 FIXTURE = Path(__file__).resolve().parent / "fixtures" / "invented_public.csv"
 

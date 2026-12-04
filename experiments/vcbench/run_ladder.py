@@ -1,0 +1,414 @@
+"""CLI: one command per rung. Reports go to $MCDA_DATA/vcbench/out/ (never inside the repo).
+
+Research experiment on VCBench founder data. It tests a method. It says nothing about New
+Zealand deals, and it is not used by the Venture Frame ranking.
+
+    python run_ladder.py leakage
+    python run_ladder.py embed
+    python run_ladder.py run MODEL [--smoke] [--grouped] [--jobs N] [--repeats 0,1,...]
+    python run_ladder.py compare MODEL [--base ref_tfidf_lr] [--grouped]
+    python run_ladder.py table
+
+Grids below are the declared grids of PROTOCOL 4.1, in tie-break order. They are committed before
+each model's first full run.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import math
+import platform
+import subprocess
+import sys
+import time
+from collections import defaultdict
+from functools import partial
+from importlib import metadata
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import load  # noqa: E402
+from evaluate import (  # noqa: E402
+    CAPTION,
+    N_REPEATS,
+    Candidate,
+    Data,
+    child,
+    fold_table,
+    paired_bootstrap,
+    pooled_reliability,
+    run_model,
+    summarise,
+    write_folds,
+    write_json,
+    write_scores,
+)
+from features import FEATURE_NAMES, feature_matrix, industries  # noqa: E402
+from models import Majority, PriorIndustry, StructGB, StructLR  # noqa: E402
+from text import (  # noqa: E402
+    BGE_MODEL,
+    Combined,
+    EmbLR,
+    SetFitClf,
+    TfidfLR,
+    TfidfSVM,
+    TfidfSVMCalibrated,
+)
+
+LABEL = load.LABEL
+BASELINE = "ref_tfidf_lr"
+
+
+def C(name: str, cls: Any, **kw: Any) -> Candidate:
+    return Candidate(name, partial(cls, **kw))
+
+
+REGISTRY: dict[str, dict[str, Any]] = {
+    # Step 2: references and the four baseline models with fixed settings (no tuning).
+    "majority": {"step": "step2", "grid": [C("majority", Majority)]},
+    "prior_industry": {"step": "step2+rung1", "grid": [C("m=20", PriorIndustry, m=20.0)]},
+    "ref_struct_lr": {"step": "step2", "grid": [C("C=1", StructLR, C=1.0)]},
+    "ref_struct_gb": {"step": "step2", "grid": [C("defaults", StructGB)]},
+    "ref_tfidf_lr": {"step": "step2 (the bar's baseline)", "grid": [C("C=2", TfidfLR, C=2.0)]},
+    "ref_combined": {"step": "step2", "grid": [C("C=2", Combined, C=2.0)]},
+    # Rung 1: structured features, tuned inside training folds.
+    "struct_lr": {
+        "step": "rung1",
+        "grid": [C(f"C={c}", StructLR, C=c) for c in (0.01, 0.1, 1.0, 10.0)],
+    },
+    "struct_gb": {
+        "step": "rung1",
+        "grid": [
+            C(f"lr={lr},leaves={lv}", StructGB, learning_rate=lr, max_leaf_nodes=lv, max_iter=200)
+            for lr in (0.05, 0.1)
+            for lv in (15, 31)
+        ],
+    },
+    # Rung 2: TF-IDF models, tuned inside training folds.
+    "tfidf_lr": {
+        "step": "rung2",
+        "grid": [C(f"C={c}", TfidfLR, C=c, keep=True) for c in (0.5, 1.0, 2.0, 4.0, 8.0)],
+    },
+    "tfidf_svm": {
+        "step": "rung2",
+        "grid": [C(f"C={c}", TfidfSVM, C=c) for c in (0.03, 0.1, 0.3, 1.0)],
+    },
+    "tfidf_svm_cal": {
+        "step": "rung2",
+        "grid": [C(f"C={c}", TfidfSVMCalibrated, C=c) for c in (0.03, 0.1, 0.3, 1.0)],
+    },
+    # Rung 3: bge-small embeddings + LR, and SetFit on the same encoder.
+    "emb_lr": {
+        "step": "rung3",
+        "grid": [C(f"C={c}", EmbLR, C=c) for c in (0.01, 0.1, 1.0, 10.0)],
+        "needs_emb": True,
+    },
+    "setfit": {
+        "step": "rung3",
+        "grid": [C(f"n={n}", SetFitClf, n_per_class=n) for n in (16, 64, 256)],
+        "jobs": 1,
+    },
+}
+
+PACKAGES = ("numpy", "scipy", "scikit-learn", "pandas", "joblib", "torch", "transformers",
+            "sentence-transformers", "setfit", "datasets", "huggingface-hub")  # fmt: skip
+
+
+def out_root() -> Path:
+    path = load.output_dir()
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def cache_dir() -> Path:
+    path = load.outside_repo(load.data_dir() / "cache")
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def environment() -> dict[str, Any]:
+    def git(*args: str) -> str:
+        return subprocess.run(
+            ["git", "-C", str(load.REPO_ROOT), *args], capture_output=True, text=True
+        ).stdout.strip()
+
+    versions = {}
+    for p in PACKAGES:
+        try:
+            versions[p] = metadata.version(p)
+        except metadata.PackageNotFoundError:
+            versions[p] = None
+    return {
+        "label": LABEL,
+        "commit": git("rev-parse", "HEAD"),
+        "tree_dirty": bool(git("status", "--porcelain", "--", "experiments")),
+        "python": platform.python_version(),
+        "platform": platform.platform(),
+        "machine": platform.machine(),
+        "packages": versions,
+        "data_sha256": load.EXPECTED_SHA256,
+    }
+
+
+def build_data(needs_emb: bool = False, grouped: bool = False) -> Data:
+    rows = load.load_public()
+    data = Data(
+        ids=np.array([r["founder_uuid"] for r in rows], dtype=object),
+        y=np.array([int(r["success"]) for r in rows]),
+        text=np.array([r["anonymised_prose"] for r in rows], dtype=object),
+        X=feature_matrix(rows),
+        industry=industries(rows),
+    )
+    if needs_emb:
+        meta = json.loads((cache_dir() / "bge_public.json").read_text(encoding="utf-8"))
+        assert meta["data_sha256"] == load.EXPECTED_SHA256[load.PUBLIC_NAME]
+        data.emb = np.load(cache_dir() / "bge_public.npy")
+        assert data.emb.shape[0] == len(rows)
+    if grouped:
+        groups_path = out_root() / "leakage" / "groups.csv"
+        with groups_path.open(encoding="utf-8") as handle:
+            reader = csv.DictReader(line for line in handle if not line.startswith("#"))
+            by_id = {r["founder_uuid"]: int(r["group"]) for r in reader}
+        data.groups = np.array([by_id[i] for i in data.ids])
+    return data
+
+
+def smoke_subset(data: Data, n: int = 300) -> Data:
+    rng = np.random.default_rng(child(6))
+    n_pos = round(n * data.y.mean())
+    pos = rng.choice(np.flatnonzero(data.y == 1), n_pos, replace=False)
+    neg = rng.choice(np.flatnonzero(data.y == 0), n - n_pos, replace=False)
+    return data.subset(np.sort(np.concatenate([pos, neg])))
+
+
+# ---- commands -------------------------------------------------------------------------------
+
+
+def cmd_leakage(_: argparse.Namespace) -> None:
+    from checks import leakage_report, to_json
+
+    public, private = load.load_public(), load.load_private()
+    y = np.array([int(r["success"]) for r in public])
+    report = leakage_report(public, private, y)
+    folder = out_root() / "leakage"
+    folder.mkdir(exist_ok=True)
+    payload = json.loads(to_json(report))
+    payload = {"label": LABEL, **payload}
+    (folder / "leakage.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    with (folder / "groups.csv").open("w", newline="", encoding="utf-8") as handle:
+        handle.write(f"# {LABEL}\n")
+        w = csv.writer(handle)
+        w.writerow(["founder_uuid", "group"])
+        for r, g in zip(public, report["_groups"], strict=True):
+            w.writerow([r["founder_uuid"], int(g)])
+    print(json.dumps({k: v for k, v in payload.items() if k != "industry"}, indent=2))
+
+
+def cmd_embed(_: argparse.Namespace) -> None:
+    from text import device, embed, model_snapshot
+
+    rows = load.load_public()
+    snap = model_snapshot(BGE_MODEL)
+    t0 = time.perf_counter()
+    vectors = embed([r["anonymised_prose"] for r in rows])
+    seconds = time.perf_counter() - t0
+    np.save(cache_dir() / "bge_public.npy", vectors)
+    meta = {
+        "label": LABEL,
+        "model": snap["model"],
+        "revision": snap["revision"],
+        "file_sha256": snap["sha256"],
+        "device": device(),
+        "normalize_embeddings": True,
+        "shape": list(vectors.shape),
+        "seconds": seconds,
+        "data_sha256": load.EXPECTED_SHA256[load.PUBLIC_NAME],
+    }
+    write_json(cache_dir() / "bge_public.json", meta)
+    print(json.dumps({k: v for k, v in meta.items() if k != "file_sha256"}, indent=2))
+
+
+def _coefficient_stability(results: list[dict[str, Any]], folder: Path) -> dict[str, Any]:
+    """A term is stable if its sign holds in >= 4 of 5 folds in >= 4 of 5 repeats (rung 2)."""
+    signs: dict[str, dict[int, list[int]]] = defaultdict(lambda: defaultdict(lambda: [0, 0]))
+    sums: dict[str, float] = defaultdict(float)
+    for r in results:
+        rep = r["metrics"]["repeat"]
+        for term, coef in r.pop("coefficients").items():
+            signs[term][rep][0 if coef > 0 else 1] += 1
+            sums[term] += coef
+    n_folds = len(results)
+    rows = []
+    for term, per_rep in signs.items():
+        for direction, col in (("positive", 0), ("negative", 1)):
+            reps_ok = sum(1 for counts in per_rep.values() if counts[col] >= 4)
+            if reps_ok >= 4:
+                rows.append((term, direction, reps_ok, sums[term] / n_folds))
+    rows.sort(key=lambda t: -abs(t[3]))
+    with (folder / "coef_stability.csv").open("w", newline="", encoding="utf-8") as handle:
+        handle.write(f"# {LABEL}\n")
+        w = csv.writer(handle)
+        w.writerow(["term", "direction", "repeats_with_4of5_folds", "mean_coef_over_folds"])
+        w.writerows(rows)
+    return {
+        "terms_seen": len(signs),
+        "stable_positive": sum(1 for r in rows if r[1] == "positive"),
+        "stable_negative": sum(1 for r in rows if r[1] == "negative"),
+    }
+
+
+def cmd_run(args: argparse.Namespace) -> None:
+    spec = REGISTRY[args.model]
+    data = build_data(spec.get("needs_emb", False), args.grouped)
+    repeats = [int(r) for r in args.repeats.split(",")] if args.repeats else list(range(N_REPEATS))
+    jobs = spec.get("jobs", args.jobs)
+    if args.smoke:
+        data = smoke_subset(data)
+        repeats = [0]
+    t0 = time.perf_counter()
+    status, error = "ok", None
+    try:
+        results = run_model(data, spec["grid"], grouped=args.grouped, n_jobs=jobs, repeats=repeats)
+    except Exception as exc:  # smoke runs record the failure instead of crashing the queue
+        if not args.smoke:
+            raise
+        status, error, results = "error", repr(exc), []
+    seconds = time.perf_counter() - t0
+    if args.smoke:  # PROTOCOL 7: smoke runs record errors and seconds only, never metrics
+        folder = out_root() / "smoke"
+        folder.mkdir(exist_ok=True)
+        write_json(
+            folder / f"{args.model}.json",
+            {
+                "label": LABEL,
+                "model": args.model,
+                "rows": len(data),
+                "outer_folds": len(results),
+                "status": status,
+                "error": error,
+                "seconds": seconds,
+                "grid": [c.name for c in spec["grid"]],
+            },  # fmt: skip
+        )
+        print(f"smoke {args.model}: {status} in {seconds:.1f}s" + (f" ({error})" if error else ""))
+        return
+    name = args.model + ("-grouped" if args.grouped else "")
+    folder = out_root() / name
+    folder.mkdir(exist_ok=True)
+    extra: dict[str, Any] = {}
+    if any(r["model"] is not None and hasattr(r["model"], "coefficients") for r in results):
+        for r in results:
+            r["coefficients"] = r.pop("model").coefficients()
+        extra["coefficient_stability"] = _coefficient_stability(results, folder)
+    else:
+        for r in results:
+            r.pop("model", None)
+    used = {}
+    for r in results:
+        used[f"{r['metrics']['repeat']}-{r['metrics']['fold']}"] = r["selected"]
+    write_scores(folder / "scores.csv", data, results, LABEL)
+    write_folds(folder / "folds.csv", results, LABEL)
+    write_json(
+        folder / "summary.json",
+        {
+            **environment(),
+            "caption": CAPTION,
+            "model": args.model,
+            "step": spec["step"],
+            "grouped": args.grouped,
+            "grid": [c.name for c in spec["grid"]],
+            "selected_per_fold": used,
+            "repeats": repeats,
+            "rows": len(data),
+            "features": list(FEATURE_NAMES),
+            "seconds_total": seconds,
+            "metrics": summarise(results),
+            "reliability_pooled_per_repeat": pooled_reliability(data, results),
+            **extra,
+        },
+    )
+    (folder / "DONE").write_text(time.strftime("%Y-%m-%dT%H:%M:%S") + "\n", encoding="utf-8")
+    m = summarise(results)
+    print(f"{name}: done in {seconds:.0f}s, AP {m['ap']['mean']:.3f}, F0.5 {m['f05']['mean']:.3f}")
+
+
+def cmd_compare(args: argparse.Namespace) -> None:
+    suffix = "-grouped" if args.grouped else ""
+    model_dir = out_root() / (args.model + suffix)
+    base_dir = out_root() / (args.base + suffix)
+    data = build_data()
+    model, base = fold_table(model_dir / "scores.csv"), fold_table(base_dir / "scores.csv")
+    if set(model) != set(base):  # e.g. a model run on fewer repeats: compare on the shared folds
+        shared = set(model) & set(base)
+        model = {k: v for k, v in model.items() if k in shared}
+        base = {k: v for k, v in base.items() if k in shared}
+    result = paired_bootstrap(data.y, model, base)
+    result.update(label=LABEL, model=args.model, baseline=args.base, grouped=args.grouped)
+    write_json(model_dir / f"bar_vs_{args.base}.json", result)
+    print(json.dumps(result, indent=2))
+
+
+def cmd_table(_: argparse.Namespace) -> None:
+    root = out_root()
+    cols = ("ap", "f05", "auc", "recall_at_5", "recall_at_10", "precision_at_10", "brier_cal",
+            "ece_cal", "aurc")  # fmt: skip
+    lines = [f"> {LABEL}", "", f"*{CAPTION}*", "",
+             "| model | step | " + " | ".join(cols) + " | Δ AP vs baseline [95% CI] | beats? |",
+             "|---" * (len(cols) + 4) + "|"]  # fmt: skip
+    rows = []
+    for name in list(REGISTRY) + [f"{k}-grouped" for k in REGISTRY]:
+        path = root / name / "summary.json"
+        if not path.exists():
+            continue
+        s = json.loads(path.read_text(encoding="utf-8"))
+        bar_path = root / name / f"bar_vs_{BASELINE}.json"
+        bar = json.loads(bar_path.read_text(encoding="utf-8")) if bar_path.exists() else None
+        cells = []
+        for c in cols:
+            v = s["metrics"][c]
+            mean, sd = v["mean"], v["sd_over_repeats"]
+            cells.append("n/a" if math.isnan(mean) else f"{mean:.3f} ± {sd:.3f}")
+        bar_cell = (
+            f"{bar['delta_ap']:+.3f} [{bar['ci95'][0]:+.3f}, {bar['ci95'][1]:+.3f}]" if bar else "—"
+        )
+        beats = ("yes" if bar["beats_baseline"] else "no") if bar else "—"
+        lines.append(
+            f"| {name} | {s['step']} | " + " | ".join(cells) + f" | {bar_cell} | {beats} |"
+        )
+        rows.append({"model": name, "metrics": s["metrics"], "bar": bar})
+    (root / "table.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    write_json(root / "table.json", {"label": LABEL, "caption": CAPTION, "rows": rows})
+    print("\n".join(lines))
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description=LABEL)
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("leakage").set_defaults(func=cmd_leakage)
+    sub.add_parser("embed").set_defaults(func=cmd_embed)
+    run = sub.add_parser("run")
+    run.add_argument("model", choices=sorted(REGISTRY))
+    run.add_argument("--smoke", action="store_true")
+    run.add_argument("--grouped", action="store_true")
+    run.add_argument("--jobs", type=int, default=4)
+    run.add_argument("--repeats", default="")
+    run.set_defaults(func=cmd_run)
+    cmp_ = sub.add_parser("compare")
+    cmp_.add_argument("model", choices=sorted(REGISTRY))
+    cmp_.add_argument("--base", default=BASELINE)
+    cmp_.add_argument("--grouped", action="store_true")
+    cmp_.set_defaults(func=cmd_compare)
+    sub.add_parser("table").set_defaults(func=cmd_table)
+    args = parser.parse_args(argv)
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()
