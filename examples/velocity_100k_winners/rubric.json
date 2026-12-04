@@ -361,6 +361,14 @@
       "venture": "tango",
       "source": "velocity-2026",
       "observed_by": "2026-10-22",
+      "criterion": "team_coverage",
+      "rationale": "The award article names the team's ABI research assistant and doctoral candidate and two further team members (ABI); no commercial or clinical delivery role is described.",
+      "rating": "One key function evidenced"
+    },
+    {
+      "venture": "tango",
+      "source": "velocity-2026",
+      "observed_by": "2026-10-22",
       "criterion": "problem_severity",
       "rationale": "The team describes disruptive snoring as a shared sleep problem for couples.",
       "rating": "Specific need described"
