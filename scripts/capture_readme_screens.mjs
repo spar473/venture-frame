@@ -29,7 +29,7 @@ const PORT = Number(process.env.MCDA_CAPTURE_PORT ?? 8821);
 const URL = `http://127.0.0.1:${PORT}`;
 const VIEWPORT = { width: 1440, height: 900 };
 const VELOCITY = /^Add Velocity winners: early venture diligence/;
-const EVIDENCE_ONLY = /^Add Velocity winners: evidence-only view/;
+const EVIDENCE_ONLY = /^Add Velocity winners: all-winners evidence view/;
 
 const store = mkdtempSync(join(tmpdir(), "vf-readme-"));
 const server = spawn(

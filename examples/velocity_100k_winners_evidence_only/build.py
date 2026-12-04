@@ -1,8 +1,8 @@
-"""Build the Velocity evidence-only view: the complete-case part of the Velocity project.
+"""Build the Velocity all-winners evidence view: the criteria every winner has a rating for.
 
 Everything comes from the main Velocity example. Nothing is typed in here: the kept criteria and
-ventures follow the complete-case rule below, ratings and swing judgements are the main project's,
-and the stated order of a sibling group is recorded only where that profile's swing ratings put its
+ventures follow the rule below, ratings and swing judgements are the main project's, and the
+stated order of a sibling group is recorded only where that profile's swing ratings put its
 children in a strict order (the engine allows no ties in a ranking).
 """
 
@@ -24,23 +24,22 @@ HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parent / "velocity_100k_winners"
 CASE = HERE.parents[1] / "cases" / "5-velocity-100k-winners"
 PROJECT_ID = "velocity_100k_winners_evidence_only"
-TITLE = "Velocity winners: evidence-only view"
+TITLE = "Velocity winners: all-winners evidence view"
+LEFT_OUT = "traction and market size, founder expertise and differentiation"
+WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
 
 
 def complete_case(project: Project) -> tuple[list[str], list[str]]:
     """Criteria first, then ventures.
 
-    A criterion is kept when more than half the ventures have a rating for it. A venture is kept
-    when it has a rating for every kept criterion. Every cell left is an entered rating.
+    A criterion is kept when every venture has a rating for it. A venture is kept when it has a
+    rating for every kept criterion, which every venture does by construction. Every cell left is
+    an entered rating, and no winner is dropped.
     """
     index = project.performance_index()
     leaves = project.tree().leaves()
     alternatives = project.alternative_ids()
-    criteria = [
-        leaf
-        for leaf in leaves
-        if 2 * sum((alt, leaf) in index for alt in alternatives) > len(alternatives)
-    ]
+    criteria = [leaf for leaf in leaves if all((alt, leaf) in index for alt in alternatives)]
     ventures = [alt for alt in alternatives if all((alt, leaf) in index for leaf in criteria)]
     return criteria, ventures
 
@@ -97,21 +96,36 @@ def strict_orders(project: Project) -> dict[str, list[GroupElicitation]]:
     return orders
 
 
-def description(waiting: list[dict[str, str]]) -> str:
+def framing(kept: int, total: int, criteria: int) -> str:
+    """What the view is, in words that follow the counts."""
+    if kept == total:
+        return (
+            f"It ranks all {WORDS[total]} winners on the {WORDS[criteria]} criteria every winner "
+            "has award-day evidence for; it is not a judgement of the teams."
+        )
+    return (
+        f"It ranks {WORDS[kept]} of the {WORDS[total]} winners, so it is not a ranking of all "
+        "of them, and it is not a judgement of the teams."
+    )
+
+
+def description(source: Project, waiting: list[dict[str, str]]) -> str:
+    criteria, ventures = complete_case(source)
     text = (
         "A demonstration of the workflow on the Velocity ratings that public award-day sources "
-        "support: only the criteria and ventures for which every cell has an entered rating. "
+        "support. "
+        + framing(len(ventures), len(source.alternatives), len(criteria))
+        + f" The rule keeps the criteria rated for every venture, so every winner with a rating "
+        f"on each of them appears, at the cost of leaving out {LEFT_OUT}. "
     )
+    if len(ventures) == len(source.alternatives):
+        text = text.replace(
+            "so every winner with a rating on each of them appears",
+            f"so all {WORDS[len(ventures)]} winners appear",
+        )
     text += (
-        "It is not a ranking of the six winners, it leaves out traction and market size, and "
-        "award placement is not investment merit. "
-        if waiting
-        else "It is a ranking on award-day evidence only, not of the teams, it leaves out "
-        "traction and market size, and award placement is not investment merit. "
-    )
-    text += (
-        "Removing groups moves their weight share to the groups that remain, so this is not the "
-        "case's full weighting."
+        "Award placement is not investment merit. Removing groups and criteria moves their "
+        "weight share to those that remain, so this is not the case's full weighting."
     )
     for item in waiting:
         text += f" Not ranked yet: {item['display']}, with no rating yet for {item['missing']}."
@@ -127,7 +141,7 @@ def build(
         update={
             "id": PROJECT_ID,
             "title": TITLE,
-            "description": description(not_ranked(source, ledger)),
+            "description": description(source, not_ranked(source, ledger)),
         },
         deep=True,
     )
@@ -172,23 +186,39 @@ def ranking_only_shares(project: Project) -> dict[str, dict[str, float] | None]:
     return shares
 
 
+def _join(items: list[str]) -> str:
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
 def notes(project: Project, waiting: list[dict[str, str]]) -> list[str]:
     names = {alt.id: alt.name for alt in project.alternatives}
     shares = ranking_only_shares(project)
-    lines = [
-        "Evidence-only view: a workflow demonstration on the ratings that public award-day "
-        "sources support. "
-        + (
-            "It is not a ranking of the six winners and leaves out traction and market size. "
-            if waiting
-            else "It is a ranking on award-day evidence only, not of the teams, and leaves out "
-            "traction and market size. "
-        )
-        + "Award placement is not investment merit; nothing here judges the teams.",
-        "Kept: criteria rated for more than half the ventures, then ventures rated on every kept "
-        "criterion. Removed groups pass their weight share to the groups that remain, so this is "
-        "not the case's full weighting.",
+    lowest = {n.id: n.scale.labels[0] for n in project.criteria if n.scale is not None}
+    index = project.performance_index()
+    floor = [
+        alt.name
+        for alt in project.alternatives
+        if all(index[(alt.id, leaf)] == lowest[leaf] for leaf in project.tree().leaves())
     ]
+    lines = [
+        "All-winners evidence view: a workflow demonstration on the ratings that public "
+        "award-day sources support. "
+        + framing(len(project.alternatives), len(project.alternatives) + len(waiting), len(lowest)),
+        "Kept: the criteria rated for every venture, so "
+        + (
+            f"all {WORDS[len(project.alternatives)]} winners appear"
+            if not waiting
+            else "every winner with those ratings appears"
+        )
+        + f", at the cost of leaving out {LEFT_OUT}.",
+        "Award placement is not investment merit. Removed groups and criteria pass their weight "
+        "share to those that remain, so this is not the case's full weighting.",
+    ]
+    if floor:
+        lines.append(
+            f"{_join(floor)} score 0 because every kept rating is the lowest rung: a low score "
+            "on existing ratings, not a missing value."
+        )
     for item in waiting:
         lines.append(
             f"Not ranked yet: {item['display']}. No rating yet for: {item['missing']}. The engine "
@@ -199,6 +229,8 @@ def notes(project: Project, waiting: list[dict[str, str]]) -> list[str]:
             f"Evidence to request: {item['request']} A new rating needs a public source dated "
             f"by {item['snapshot']}."
         )
+    section = {n.id: n.name for n in project.criteria}
+    any_shares = False
     for profile in project.weight_profiles:
         first = shares[profile.id]
         if first is None:
@@ -206,17 +238,37 @@ def notes(project: Project, waiting: list[dict[str, str]]) -> list[str]:
                 f"{profile.name}: every group of two or more criteria has tied swing ratings, so "
                 "there is no strict order to vary; only the stated weights apply."
             )
-        else:
-            listed = "; ".join(f"{names[alt]} {share:.0%}" for alt, share in first.items())
-            lines.append(
-                f"{profile.name}, Ranking only proposal: first-place share of draws, ties counted "
-                f"for each: {listed}. Not probabilities of success."
+            continue
+        any_shares = True
+        listed = "; ".join(f"{names[alt]} {share:.0%}" for alt, share in first.items())
+        lines.append(
+            f"{profile.name}, Ranking only proposal: first-place share of draws, ties counted "
+            f"for each: {listed}. Not probabilities of success."
+        )
+        groups = profile.elicitation.groups if profile.elicitation else []
+        varied = _join(
+            [
+                "the top-level split"
+                if g.parent_id is None
+                else f"the {section[g.parent_id]} split"
+                for g in groups
+            ]
+        )
+        lines.append(
+            f"{profile.name}: only {varied} "
+            + (
+                "have strictly ordered swing ratings, so only they vary"
+                if len(groups) > 1
+                else "has strictly ordered swing ratings, so only it varies"
             )
-            lines.append(
-                "These shares use the Judgement tab's Ranking only weight proposal (every split "
-                "that keeps the stated order). The project stores no weight uncertainty, so the "
-                "decision-confidence sections below show none."
-            )
+            + "; every other weight stays as stated."
+        )
+    if any_shares:
+        lines.append(
+            "These shares use the Judgement tab's Ranking only weight proposal (every split that "
+            "keeps the stated order). The project stores no weight uncertainty, so the "
+            "decision-confidence sections below show none."
+        )
     return lines
 
 

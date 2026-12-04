@@ -161,28 +161,29 @@ def render(data):
         "[Worked example](../../examples/velocity_100k_winners/README.md) · "
         "[Draft rubric and assessment](../../examples/velocity_100k_winners/assessment.md)",
         "",
-        "## Evidence-only view",
+        "## All-winners evidence view",
         "",
         (
-            "**Velocity winners: evidence-only view** is a second project built only from "
-            "ratings that exist. It keeps the criteria rated for more than half the ventures, then "
-            "the ventures rated on every kept criterion: six criteria (no Traction, and Market "
-            "keeps only buyer and route to market) and five ventures (IVF Decision Support Tool, "
-            "Deployable Space Optics, Scentsation, Tango, Automated Breast MRI Reporting). "
-            "Pollsport (later NextPlay; the rename is a follow-up lead) is **not ranked yet**: no "
-            "public source dated by its snapshot supports a rating for founder–problem expertise "
-            "or for differentiation and defensibility, and the view does not fill an open cell. "
-            "Its weights are the two profiles' swing ratings for the kept criteria, so "
-            "Traction's share moves to the remaining groups. It is a demonstration of the "
-            "workflow, not a ranking of the six winners. It leaves out traction and market size, "
-            "and award placement is not investment merit. IVF Decision Support Tool and "
-            "Deployable Space Optics tie, and so do Scentsation and Automated Breast MRI "
-            "Reporting, because their ratings are identical. Tango ranks last with a value of "
-            "0: each of its six entered ratings is the lowest rung."
+            "**Velocity winners: all-winners evidence view** is a second project built only from "
+            "ratings that exist. It keeps the criteria rated for every venture, so all six "
+            "winners appear: four criteria (team coverage, problem significance, solution "
+            "viability and readiness, and buyer and route to market). The rule was chosen so "
+            "that all six winners appear, at the cost of leaving out traction and market size, "
+            "founder expertise and differentiation. Pollsport (later NextPlay; the rename is a "
+            "follow-up lead) is in because its two open cells are for criteria the view drops; "
+            "the view fills no open cell. Its weights are the two profiles' swing ratings for the "
+            "kept criteria, so the removed groups' share moves to what remains and this is not the "
+            "case's full weighting. It ranks all six winners on the four criteria every winner "
+            "has award-day evidence for; it is not a judgement of the teams, and award "
+            "placement is not investment merit. IVF Decision Support Tool and Deployable Space "
+            "Optics tie, and Scentsation, Tango and Automated Breast MRI Reporting tie at 0: "
+            "every kept rating of those three is the lowest rung, so that is a low score on "
+            "existing ratings, not a missing value."
         ),
         "",
-        "[Evidence-only report](evidence-only-report.html) · "
-        "[Evidence-only example](../../examples/velocity_100k_winners_evidence_only/README.md)",
+        "[All-winners evidence report](evidence-only-report.html) · "
+        "[All-winners evidence example]"
+        "(../../examples/velocity_100k_winners_evidence_only/README.md)",
         "",
         "## Award records",
         "",
