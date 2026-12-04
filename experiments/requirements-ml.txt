@@ -1,0 +1,14 @@
+# Machine-learning packages for experiments/ only (own venv: experiments/.venv).
+# Never added to pyproject.toml; tests/unit/test_experiments_boundary.py enforces that.
+# Install only after the owner approves this list (VCBench prompt, item B2).
+# torch: CPU or MPS build (the default macOS arm64 wheel includes MPS).
+scikit-learn
+pandas
+numpy
+scipy
+matplotlib
+sentence-transformers
+setfit
+transformers
+torch
+joblib
