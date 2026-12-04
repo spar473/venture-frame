@@ -10,6 +10,7 @@ The venture cases are presented in [`cases/`](../cases/README.md). Their project
 | [`external_proposals`](external_proposals/README.md) | 4. Model suggestions, reviewed by a person |
 | [`velocity_100k_winners`](velocity_100k_winners/README.md) | 5. Venture screening: Velocity $100k Challenge winners (2025–2026) |
 | [`velocity_100k_winners_evidence_only`](velocity_100k_winners_evidence_only/README.md) | 5. Velocity winners: all-winners evidence view (derived from the folder above; all six winners on the four criteria every winner has a rating for; not a judgement of the teams) |
+| [`velocity_100k_winners_december_2026`](velocity_100k_winners_december_2026/README.md) | 5. Velocity winners: December 2026 snapshot (the award-day project plus later evidence and a Sector conditions group; its all-winners view is in `all_winners/`; sector conditions are not a forecast) |
 
 [`vee_bridge`](vee_bridge/README.md) is not a case: it converts a Venture Evidence Explorer cohort
 audit into a version 2 reference set (proposed format) and writes it to `$MCDA_DATA`, outside the

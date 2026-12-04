@@ -176,6 +176,31 @@ ranks all six winners and says why the three at the bottom score 0. The
 [main Case 5 report](cases/5-velocity-100k-winners/screening-report.html) withholds the ranking
 under both profiles while 24 ratings are open.
 
+## Award day vs December 2026
+
+![Screening summary of the Velocity December 2026 all-winners report: under Technical, IVF Decision Support Tool, Deployable Space Optics and Pollsport tie first at 0.35; under Commercial, Automated Breast MRI Reporting is first at 0.30](docs/images/readme/december-2026-all-winners.jpg)
+
+**Award day** (all-winners evidence view, Technical): IVF Decision Support Tool and Deployable Space Optics tie first at 0.3125; Scentsation, Tango and Automated Breast MRI Reporting tie at 0.<br>
+**December 2026** (all-winners view, Technical): IVF Decision Support Tool, Deployable Space Optics and Pollsport tie first at 0.35; Automated Breast MRI Reporting rises to 0.20 on segment growth, and Scentsation and Tango score 0.10.
+
+The [December 2026 snapshot](examples/velocity_100k_winners_december_2026/README.md) adds a
+Sector conditions group. **These are conditions in each venture's market as of 4 December 2026,
+not a forecast of its performance, its chance of success or returns.** Segment size is recorded as
+context and not scored.
+
+- **Met the evidence bar: segment growth.** All six ventures have a dated rating, five from two
+  independent market-research pages that agree on the band, so it enters the all-winners view.
+- **Did not: funding climate.** No funding report comparing periods was found for scent marketing
+  (Scentsation) or sleep and snoring devices (Tango).
+- **Did not: path-to-market burden.** The Australian regulator's (TGA) software pages could not
+  be read for IVF Decision Support Tool and Automated Breast MRI Reporting, and no space regulator
+  page could be read for Deployable Space Optics. Those cells stay open, never zero.
+
+Pollsport's readiness also rises one rung, from its public app listing. Sources and quotes are in
+the [research notes](cases/5-velocity-100k-winners/december-2026/RESEARCH.md); the reports are the
+[December snapshot report](cases/5-velocity-100k-winners/december-2026/screening-report.html) and the
+[December all-winners report](cases/5-velocity-100k-winners/december-2026/all-winners-report.html).
+
 ## Case studies
 
 | Case | Brief | Report |
@@ -184,7 +209,7 @@ under both profiles while 24 ratings are open.
 | **2 · Venture screening: eight NZ startups**, public information as of 4 November 2026 | [Brief](cases/2-venture-screening/README.md) | [Open](https://spar473.github.io/venture-frame/cases/2-venture-screening/screening-report.html) |
 | **3 · Venture screening: five NZ first rounds**, sources from 12 months before to 180 days after each anchor date; one later source (SatNews, 13 March 2023) used only for Argo Navis Aerospace's stage; AI-assisted draft ratings beside later outcomes; it does not test predictive validity | [Brief](cases/3-first-round-retrospective/README.md) | [Open](https://spar473.github.io/venture-frame/cases/3-first-round-retrospective/screening-report.html) |
 | **4 · Model suggestions, reviewed by a person** (invented data) | [Brief](cases/4-model-proposals-reviewed/README.md) | — |
-| **5 · Venture screening: Velocity $100k Challenge winners (2025–2026)**, dated public snapshots and diligence questions | [Brief and sources](cases/5-velocity-100k-winners/README.md) | [Open](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/screening-report.html) · [all-winners evidence view](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/evidence-only-report.html) |
+| **5 · Venture screening: Velocity $100k Challenge winners (2025–2026)**, dated public snapshots and diligence questions | [Brief and sources](cases/5-velocity-100k-winners/README.md) | [Open](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/screening-report.html) · [all-winners evidence view](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/evidence-only-report.html) · [December 2026 all-winners view](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/december-2026/all-winners-report.html) |
 
 Cases 1–3 and 5 use public information about real ventures. The ventures were not contacted and
 are not affiliated with this project (see the author's
@@ -238,6 +263,7 @@ Windows, on your `PATH`):
 python cases/5-velocity-100k-winners/build.py --check
 python examples/velocity_100k_winners/build.py --check
 python examples/velocity_100k_winners_evidence_only/build.py --check
+python examples/velocity_100k_winners_december_2026/build.py --check
 mcda evaluate examples/nz_venture_screening/project.json             # ranking and contributions
 mcda sensitivity examples/nz_venture_screening/project.json --all    # exact crossovers
 mcda feasibility examples/nz_venture_screening/project.json          # mandate checks
