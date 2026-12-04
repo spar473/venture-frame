@@ -5238,9 +5238,9 @@
     "semantic_hash": ""
   },
   "tests/regression/test_velocity_analyst.py": {
-    "mtime": 1796380427.246045,
-    "seen": 1796380951.540372,
-    "ast_hash": "1c4e2132afa7fc492a2af8bc07c1a4b4",
+    "mtime": 1796381310.9995368,
+    "seen": 1796381321.287616,
+    "ast_hash": "1e6928eea4b575cc01b20b213aa7fadf",
     "semantic_hash": ""
   },
   "tests/unit/test_screening_bounds.py": {

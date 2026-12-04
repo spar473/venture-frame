@@ -20,7 +20,7 @@ def test_build_and_source_coverage():
     subprocess.run([sys.executable, str(HERE / "build.py"), "--check"], check=True)
     project = JsonProjectRepository().load(HERE / "project.json")
     dossier = EvidenceDossier.model_validate_json((HERE / "evidence.json").read_bytes())
-    data = json.loads((HERE / "inputs.json").read_text())
+    data = json.loads((HERE / "inputs.json").read_text(encoding="utf-8"))
     assert len(project.alternatives) == 6 and len(project.tree().leaves()) == 9
     assert len(project.performances) == 38 and len(data["open"]) == 16
     assert {(c.alternative_id, c.criterion_id) for c in dossier.claims} == set(
@@ -66,7 +66,7 @@ def test_generalist_bounds_against_independent_direct_sum():
         "maturity": 0.08,
         "validation": 0.12,
     }
-    data = json.loads((HERE / "inputs.json").read_text())
+    data = json.loads((HERE / "inputs.json").read_text(encoding="utf-8"))
     for row in result.bounds.rows:
         known = [r for r in data["ratings"] if r["venture"] == row.alternative_id]
         lower = sum(weights[r["criterion"]] * (r["rung"] - 1) / 4 for r in known)
@@ -79,12 +79,12 @@ def test_generalist_bounds_against_independent_direct_sum():
 @pytest.mark.parametrize("corruption", ["date", "silent_cell"])
 def test_sources_after_cutoff_and_silent_cells_are_rejected(tmp_path, monkeypatch, corruption):
     module = runpy.run_path(str(HERE / "build.py"))
-    data = json.loads((HERE / "inputs.json").read_text())
+    data = json.loads((HERE / "inputs.json").read_text(encoding="utf-8"))
     if corruption == "date":
         data["sources"][0]["published_on"] = "2027-01-01"
     else:
         data["open"].pop()
-    (tmp_path / "inputs.json").write_text(json.dumps(data))
+    (tmp_path / "inputs.json").write_text(json.dumps(data), encoding="utf-8")
     monkeypatch.setitem(module["build"].__globals__, "HERE", tmp_path)
     with pytest.raises(ValueError, match="Source after cutoff|Every cell"):
         module["build"]()
