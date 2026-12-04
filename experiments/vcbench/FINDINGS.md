@@ -85,3 +85,28 @@ structured features to TF-IDF does not help (Δ −0.003, interval straddles 0).
 fall short of prose TF-IDF; tuning changes little against the fixed-setting step 2 rows. Gradient
 boosting stays below logistic regression, consistent with about 324 positives per training fold.
 No rung 1 model beats the baseline.
+
+## Rung 2: TF-IDF models (tuned inside training folds)
+
+| Model | Grid | Chosen (25 folds) | AP | F0.5 | AUC | Recall @10% | Brier (cal.) | ECE (cal.) | Δ AP vs baseline [95% CI] | Beats? |
+|---|---|---|---|---|---|---|---|---|---|---|
+| TF-IDF + LR | C ∈ {0.5, 1, 2, 4, 8} | C=2 ×11, C=1 ×8, C=4 ×6 | 0.286 ± 0.005 | 0.325 ± 0.015 | 0.762 | 0.363 | 0.074 | 0.019 | −0.003 [−0.006, −0.001] | no |
+| TF-IDF + linear SVM (margin, temperature-scaled) | C ∈ {0.03, 0.1, 0.3, 1} | C=0.1 ×24, C=0.3 ×1 | 0.288 ± 0.007 | 0.340 ± 0.015 | 0.761 | 0.363 | 0.075 | 0.027 | −0.002 [−0.008, +0.005] | no |
+| TF-IDF + linear SVM, sigmoid-calibrated | C ∈ {0.03, 0.1, 0.3, 1} | C=0.1 ×14, C=0.3 ×10, C=0.03 ×1 | 0.286 ± 0.005 | 0.327 ± 0.016 | 0.760 | 0.360 | 0.074 | 0.019 | −0.004 [−0.010, +0.003] | no |
+| TF-IDF + LR, grouped folds | same as above | — | 0.285 ± 0.004 | 0.335 ± 0.008 | 0.762 | 0.357 | 0.074 | 0.021 | — | — |
+
+**Coefficient stability** (TF-IDF + LR; a term is stable if its sign holds in at least 4 of 5
+folds in at least 4 of 5 repeats): 21,930 terms seen, 2,985 stable positive, 18,457 stable
+negative. Most stable negatives are rare terms that occur only among negative founders and carry
+tiny weights, so stability alone does not mean importance; the term list is ranked by mean
+coefficient in `$MCDA_DATA/vcbench/out/tfidf_lr/coef_stability.csv` (not committed, because it
+holds text from the files). Themes among the largest stable weights: positive for seniority and
+board titles, top-ranked-school tokens, life-science research and very large employers; negative
+for the lowest QS-rank band, small-business ownership, sales, training and mid-level manager
+roles. Several of these are plausible signals and several are proxies (school rank, company
+size, role level). This is the bias risk that the step 4 ablation and swap checks target.
+
+**Reading.** Tuning TF-IDF does not help: the tuned LR is a hair *below* the fixed C = 2
+reference, and that interval sits just below zero, because inner-fold AP sometimes picks C = 1 or
+4. That is noise in the selection, not a real effect. The SVM variants tie the baseline. No
+rung 2 model beats the baseline. The baseline sits at AP ≈ 0.29, F0.5 ≈ 0.33 to 0.34.
