@@ -4,7 +4,8 @@
 //
 // Starts `mcda serve` on a throw-away project folder, adds the two bundled Velocity (Case 5)
 // projects (the main project and its evidence-only view), walks the tour and saves each screen at
-// 1440x900 in the light theme. It also saves Case 5's report preview. Nothing here edits the
+// 1440x900 in the light theme. It also saves Case 5's report preview and the top of the December
+// 2026 all-winners report's screening summary. Nothing here edits the
 // repository's examples: every change, including using the ranking-only proposal as the weight
 // uncertainty, happens in the temporary store, which is deleted afterwards.
 import { chromium } from "../frontend/node_modules/playwright-core/index.mjs";
@@ -200,6 +201,11 @@ try {
   await page.goto(pathToFileURL(join(caseDir, "evidence-only-report.html")).href);
   await settle(page);
   await shot(page, "step-10-report.jpg");
+  // Award day vs December 2026: the December all-winners report's screening summary.
+  await page.goto(pathToFileURL(join(caseDir, "december-2026", "all-winners-report.html")).href);
+  await settle(page);
+  await bringToTop(page.getByRole("heading", { name: "Screening summary by profile" }));
+  await shot(page, "december-2026-all-winners.jpg");
   await page.setViewportSize({ width: 1200, height: 900 });
   await page.goto(report);
   await settle(page);

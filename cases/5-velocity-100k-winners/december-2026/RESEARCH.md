@@ -1,7 +1,9 @@
-# Velocity winners: December 2026 snapshot — research checkpoint (Phase R)
+# Velocity winners: December 2026 snapshot — research notes
 
-Snapshot date: **4 December 2026**. Research run on 4 December 2026. Nothing here is built into a
-project yet: this file is the Phase R checkpoint, and Phase B waits for the owner's "go".
+Snapshot date: **4 December 2026**. Research run on 4 December 2026. Sections R1–R3 are the Phase
+R checkpoint as written before the owner's review. The [Phase B update](#phase-b-update) records
+the owner's edits, the retried pages and the ratings the project uses, which are in
+[inputs.json](../../../examples/velocity_100k_winners_december_2026/inputs.json).
 
 > **Scope (#28).** Sector conditions describe the market a venture faces as of the snapshot date.
 > They are not a forecast of the venture's performance, its chance of success or returns.
@@ -18,6 +20,40 @@ How to read this file:
   only with an independent second source, and all are labelled **low quality**.
 - Where sources put a sector in different bands, the **lower band** is used, as the brief says.
 - Nothing is filled from memory. "Not found" is recorded as found.
+
+## Phase B update
+
+After the checkpoint the owner made these decisions: segment size is not scored (its figures stay
+below as context); "prize-promotion or gambling rules" is added to the Moderate path-to-market
+rung; the weights are as proposed, minus size; there is no single-source exception; and an open
+cell stays open.
+
+### Retried pages (4 December 2026)
+
+| Page | Result | Used for |
+| --- | --- | --- |
+| [FDA, General Wellness: Policy for Low Risk Devices](https://www.fda.gov/media/90652/download) | Read. "Document issued on January 6, 2026." Sleep management is a general wellness claim: "Claims to promote sleep management, such as to track sleep trends" | Tango path: Moderate (wellness-claim rules) |
+| [DIA, The rules for running a gambling activity](https://www.dia.govt.nz/Services-Casino-and-Non-Casino-Gaming-The-Rules-for-Running-a-Gambling-Activity) | Read; undated (observed 4 Dec 2026). "You will not need a licence from the Department of Internal Affairs unless" limits are exceeded | Pollsport path: Moderate (prize-promotion rules) |
+| [DIA, Fact Sheet 9: Sales Promotions](https://www.dia.govt.nz/Gambling-Fact-Sheet-9---Sales-Promotions) | Read; undated. "Conditions cannot be changed once the competition has started." | Pollsport path (supporting) |
+| [Medsafe, WAND notification](https://www.medsafe.govt.nz/regulatory/DevicesNew/3WAND.asp) | Read (revised 1 Jul 2014). Devices "must be notified to the WAND database"; no premarket approval mentioned. The 2011 sponsors page says 30 working days, the WAND page 30 calendar days | Context: New Zealand is notification-only, as the Ministry of Health briefing says |
+| TGA, AI and medical device software; TGA clinical decision support software guidance | **Not read.** Every URL timed out ("No data for 30s"), in two separate attempts | IVF and Breast MRI path stay **open** |
+| MBIE payload permits; FDA AI-enabled device list | Not retried (MBIE empty, legislation site refused). The FDA list does not state the rule for breast MRI reporting software | Optics and Breast MRI path stay **open** |
+| [Verified Market Reports, scent marketing](https://www.verifiedmarketreports.com/product/scent-marketing-market/) | Read; last updated 28 Sep 2026. "growing at a CAGR of 9.3% from 2026-2033." Professional-grade scenting only | Scentsation growth: second independent source, 5–15% band |
+| [Market Research Reports, scent marketing](https://www.marketresearchreports.com/reports/global-scent-marketing-market-strategic-research-report) | Read; undated. "expected to grow at a CAGR of 6.8% from 2026 to 2032" | Context only (undated) |
+| KiwiNet 2026 finalists, Internet Archive | The archive's API reports a capture dated 15 Aug 2026, but web.archive.org refused the fetch, so the capture's content was not read | Not used: Pollsport readiness comes from the app listing; customer validation stays open |
+
+### Ratings the December project uses
+
+| Criterion | IVF Decision Support Tool | Deployable Space Optics | Pollsport (NextPlay) | Scentsation | Tango | Automated Breast MRI Reporting |
+| --- | --- | --- | --- | --- | --- | --- |
+| Segment growth | 5–15% | 5–15% | 5–15% | 5–15% | 5–15% | Over 15% |
+| Funding climate | Falling | Rising | Rising | open | open | Falling |
+| Path-to-market burden | open | open | Moderate | Moderate | Moderate | open |
+| Solution viability and readiness (venture) | award day | award day | **Prototype or component demonstrated** (app listing, observed 3 Dec 2026) | award day | award day (lowest rung) | award day |
+| Customer validation (venture) | open | open | open | open | open | open |
+
+Every other venture cell is the award-day rating. Segment growth is the only sector criterion
+rated for all six ventures, so it is the only one in the all-winners view.
 
 ## R1. Sector conditions
 

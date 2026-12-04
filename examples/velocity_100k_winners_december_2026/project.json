@@ -1,0 +1,770 @@
+{
+  "schema_version": 1,
+  "id": "velocity_100k_winners_december_2026",
+  "title": "Velocity winners: December 2026 snapshot",
+  "description": "The six Velocity winners at 4 December 2026: the award-day ratings, later venture evidence dated by the snapshot, and a Sector conditions group (segment growth, funding climate, path-to-market burden). Sector conditions describe the market each venture faces as of 4 December 2026. They are not a forecast of the venture's performance, its chance of success or returns. Segment size is recorded as context in the research notes and is not scored. The Thin-evidence screen profile is the owner's judgement, not a partner's. Award placement is not investment merit, and open cells stay open: a missing rating is never zero.",
+  "decision_maker": "Illustrative diligence team",
+  "alternatives": [
+    {
+      "id": "ivf-decision-support-tool",
+      "name": "IVF Decision Support Tool",
+      "metadata": {}
+    },
+    {
+      "id": "deployable-space-optics",
+      "name": "Deployable Space Optics",
+      "metadata": {}
+    },
+    {
+      "id": "pollsport",
+      "name": "Pollsport",
+      "metadata": {}
+    },
+    {
+      "id": "scentsation",
+      "name": "Scentsation",
+      "metadata": {}
+    },
+    {
+      "id": "tango",
+      "name": "Tango",
+      "metadata": {}
+    },
+    {
+      "id": "automated-breast-mri-reporting",
+      "name": "Automated Breast MRI Reporting",
+      "metadata": {}
+    }
+  ],
+  "criteria": [
+    {
+      "id": "team",
+      "name": "Team",
+      "parent_id": null,
+      "order": 0,
+      "description": "",
+      "scale": null,
+      "value_function": null
+    },
+    {
+      "id": "founder_problem_fit",
+      "name": "Founder–problem expertise",
+      "parent_id": "team",
+      "order": 0,
+      "description": "",
+      "scale": {
+        "type": "ordinal",
+        "unit": null,
+        "lower": null,
+        "upper": null,
+        "anchor_mode": "fixed",
+        "labels": [
+          "Relevant background",
+          "Direct domain experience",
+          "Proven delivery in the domain"
+        ]
+      },
+      "value_function": {
+        "kind": "qualitative",
+        "mapping": {
+          "Relevant background": 0.0,
+          "Direct domain experience": 0.5,
+          "Proven delivery in the domain": 1.0
+        }
+      }
+    },
+    {
+      "id": "team_coverage",
+      "name": "Team coverage",
+      "parent_id": "team",
+      "order": 1,
+      "description": "",
+      "scale": {
+        "type": "ordinal",
+        "unit": null,
+        "lower": null,
+        "upper": null,
+        "anchor_mode": "fixed",
+        "labels": [
+          "One key function evidenced",
+          "Complementary functions evidenced",
+          "Delivery and commercial coverage evidenced"
+        ]
+      },
+      "value_function": {
+        "kind": "qualitative",
+        "mapping": {
+          "One key function evidenced": 0.0,
+          "Complementary functions evidenced": 0.5,
+          "Delivery and commercial coverage evidenced": 1.0
+        }
+      }
+    },
+    {
+      "id": "problem_solution",
+      "name": "Problem and solution",
+      "parent_id": null,
+      "order": 1,
+      "description": "",
+      "scale": null,
+      "value_function": null
+    },
+    {
+      "id": "problem_severity",
+      "name": "Problem significance",
+      "parent_id": "problem_solution",
+      "order": 0,
+      "description": "",
+      "scale": {
+        "type": "ordinal",
+        "unit": null,
+        "lower": null,
+        "upper": null,
+        "anchor_mode": "fixed",
+        "labels": [
+          "Specific need described",
+          "Need corroborated by users",
+          "Burden measured in the target setting"
+        ]
+      },
+      "value_function": {
+        "kind": "qualitative",
+        "mapping": {
+          "Specific need described": 0.0,
+          "Need corroborated by users": 0.5,
+          "Burden measured in the target setting": 1.0
+        }
+      }
+    },
+    {
+      "id": "readiness",
+      "name": "Solution viability and readiness",
+      "parent_id": "problem_solution",
+      "order": 1,
+      "description": "",
+      "scale": {
+        "type": "ordinal",
+        "unit": null,
+        "lower": null,
+        "upper": null,
+        "anchor_mode": "fixed",
+        "labels": [
+          "Concept described",
+          "Prototype or component demonstrated",
+          "Product tested in intended setting",
+          "Deployment evidenced"
+        ]
+      },
+      "value_function": {
+        "kind": "qualitative",
+        "mapping": {
+          "Concept described": 0.0,
+          "Prototype or component demonstrated": 0.3333333333333333,
+          "Product tested in intended setting": 0.6666666666666666,
+          "Deployment evidenced": 1.0
+        }
+      }
+    },
+    {
+      "id": "defensibility",
+      "name": "Differentiation and defensibility",
+      "parent_id": "problem_solution",
+      "order": 2,
+      "description": "",
+      "scale": {
+        "type": "ordinal",
+        "unit": null,
+        "lower": null,
+        "upper": null,
+        "anchor_mode": "fixed",
+        "labels": [
+          "Specific difference described",
+          "Advantage benchmarked",
+          "Durability or protection evidenced"
+        ]
+      },
+      "value_function": {
+        "kind": "qualitative",
+        "mapping": {
+          "Specific difference described": 0.0,
+          "Advantage benchmarked": 0.5,
+          "Durability or protection evidenced": 1.0
+        }
+      }
+    },
+    {
+      "id": "market",
+      "name": "Market",
+      "parent_id": null,
+      "order": 2,
+      "description": "",
+      "scale": null,
+      "value_function": null
+    },
+    {
+      "id": "buyer_clarity",
+      "name": "Buyer and route to market",
+      "parent_id": "market",
+      "order": 0,
+      "description": "",
+      "scale": {
+        "type": "ordinal",
+        "unit": null,
+        "lower": null,
+        "upper": null,
+        "anchor_mode": "fixed",
+        "labels": [
+          "User segment named",
+          "Target payer and route identified",
+          "Buyer decision pathway evidenced"
+        ]
+      },
+      "value_function": {
+        "kind": "qualitative",
+        "mapping": {
+          "User segment named": 0.0,
+          "Target payer and route identified": 0.5,
+          "Buyer decision pathway evidenced": 1.0
+        }
+      }
+    },
+    {
+      "id": "market_opportunity",
+      "name": "Addressable market and growth",
+      "parent_id": "market",
+      "order": 1,
+      "description": "",
+      "scale": {
+        "type": "ordinal",
+        "unit": null,
+        "lower": null,
+        "upper": null,
+        "anchor_mode": "fixed",
+        "labels": [
+          "Segment quantified",
+          "Sizing and growth corroborated",
+          "Reachable opportunity triangulated"
+        ]
+      },
+      "value_function": {
+        "kind": "qualitative",
+        "mapping": {
+          "Segment quantified": 0.0,
+          "Sizing and growth corroborated": 0.5,
+          "Reachable opportunity triangulated": 1.0
+        }
+      }
+    },
+    {
+      "id": "traction",
+      "name": "Traction",
+      "parent_id": null,
+      "order": 3,
+      "description": "",
+      "scale": null,
+      "value_function": null
+    },
+    {
+      "id": "customer_validation",
+      "name": "Customer validation",
+      "parent_id": "traction",
+      "order": 0,
+      "description": "",
+      "scale": {
+        "type": "ordinal",
+        "unit": null,
+        "lower": null,
+        "upper": null,
+        "anchor_mode": "fixed",
+        "labels": [
+          "Documented customer discovery",
+          "Outside users tested the product",
+          "Repeat use or paid uptake evidenced"
+        ]
+      },
+      "value_function": {
+        "kind": "qualitative",
+        "mapping": {
+          "Documented customer discovery": 0.0,
+          "Outside users tested the product": 0.5,
+          "Repeat use or paid uptake evidenced": 1.0
+        }
+      }
+    },
+    {
+      "id": "milestone_delivery",
+      "name": "Milestone delivery",
+      "parent_id": "traction",
+      "order": 1,
+      "description": "",
+      "scale": {
+        "type": "ordinal",
+        "unit": null,
+        "lower": null,
+        "upper": null,
+        "anchor_mode": "fixed",
+        "labels": [
+          "Dated delivery milestone evidenced",
+          "External acceptance evidenced",
+          "Repeated delivery against plan"
+        ]
+      },
+      "value_function": {
+        "kind": "qualitative",
+        "mapping": {
+          "Dated delivery milestone evidenced": 0.0,
+          "External acceptance evidenced": 0.5,
+          "Repeated delivery against plan": 1.0
+        }
+      }
+    },
+    {
+      "id": "partnerships",
+      "name": "Strategic partnerships",
+      "parent_id": "traction",
+      "order": 2,
+      "description": "",
+      "scale": {
+        "type": "ordinal",
+        "unit": null,
+        "lower": null,
+        "upper": null,
+        "anchor_mode": "fixed",
+        "labels": [
+          "Named active collaboration",
+          "Partner committed to a delivery pathway",
+          "Repeat delivery through partners"
+        ]
+      },
+      "value_function": {
+        "kind": "qualitative",
+        "mapping": {
+          "Named active collaboration": 0.0,
+          "Partner committed to a delivery pathway": 0.5,
+          "Repeat delivery through partners": 1.0
+        }
+      }
+    },
+    {
+      "id": "sector",
+      "name": "Sector conditions",
+      "parent_id": null,
+      "order": 4,
+      "description": "",
+      "scale": null,
+      "value_function": null
+    },
+    {
+      "id": "segment_growth",
+      "name": "Segment growth",
+      "parent_id": "sector",
+      "order": 0,
+      "description": "",
+      "scale": {
+        "type": "ordinal",
+        "unit": null,
+        "lower": null,
+        "upper": null,
+        "anchor_mode": "fixed",
+        "labels": [
+          "Under 5% a year",
+          "5–15% a year",
+          "Over 15% a year"
+        ]
+      },
+      "value_function": {
+        "kind": "qualitative",
+        "mapping": {
+          "Under 5% a year": 0.0,
+          "5–15% a year": 0.5,
+          "Over 15% a year": 1.0
+        }
+      }
+    },
+    {
+      "id": "funding_climate",
+      "name": "Funding climate",
+      "parent_id": "sector",
+      "order": 1,
+      "description": "",
+      "scale": {
+        "type": "ordinal",
+        "unit": null,
+        "lower": null,
+        "upper": null,
+        "anchor_mode": "fixed",
+        "labels": [
+          "Falling",
+          "Flat (within ±15%)",
+          "Rising"
+        ]
+      },
+      "value_function": {
+        "kind": "qualitative",
+        "mapping": {
+          "Falling": 0.0,
+          "Flat (within ±15%)": 0.5,
+          "Rising": 1.0
+        }
+      }
+    },
+    {
+      "id": "path_to_market",
+      "name": "Path-to-market burden",
+      "parent_id": "sector",
+      "order": 2,
+      "description": "",
+      "scale": {
+        "type": "ordinal",
+        "unit": null,
+        "lower": null,
+        "upper": null,
+        "anchor_mode": "fixed",
+        "labels": [
+          "High: premarket medical-device clearance, or space qualification and launch",
+          "Moderate: consumer-device, wellness-claim, certification, or prize-promotion or gambling rules",
+          "Low: no product clearance"
+        ]
+      },
+      "value_function": {
+        "kind": "qualitative",
+        "mapping": {
+          "High: premarket medical-device clearance, or space qualification and launch": 0.0,
+          "Moderate: consumer-device, wellness-claim, certification, or prize-promotion or gambling rules": 0.5,
+          "Low: no product clearance": 1.0
+        }
+      }
+    }
+  ],
+  "performances": [
+    {
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "founder_problem_fit",
+      "value": "Direct domain experience"
+    },
+    {
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "team_coverage",
+      "value": "Complementary functions evidenced"
+    },
+    {
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "problem_severity",
+      "value": "Specific need described"
+    },
+    {
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "defensibility",
+      "value": "Specific difference described"
+    },
+    {
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "buyer_clarity",
+      "value": "User segment named"
+    },
+    {
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "partnerships",
+      "value": "Named active collaboration"
+    },
+    {
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "readiness",
+      "value": "Prototype or component demonstrated"
+    },
+    {
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "founder_problem_fit",
+      "value": "Direct domain experience"
+    },
+    {
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "team_coverage",
+      "value": "Complementary functions evidenced"
+    },
+    {
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "problem_severity",
+      "value": "Specific need described"
+    },
+    {
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "defensibility",
+      "value": "Specific difference described"
+    },
+    {
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "readiness",
+      "value": "Prototype or component demonstrated"
+    },
+    {
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "buyer_clarity",
+      "value": "User segment named"
+    },
+    {
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "partnerships",
+      "value": "Named active collaboration"
+    },
+    {
+      "alternative_id": "pollsport",
+      "criterion_id": "team_coverage",
+      "value": "Complementary functions evidenced"
+    },
+    {
+      "alternative_id": "pollsport",
+      "criterion_id": "problem_severity",
+      "value": "Specific need described"
+    },
+    {
+      "alternative_id": "pollsport",
+      "criterion_id": "buyer_clarity",
+      "value": "User segment named"
+    },
+    {
+      "alternative_id": "scentsation",
+      "criterion_id": "founder_problem_fit",
+      "value": "Direct domain experience"
+    },
+    {
+      "alternative_id": "scentsation",
+      "criterion_id": "team_coverage",
+      "value": "One key function evidenced"
+    },
+    {
+      "alternative_id": "scentsation",
+      "criterion_id": "problem_severity",
+      "value": "Specific need described"
+    },
+    {
+      "alternative_id": "scentsation",
+      "criterion_id": "readiness",
+      "value": "Concept described"
+    },
+    {
+      "alternative_id": "scentsation",
+      "criterion_id": "defensibility",
+      "value": "Specific difference described"
+    },
+    {
+      "alternative_id": "scentsation",
+      "criterion_id": "buyer_clarity",
+      "value": "User segment named"
+    },
+    {
+      "alternative_id": "tango",
+      "criterion_id": "founder_problem_fit",
+      "value": "Relevant background"
+    },
+    {
+      "alternative_id": "tango",
+      "criterion_id": "team_coverage",
+      "value": "One key function evidenced"
+    },
+    {
+      "alternative_id": "tango",
+      "criterion_id": "problem_severity",
+      "value": "Specific need described"
+    },
+    {
+      "alternative_id": "tango",
+      "criterion_id": "readiness",
+      "value": "Concept described"
+    },
+    {
+      "alternative_id": "tango",
+      "criterion_id": "defensibility",
+      "value": "Specific difference described"
+    },
+    {
+      "alternative_id": "tango",
+      "criterion_id": "buyer_clarity",
+      "value": "User segment named"
+    },
+    {
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "founder_problem_fit",
+      "value": "Direct domain experience"
+    },
+    {
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "team_coverage",
+      "value": "One key function evidenced"
+    },
+    {
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "problem_severity",
+      "value": "Specific need described"
+    },
+    {
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "readiness",
+      "value": "Concept described"
+    },
+    {
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "defensibility",
+      "value": "Specific difference described"
+    },
+    {
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "buyer_clarity",
+      "value": "User segment named"
+    },
+    {
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "segment_growth",
+      "value": "5–15% a year"
+    },
+    {
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "segment_growth",
+      "value": "5–15% a year"
+    },
+    {
+      "alternative_id": "pollsport",
+      "criterion_id": "segment_growth",
+      "value": "5–15% a year"
+    },
+    {
+      "alternative_id": "scentsation",
+      "criterion_id": "segment_growth",
+      "value": "5–15% a year"
+    },
+    {
+      "alternative_id": "tango",
+      "criterion_id": "segment_growth",
+      "value": "5–15% a year"
+    },
+    {
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "segment_growth",
+      "value": "Over 15% a year"
+    },
+    {
+      "alternative_id": "ivf-decision-support-tool",
+      "criterion_id": "funding_climate",
+      "value": "Falling"
+    },
+    {
+      "alternative_id": "deployable-space-optics",
+      "criterion_id": "funding_climate",
+      "value": "Rising"
+    },
+    {
+      "alternative_id": "pollsport",
+      "criterion_id": "funding_climate",
+      "value": "Rising"
+    },
+    {
+      "alternative_id": "automated-breast-mri-reporting",
+      "criterion_id": "funding_climate",
+      "value": "Falling"
+    },
+    {
+      "alternative_id": "pollsport",
+      "criterion_id": "path_to_market",
+      "value": "Moderate: consumer-device, wellness-claim, certification, or prize-promotion or gambling rules"
+    },
+    {
+      "alternative_id": "scentsation",
+      "criterion_id": "path_to_market",
+      "value": "Moderate: consumer-device, wellness-claim, certification, or prize-promotion or gambling rules"
+    },
+    {
+      "alternative_id": "tango",
+      "criterion_id": "path_to_market",
+      "value": "Moderate: consumer-device, wellness-claim, certification, or prize-promotion or gambling rules"
+    },
+    {
+      "alternative_id": "pollsport",
+      "criterion_id": "readiness",
+      "value": "Prototype or component demonstrated"
+    }
+  ],
+  "weight_profiles": [
+    {
+      "id": "technical",
+      "name": "Technical and execution emphasis",
+      "method": "swing",
+      "judgements": {
+        "team": 3.0,
+        "problem_solution": 4.0,
+        "market": 1.0,
+        "traction": 2.0,
+        "founder_problem_fit": 2.0,
+        "team_coverage": 1.0,
+        "problem_severity": 1.0,
+        "readiness": 3.0,
+        "defensibility": 2.0,
+        "buyer_clarity": 1.0,
+        "market_opportunity": 1.0,
+        "customer_validation": 2.0,
+        "milestone_delivery": 2.0,
+        "partnerships": 1.0,
+        "sector": 2.0,
+        "segment_growth": 1.0,
+        "funding_climate": 1.0,
+        "path_to_market": 3.0
+      }
+    },
+    {
+      "id": "commercial",
+      "name": "Commercial and traction emphasis",
+      "method": "swing",
+      "judgements": {
+        "team": 2.0,
+        "problem_solution": 2.0,
+        "market": 3.0,
+        "traction": 3.0,
+        "founder_problem_fit": 1.0,
+        "team_coverage": 1.0,
+        "problem_severity": 2.0,
+        "readiness": 1.0,
+        "defensibility": 1.0,
+        "buyer_clarity": 2.0,
+        "market_opportunity": 1.0,
+        "customer_validation": 3.0,
+        "milestone_delivery": 2.0,
+        "partnerships": 1.0,
+        "sector": 3.0,
+        "segment_growth": 2.0,
+        "funding_climate": 2.0,
+        "path_to_market": 1.0
+      }
+    },
+    {
+      "id": "thin_evidence",
+      "name": "Thin-evidence screen (market and team first; the owner's judgement, not a partner's)",
+      "method": "swing",
+      "judgements": {
+        "founder_problem_fit": 2.0,
+        "team_coverage": 1.0,
+        "problem_severity": 1.0,
+        "readiness": 3.0,
+        "defensibility": 2.0,
+        "buyer_clarity": 1.0,
+        "market_opportunity": 1.0,
+        "customer_validation": 2.0,
+        "milestone_delivery": 2.0,
+        "partnerships": 1.0,
+        "segment_growth": 1.0,
+        "funding_climate": 1.0,
+        "path_to_market": 3.0,
+        "team": 3.0,
+        "sector": 3.0,
+        "problem_solution": 2.0,
+        "market": 2.0,
+        "traction": 1.0
+      }
+    }
+  ],
+  "scenarios": [],
+  "analysis": {
+    "method": "mavt",
+    "weight_profile_id": null,
+    "scenario_id": null,
+    "parameters": {}
+  }
+}
