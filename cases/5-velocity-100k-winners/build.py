@@ -161,6 +161,25 @@ def render(data):
         "[Worked example](../../examples/velocity_100k_winners/README.md) · "
         "[Draft rubric and assessment](../../examples/velocity_100k_winners/assessment.md)",
         "",
+        "## Evidence-only view",
+        "",
+        (
+            "**Velocity winners: evidence-only view** is a second project built only from "
+            "ratings that exist. It keeps the criteria rated for more than half the ventures, then "
+            "the ventures rated on every kept criterion: six criteria (no Traction, and Market "
+            "keeps only buyer and route to market) and four ventures (IVF Decision Support Tool, "
+            "Deployable Space Optics, Scentsation, Automated Breast MRI Reporting). Its weights "
+            "are the two profiles' swing ratings for the kept criteria, so Traction's share moves "
+            "to the remaining groups. It is a demonstration of the workflow, not a ranking of the "
+            "six winners. It leaves out traction and market size, and award placement is not "
+            "investment merit. IVF Decision Support Tool and Deployable Space Optics tie, and so "
+            "do Scentsation and Automated Breast MRI Reporting, because their ratings are "
+            "identical."
+        ),
+        "",
+        "[Evidence-only report](evidence-only-report.html) · "
+        "[Evidence-only example](../../examples/velocity_100k_winners_evidence_only/README.md)",
+        "",
         "## Award records",
         "",
         "| Cohort | Prizegiving | Public snapshot | Organiser |",
