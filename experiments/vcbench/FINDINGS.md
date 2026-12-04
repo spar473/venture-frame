@@ -110,3 +110,31 @@ size, role level). This is the bias risk that the step 4 ablation and swap check
 reference, and that interval sits just below zero, because inner-fold AP sometimes picks C = 1 or
 4. That is noise in the selection, not a real effect. The SVM variants tie the baseline. No
 rung 2 model beats the baseline. The baseline sits at AP ≈ 0.29, F0.5 ≈ 0.33 to 0.34.
+
+## Rung 3: sentence embeddings (bge-small-en-v1.5) and SetFit
+
+Encoder `BAAI/bge-small-en-v1.5` (MIT licence per its model card), revision
+`5c38ec7c405ec4b44b94cc5a9bb96e735b38267a`, run locally on MPS, L2-normalised embeddings of the
+prose. The encoder is frozen and fitted on nothing, so the 4,500 public embeddings were computed
+once (27 s); the logistic-regression head is fitted inside each training fold. File hashes of
+the snapshot are recorded in `$MCDA_DATA/vcbench/cache/bge_public.json`.
+
+| Model | Grid | Chosen (25 folds) | AP | F0.5 | AUC | Recall @10% | Brier (cal.) | ECE (cal.) | Δ AP vs baseline [95% CI] | Beats? |
+|---|---|---|---|---|---|---|---|---|---|---|
+| bge-small + LR | C ∈ {0.01, 0.1, 1, 10} | C=10 ×24, C=1 ×1 | 0.249 ± 0.008 | 0.276 ± 0.014 | 0.736 | 0.305 | 0.076 | 0.017 | −0.040 [−0.065, −0.014] | no |
+| bge-small + LR, grouped folds | same | — | 0.249 ± 0.005 | 0.293 ± 0.012 | 0.739 | 0.314 | 0.076 | 0.016 | — | — |
+| SetFit on bge-small (16/64/256 per class) | — | — | not run | | | | | | | stopped (deviation 2) |
+
+**Reading.** Frozen general-purpose sentence embeddings do worse than TF-IDF on this prose
+(AP 0.249 against 0.289; the interval excludes zero). The prose is templated, and the signal sits
+in specific tokens (titles, school-rank bands, company-size bands) that a bag of n-grams keeps and
+a sentence embedding blurs. Inner CV picked the largest C in the declared grid in 24 of 25 folds,
+so a weaker penalty might score a little higher; the grid is not widened after results. SetFit
+was stopped for compute before any result (PROTOCOL deviation 2).
+
+## Verdict so far (rungs 1-3)
+
+No model beats the TF-IDF + logistic regression baseline under the pre-registered bar. The
+closest are the TF-IDF SVM variants and the combined model (intervals straddle zero). Nothing is
+exported (section 9 exports only a model that beats the baseline). No multiplicity correction
+applies and none was needed, since nothing passed.

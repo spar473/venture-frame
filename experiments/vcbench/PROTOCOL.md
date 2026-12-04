@@ -231,3 +231,20 @@ owner's decision.
 - **Wider note.** Any pipeline that uses row order (unshuffled folds, "first n rows" samples,
   order-sensitive tie-breaks) will leak on this file.
 
+
+### Deviation 2 (5 Dec 2026): SetFit (rung 3) stopped before any result, for compute
+
+- **What changed.** The SetFit half of rung 3 (16, 64 and 256 positives per class, size chosen
+  by inner CV) was not run. The embedding + logistic regression half of rung 3 ran as written.
+- **Why (the stated reason section 7 requires).** On this machine (Apple M2, 16 GB, disk 95%
+  full) one SetFit fit with 16 per class on bge-small took 86 s on CPU and 140 s on MPS (timed on
+  the full public file; no metric computed). Contrastive pairs grow with the sample, so 256 per
+  class is roughly 16 times the steps, i.e. 15-25 min per fit. The declared nested design needs
+  25 outer folds × (3 sizes × 5 inner folds + 1 refit) = 400 fine-tunes, about 2-5 days. The
+  300-row smoke run also stalled on MPS (blocked in the autograd backward pass while the process
+  was paged out) and was stopped after about 20 minutes without producing anything.
+- **When.** Before any SetFit metric existed: smoke runs record no metrics, the stalled smoke
+  produced none, and the timing run computed none.
+- **Not done instead.** No reduced design (fewer repeats, a fixed size, fewer contrastive
+  iterations) was substituted, because each would change the protocol. Options are listed for
+  the owner in the handoff.
