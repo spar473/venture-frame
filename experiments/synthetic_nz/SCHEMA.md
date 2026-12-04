@@ -41,3 +41,5 @@ Every CSV validates as a decoded row. Unique primary keys except observations (v
 Name safety: all venture, founder and investor names are invented syllable strings with synthetic prefixes. Conservative blocklist extracts structured entity-name fields, proper-name spans and code-name tokens across VEE text files, never writing its contents. The scanner skips symlinks, .git, binary files and any filename beginning vcbench. This is deliberately broader than entity names; it cannot prove completeness of names in images or encoded binary assets. Blocklist size and regenerated count are reported after scanning. No underlying names are committed.
 
 Measured name audit for the full base build: 5,692 conservative blocklist strings from 286 VEE text files; 4,251 generated entity names checked; 276 rejected candidates regenerated; zero remaining distance-2 collisions. Binary/image completeness is unverified.
+
+The rejection audit separates 276 duplicate synthetic identities from 0 blocklist-distance rejections; all accepted names exactly reproduce the original stream.
