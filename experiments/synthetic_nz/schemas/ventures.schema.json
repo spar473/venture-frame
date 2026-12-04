@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Synthetic NZ venture panel: invented ventures, founders and investors with planted rules. This checks methods and pipelines. It says nothing about any real company, investor or fund.",
+  "title": "ventures",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "venture_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "founded_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "sector": {
+      "type": "string",
+      "minLength": 1
+    },
+    "region": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entry_stage": {
+      "enum": [
+        "Pre-seed",
+        "Seed",
+        "Series A",
+        "Series B+"
+      ]
+    },
+    "first_tracked_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "label": {
+      "const": "Synthetic NZ venture panel: invented ventures, founders and investors with planted rules. This checks methods and pipelines. It says nothing about any real company, investor or fund."
+    }
+  },
+  "required": [
+    "venture_id",
+    "name",
+    "founded_date",
+    "sector",
+    "region",
+    "entry_stage",
+    "first_tracked_date",
+    "label"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Synthetic NZ venture panel: invented ventures, founders and investors with planted rules. This checks methods and pipelines. It says nothing about any real company, investor or fund.",
+  "title": "evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "snippet_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "venture_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "criterion_id": {
+      "enum": [
+        "founder_problem_fit",
+        "team_completeness",
+        "track_record",
+        "board_advisors",
+        "problem_severity",
+        "defensibility",
+        "readiness",
+        "regulatory_burden",
+        "market_size",
+        "market_growth",
+        "competitive_intensity",
+        "route_to_market",
+        "customer_validation",
+        "commercial_stage",
+        "partnerships",
+        "milestone_delivery"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reported_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "source_type": {
+      "enum": [
+        "media",
+        "company site",
+        "registry",
+        "fund portfolio page",
+        "report"
+      ]
+    },
+    "source_quality": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "label": {
+      "const": "Synthetic NZ venture panel: invented ventures, founders and investors with planted rules. This checks methods and pipelines. It says nothing about any real company, investor or fund."
+    }
+  },
+  "required": [
+    "snippet_id",
+    "venture_id",
+    "criterion_id",
+    "text",
+    "reported_date",
+    "source_type",
+    "source_quality",
+    "label"
+  ]
+}
