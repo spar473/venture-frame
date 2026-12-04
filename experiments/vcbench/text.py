@@ -167,6 +167,24 @@ class EmbLR:
         return self.clf.predict_proba(data.emb[idx])[:, 1]
 
 
+def setfit_args(seed: int, batch_size: int, num_iterations: int) -> dict[str, Any]:
+    """SetFit training arguments. The trainer's default ``output_dir`` ("checkpoints" under the
+    working directory) once wrote a fine-tuned checkpoint inside the repository; it now points
+    to a guarded folder under $MCDA_DATA and saving is switched off."""
+    import load
+
+    return {
+        "output_dir": str(load.outside_repo(load.data_dir() / "cache" / "setfit-tmp")),
+        "save_strategy": "no",
+        "batch_size": batch_size,
+        "num_epochs": 1,
+        "num_iterations": num_iterations,
+        "seed": seed,
+        "report_to": "none",
+        "show_progress_bar": False,
+    }
+
+
 class SetFitClf:
     """SetFit on bge-small: ``n_per_class`` positives and as many negatives drawn (seeded) from
     the training indices, contrastive fine-tuning, logistic-regression head. If the training part
@@ -197,14 +215,7 @@ class SetFitClf:
         self.model = SetFitModel.from_pretrained(
             model_snapshot()["path"], head_params={"max_iter": 5000}, device=device()
         )
-        args = TrainingArguments(
-            batch_size=self.batch_size,
-            num_epochs=1,
-            num_iterations=self.num_iterations,
-            seed=seed,
-            report_to="none",
-            show_progress_bar=False,
-        )
+        args = TrainingArguments(**setfit_args(seed, self.batch_size, self.num_iterations))
         Trainer(model=self.model, args=args, train_dataset=train).train()
         return self
 

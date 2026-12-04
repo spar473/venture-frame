@@ -1,6 +1,7 @@
 """The harness implements PROTOCOL.md exactly. Invented data only (never VCBench rows)."""
 
 import math
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -216,3 +217,19 @@ def test_gradient_boosting_survives_a_column_missing_in_all_training_rows() -> N
     data.X[:150, 1] = np.nan
     model = StructGB(max_iter=10).fit(data, np.arange(150), 0)
     assert model.score(data, np.arange(150, 200)).shape == (50,)
+
+
+def test_setfit_never_writes_checkpoints_inside_the_repo(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import load
+    from text import setfit_args
+
+    monkeypatch.setenv("MCDA_DATA", str(tmp_path))
+    args = setfit_args(1, 16, 20)
+    assert args["save_strategy"] == "no"
+    out = Path(args["output_dir"]).resolve()
+    assert load.REPO_ROOT not in out.parents and out != load.REPO_ROOT
+    monkeypatch.setenv("MCDA_DATA", str(load.REPO_ROOT / "experiments"))
+    with pytest.raises(load.InsideRepositoryError):
+        setfit_args(1, 16, 20)
