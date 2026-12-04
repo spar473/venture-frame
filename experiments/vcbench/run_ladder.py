@@ -487,6 +487,50 @@ def cmd_table(_: argparse.Namespace) -> None:
     print("\n".join(lines))
 
 
+def best_rung() -> str:
+    """The best of the embedding / NLI / Laya rungs by mean AP, among those that ran (step 4)."""
+    import step4
+
+    best, best_ap = "", -1.0
+    for name in step4.BEST_CANDIDATES:
+        path = out_root() / name / "summary.json"
+        if path.exists():
+            ap = json.loads(path.read_text(encoding="utf-8"))["metrics"]["ap"]["mean"]
+            if ap > best_ap:
+                best, best_ap = name, ap
+    if not best:
+        raise SystemExit("no embedding / NLI / Laya rung has run")
+    return best
+
+
+def cmd_check(args: argparse.Namespace) -> None:
+    import step4
+
+    models = [args.model] if args.model else [*step4.CHECK_MODELS_FIXED, best_rung()]
+    out = out_root()
+    rows = load.load_public()
+    for model in models:
+        spec = REGISTRY[model]
+        data = build_data(spec.get("needs_emb", False), False, spec.get("needs_nli", False))
+        kind = spec["grid"][0].factory().kind
+        print(f"== check {args.check} on {model}", flush=True)
+        if args.check == "ablation":
+            step4.ablation(model, spec, data, rows, out, cache_dir(), args.jobs)
+        elif args.check == "paraphrase":
+            if not (spec.get("needs_emb") or spec.get("needs_nli") or "tfidf" in model):
+                print(f"{model} does not read the prose: paraphrase not applicable")
+                continue
+            step4.paraphrase(model, spec, data, rows, out, cache_dir())
+        elif args.check == "swaps":
+            step4.swaps(model, spec, data, rows, out, cache_dir())
+        elif args.check == "calibration":
+            step4.calibration(model, out, kind)
+        elif args.check == "subgroups":
+            step4.subgroups(model, out, data)
+        elif args.check == "time":
+            step4.time_framing(model, out)
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=LABEL)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -511,6 +555,13 @@ def main(argv: list[str] | None = None) -> None:
     nli_p.add_argument("--batch-size", type=int, default=16)
     nli_p.set_defaults(func=cmd_nli)
     sub.add_parser("nli-sensitivity").set_defaults(func=cmd_nli_sensitivity)
+    chk = sub.add_parser("check")
+    chk.add_argument(
+        "check", choices=["ablation", "paraphrase", "swaps", "calibration", "subgroups", "time"]
+    )
+    chk.add_argument("--model", default="")
+    chk.add_argument("--jobs", type=int, default=6)
+    chk.set_defaults(func=cmd_check)
     args = parser.parse_args(argv)
     args.func(args)
 
