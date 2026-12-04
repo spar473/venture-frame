@@ -122,3 +122,21 @@ class StructGB:
 
     def score(self, data: Data, idx: np.ndarray) -> np.ndarray:
         return self.clf.predict_proba(self._matrix(data, idx))[:, 1]
+
+
+class Precomputed:
+    """Scores computed once by a model that is fitted on nothing (zero-shot), read from
+    ``data.extra[key]`` (shape n x k). ``column`` picks one column; ``None`` averages them.
+    ``fit`` does nothing: only the threshold and temperature are fitted, inside the fold."""
+
+    kind = "proba"
+
+    def __init__(self, key: str, column: int | None = None) -> None:
+        self.key, self.column = key, column
+
+    def fit(self, data: Data, idx: np.ndarray, seed: int) -> Precomputed:
+        return self
+
+    def score(self, data: Data, idx: np.ndarray) -> np.ndarray:
+        table = np.asarray(data.extra[self.key])[idx]
+        return table.mean(axis=1) if self.column is None else table[:, self.column]

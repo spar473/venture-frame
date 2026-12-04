@@ -123,7 +123,7 @@ the snapshot are recorded in `$MCDA_DATA/vcbench/cache/bge_public.json`.
 |---|---|---|---|---|---|---|---|---|---|---|
 | bge-small + LR | C ∈ {0.01, 0.1, 1, 10} | C=10 ×24, C=1 ×1 | 0.249 ± 0.008 | 0.276 ± 0.014 | 0.736 | 0.305 | 0.076 | 0.017 | −0.040 [−0.065, −0.014] | no |
 | bge-small + LR, grouped folds | same | — | 0.249 ± 0.005 | 0.293 ± 0.012 | 0.739 | 0.314 | 0.076 | 0.016 | — | — |
-| SetFit on bge-small (16/64/256 per class) | — | — | not run | | | | | | | stopped (deviation 2) |
+| SetFit on bge-small (16/64/256 per class) | — | — | **not run: cost** | | | | | | | — (deviation 2) |
 
 **Reading.** Frozen general-purpose sentence embeddings do worse than TF-IDF on this prose
 (AP 0.249 against 0.289; the interval excludes zero). The prose is templated, and the signal sits

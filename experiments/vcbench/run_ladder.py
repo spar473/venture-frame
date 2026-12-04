@@ -51,7 +51,7 @@ from evaluate import (  # noqa: E402
     write_scores,
 )
 from features import FEATURE_NAMES, feature_matrix, industries  # noqa: E402
-from models import Majority, PriorIndustry, StructGB, StructLR  # noqa: E402
+from models import Majority, Precomputed, PriorIndustry, StructGB, StructLR  # noqa: E402
 from text import (  # noqa: E402
     BGE_MODEL,
     Combined,
@@ -111,9 +111,24 @@ REGISTRY: dict[str, dict[str, Any]] = {
         "needs_emb": True,
     },
     "setfit": {
-        "step": "rung3",
+        "step": "rung3 (not run: cost, PROTOCOL deviation 2)",
         "grid": [C(f"n={n}", SetFitClf, n_per_class=n) for n in (16, 64, 256)],
         "jobs": 1,
+    },
+    # Rung 4: zero-shot NLI. The rung's score is the mean over H1-H4 (PROTOCOL 7.4); each
+    # hypothesis is also run on its own for the paraphrase-sensitivity report.
+    "nli_mean": {
+        "step": "rung4",
+        "grid": [C("mean H1-H4", Precomputed, key="nli", column=None)],
+        "needs_nli": True,
+    },
+    **{
+        f"nli_h{j + 1}": {
+            "step": "rung4 (single hypothesis)",
+            "grid": [C(f"H{j + 1}", Precomputed, key="nli", column=j)],
+            "needs_nli": True,
+        }
+        for j in range(4)
     },
 }
 
@@ -157,7 +172,7 @@ def environment() -> dict[str, Any]:
     }
 
 
-def build_data(needs_emb: bool = False, grouped: bool = False) -> Data:
+def build_data(needs_emb: bool = False, grouped: bool = False, needs_nli: bool = False) -> Data:
     rows = load.load_public()
     data = Data(
         ids=np.array([r["founder_uuid"] for r in rows], dtype=object),
@@ -171,6 +186,12 @@ def build_data(needs_emb: bool = False, grouped: bool = False) -> Data:
         assert meta["data_sha256"] == load.EXPECTED_SHA256[load.PUBLIC_NAME]
         data.emb = np.load(cache_dir() / "bge_public.npy")
         assert data.emb.shape[0] == len(rows)
+    if needs_nli:
+        meta = json.loads((cache_dir() / "nli_public.json").read_text(encoding="utf-8"))
+        assert meta["data_sha256"] == load.EXPECTED_SHA256[load.PUBLIC_NAME]
+        nli = np.load(cache_dir() / "nli_public.npy")
+        assert nli.shape == (len(rows), 4) and not np.isnan(nli).any()
+        data.extra["nli"] = nli
     if grouped:
         groups_path = out_root() / "leakage" / "groups.csv"
         with groups_path.open(encoding="utf-8") as handle:
@@ -235,6 +256,84 @@ def cmd_embed(_: argparse.Namespace) -> None:
     print(json.dumps({k: v for k, v in meta.items() if k != "file_sha256"}, indent=2))
 
 
+def cmd_nli(args: argparse.Namespace) -> None:
+    from nli import HYPOTHESES, NLI_MODEL, NLI_REVISION, entailment_scores, write_meta
+    from text import device
+
+    rows = load.load_public()
+    texts = [r["anonymised_prose"] for r in rows]
+    dev = args.device or device()
+    if args.smoke:  # timings only (PROTOCOL 7): nothing is written but seconds
+        sub = smoke_subset(build_data())
+        pos = {fid: i for i, fid in enumerate(r["founder_uuid"] for r in rows)}
+        texts = [texts[pos[f]] for f in sub.ids]
+        t0 = time.perf_counter()
+        entailment_scores(texts, list(HYPOTHESES.values()), dev, batch_size=args.batch_size)
+        seconds = time.perf_counter() - t0
+        folder = out_root() / "smoke"
+        folder.mkdir(exist_ok=True)
+        write_json(folder / "nli_scoring.json",
+                   {"label": LABEL, "rows": len(texts), "pairs": 4 * len(texts),
+                    "device": dev, "seconds": seconds})  # fmt: skip
+        print(f"smoke nli scoring: {4 * len(texts)} pairs in {seconds:.0f}s on {dev}")
+        return
+    partial = cache_dir() / "nli_public.partial.npy"
+    t0 = time.perf_counter()
+    scores = entailment_scores(
+        texts,
+        list(HYPOTHESES.values()),
+        dev,
+        batch_size=args.batch_size,
+        partial_path=partial,
+        log=lambda m: print(m, flush=True),
+    )
+    seconds = time.perf_counter() - t0
+    np.save(cache_dir() / "nli_public.npy", scores)
+    partial.unlink(missing_ok=True)
+    write_meta(
+        cache_dir() / "nli_public.json",
+        {
+            "label": LABEL,
+            "model": NLI_MODEL,
+            "revision": NLI_REVISION,
+            "hypotheses": HYPOTHESES,
+            "score": "softmax P(entailment), premise = anonymised_prose, hypothesis = H",
+            "truncation": "only_first, max_length 512",
+            "device": dev,
+            "seconds_this_session": seconds,
+            "shape": list(scores.shape),
+            "data_sha256": load.EXPECTED_SHA256[load.PUBLIC_NAME],
+        },  # fmt: skip
+    )
+    print(f"nli scoring done: {scores.shape} in {seconds:.0f}s on {dev}")
+
+
+def cmd_nli_sensitivity(_: argparse.Namespace) -> None:
+    """Paraphrase sensitivity across H1-H4 (PROTOCOL 7.4)."""
+    from scipy.stats import spearmanr
+
+    data = build_data(needs_nli=True)
+    nli = data.extra["nli"]
+    rho = spearmanr(nli).statistic
+    aps = {}
+    for j in range(4):
+        path = out_root() / f"nli_h{j + 1}" / "summary.json"
+        if path.exists():
+            aps[f"H{j + 1}"] = json.loads(path.read_text(encoding="utf-8"))["metrics"]["ap"]["mean"]
+    out = {
+        "label": LABEL,
+        "mean_per_founder_sd_across_hypotheses": float(nli.std(axis=1, ddof=1).mean()),
+        "mean_score_per_hypothesis": {f"H{j + 1}": float(nli[:, j].mean()) for j in range(4)},
+        "spearman": {
+            f"H{a + 1}-H{b + 1}": float(rho[a, b]) for a in range(4) for b in range(a + 1, 4)
+        },
+        "ap_per_hypothesis": aps,
+        "ap_range": (max(aps.values()) - min(aps.values())) if aps else None,
+    }
+    write_json(out_root() / "nli_mean" / "paraphrase_sensitivity.json", out)
+    print(json.dumps(out, indent=2))
+
+
 def _coefficient_stability(results: list[dict[str, Any]], folder: Path) -> dict[str, Any]:
     """A term is stable if its sign holds in >= 4 of 5 folds in >= 4 of 5 repeats (rung 2)."""
     signs: dict[str, dict[int, list[int]]] = defaultdict(lambda: defaultdict(lambda: [0, 0]))
@@ -266,7 +365,7 @@ def _coefficient_stability(results: list[dict[str, Any]], folder: Path) -> dict[
 
 def cmd_run(args: argparse.Namespace) -> None:
     spec = REGISTRY[args.model]
-    data = build_data(spec.get("needs_emb", False), args.grouped)
+    data = build_data(spec.get("needs_emb", False), args.grouped, spec.get("needs_nli", False))
     repeats = [int(r) for r in args.repeats.split(",")] if args.repeats else list(range(N_REPEATS))
     jobs = spec.get("jobs", args.jobs)
     if args.smoke:
@@ -406,6 +505,12 @@ def main(argv: list[str] | None = None) -> None:
     cmp_.add_argument("--grouped", action="store_true")
     cmp_.set_defaults(func=cmd_compare)
     sub.add_parser("table").set_defaults(func=cmd_table)
+    nli_p = sub.add_parser("nli")
+    nli_p.add_argument("--smoke", action="store_true")
+    nli_p.add_argument("--device", default="")
+    nli_p.add_argument("--batch-size", type=int, default=16)
+    nli_p.set_defaults(func=cmd_nli)
+    sub.add_parser("nli-sensitivity").set_defaults(func=cmd_nli_sensitivity)
     args = parser.parse_args(argv)
     args.func(args)
 

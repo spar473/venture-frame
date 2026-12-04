@@ -245,3 +245,23 @@ def test_scores_do_not_depend_on_row_position(make) -> None:  # type: ignore[no-
     a = make().fit(data, perm[tr], 0).score(data, perm[200:])
     b = make().fit(shuffled, tr, 0).score(shuffled, np.arange(200, 300))
     assert np.allclose(a, b)
+
+
+def test_nli_hypotheses_are_the_protocol_wording_verbatim() -> None:
+    import re
+
+    from nli import HYPOTHESES
+
+    protocol = (Path(__file__).resolve().parents[1] / "PROTOCOL.md").read_text(encoding="utf-8")
+    found = dict(re.findall(r'- (H[1-4]) "([^"]+)"', protocol))
+    assert found == HYPOTHESES
+
+
+def test_precomputed_scores_fit_nothing_and_average_columns() -> None:
+    from models import Precomputed
+
+    data = invented(10)
+    data.extra["z"] = np.arange(20, dtype=float).reshape(10, 2)
+    m = Precomputed("z").fit(data, np.arange(5), 0)
+    assert np.allclose(m.score(data, np.array([0, 9])), [0.5, 18.5])
+    assert np.allclose(Precomputed("z", 1).score(data, np.array([3])), [7.0])
