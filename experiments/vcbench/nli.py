@@ -21,6 +21,7 @@ import numpy as np
 
 NLI_MODEL = "MoritzLaurer/deberta-v3-large-zeroshot-v2.0"
 NLI_REVISION = "cf44676c28ba7312e5c5f8f8d2c22b3e0c9cdae2"
+NLI_FILES = ["*.json", "*.model", "*.safetensors", "README.md"]  # PyTorch files only, no ONNX copy
 
 # Copied verbatim from PROTOCOL.md section 7.4 (fixed before any result).
 HYPOTHESES = {
@@ -37,7 +38,13 @@ def load_model(device: str) -> tuple[object, object, int]:
     from huggingface_hub import snapshot_download
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-    path = snapshot_download(NLI_MODEL, revision=NLI_REVISION, local_files_only=True)
+    path = snapshot_download(
+        NLI_MODEL,
+        revision=NLI_REVISION,
+        allow_patterns=NLI_FILES,
+        ignore_patterns=["onnx/*"],
+        local_files_only=True,
+    )
     tokenizer = AutoTokenizer.from_pretrained(path)
     model = AutoModelForSequenceClassification.from_pretrained(path).to(device).eval()
     label2id = {v.lower(): int(k) for k, v in model.config.id2label.items()}
