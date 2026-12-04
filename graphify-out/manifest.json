@@ -5346,9 +5346,9 @@
     "semantic_hash": ""
   },
   "experiments/vcbench/tests/test_load_guard.py": {
-    "mtime": 1796389654.4609737,
-    "seen": 1796389733.181149,
-    "ast_hash": "21e1eda0d4d416a2891974d17500f7c9",
+    "mtime": 1796390974.5360594,
+    "seen": 1796393666.100037,
+    "ast_hash": "93fade48497eaf6b888e219ad5499c67",
     "semantic_hash": ""
   },
   "tests/unit/test_experiments_boundary.py": {
@@ -5370,9 +5370,69 @@
     "semantic_hash": ""
   },
   "experiments/vcbench/PROTOCOL.md": {
-    "mtime": 1796389821.532906,
-    "seen": 1796389834.91261,
-    "ast_hash": "d5fe81e3f06554e65b5a9e755fbd2ded",
+    "mtime": 1796393417.4222949,
+    "seen": 1796393666.1005812,
+    "ast_hash": "084ce6ecd4e5863c3131621d76c01b1e",
+    "semantic_hash": ""
+  },
+  "experiments/vcbench/checks.py": {
+    "mtime": 1796390974.5362701,
+    "seen": 1796393666.100029,
+    "ast_hash": "40169fea9ca3bb18e42c8df8a6479417",
+    "semantic_hash": ""
+  },
+  "experiments/vcbench/evaluate.py": {
+    "mtime": 1796391245.2192407,
+    "seen": 1796393666.10003,
+    "ast_hash": "b97e4e261efebf05345e86eaa27556df",
+    "semantic_hash": ""
+  },
+  "experiments/vcbench/features.py": {
+    "mtime": 1796390970.2295,
+    "seen": 1796393666.100031,
+    "ast_hash": "c95aabec0b34d15cc3744e9abedd135c",
+    "semantic_hash": ""
+  },
+  "experiments/vcbench/models.py": {
+    "mtime": 1796391071.7816255,
+    "seen": 1796393666.100032,
+    "ast_hash": "60f6aa6b3d3c06fb4f2addabaec6739f",
+    "semantic_hash": ""
+  },
+  "experiments/vcbench/run_ladder.py": {
+    "mtime": 1796390951.3456094,
+    "seen": 1796393666.100033,
+    "ast_hash": "b859d280553f2e086cba935be6ae7618",
+    "semantic_hash": ""
+  },
+  "experiments/vcbench/tests/test_features.py": {
+    "mtime": 1796390974.5356872,
+    "seen": 1796393666.1000352,
+    "ast_hash": "42a0baa5ce8670efccc3f4e2479a0146",
+    "semantic_hash": ""
+  },
+  "experiments/vcbench/tests/test_harness.py": {
+    "mtime": 1796393545.7750378,
+    "seen": 1796393666.1000361,
+    "ast_hash": "a1121b052b09934d47ff002ddc86af65",
+    "semantic_hash": ""
+  },
+  "experiments/vcbench/text.py": {
+    "mtime": 1796393545.7747014,
+    "seen": 1796393666.1000378,
+    "ast_hash": "49c3f71a3d93ebce82afbe6023ec4536",
+    "semantic_hash": ""
+  },
+  "experiments/requirements-ml.lock.txt": {
+    "mtime": 1796390988.2153037,
+    "seen": 1796393666.100579,
+    "ast_hash": "e8f032cd18344541fb580ea352ddcfbc",
+    "semantic_hash": ""
+  },
+  "experiments/vcbench/FINDINGS.md": {
+    "mtime": 1796393417.4256594,
+    "seen": 1796393666.10058,
+    "ast_hash": "0043d078026d48ba8752850a277c3c2e",
     "semantic_hash": ""
   },
   "frontend/package-lock.json": {

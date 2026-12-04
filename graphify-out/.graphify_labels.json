@@ -1,6 +1,5 @@
 {
   "9": "App Shell & Method Panels",
-  "23": "PROMETHEE Oracles & Sources",
   "29": "Factor Uncertainty Oracles",
   "31": "Project Store Persistence",
   "34": "Proxy Criterion Tests",
@@ -30,8 +29,6 @@
   "132": "test api method seam cluster",
   "133": "test api promethee cluster",
   "137": "typed proposal runner cluster",
-  "138": "oracle cluster",
-  "141": "test api sorting cluster",
   "145": "library backup and restore cluster",
   "147": "test reference cases reference cluster",
   "148": "dev py312 cluster",
@@ -77,7 +74,6 @@
   "270": "manifest cluster",
   "272": "ci cluster",
   "273": "ci cluster",
-  "275": "test typed proposal runner cluster",
   "283": "manifest cluster",
   "284": "manifest cluster",
   "286": "ci cluster",
