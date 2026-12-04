@@ -1,5 +1,4 @@
 {
-  "9": "App Shell & Method Panels",
   "29": "Factor Uncertainty Oracles",
   "31": "Project Store Persistence",
   "34": "Proxy Criterion Tests",
@@ -9,7 +8,6 @@
   "48": "VC Screening Study & Proposals",
   "49": "Cross-Platform File Locking",
   "55": "mutation check cluster",
-  "56": "test api projects cluster",
   "58": "screening report cluster",
   "59": "test library backup cluster",
   "65": "test reference cases cluster",
@@ -46,7 +44,6 @@
   "196": "market research models cluster",
   "199": "analyst summary linux cluster",
   "200": "ci cluster",
-  "201": "feasibility check cluster",
   "202": "method comparison cluster",
   "210": "manifest cluster",
   "211": "manifest cluster",
