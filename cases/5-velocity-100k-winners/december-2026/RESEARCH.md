@@ -38,22 +38,29 @@ cell stays open.
 | [Medsafe, WAND notification](https://www.medsafe.govt.nz/regulatory/DevicesNew/3WAND.asp) | Read (revised 1 Jul 2014). Devices "must be notified to the WAND database"; no premarket approval mentioned. The 2011 sponsors page says 30 working days, the WAND page 30 calendar days | Context: New Zealand is notification-only, as the Ministry of Health briefing says |
 | TGA, AI and medical device software; TGA clinical decision support software guidance | **Not read.** Every URL timed out ("No data for 30s"), in two separate attempts | IVF and Breast MRI path stay **open** |
 | MBIE payload permits; FDA AI-enabled device list | Not retried (MBIE empty, legislation site refused). The FDA list does not state the rule for breast MRI reporting software | Optics and Breast MRI path stay **open** |
-| [Verified Market Reports, scent marketing](https://www.verifiedmarketreports.com/product/scent-marketing-market/) | Read; last updated 28 Sep 2026. "growing at a CAGR of 9.3% from 2026-2033." Professional-grade scenting only | Scentsation growth: second independent source, 5–15% band |
+| [Verified Market Reports, scent marketing](https://www.verifiedmarketreports.com/product/scent-marketing-market/) | Read; last updated 28 Sep 2026. "growing at a CAGR of 9.3% from 2026-2033." Professional-grade scenting only | **Not counted** (owner's decision): its independence from Verified Market Research isn't established, so Scentsation growth is open |
 | [Market Research Reports, scent marketing](https://www.marketresearchreports.com/reports/global-scent-marketing-market-strategic-research-report) | Read; undated. "expected to grow at a CAGR of 6.8% from 2026 to 2032" | Context only (undated) |
+| EPA (New Zealand), labelling hazardous substances | Returned HTTP 200 with no page text, twice | Scentsation path keeps Consumer NZ, labelled as a secondary source |
 | KiwiNet 2026 finalists, Internet Archive | The archive's API reports a capture dated 15 Aug 2026, but web.archive.org refused the fetch, so the capture's content was not read | Not used: Pollsport readiness comes from the app listing; customer validation stays open |
 
 ### Ratings the December project uses
 
 | Criterion | IVF Decision Support Tool | Deployable Space Optics | Pollsport (NextPlay) | Scentsation | Tango | Automated Breast MRI Reporting |
 | --- | --- | --- | --- | --- | --- | --- |
-| Segment growth | 5–15% | 5–15% | 5–15% | 5–15% | 5–15% | Over 15% |
+| Segment growth | 5–15% | 5–15% | 5–15% | open | 5–15% | Over 15% |
 | Funding climate | Falling | Rising | Rising | open | open | Falling |
-| Path-to-market burden | open | open | Moderate | Moderate | Moderate | open |
+| Path-to-market burden | open | open | Moderate | Moderate (secondary source) | Moderate | open |
 | Solution viability and readiness (venture) | award day | award day | **Prototype or component demonstrated** (app listing, observed 3 Dec 2026) | award day | award day (lowest rung) | award day |
 | Customer validation (venture) | open | open | open | open | open | open |
 
-Every other venture cell is the award-day rating. Segment growth is the only sector criterion
-rated for all six ventures, so it is the only one in the all-winners view.
+Every other venture cell is the award-day rating. No sector criterion is rated for all six
+ventures, so the December all-winners view keeps the four award-day criteria. Before the owner
+set Scentsation growth to open, growth was rated for all six; in that build it was the only
+sector criterion in the view, carrying the whole Sector conditions weight, and Automated Breast
+MRI Reporting ranked first under Commercial (0.30 against 0.2722) on that one band.
+
+The KiwiNet archive capture was still not read, so Pollsport's readiness stays at the app-listing
+rung and customer validation stays open.
 
 ## R1. Sector conditions
 

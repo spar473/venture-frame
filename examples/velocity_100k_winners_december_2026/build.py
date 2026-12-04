@@ -35,6 +35,7 @@ OUT = CASE / "december-2026"
 PROJECT_ID = "velocity_100k_winners_december_2026"
 TITLE = "Velocity winners: December 2026 snapshot"
 VIEW_ID = "velocity_100k_winners_december_2026_all_winners"
+VIEW_DIR = EXAMPLES / VIEW_ID
 VIEW_TITLE = "Velocity winners: December 2026 all-winners view"
 ORIGIN = Origin(kind="tool", proposed_by="Case 5 December 2026 research", tool_id="claude-code")
 DISCLOSURE = "Segment size is recorded as context in the research notes and is not scored."
@@ -256,7 +257,7 @@ def build_view(
         + (", ".join(kept) if kept else "none")
         + ". Left out: "
         + (", ".join(dropped) if dropped else "none")
-        + ", because at least one winner has no rating for it (the report gives each reason)."
+        + ", because each lacks a rating for at least one winner (the report gives each reason)."
     )
     view = view.model_copy(
         update={
@@ -278,6 +279,18 @@ def build_view(
         if rated < len(ventures):
             lines.append(f"{name} is left out: rated for {rated} of {len(ventures)} winners.")
             lines.extend(reasons)
+    lowest = {n.id: n.scale.labels[0] for n in view.criteria if n.scale is not None}
+    index = view.performance_index()
+    floor = [
+        alt.name
+        for alt in view.alternatives
+        if all(index[(alt.id, leaf)] == lowest[leaf] for leaf in view.tree().leaves())
+    ]
+    if floor:
+        lines.append(
+            f"{rules['_join'](floor)} score 0 because every kept rating is the lowest rung: a "
+            "low score on existing ratings, not a missing value."
+        )
     lines.append(
         "It is not a judgement of the teams, and award placement is not investment merit. "
         "Removed criteria pass their weight share to those that remain."
@@ -297,8 +310,8 @@ def artifacts() -> dict[Path, str]:
     return {
         HERE / "project.json": to_json_text(project),
         HERE / "evidence.json": to_json_text(evidence),
-        HERE / "all_winners" / "project.json": to_json_text(view),
-        HERE / "all_winners" / "evidence.json": to_json_text(view_evidence),
+        VIEW_DIR / "project.json": to_json_text(view),
+        VIEW_DIR / "evidence.json": to_json_text(view_evidence),
         OUT / "screening-report.html": screening_report(
             project, dossier=evidence, generated_on=generated, notes=project_notes(project, inputs)
         ),

@@ -14,6 +14,7 @@ from mcda_studio.storage.json_repository import JsonProjectRepository
 ROOT = Path(__file__).resolve().parents[2]
 AWARD = ROOT / "examples/velocity_100k_winners"
 HERE = ROOT / "examples/velocity_100k_winners_december_2026"
+VIEW = ROOT / "examples/velocity_100k_winners_december_2026_all_winners"
 SECTOR = ["segment_growth", "funding_climate", "path_to_market"]
 NOT_A_FORECAST = "They are not a forecast of the venture's performance"
 
@@ -23,7 +24,7 @@ def _load():
     return (
         repository.load(AWARD / "project.json"),
         repository.load(HERE / "project.json"),
-        repository.load(HERE / "all_winners/project.json"),
+        repository.load(VIEW / "project.json"),
     )
 
 
@@ -76,6 +77,7 @@ def test_every_sector_cell_is_rated_or_open_with_a_reason() -> None:
     assert all(reasons.values())
     assert sorted(reasons) == sorted(
         [
+            ("scentsation", "segment_growth"),
             ("scentsation", "funding_climate"),
             ("tango", "funding_climate"),
             ("ivf-decision-support-tool", "path_to_market"),
@@ -97,11 +99,19 @@ def test_every_sector_claim_is_dated_by_the_snapshot() -> None:
     assert dossier.project_fingerprint == december.fingerprint()
 
 
-def test_growth_rests_on_two_independent_sources_for_every_venture_but_one() -> None:
+def test_growth_is_open_for_scentsation_and_two_sourced_for_four_others() -> None:
     ratings = [r for r in _inputs()["ratings"] if r["criterion"] == "segment_growth"]
+    assert "scentsation" not in [r["venture"] for r in ratings]
     single = [r["venture"] for r in ratings if not r["also_supported_by"]]
     # Pollsport's growth uses the lower of two bands from different segment definitions.
     assert single == ["pollsport"]
+    sources = {s["id"] for s in _inputs()["sources"]}
+    assert not {"pw-scent", "vmr-scent"} & sources
+
+
+def test_scentsation_path_cites_a_secondary_source() -> None:
+    sources = {s["id"]: s for s in _inputs()["sources"]}
+    assert sources["consumer-nz-hsno"]["quality"].startswith("Secondary")
 
 
 def test_weights_are_the_owner_confirmed_profiles() -> None:
@@ -129,7 +139,7 @@ def test_weights_are_the_owner_confirmed_profiles() -> None:
     assert "not a partner's" in profiles["thin_evidence"].name
 
 
-def test_the_all_winners_view_keeps_growth_and_all_six_winners() -> None:
+def test_the_all_winners_view_keeps_no_sector_criterion_and_all_six_winners() -> None:
     _, december, view = _load()
     assert view.alternative_ids() == december.alternative_ids()
     assert view.tree().leaves() == [
@@ -137,38 +147,33 @@ def test_the_all_winners_view_keeps_growth_and_all_six_winners() -> None:
         "problem_severity",
         "readiness",
         "buyer_clarity",
-        "segment_growth",
     ]
-    assert "Segment growth" in view.description
-    assert "Left out: Funding climate, Path-to-market burden" in view.description
+    assert "sector" not in view.tree().all_ids()
+    assert "met the evidence bar (rated for all six): none" in view.description
+    assert "Left out: Segment growth, Funding climate, Path-to-market burden" in view.description
+    assert (VIEW / "project.json").is_file() and not (HERE / "all_winners").exists()
 
 
 def test_view_values_match_the_hand_arithmetic() -> None:
     _, _, view = _load()
-    expected = {
-        "technical": {"top": 0.35, "automated-breast-mri-reporting": 0.20, "floor": 0.10},
-        "commercial": {"top": 0.2722, "automated-breast-mri-reporting": 0.30, "floor": 0.15},
-        "thin_evidence": {"top": 0.35, "automated-breast-mri-reporting": 0.30, "floor": 0.15},
-    }
-    for profile_id, values in expected.items():
+    expected = {"technical": 0.3125, "commercial": 0.1746, "thin_evidence": 0.2857}
+    for profile_id, top in expected.items():
         rows = _rows(view, profile_id)
         for alt in ("ivf-decision-support-tool", "deployable-space-optics", "pollsport"):
-            assert abs(rows[alt].value - values["top"]) < 1e-4
-        mri = rows["automated-breast-mri-reporting"].value
-        assert abs(mri - values["automated-breast-mri-reporting"]) < 1e-4
-        for alt in ("scentsation", "tango"):
-            assert abs(rows[alt].value - values["floor"]) < 1e-4
-    assert _rows(view, "commercial")["automated-breast-mri-reporting"].rank == 1
+            assert abs(rows[alt].value - top) < 1e-4
+            assert rows[alt].rank == 1
+        for alt in ("scentsation", "tango", "automated-breast-mri-reporting"):
+            assert rows[alt].value == 0.0
+            assert rows[alt].rank == 4
 
 
 def test_ranking_only_shares_follow_the_strictly_ordered_groups() -> None:
     _, _, view = _load()
     rules = runpy.run_path(str(ROOT / "examples/velocity_100k_winners_evidence_only/build.py"))
     shares = rules["ranking_only_shares"](view)
-    assert shares["commercial"]["automated-breast-mri-reporting"] == 1.0
-    leaders = ("ivf-decision-support-tool", "deployable-space-optics", "pollsport")
-    for profile in ("technical", "thin_evidence"):
-        assert {alt for alt, share in shares[profile].items() if share == 1.0} == set(leaders)
+    leaders = {"ivf-decision-support-tool", "deployable-space-optics", "pollsport"}
+    for profile in ("technical", "commercial", "thin_evidence"):
+        assert {alt for alt, share in shares[profile].items() if share == 1.0} == leaders
 
 
 def test_the_scope_line_appears_wherever_the_sector_criteria_do() -> None:

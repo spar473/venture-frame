@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project_fingerprint": "f8d0a7f9a968bc0c62840dea233dfdceb172e4c9fce55ea50cf85b8efe49242c",
+  "project_fingerprint": "30807359031c53b640fda8512db9bbec804b41239718f83f095d6fc1cf64a199",
   "claims": [
     {
       "id": "ivf-decision-support-tool-founder_problem_fit",
@@ -1028,56 +1028,6 @@
       "outdated": false
     },
     {
-      "id": "scentsation-segment_growth",
-      "alternative_id": "scentsation",
-      "criterion_id": "segment_growth",
-      "value": "5–15% a year",
-      "unit": null,
-      "source": {
-        "name": "Scent marketing market",
-        "reference": "https://pmarketresearch.com/?p=2322151",
-        "location": "PW Consulting (published 2026-06-04). Scent marketing: consumables and delivery systems for hospitality, retail and others.",
-        "date": "2026-06-04",
-        "description": "10.25% CAGR 2025–2032: \"Projected CAGR (2025-2032): 10.25%\". Quality: Low: market-research page, method not disclosed.",
-        "classification": "unknown"
-      },
-      "origin": {
-        "kind": "tool",
-        "proposed_by": "Case 5 December 2026 research",
-        "tool_id": "claude-code",
-        "tool_version": null
-      },
-      "review": null,
-      "uncertainty_lower": null,
-      "uncertainty_upper": null,
-      "outdated": false
-    },
-    {
-      "id": "scentsation-segment_growth-2",
-      "alternative_id": "scentsation",
-      "criterion_id": "segment_growth",
-      "value": "5–15% a year",
-      "unit": null,
-      "source": {
-        "name": "Scent marketing market",
-        "reference": "https://www.verifiedmarketreports.com/product/scent-marketing-market/",
-        "location": "Verified Market Reports (published 2026-09-28). Professional-grade scenting solutions; excludes consumer personal fragrance and home scenting.",
-        "date": "2026-09-28",
-        "description": "9.3% CAGR 2026–2033: \"growing at a CAGR of 9.3% from 2026-2033\". An independent second source. Quality: Low: market-research page, method not disclosed; internal period inconsistencies.",
-        "classification": "unknown"
-      },
-      "origin": {
-        "kind": "tool",
-        "proposed_by": "Case 5 December 2026 research",
-        "tool_id": "claude-code",
-        "tool_version": null
-      },
-      "review": null,
-      "uncertainty_lower": null,
-      "uncertainty_upper": null,
-      "outdated": false
-    },
-    {
       "id": "tango-segment_growth",
       "alternative_id": "tango",
       "criterion_id": "segment_growth",
@@ -1338,7 +1288,7 @@
         "reference": "https://consumer.org.nz/consumer-rights-and-campaigns/product-safety/600-calls-to-poison-centre-about-reed-diffusers",
         "location": "Consumer NZ (published 2024-07-24). Fragrance liquids as hazardous substances under the HSNO Act (New Zealand).",
         "date": "2024-07-24",
-        "description": "Fragrance liquids fall under HSNO labelling: \"ensure that their products comply with the HSNO labelling rules\". No product approval was found. Quality: Medium: consumer body citing the Act; the regulator page was not read.",
+        "description": "Fragrance liquids fall under HSNO labelling: \"ensure that their products comply with the HSNO labelling rules\". No product approval was found. Quality: Secondary: consumer body citing the HSNO Act; the EPA labelling page returned no text.",
         "classification": "unknown"
       },
       "origin": {

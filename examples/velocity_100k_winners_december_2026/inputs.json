@@ -8,12 +8,20 @@
       {
         "id": "segment_growth",
         "name": "Segment growth",
-        "levels": ["Under 5% a year", "5–15% a year", "Over 15% a year"]
+        "levels": [
+          "Under 5% a year",
+          "5–15% a year",
+          "Over 15% a year"
+        ]
       },
       {
         "id": "funding_climate",
         "name": "Funding climate",
-        "levels": ["Falling", "Flat (within ±15%)", "Rising"]
+        "levels": [
+          "Falling",
+          "Flat (within ±15%)",
+          "Rising"
+        ]
       },
       {
         "id": "path_to_market",
@@ -28,15 +36,31 @@
   },
   "profiles": {
     "technical": {
-      "judgements": {"sector": 2, "segment_growth": 1, "funding_climate": 1, "path_to_market": 3}
+      "judgements": {
+        "sector": 2,
+        "segment_growth": 1,
+        "funding_climate": 1,
+        "path_to_market": 3
+      }
     },
     "commercial": {
-      "judgements": {"sector": 3, "segment_growth": 2, "funding_climate": 2, "path_to_market": 1}
+      "judgements": {
+        "sector": 3,
+        "segment_growth": 2,
+        "funding_climate": 2,
+        "path_to_market": 1
+      }
     },
     "thin_evidence": {
       "name": "Thin-evidence screen (market and team first; the owner's judgement, not a partner's)",
       "leaf_judgements_from": "technical",
-      "judgements": {"team": 3, "sector": 3, "problem_solution": 2, "market": 2, "traction": 1}
+      "judgements": {
+        "team": 3,
+        "sector": 3,
+        "problem_solution": 2,
+        "market": 2,
+        "traction": 1
+      }
     }
   },
   "sources": [
@@ -94,24 +118,6 @@
       "date_note": "The page shows November 2026 without a day; the first of the month is recorded.",
       "segment": "Fan engagement platform licences, SaaS and services.",
       "quality": "Low: market-research page, method not disclosed."
-    },
-    {
-      "id": "pw-scent",
-      "title": "Scent marketing market",
-      "publisher": "PW Consulting",
-      "url": "https://pmarketresearch.com/?p=2322151",
-      "published_on": "2026-06-04",
-      "segment": "Scent marketing: consumables and delivery systems for hospitality, retail and others.",
-      "quality": "Low: market-research page, method not disclosed."
-    },
-    {
-      "id": "vmr-scent",
-      "title": "Scent marketing market",
-      "publisher": "Verified Market Reports",
-      "url": "https://www.verifiedmarketreports.com/product/scent-marketing-market/",
-      "published_on": "2026-09-28",
-      "segment": "Professional-grade scenting solutions; excludes consumer personal fragrance and home scenting.",
-      "quality": "Low: market-research page, method not disclosed; internal period inconsistencies."
     },
     {
       "id": "sns-anti-snoring",
@@ -212,7 +218,7 @@
       "url": "https://consumer.org.nz/consumer-rights-and-campaigns/product-safety/600-calls-to-poison-centre-about-reed-diffusers",
       "published_on": "2024-07-24",
       "segment": "Fragrance liquids as hazardous substances under the HSNO Act (New Zealand).",
-      "quality": "Medium: consumer body citing the Act; the regulator page was not read."
+      "quality": "Secondary: consumer body citing the HSNO Act; the EPA labelling page returned no text."
     },
     {
       "id": "fda-general-wellness",
@@ -241,7 +247,10 @@
       "source": "fmi-embryo-ai",
       "rationale": "11% CAGR 2025–2035: \"set to rise at a CAGR of 11% during the forecast period\".",
       "also_supported_by": [
-        {"source": "intel-embryo-dst", "rationale": "5.4% CAGR: \"exhibiting a CAGR of 5.4% during the forecast period\"."}
+        {
+          "source": "intel-embryo-dst",
+          "rationale": "5.4% CAGR: \"exhibiting a CAGR of 5.4% during the forecast period\"."
+        }
       ]
     },
     {
@@ -251,7 +260,10 @@
       "source": "mm-ssa",
       "rationale": "10.0% CAGR 2025–2030: \"to USD 2.79 billion by 2030, at a CAGR of 10.0%\".",
       "also_supported_by": [
-        {"source": "fbi-ssa", "rationale": "11.02% CAGR 2026–2034: \"registering a CAGR of 11.02% over the forecast period\"."}
+        {
+          "source": "fbi-ssa",
+          "rationale": "11.02% CAGR 2026–2034: \"registering a CAGR of 11.02% over the forecast period\"."
+        }
       ]
     },
     {
@@ -263,23 +275,16 @@
       "also_supported_by": []
     },
     {
-      "venture": "scentsation",
-      "criterion": "segment_growth",
-      "rating": "5–15% a year",
-      "source": "pw-scent",
-      "rationale": "10.25% CAGR 2025–2032: \"Projected CAGR (2025-2032): 10.25%\".",
-      "also_supported_by": [
-        {"source": "vmr-scent", "rationale": "9.3% CAGR 2026–2033: \"growing at a CAGR of 9.3% from 2026-2033\". An independent second source."}
-      ]
-    },
-    {
       "venture": "tango",
       "criterion": "segment_growth",
       "rating": "5–15% a year",
       "source": "sns-anti-snoring",
       "rationale": "9.06% CAGR 2026–2033: \"at a CAGR of 9.06% during the forecast period of 2026-2033\".",
       "also_supported_by": [
-        {"source": "mm-anti-snoring", "rationale": "9.8% CAGR to 2029: \"at a growth rate of CAGR of 9.8% during the forecasted period\"."}
+        {
+          "source": "mm-anti-snoring",
+          "rationale": "9.8% CAGR to 2029: \"at a growth rate of CAGR of 9.8% during the forecasted period\"."
+        }
       ]
     },
     {
@@ -289,7 +294,10 @@
       "source": "fbi-breast-ai",
       "rationale": "29.45% CAGR 2026–2034: \"CAGR of 29.45% from 2026 to 2034\".",
       "also_supported_by": [
-        {"source": "mm-radiology-ai", "rationale": "24.5% CAGR for all radiology AI: \"at a CAGR of 24.5%\"."}
+        {
+          "source": "mm-radiology-ai",
+          "rationale": "24.5% CAGR for all radiology AI: \"at a CAGR of 24.5%\"."
+        }
       ]
     },
     {
@@ -331,7 +339,10 @@
       "source": "dia-gambling-rules",
       "rationale": "Prize competitions need no licence unless limits are exceeded: \"You will not need a licence from the Department of Internal Affairs unless\". No product clearance.",
       "also_supported_by": [
-        {"source": "dia-sales-promotions", "rationale": "Promotion rules apply: \"Conditions cannot be changed once the competition has started.\""}
+        {
+          "source": "dia-sales-promotions",
+          "rationale": "Promotion rules apply: \"Conditions cannot be changed once the competition has started.\""
+        }
       ]
     },
     {
@@ -349,16 +360,44 @@
       "source": "fda-general-wellness",
       "rationale": "Sleep is a general wellness claim: \"Claims to promote sleep management, such as to track sleep trends\". Disease claims would take it out.",
       "also_supported_by": [
-        {"source": "moh-devices-briefing", "rationale": "New Zealand: \"There are currently no pre-market approvals required for medical devices.\""}
+        {
+          "source": "moh-devices-briefing",
+          "rationale": "New Zealand: \"There are currently no pre-market approvals required for medical devices.\""
+        }
       ]
     }
   ],
   "open": [
-    {"venture": "scentsation", "criterion": "funding_climate", "reason": "No funding report for scent marketing or in-store sensory marketing was found."},
-    {"venture": "tango", "criterion": "funding_climate", "reason": "No funding report comparing periods for sleep or snoring devices was found."},
-    {"venture": "ivf-decision-support-tool", "criterion": "path_to_market", "reason": "The TGA software and clinical decision support pages timed out, so the Australian classification was not read."},
-    {"venture": "deployable-space-optics", "criterion": "path_to_market", "reason": "No regulator page on payload permits or space qualification could be read (MBIE pages empty, legislation site refused)."},
-    {"venture": "automated-breast-mri-reporting", "criterion": "path_to_market", "reason": "The TGA pages timed out, and no page read states the rule for breast MRI reporting software."}
+    {
+      "venture": "scentsation",
+      "criterion": "segment_growth",
+      "reason": "Only one market-research page (PW Consulting, 10.25%) is independent; Verified Market Reports' independence from Verified Market Research isn't established."
+    },
+    {
+      "venture": "scentsation",
+      "criterion": "funding_climate",
+      "reason": "No funding report for scent marketing or in-store sensory marketing was found."
+    },
+    {
+      "venture": "tango",
+      "criterion": "funding_climate",
+      "reason": "No funding report comparing periods for sleep or snoring devices was found."
+    },
+    {
+      "venture": "ivf-decision-support-tool",
+      "criterion": "path_to_market",
+      "reason": "The TGA software and clinical decision support pages timed out, so the Australian classification was not read."
+    },
+    {
+      "venture": "deployable-space-optics",
+      "criterion": "path_to_market",
+      "reason": "No regulator page on payload permits or space qualification could be read (MBIE pages empty, legislation site refused)."
+    },
+    {
+      "venture": "automated-breast-mri-reporting",
+      "criterion": "path_to_market",
+      "reason": "The TGA pages timed out, and no page read states the rule for breast MRI reporting software."
+    }
   ],
   "venture_changes": [
     {
@@ -371,6 +410,7 @@
     }
   ],
   "not_used": [
+    "Scentsation growth: PW Consulting gives 10.25% a year; Verified Market Reports (9.3%) is not counted as independent of Verified Market Research, so growth is open.",
     "KiwiNet 2026 finalists page (Pollsport's 2025 live-streamer trials): the Internet Archive reports a capture dated 15 August 2026, but the capture could not be opened in this session, so readiness stays at the app-listing rung and customer validation stays open.",
     "Tango's 28 October 2026 article reports prototype iteration, not a demonstration, so readiness stays at the lowest rung."
   ]

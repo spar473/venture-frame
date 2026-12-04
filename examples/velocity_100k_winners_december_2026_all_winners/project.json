@@ -2,7 +2,7 @@
   "schema_version": 7,
   "id": "velocity_100k_winners_december_2026_all_winners",
   "title": "Velocity winners: December 2026 all-winners view",
-  "description": "The December 2026 snapshot reduced to the criteria every winner has a rating for, so all six winners appear. Sector criteria that met the evidence bar (rated for all six): Segment growth. Left out: Funding climate, Path-to-market burden, because at least one winner has no rating for it (the report gives each reason). Sector conditions describe the market each venture faces as of 4 December 2026. They are not a forecast of the venture's performance, its chance of success or returns. Segment size is recorded as context in the research notes and is not scored. It is not a judgement of the teams, and award placement is not investment merit. Removed criteria pass their weight share to those that remain, so this is not the snapshot's full weighting.",
+  "description": "The December 2026 snapshot reduced to the criteria every winner has a rating for, so all six winners appear. Sector criteria that met the evidence bar (rated for all six): none. Left out: Segment growth, Funding climate, Path-to-market burden, because each lacks a rating for at least one winner (the report gives each reason). Sector conditions describe the market each venture faces as of 4 December 2026. They are not a forecast of the venture's performance, its chance of success or returns. Segment size is recorded as context in the research notes and is not scored. It is not a judgement of the teams, and award placement is not investment merit. Removed criteria pass their weight share to those that remain, so this is not the snapshot's full weighting.",
   "decision_maker": "Illustrative diligence team",
   "alternatives": [
     {
@@ -173,42 +173,6 @@
           "Buyer decision pathway evidenced": 1.0
         }
       }
-    },
-    {
-      "id": "sector",
-      "name": "Sector conditions",
-      "parent_id": null,
-      "order": 3,
-      "description": "",
-      "scale": null,
-      "value_function": null
-    },
-    {
-      "id": "segment_growth",
-      "name": "Segment growth",
-      "parent_id": "sector",
-      "order": 0,
-      "description": "",
-      "scale": {
-        "type": "ordinal",
-        "unit": null,
-        "lower": null,
-        "upper": null,
-        "anchor_mode": "fixed",
-        "labels": [
-          "Under 5% a year",
-          "5–15% a year",
-          "Over 15% a year"
-        ]
-      },
-      "value_function": {
-        "kind": "qualitative",
-        "mapping": {
-          "Under 5% a year": 0.0,
-          "5–15% a year": 0.5,
-          "Over 15% a year": 1.0
-        }
-      }
     }
   ],
   "performances": [
@@ -328,36 +292,6 @@
       "value": "User segment named"
     },
     {
-      "alternative_id": "ivf-decision-support-tool",
-      "criterion_id": "segment_growth",
-      "value": "5–15% a year"
-    },
-    {
-      "alternative_id": "deployable-space-optics",
-      "criterion_id": "segment_growth",
-      "value": "5–15% a year"
-    },
-    {
-      "alternative_id": "pollsport",
-      "criterion_id": "segment_growth",
-      "value": "5–15% a year"
-    },
-    {
-      "alternative_id": "scentsation",
-      "criterion_id": "segment_growth",
-      "value": "5–15% a year"
-    },
-    {
-      "alternative_id": "tango",
-      "criterion_id": "segment_growth",
-      "value": "5–15% a year"
-    },
-    {
-      "alternative_id": "automated-breast-mri-reporting",
-      "criterion_id": "segment_growth",
-      "value": "Over 15% a year"
-    },
-    {
       "alternative_id": "pollsport",
       "criterion_id": "readiness",
       "value": "Prototype or component demonstrated"
@@ -375,9 +309,7 @@
         "team_coverage": 1.0,
         "problem_severity": 1.0,
         "readiness": 3.0,
-        "buyer_clarity": 1.0,
-        "sector": 2.0,
-        "segment_growth": 1.0
+        "buyer_clarity": 1.0
       },
       "elicitation": {
         "elicited_by": "",
@@ -387,7 +319,6 @@
             "order": [
               "problem_solution",
               "team",
-              "sector",
               "market"
             ]
           },
@@ -412,9 +343,7 @@
         "team_coverage": 1.0,
         "problem_severity": 2.0,
         "readiness": 1.0,
-        "buyer_clarity": 2.0,
-        "sector": 3.0,
-        "segment_growth": 2.0
+        "buyer_clarity": 2.0
       },
       "elicitation": {
         "elicited_by": "",
@@ -438,9 +367,7 @@
         "problem_severity": 1.0,
         "readiness": 3.0,
         "buyer_clarity": 1.0,
-        "segment_growth": 1.0,
         "team": 3.0,
-        "sector": 3.0,
         "problem_solution": 2.0,
         "market": 2.0
       },
