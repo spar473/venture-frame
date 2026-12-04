@@ -12,6 +12,7 @@ factory of models; a model run is a list of candidates (a declared grid, in orde
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import math
 import time
@@ -197,15 +198,26 @@ def reliability(y: np.ndarray, p: np.ndarray, bins: int = ECE_BINS) -> list[dict
     return out
 
 
-def top_k_order(s: np.ndarray, file_pos: np.ndarray) -> np.ndarray:
-    """Descending score, ties broken by founder order in the file."""
-    return np.lexsort((file_pos, -s))
+def tiebreak_keys(ids: Sequence[str]) -> np.ndarray:
+    """Label-free tie-break key: the first 8 bytes of SHA-256(founder_uuid).
+
+    Deviation 1 (PROTOCOL.md): the public file is ordered by label in blocks, so the protocol's
+    original tie-break (founder order in the file) leaked labels into tied scores."""
+    return np.array(
+        [int.from_bytes(hashlib.sha256(str(i).encode("utf-8")).digest()[:8], "big") for i in ids],
+        dtype=np.uint64,
+    )
+
+
+def top_k_order(s: np.ndarray, tiebreak: np.ndarray) -> np.ndarray:
+    """Descending score, ties broken by the label-free key (see ``tiebreak_keys``)."""
+    return np.lexsort((tiebreak, -s))
 
 
 def fold_metrics(
     y: np.ndarray,
     s: np.ndarray,
-    file_pos: np.ndarray,
+    tiebreak: np.ndarray,
     kind: str,
     threshold: float,
     temperature: float,
@@ -216,7 +228,7 @@ def fold_metrics(
     m["f05"] = f_beta(y, flags)
     m["ap"] = weighted_ap(y, s)
     m["auc"] = float(roc_auc_score(y, s)) if np.ptp(s) > 0 else 0.5
-    order = top_k_order(s, file_pos)
+    order = top_k_order(s, tiebreak)
     for b in BUDGETS:
         k = math.ceil(b * n)
         hit = y[order[:k]].sum()
@@ -238,7 +250,7 @@ def fold_metrics(
     else:
         t_cal = float(sigmoid(to_logit(np.array([threshold]), kind)[0] / temperature))
         conf = np.abs(p_cal - t_cal)
-        o = np.lexsort((file_pos, -conf))
+        o = np.lexsort((tiebreak, -conf))
         err = (flags != (y == 1))[o]
         risk = np.cumsum(err) / np.arange(1, n + 1)
         m["aurc"] = float(risk.mean())
@@ -315,7 +327,9 @@ def run_fold(
     t0 = time.perf_counter()
     s = np.asarray(model.score(data, te), dtype=float)
     score_s = time.perf_counter() - t0
-    metrics = fold_metrics(y[te], s, te, model.kind, threshold, temperature)
+    metrics = fold_metrics(
+        y[te], s, tiebreak_keys(data.ids[te]), model.kind, threshold, temperature
+    )
     metrics.update(
         repeat=repeat,
         fold=fold,

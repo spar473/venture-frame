@@ -88,9 +88,24 @@ def test_seeds_are_fixed_and_distinct() -> None:
     assert len(seeds) == 30
 
 
-def test_top_k_breaks_ties_by_file_order() -> None:
+def test_top_k_breaks_ties_by_the_key_not_by_position() -> None:
     s = np.array([0.5, 0.9, 0.5, 0.5])
     assert list(ev.top_k_order(s, np.array([3, 0, 1, 2]))) == [1, 2, 3, 0]
+
+
+def test_tiebreak_keys_are_deterministic_and_ignore_row_order() -> None:
+    ids = np.array(["inv-a", "inv-b", "inv-c"], dtype=object)
+    k = ev.tiebreak_keys(ids)
+    assert list(ev.tiebreak_keys(ids[::-1])) == list(k[::-1])
+    assert len(set(k.tolist())) == 3
+
+
+def test_constant_scores_give_chance_budget_metrics_even_if_the_file_is_label_sorted() -> None:
+    n = 2000
+    y = np.r_[np.ones(200, int), np.zeros(n - 200, int)]  # positives first, like the real file
+    ids = np.array([f"inv-{i}" for i in range(n)], dtype=object)
+    m = ev.fold_metrics(y, np.full(n, 0.1), ev.tiebreak_keys(ids), "proba", 0.5, 1.0)
+    assert abs(m["precision_at_10"] - 0.1) < 0.04
 
 
 class Spy:
@@ -172,7 +187,7 @@ def test_tfidf_vocabulary_comes_from_training_rows_only() -> None:
 def test_fold_metrics_budget_and_coverage() -> None:
     y = np.array([1, 0, 0, 0, 0, 0, 0, 0, 0, 1] * 2)
     s = np.linspace(1, 0, 20)
-    m = ev.fold_metrics(y, s, np.arange(20), "proba", 0.5, 1.0)
+    m = ev.fold_metrics(y, s, np.arange(20, dtype=np.uint64), "proba", 0.5, 1.0)
     assert m["precision_at_5"] == 1.0 and m["recall_at_5"] == 0.25
     assert 0 <= m["aurc"] <= 1 and not math.isnan(m["precision_at_cov_50"])
 

@@ -211,4 +211,23 @@ owner's decision.
 
 ## Deviations
 
-None yet.
+### Deviation 1 (5 Dec 2026): tie-break for budget and coverage metrics
+
+- **What changed.** Section 5 broke score ties "by founder order in the file" (top-k budgets) and
+  the coverage ordering inherited the same tie-break. Both now break ties by the first 8 bytes of
+  SHA-256(`founder_uuid`) (`evaluate.tiebreak_keys`).
+- **Why.** The public file is ordered by label in blocks: rows 0-499, 1500-1999 and 3000-3499
+  hold all 405 positives (27% positive), the other rows none. Breaking ties by file position
+  therefore leaks the label into any tied scores. It showed as a constant-score majority row with
+  precision at 10% of 0.30 instead of about 0.09, and it inflated the industry-prior row, whose
+  scores tie within each industry.
+- **When.** Found after the first step 2 outer-fold results were produced (by reading the
+  majority row). The change does not depend on which model did well: it removes label
+  information from a tie-break.
+- **Effect.** Average precision, AUC, F0.5, the threshold rule (ties grouped), Brier, ECE and the
+  folds (shuffled) never used file order and are unchanged. All step 2 runs are rerun with the
+  fixed tie-break; the earlier outputs are discarded. The hashed key has no visible label signal
+  (as a score it gives AP 0.088 against a prevalence of 0.090).
+- **Wider note.** Any pipeline that uses row order (unshuffled folds, "first n rows" samples,
+  order-sensitive tie-breaks) will leak on this file.
+
