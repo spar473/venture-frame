@@ -33,21 +33,25 @@ evidence and every call shown with how close it is.
 ## Venture screening, step by step
 
 Every screen below is the Velocity $100k Challenge winners case (Case 5). Two projects are used:
-the **main project**, with 35 of 60 ratings entered, and the **evidence-only view**, a second,
+the **main project**, with 36 of 60 ratings entered, and the **evidence-only view**, a second,
 clearly labelled project that keeps only the criteria and ventures for which every cell has an
 entered rating. The evidence-only view is a demonstration of the workflow on the ratings that
-public award-day sources support. It is not a ranking of the six winners, it leaves out traction
-and market size, award placement is not investment merit, and nothing here judges the teams
+public award-day sources support. It ranks five of the six winners. The sixth, Pollsport (later
+NextPlay; the rename is a follow-up lead), is shown as **Not ranked yet**, because no public
+source dated by its snapshot supports two of its ratings. The view is not a ranking of the six
+winners, it leaves out traction and market size, award placement is not investment merit, and
+nothing here judges the teams
 ([author disclosure](cases/5-velocity-100k-winners/README.md#executive-summary)).
 
 ### Step 1 · Projects
 
-![Projects page listing Velocity winners: evidence-only view, complete with 4 alternatives and 6 criteria, and Velocity winners: early venture diligence, with 6 alternatives, 10 criteria and 25 cells to fix](docs/images/readme/step-01-projects.jpg)
+![Projects page listing Velocity winners: evidence-only view, complete with 5 alternatives and 6 criteria, and Velocity winners: early venture diligence, with 6 alternatives, 10 criteria and 24 cells to fix](docs/images/readme/step-01-projects.jpg)
 
 <sub>On screen: both Velocity projects, added with **Examples…**.</sub><br>
 **What it does:** start a blank screen, open a starter, or import a project file.<br>
-**Result:** the main project has 6 ventures, 10 criteria and 2 weight profiles, with 25 cells to
-fix; the evidence-only view has 4 ventures and 6 criteria and is complete.
+**Result:** the main project has all six winners, 10 criteria and 2 weight profiles, with 24 cells
+to fix; the evidence-only view has 5 ventures and 6 criteria and is complete. Pollsport is in the
+main project only.
 
 ### Step 2 · Model
 
@@ -60,13 +64,14 @@ or 4 rungs.
 
 ### Step 3 · Evidence
 
-![Evidence workspace with the Velocity dossier loaded and Scentsation's claims open, each unreviewed, with its proposed rung, source, date and rationale](docs/images/readme/step-03-evidence.jpg)
+![Evidence workspace with the Velocity dossier loaded and Tango's claims open, each unreviewed, including its team coverage claim with the proposed rung, source, date and rationale](docs/images/readme/step-03-evidence.jpg)
 
-<sub>On screen: the main Velocity project, with its evidence dossier loaded.</sub><br>
+<sub>On screen: the main Velocity project, with its evidence dossier loaded and Tango's claims open.</sub><br>
 **What it does:** lists each sourced claim, its date and its review status.<br>
-**Result:** 36 unreviewed claims citing 5 sources, all dated on or before their cutoffs. Each of
-the 35 ratings has a claim; Automated Breast MRI Reporting's founder–problem expertise also cites
-a 2023 arXiv study whose authors match team members by name.
+**Result:** 37 unreviewed claims citing 5 sources, all dated on or before their cutoffs. Each of
+the 36 ratings has a claim, including Tango's team coverage (2026 award article, "One key function
+evidenced"). Automated Breast MRI Reporting's founder–problem expertise also cites a 2023 arXiv
+study whose authors match team members by name.
 
 ### Step 4 · Measurements
 
@@ -74,8 +79,9 @@ a 2023 arXiv study whose authors match team members by name.
 
 <sub>On screen: the main Velocity project.</sub><br>
 **What it does:** holds the rating grid; an unknown cell stays empty.<br>
-**Result:** 35 of 60 ratings entered and 25 left open. Addressable market, customer validation and
-milestone delivery have no rating for any venture.
+**Result:** 36 of 60 ratings entered and 24 left open. Addressable market, customer validation and
+milestone delivery have no rating for any venture, and Pollsport has none for founder–problem
+expertise or differentiation and defensibility.
 
 ### Step 5 · Open questions
 
@@ -83,21 +89,25 @@ milestone delivery have no rating for any venture.
 
 <sub>On screen: the main Velocity project.</sub><br>
 **What it does:** turns missing ratings and unreviewed evidence into a diligence agenda.<br>
-**Result:** 96 questions: 25 blocking (the open ratings, such as IVF Decision Support Tool's
-market size) and 71 on evidence quality. The engine withholds the main project's ranking until
-every cell is rated.
+**Result:** 97 questions: 24 blocking (the open ratings, such as IVF Decision Support Tool's
+market size and Pollsport's founder–problem expertise) and 73 on evidence quality. The engine
+withholds the main project's ranking until every cell is rated.
 
 ### Step 6 · Evidence-only view
 
-![Model outline of the Velocity evidence-only view with its project description: Team, Problem and solution and Market groups with six criteria, four alternatives and two weight profiles](docs/images/readme/step-06-evidence-only.jpg)
+![Model outline of the Velocity evidence-only view with its project description: Team, Problem and solution and Market groups with six criteria, five alternatives and two weight profiles, and the description naming Pollsport as not ranked yet](docs/images/readme/step-06-evidence-only.jpg)
 
 <sub>On screen: the evidence-only view.</sub><br>
 **What it does:** a derived project, built by
 [a script](examples/velocity_100k_winners_evidence_only/build.py) from the main project, keeps
 each criterion rated for more than half the ventures, then each venture rated on every kept
 criterion. Every rating is copied from the main project, and nothing is invented.<br>
-**Result:** 6 criteria and 4 ventures, 24 cells. Dropped: the whole Traction group, addressable
-market, Pollsport (no founder or differentiation rating) and Tango (no team coverage rating).
+**Result:** 6 criteria and 5 ventures, 30 cells (IVF Decision Support Tool, Deployable Space
+Optics, Scentsation, Tango, Automated Breast MRI Reporting). Dropped criteria: the whole Traction
+group and addressable market. **Not ranked yet:** Pollsport, with no rating for founder–problem
+expertise or differentiation and defensibility. The project description and the report name it. A
+rating needs a public source dated by its snapshot (17 October 2025), and the search found none
+that states either fact, so both cells stay open.
 
 ### Step 7 · Weights and judgement
 
@@ -111,33 +121,38 @@ ties in a ranking.<br>
 **Result:** both profiles keep their swing ratings for the kept criteria. Removing Traction moves
 its share to the remaining groups, so this is not the case's full weighting: Technical becomes
 Team 3/8, Problem and solution 4/8, Market 1/8. Under ranking only, IVF Decision Support Tool and
-Deployable Space Optics are first in 100% of draws. Every group in the Commercial and traction
+Deployable Space Optics are first in 100% of draws, and Scentsation, Automated Breast MRI
+Reporting and Tango in 0%. Every group in the Commercial and traction
 emphasis profile has tied swing ratings, so it has no ranking-only proposal.
 
 ### Step 8 · Results
 
-![Results of the evidence-only view: IVF Decision Support Tool and Deployable Space Optics share first place at 0.2708, Scentsation and Automated Breast MRI Reporting tie third at 0.1250, each marked too close to separate](docs/images/readme/step-08-results.jpg)
+![Results of the evidence-only view: IVF Decision Support Tool and Deployable Space Optics share first place at 0.2708, Scentsation and Automated Breast MRI Reporting tie third at 0.1250, each tied pair marked too close to separate, and Tango fifth at 0.0000](docs/images/readme/step-08-results.jpg)
 
 <sub>On screen: the evidence-only view, Technical and execution emphasis.</sub><br>
 **What it does:** shows ranks, rank ranges, overall values, largest contributions and the closest
 change.<br>
 **Result:** two exact ties. IVF Decision Support Tool and Deployable Space Optics (0.2708) share
-first place, and Scentsation and Automated Breast MRI Reporting (0.1250) share third. Under
-Commercial and traction emphasis the values are 0.1667 and 0.0714, with the same ties. Each pair
-has identical ratings on all six criteria. Award-day evidence is too coarse to separate those
-teams; this is a finding about the evidence, not an error.
+first place, and Scentsation and Automated Breast MRI Reporting (0.1250) share third. Tango is
+fifth at 0.0000: each of its six entered ratings is the lowest rung, so this is a low score on the
+ratings that exist, not a missing one. Under Commercial and traction emphasis the values are
+0.1667, 0.0714 and 0.0000, with the same ties and order. Each tied pair has identical ratings on
+all six criteria. Award-day evidence is too coarse to separate those teams; this is a finding
+about the evidence, not an error. Pollsport is not ranked yet and does not appear here.
 
 ### Step 9 · Decision confidence and sensitivity
 
-![Decision confidence of the evidence-only view under ranking-only weights: IVF Decision Support Tool and Deployable Space Optics first in 100% of draws, Scentsation and Automated Breast MRI Reporting in 0%, all four in the top three, above the overall-value chart](docs/images/readme/step-09-decision-confidence.jpg)
+![Decision confidence of the evidence-only view under ranking-only weights: IVF Decision Support Tool and Deployable Space Optics first in 100% of draws, Scentsation, Automated Breast MRI Reporting and Tango in 0%, the first four also in the top three, above the overall-value chart](docs/images/readme/step-09-decision-confidence.jpg)
 
 <sub>On screen: the evidence-only view, Technical and execution emphasis, ranking-only weights
 used as the weight uncertainty, 10,000 draws, seed 0.</sub><br>
 **What it does:** reports the share of weight draws in which each venture is first or in the top
 three. A share of draws, never a probability of success.<br>
 **Result:** IVF Decision Support Tool and Deployable Space Optics are first in 100% of draws (tied
-in every draw); Scentsation and Automated Breast MRI Reporting in 0%. The leading pair are at or
-above the other two on every kept criterion, so no positive weighting changes the order.<br>
+in every draw); Scentsation, Automated Breast MRI Reporting and Tango in 0%. Every venture
+keeps the same rank in all 10,000 draws (1, 1, 3, 3, 5), so Tango is outside the top three in
+every draw and the other four are inside it. The leading pair are at or
+above every other venture on every kept criterion, so no positive weighting changes the order.<br>
 **To get this screen:** the evidence-only project stores no weight uncertainty. Open it, select the
 Technical and execution emphasis profile, and in **Judgement** choose **Use as the weight
 uncertainty** under the **Ranking only** proposal; then open **Results**. The footnote "uncertainty
@@ -146,13 +161,15 @@ a temporary store.
 
 ### Step 10 · Report
 
-![Top of the Velocity evidence-only screening report: description, read-this-first notes on what was kept, the ranking-only shares and the start of the screening summary](docs/images/readme/step-10-report.jpg)
+![Top of the Velocity evidence-only screening report: description, read-this-first notes on what was kept, the Not ranked yet entry for Pollsport with its missing cells, diligence question and evidence to request, and the ranking-only shares](docs/images/readme/step-10-report.jpg)
 
 <sub>On screen: the committed evidence-only report.</sub><br>
 **What it does:** exports the current inputs, gaps and results as one self-contained HTML file.<br>
-**Result:** [evidence-only report](cases/5-velocity-100k-winners/evidence-only-report.html) ·
-[main Case 5 report](cases/5-velocity-100k-winners/screening-report.html) (ranking withheld under
-both profiles while 25 ratings are open).
+**Result:** the [evidence-only report](cases/5-velocity-100k-winners/evidence-only-report.html)
+ranks five winners and lists Pollsport as Not ranked yet, with its two missing cells, the case's
+diligence question and the evidence to request. The
+[main Case 5 report](cases/5-velocity-100k-winners/screening-report.html) withholds the ranking
+under both profiles while 24 ratings are open.
 
 ## Case studies
 
@@ -245,8 +262,8 @@ displays what the engine computes, and the application never calls a model.
 
 Measured on 4 December 2026 on this branch (Python 3.12, macOS):
 
-- **Tests:** 2806 passed, 21 skipped (native Windows only) and 10 slow tests deselected in the
-  non-slow Python suite (`pytest -m "not slow"`, 11 min 34 s).
+- **Tests:** 2809 passed, 21 skipped (native Windows only) and 10 slow tests deselected in the
+  non-slow Python suite (`pytest -m "not slow"`, 7 min 14 s).
 - **Byte identity:** 969 of 969 engine outputs byte-identical to `main` at `adf8054`,
   from `scripts/byte_identity.py`.
 - **Mutation anchors:** 766 of 766 anchors valid (`scripts/mutation_check.py --check-anchors`).
@@ -260,7 +277,7 @@ statistical tests and cross-platform byte-identity comparisons. See
 
 ## Scope and limitations
 
-- **AI-assisted inputs.** Case 5's 35 draft ratings and Case 3's ratings were drafted with AI
+- **AI-assisted inputs.** Case 5's 36 draft ratings and Case 3's ratings were drafted with AI
   assistance and await human review. Model output enters only as a proposal that a person accepts,
   corrects or rejects.
 - **Judgement-only ratings.** In Case 2, 71 of 128 scored ratings rest on judgement alone.

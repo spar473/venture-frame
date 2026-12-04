@@ -138,9 +138,9 @@ try {
     .setInputFiles(join(REPO, "examples", "velocity_100k_winners", "evidence.json"));
   await settle(page);
   const claims = page.locator("details").filter({ has: page.locator("summary", { hasText: /^Claims$/ }) });
-  await claims.nth(3).locator("summary").click();
+  await claims.nth(4).locator("summary").click(); // Tango, in the project's alternative order
   await settle(page);
-  await bringToTop(page.getByRole("link", { name: "Scentsation" }).or(page.getByText("Scentsation", { exact: true })));
+  await bringToTop(page.getByRole("link", { name: "Tango" }).or(page.getByText("Tango", { exact: true })));
   await shot(page, "step-03-evidence.jpg");
 
   // 4 · Measurements
@@ -159,6 +159,10 @@ try {
   await page.getByText("Edit project settings", { exact: true }).click();
   await settle(page);
   await page.evaluate(() => document.activeElement?.blur());
+  // Show the whole description, which names the winner that is not ranked yet.
+  await page.locator("textarea").first().evaluate((el) => {
+    el.style.height = `${el.scrollHeight}px`;
+  });
   await shot(page, "step-06-evidence-only.jpg");
 
   // 7 · Judgement: stated swing weights beside ranking-only, for the technical profile.
