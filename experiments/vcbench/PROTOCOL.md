@@ -274,3 +274,32 @@ owner's decision.
   reason recorded. The weights were not downloaded. Licence recorded: Apache-2.0, revision
   4d97aac55f30519d9a992818523e81cd33eedc94.
 - **When.** Before any Laya result (none exists).
+
+#### Addendum to deviation 4 (5 Dec 2026, before any Laya result): rung 5 approved and run
+
+- **Approval.** Kevin approved the `laya` package on 5 Dec 2026. It is installed only into
+  `experiments/.venv`, from `experiments/requirements-laya.txt` (exact versions with SHA-256
+  hashes, `--no-deps --require-hashes`). `requirements-ml.txt` stays the B2 list.
+- **Package review (before use).** The laya 0.5.12 and vegaml 0.20.8 source was read before
+  install. No telemetry or analytics code and no upload calls. Network code: Hugging Face
+  `snapshot_download` (model fetch), and `urllib` only in the optional HTTP-server, MCP-remote and
+  agent-framework integration modules, which this rung does not import. Scoring runs with
+  `HF_HUB_OFFLINE=1` under a macOS sandbox profile that denies all network access.
+- **Checkpoint and loading.** `convaiinnovations/laya-typed-decisions` at revision 4d97aac,
+  loaded from the local snapshot folder with `laya.load(path, vegaml=False)`: the checkpoint's
+  own ModernBERT-large encoder, as the card's quickstart loads it when the checkpoint is named.
+- **Input format** (the card shows `agent.predict(state, questions)`; the schema is from the
+  package's own validator and presets): `state` = the founder's `anonymised_prose` as one string;
+  four `noul` (yes/no) questions whose `instructions` are the fixed wordings of section 7.4, each
+  prefixed by the fixed text "Is this statement true of the founder described? ". Nothing else is
+  set (no criteria, labels, option order, calibration file or hooks). Context limit: the
+  checkpoint's own `max_len` of 1,024 tokens; truncation is counted and reported.
+- **Score.** P(yes) (`noul`) for each question; the rung's score is the mean over the four (as in
+  rung 4), and each question is also run on its own. The harness fits the threshold and the
+  temperature of section 4.4 in training folds; ECE is reported before and after.
+- **Prediction set, abstain, route.** For laya's ModernBERT checkpoints the package returns only
+  the probability and a temperature-scaled confidence. Its own documentation (`laya/vega.py`)
+  says the conformal `prediction_set`, `abstain`, `unbound` and `route` fields come from the
+  separate vegaml engine, which uses a different reader model (0.8B or larger) that is not in the
+  approved model list. That engine is not substituted. These fields are reported as "not produced
+  by this checkpoint", and no stand-in is built.

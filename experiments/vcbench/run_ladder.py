@@ -130,6 +130,21 @@ REGISTRY: dict[str, dict[str, Any]] = {
         }
         for j in range(4)
     },
+    # Rung 5: Laya as shipped (PROTOCOL 7.5, addendum to deviation 4). Same fixed wordings as
+    # rung 4, asked as yes/no questions; the rung's score is the mean P(yes).
+    "laya": {
+        "step": "rung5",
+        "grid": [C("mean Q1-Q4", Precomputed, key="laya", column=None)],
+        "needs_laya": True,
+    },
+    **{
+        f"laya_q{j + 1}": {
+            "step": "rung5 (single question)",
+            "grid": [C(f"Q{j + 1}", Precomputed, key="laya", column=j)],
+            "needs_laya": True,
+        }
+        for j in range(4)
+    },
 }
 
 PACKAGES = ("numpy", "scipy", "scikit-learn", "pandas", "joblib", "torch", "transformers",
@@ -172,7 +187,12 @@ def environment() -> dict[str, Any]:
     }
 
 
-def build_data(needs_emb: bool = False, grouped: bool = False, needs_nli: bool = False) -> Data:
+def build_data(
+    needs_emb: bool = False,
+    grouped: bool = False,
+    needs_nli: bool = False,
+    needs_laya: bool = False,
+) -> Data:
     rows = load.load_public()
     data = Data(
         ids=np.array([r["founder_uuid"] for r in rows], dtype=object),
@@ -192,6 +212,12 @@ def build_data(needs_emb: bool = False, grouped: bool = False, needs_nli: bool =
         nli = np.load(cache_dir() / "nli_public.npy")
         assert nli.shape == (len(rows), 4) and not np.isnan(nli).any()
         data.extra["nli"] = nli
+    if needs_laya:
+        meta = json.loads((cache_dir() / "laya_public.json").read_text(encoding="utf-8"))
+        assert meta["data_sha256"] == load.EXPECTED_SHA256[load.PUBLIC_NAME]
+        lay = np.load(cache_dir() / "laya_public.npy")
+        assert lay.shape == (len(rows), 4) and not np.isnan(lay).any()
+        data.extra["laya"] = lay
     if grouped:
         groups_path = out_root() / "leakage" / "groups.csv"
         with groups_path.open(encoding="utf-8") as handle:
@@ -308,6 +334,81 @@ def cmd_nli(args: argparse.Namespace) -> None:
     print(f"nli scoring done: {scores.shape} in {seconds:.0f}s on {dev}")
 
 
+def cmd_laya(args: argparse.Namespace) -> None:
+    import laya_rung
+    from text import device
+
+    rows = load.load_public()
+    texts = [r["anonymised_prose"] for r in rows]
+    dev = args.device or device()
+    if args.smoke:  # timings only (PROTOCOL 7): nothing is written but seconds
+        sub = smoke_subset(build_data())
+        pos = {fid: i for i, fid in enumerate(r["founder_uuid"] for r in rows)}
+        texts = [texts[pos[f]] for f in sub.ids]
+        t0 = time.perf_counter()
+        _, report = laya_rung.score_states(texts, dev, batch_size=args.batch_size)
+        seconds = time.perf_counter() - t0
+        folder = out_root() / "smoke"
+        folder.mkdir(exist_ok=True)
+        write_json(folder / "laya_scoring.json",
+                   {"label": LABEL, "rows": len(texts), "device": dev, "seconds": seconds,
+                    "answer_fields_returned": report["answer_fields_returned"]})  # fmt: skip
+        print(f"smoke laya scoring: {len(texts)} founders x 4 questions in {seconds:.0f}s on {dev}")
+        print(f"fields returned: {report['answer_fields_returned']}")
+        return
+    partial = cache_dir() / "laya_public.partial.npy"
+    t0 = time.perf_counter()
+    scores, report = laya_rung.score_states(
+        texts, dev, batch_size=args.batch_size, partial_path=partial,
+        log=lambda m: print(m, flush=True),
+    )  # fmt: skip
+    seconds = time.perf_counter() - t0
+    np.save(cache_dir() / "laya_public.npy", scores)
+    partial.unlink(missing_ok=True)
+    write_json(
+        cache_dir() / "laya_public.json",
+        {
+            "label": LABEL,
+            "model": laya_rung.LAYA_MODEL,
+            "revision": laya_rung.LAYA_REVISION,
+            "questions": laya_rung.QUESTIONS,
+            "score": "noul = P(yes) per question; state = anonymised_prose",
+            "loading": "laya.load(local snapshot, vegaml=False), max_len from the checkpoint",
+            "device": dev,
+            "seconds_this_session": seconds,
+            "shape": list(scores.shape),
+            "data_sha256": load.EXPECTED_SHA256[load.PUBLIC_NAME],
+            **report,
+        },
+    )
+    print(f"laya scoring done: {scores.shape} in {seconds:.0f}s on {dev}; {report}")
+
+
+def cmd_laya_sensitivity(_: argparse.Namespace) -> None:
+    from scipy.stats import spearmanr
+
+    data = build_data(needs_laya=True)
+    lay = data.extra["laya"]
+    rho = spearmanr(lay).statistic
+    aps = {}
+    for j in range(4):
+        path = out_root() / f"laya_q{j + 1}" / "summary.json"
+        if path.exists():
+            aps[f"Q{j + 1}"] = json.loads(path.read_text(encoding="utf-8"))["metrics"]["ap"]["mean"]
+    out = {
+        "label": LABEL,
+        "mean_per_founder_sd_across_questions": float(lay.std(axis=1, ddof=1).mean()),
+        "mean_score_per_question": {f"Q{j + 1}": float(lay[:, j].mean()) for j in range(4)},
+        "spearman": {
+            f"Q{a + 1}-Q{b + 1}": float(rho[a, b]) for a in range(4) for b in range(a + 1, 4)
+        },
+        "ap_per_question": aps,
+        "ap_range": (max(aps.values()) - min(aps.values())) if aps else None,
+    }
+    write_json(out_root() / "laya" / "paraphrase_sensitivity.json", out)
+    print(json.dumps(out, indent=2))
+
+
 def cmd_nli_sensitivity(_: argparse.Namespace) -> None:
     """Paraphrase sensitivity across H1-H4 (PROTOCOL 7.4)."""
     from scipy.stats import spearmanr
@@ -365,7 +466,12 @@ def _coefficient_stability(results: list[dict[str, Any]], folder: Path) -> dict[
 
 def cmd_run(args: argparse.Namespace) -> None:
     spec = REGISTRY[args.model]
-    data = build_data(spec.get("needs_emb", False), args.grouped, spec.get("needs_nli", False))
+    data = build_data(
+        spec.get("needs_emb", False),
+        args.grouped,
+        spec.get("needs_nli", False),
+        spec.get("needs_laya", False),
+    )
     repeats = [int(r) for r in args.repeats.split(",")] if args.repeats else list(range(N_REPEATS))
     jobs = spec.get("jobs", args.jobs)
     if args.smoke:
@@ -511,13 +617,23 @@ def cmd_check(args: argparse.Namespace) -> None:
     rows = load.load_public()
     for model in models:
         spec = REGISTRY[model]
-        data = build_data(spec.get("needs_emb", False), False, spec.get("needs_nli", False))
+        data = build_data(
+            spec.get("needs_emb", False),
+            False,
+            spec.get("needs_nli", False),
+            spec.get("needs_laya", False),
+        )
         kind = spec["grid"][0].factory().kind
         print(f"== check {args.check} on {model}", flush=True)
         if args.check == "ablation":
             step4.ablation(model, spec, data, rows, out, cache_dir(), args.jobs)
         elif args.check == "paraphrase":
-            if not (spec.get("needs_emb") or spec.get("needs_nli") or "tfidf" in model):
+            if not (
+                spec.get("needs_emb")
+                or spec.get("needs_nli")
+                or spec.get("needs_laya")
+                or "tfidf" in model
+            ):
                 print(f"{model} does not read the prose: paraphrase not applicable")
                 continue
             step4.paraphrase(model, spec, data, rows, out, cache_dir())
@@ -555,6 +671,12 @@ def main(argv: list[str] | None = None) -> None:
     nli_p.add_argument("--batch-size", type=int, default=16)
     nli_p.set_defaults(func=cmd_nli)
     sub.add_parser("nli-sensitivity").set_defaults(func=cmd_nli_sensitivity)
+    laya_p = sub.add_parser("laya")
+    laya_p.add_argument("--smoke", action="store_true")
+    laya_p.add_argument("--device", default="")
+    laya_p.add_argument("--batch-size", type=int, default=16)
+    laya_p.set_defaults(func=cmd_laya)
+    sub.add_parser("laya-sensitivity").set_defaults(func=cmd_laya_sensitivity)
     chk = sub.add_parser("check")
     chk.add_argument(
         "check", choices=["ablation", "paraphrase", "swaps", "calibration", "subgroups", "time"]
