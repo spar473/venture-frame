@@ -178,28 +178,33 @@ under both profiles while 24 ratings are open.
 
 ## Award day vs December 2026
 
-![Screening summary of the Velocity December 2026 all-winners report: under Technical, IVF Decision Support Tool, Deployable Space Optics and Pollsport tie first at 0.35; under Commercial, Automated Breast MRI Reporting is first at 0.30](docs/images/readme/december-2026-all-winners.jpg)
+![Screening summary of the Velocity December 2026 all-winners report: under Technical, IVF Decision Support Tool, Deployable Space Optics and Pollsport tie first at 0.3125, and Scentsation, Tango and Automated Breast MRI Reporting score 0](docs/images/readme/december-2026-all-winners.jpg)
 
-**Award day** (all-winners evidence view, Technical): IVF Decision Support Tool and Deployable Space Optics tie first at 0.3125; Scentsation, Tango and Automated Breast MRI Reporting tie at 0.<br>
-**December 2026** (all-winners view, Technical): IVF Decision Support Tool, Deployable Space Optics and Pollsport tie first at 0.35; Automated Breast MRI Reporting rises to 0.20 on segment growth, and Scentsation and Tango score 0.10.
+**Award day** (all-winners evidence view, Technical): IVF Decision Support Tool and Deployable Space Optics tie first at 0.3125, Pollsport is third at 0.1875, and the other three score 0.<br>
+**December 2026** (all-winners view, Technical): Pollsport joins the tie at 0.3125 after its readiness rises one rung; no sector criterion enters, so nothing else moves.
 
-The [December 2026 snapshot](examples/velocity_100k_winners_december_2026/README.md) adds a
-Sector conditions group. **These are conditions in each venture's market as of 4 December 2026,
-not a forecast of its performance, its chance of success or returns.** Segment size is recorded as
-context and not scored.
+The [December 2026 snapshot](examples/velocity_100k_winners_december_2026/README.md) tries three
+Sector conditions criteria: segment growth, funding climate and path-to-market burden. **These
+are conditions in each venture's market as of 4 December 2026, not a forecast of its performance,
+its chance of success or returns.** Segment size is recorded as context and not scored.
 
-- **Met the evidence bar: segment growth.** All six ventures have a dated rating, five from two
-  independent market-research pages that agree on the band, so it enters the all-winners view.
-- **Did not: funding climate.** No funding report comparing periods was found for scent marketing
-  (Scentsation) or sleep and snoring devices (Tango).
-- **Did not: path-to-market burden.** The Australian regulator's (TGA) software pages could not
-  be read for IVF Decision Support Tool and Automated Breast MRI Reporting, and no space regulator
-  page could be read for Deployable Space Optics. Those cells stay open, never zero.
+**None met the evidence bar for all six winners**, so the
+[December all-winners view](examples/velocity_100k_winners_december_2026_all_winners/README.md)
+keeps the award-day criteria:
 
-Pollsport's readiness also rises one rung, from its public app listing. Sources and quotes are in
-the [research notes](cases/5-velocity-100k-winners/december-2026/RESEARCH.md); the reports are the
-[December snapshot report](cases/5-velocity-100k-winners/december-2026/screening-report.html) and the
-[December all-winners report](cases/5-velocity-100k-winners/december-2026/all-winners-report.html).
+- **Segment growth:** there's no independent second source for Scentsation's growth.
+- **Funding climate:** no period-on-period funding reports were found for scent marketing or
+  sleep devices.
+- **Path-to-market burden:** the regulator pages were unreadable for IVF Decision Support Tool,
+  Deployable Space Optics and Automated Breast MRI Reporting.
+
+Had segment growth entered, it would have been the only sector criterion in the view, carrying the
+whole Sector conditions weight, and it would have put Automated Breast MRI Reporting first under
+the Commercial profile on a single growth band. All the sector ratings stay in the full December
+project. Sources and quotes are in the
+[research notes](cases/5-velocity-100k-winners/december-2026/RESEARCH.md); the reports are the
+[December snapshot report](cases/5-velocity-100k-winners/december-2026/screening-report.html) and
+the [December all-winners report](cases/5-velocity-100k-winners/december-2026/all-winners-report.html).
 
 ## Case studies
 
