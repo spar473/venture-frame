@@ -134,3 +134,7 @@ All controls are in config_v2.py; V2_DESIGN.md specifies the freeze and calibrat
 | choice generator seeds | base+1000*k, k=0..7 | Agent 1's registered sequence | Fixed; original base retained |
 | SMC seeds / prior-truth seed | recovery_seed+k, k=0..9 / 20261205 | Agent 1's sequence | Fixed; no truth/seed replacement |
 | choice/DD11 bars | .30 L1 / .50 ratio at 15 | unchanged v1 requirements | No tuning; report distribution and every failure |
+
+| Additional v2 control | Value | Basis | Reason |
+|---|---|---|---|
+| independent_venture_hazards | true | assumption, calibration implementation | Stable per-venture child of the existing hazard process; unchanged root seed; avoids random-stream cascades between unrelated ventures. Registered before any v2 power calculation or recovery. |

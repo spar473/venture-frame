@@ -44,3 +44,5 @@ CONFIG.update(
 assert CONFIG["seed"] == V1_CONFIG["seed"]
 assert CONFIG["recovery_seed"] == V1_CONFIG["recovery_seed"]
 assert CONFIG["decider_weights"] == V1_CONFIG["decider_weights"]
+
+CONFIG["independent_venture_hazards"] = True
