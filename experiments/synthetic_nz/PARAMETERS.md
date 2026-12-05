@@ -108,3 +108,29 @@ Preset semantics: both paired panels are always produced. sparse-evidence select
 | experience_bands | 0-4/5-9/10+ years, uniform | assumption | Synthetic metadata | fixed |
 
 These controls were moved from inline defaults to config after the first diagnostics without changing their values. No outcome, hazard, coefficient, selection, text or recovery threshold was tuned.
+
+## Panel v2 pre-registered changes (v1 table above unchanged)
+
+All controls are in config_v2.py; V2_DESIGN.md specifies the freeze and calibration gate. Ranges concern simulation assumptions, not estimates of real NZ firms.
+
+| Parameter | V2 value | Basis | Plausible range / reason |
+|---|---|---|---|
+| config_version | synthetic-nz.v2.0 | assumption | Separate design and artifact namespace |
+| trait_sd | 2.0 logistic-normal input; trait SD approximately .31 | assumption, review power calculation | 1.5..2.5; spans worst-to-best rubric bands |
+| funding_coef | [.8,.8,.8,.8] | assumption | Within prior [0,.8]; HR 2.23 across full band, about 1.28 per SD |
+| closure_coef | [-.8,-.8,-.8,-.8] | assumption | Within prior [-.8,0]; inverse of the above |
+| exit_coef | [.1,.15,.25,.3], unchanged | weak by design | Rare events; print power without claiming recovery |
+| ventures / endpoint | 1500 / 36 months, unchanged | assumption | Preserve population scale and estimand |
+| power_alpha / required | .05 / .80 | requested design gate | Two-sided Wald expected information, eight oracle effects |
+| closure_hiding_probability | .60 | assumption | .1.. .9; a single mechanism, >=30 visible closure events required |
+| closure_hiding_sweep | [.1,.3,.5,.7,.9] | assumption | Common uniforms; never selected using fit results |
+| entry_stage_p | [.16,.64,.12,.08] | assumption, review marginal diagnosis | Preserves all four stages; corrects tiny-stage excess |
+| pre2020_population_share | .85 | assumption, review early-year diagnosis | .75.. .95; watcher includes established active ventures |
+| initial_tracking_delay_days | 0 | assumption | Remove artificial first-year underexposure |
+| round_log_sd | .55 | assumption | Within prior .5..1.2; still heavy-tailed, less unstable tiny medians |
+| funding_base_by_year | deterministic visible-target calibration, 2020..24 only | assumption, original visible count targets | Every annual stage hazard in [.03,.25]; 2025 mean of 2022..24 |
+| round_scale_by_year | 2020..24 target/median; 2025 fixed 1 | assumption | [.5,2], no change to random draws or hazards |
+| calibration iterations / damping | 24 / .60 | assumption | Fixed before first v2 build; original count bands unchanged |
+| choice generator seeds | base+1000*k, k=0..7 | Agent 1's registered sequence | Fixed; original base retained |
+| SMC seeds / prior-truth seed | recovery_seed+k, k=0..9 / 20261205 | Agent 1's sequence | Fixed; no truth/seed replacement |
+| choice/DD11 bars | .30 L1 / .50 ratio at 15 | unchanged v1 requirements | No tuning; report distribution and every failure |
