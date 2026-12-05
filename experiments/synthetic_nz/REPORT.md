@@ -313,3 +313,387 @@ Hard-boundary resolution: committed fixture is a recipe only. The worktree was c
 ## Name rejection audit
 
 Exact replay of the name stream reproduced all 4,251 names. Rejected candidates: 276 duplicate synthetic identities and 0 candidates within edit distance 2 of the extracted blocklist. Remaining blocklist collisions: 0. The blocklist itself was never written or printed.
+
+
+# Panel v2: design revision beside the unchanged v1 record
+
+The entire v1 report above is preserved byte-for-byte, also archived as REPORT_V1.md. All v1 data, manifests and analyses are unchanged. V2 has its own config version and external output directory. The review explains the v1 choice and hazard failures: these failures are within noise or underpowered, not generator bugs. DD11 also exposes a method/prior limitation. Nothing here describes a real company or fund.
+
+## V2 acceptance and remaining gaps
+
+| Check | Result | Evidence |
+|---|---|---|
+| Pre-generation design | PASS | V2_DESIGN committed at 3c20f98; calibration frozen at 9dab345 before any recovery |
+| Oracle power | PASS | All eight registered generator cohorts pass >=80% for funding/closure effects; rare exits weak by design |
+| Closure visibility | PASS | 149 visible of 332 true endpoint events; minimum 30 |
+| Full determinism | PASS | Two N=1500 builds: 39 data files and data manifests byte-identical |
+| Schemas/FKs/time/missing | PASS | Both complete public panels; decider FK added; planted violations rejected |
+| Name safety | PASS on pinned text clone | Full names and bare tokens, normalized edit distance <=2, zero remaining collisions |
+| Choice headline | 8-seed distribution below | 48 fits, same .30 bar and default convergence gate; pure no-capacity control retains selection |
+| DD11 | FAIL for most runs | Original partners, .50 ratio and 15 questions retained; controls below |
+| Realism | 72/76 pass | funding_count_2025, funding_count_2025_Pre-seed, funding_count_2025_Seed, quiet_closure_unknown_minus_raised_unknown |
+| Quality | PASS | 29 tests; Ruff check/format clean; v1 preserved |
+| Parquet | NOT DONE | N1 unticked; no pyarrow installed |
+| Committed generated fixture | NOT DONE | N2 unticked; two external 120-venture fixtures only |
+| Reference refresh | NOT DONE | N3 unticked; pinned existing clone unchanged |
+| Full project completeness | FAIL | Loader accepts schema and dossier; 13796 missing measurements still block complete evaluation |
+
+## Power before and after, fixed alpha .05
+
+Expected Fisher information includes an intercept and the oracle stage/year/sector/frailty exposure. The calculation is the same Poisson equivalent reviewed by Agent 1. Wider trait spread alone was insufficient for the original small coefficients. V2 therefore uses funding/closure effects at the original plausible range endpoints; population size and the 36-month endpoint remain unchanged. Exit effects are unchanged and explicitly weak by design. High expected power is a design gate, not a guarantee about every realised estimate.
+
+| Endpoint | Trait | V1 effect | V1 SE | V1 power | V2 effect | V2 SE | V2 power | V1/V2 events | V2 declaration |
+|---|---|---|---|---|---|---|---|---|---|
+| next_priced_round_36m | team | 0.150000 | 0.345366 | 0.071876 | 0.800000 | 0.179524 | 0.993724 | 329/384 | recoverable |
+| next_priced_round_36m | problem_solution | 0.350000 | 0.347745 | 0.171680 | 0.800000 | 0.177001 | 0.994763 | 329/384 | recoverable |
+| next_priced_round_36m | market | 0.300000 | 0.365422 | 0.130063 | 0.800000 | 0.188106 | 0.989075 | 329/384 | recoverable |
+| next_priced_round_36m | traction | 0.400000 | 0.366982 | 0.193297 | 0.800000 | 0.191852 | 0.986444 | 329/384 | recoverable |
+| closed | team | -0.250000 | 0.343891 | 0.112395 | -0.800000 | 0.196310 | 0.982794 | 302/332 | recoverable |
+| closed | problem_solution | -0.150000 | 0.346722 | 0.071703 | -0.800000 | 0.199085 | 0.980225 | 302/332 | recoverable |
+| closed | market | -0.100000 | 0.367453 | 0.058527 | -0.800000 | 0.204068 | 0.975020 | 302/332 | recoverable |
+| closed | traction | -0.350000 | 0.365531 | 0.159827 | -0.800000 | 0.205803 | 0.973025 | 302/332 | recoverable |
+| exited | team | 0.100000 | 0.893348 | 0.051437 | 0.100000 | 0.423889 | 0.056400 | 42/75 | weak by design |
+| exited | problem_solution | 0.150000 | 0.915252 | 0.053083 | 0.150000 | 0.416045 | 0.065020 | 42/75 | weak by design |
+| exited | market | 0.250000 | 0.949479 | 0.057979 | 0.250000 | 0.448559 | 0.086277 | 42/75 | weak by design |
+| exited | traction | 0.300000 | 0.956149 | 0.061352 | 0.300000 | 0.459451 | 0.100093 | 42/75 | weak by design |
+
+| Generator seed | Funding min power | Closure min power | Exit min power (weak) | Gate |
+|---|---|---|---|---|
+| 2026120502 | 0.986444 | 0.973025 | 0.056400 | True |
+| 2026121502 | 0.987992 | 0.973097 | 0.056486 | True |
+| 2026122502 | 0.981533 | 0.964187 | 0.056167 | True |
+| 2026123502 | 0.986434 | 0.977446 | 0.056438 | True |
+| 2026124502 | 0.983973 | 0.967936 | 0.056359 | True |
+| 2026125502 | 0.991580 | 0.975826 | 0.056888 | True |
+| 2026126502 | 0.989426 | 0.974266 | 0.056416 | True |
+| 2026127502 | 0.988252 | 0.971452 | 0.056836 | True |
+
+## Actual latent-trait spread (not an empirical NZ estimate)
+
+| Trait | V1 SD | V2 SD |
+|---|---|---|
+| team | 0.175662 | 0.313995 |
+| problem_solution | 0.183229 | 0.321397 |
+| market | 0.177619 | 0.315143 |
+| traction | 0.176867 | 0.314324 |
+
+## Outcome estimates, unchanged recovery reporting
+
+The existing repo likelihood and the original BFGS settings are unchanged. V1 had no registered numerical hazard-error pass tolerance, so none is invented here. Point estimates, optimizer status and L1 errors remain visible. Oracle exposure offsets are known; the Bayesian outcome-calibration service is not run. Known-only estimates retain the repo's missing-at-random limitation, which this MNAR mechanism deliberately violates.
+
+| Endpoint | Follow-up | Events | True coefficients | Estimate (intercept, slopes) | L1 | Optimizer |
+|---|---|---|---|---|---|---|
+| next_priced_round_36m | oracle_complete | 384 | [0.8,0.8,0.8,0.8] | [-0.030903051526910145,0.8883544513593796,0.8936032794996512,0.7411258412839196,0.8792840452534535] | 0.320116 | True |
+| next_priced_round_36m | observed_MNAR | 93 | [0.8,0.8,0.8,0.8] | [-0.9515029034890996,1.1304018714304824,1.2145119092974404,1.0934010595858716,1.1290522242107186] | 1.367367 | True |
+| closed | oracle_complete | 332 | [-0.8,-0.8,-0.8,-0.8] | [-0.01506318204560153,-0.7530593715596151,-0.6760280277571606,-1.008613070385805,-0.9255172029107375] | 0.505043 | True |
+| closed | observed_MNAR | 149 | [-0.8,-0.8,-0.8,-0.8] | [-0.4988788659121562,-1.0688705597186274,-0.6974807615646375,-1.2655231605683028,-1.1669112339430416] | 1.203824 | True |
+| exited | oracle_complete | 75 | [0.1,0.15,0.25,0.3] | [0.17108016167073511,-0.30762281570132183,0.545990871593999,-0.07159887363897689,0.018081911869634662] | 1.407131 | True |
+| exited | observed_MNAR | 19 | [0.1,0.15,0.25,0.3] | [-0.8249848384588561,-1.4438668937168209,0.2508048823510622,0.0449725278047265,-0.1968375853433151] | 2.346537 | True |
+
+## Single-mechanism MNAR sensitivity
+
+Chosen hiding probability 0.6 is an assumption. One uniform per venture controls closure disclosure and endpoint hiding; there is no additional random closure follow-up loss, quiet increment or PR/selection multiplier. Positive reporting lag can still cross the administrative cutoff. The controlled sweep keeps non-event follow-up complete to isolate event-dependent missingness. It differs from the full public panel, which retains other ordinary follow-up gaps.
+
+| Hiding probability | Visible closure events | Intercept | Intercept distortion | Coefficient L1 | Original downward direction |
+|---|---|---|---|---|---|
+| 0.100000 | 299 | -0.118592 | -0.103529 | 0.606235 | True |
+| 0.300000 | 237 | -0.349711 | -0.334648 | 1.065686 | True |
+| 0.500000 | 181 | -0.623560 | -0.608497 | 1.095615 | True |
+| 0.700000 | 111 | -1.101316 | -1.086253 | 1.928716 | True |
+| 0.900000 | 36 | -2.098143 | -2.083080 | 1.659026 | True |
+
+Intercept distortion grows with hiding. Individual slope/L1 errors need not increase monotonically in a single finite sample; the 90% hiding row is reported without tuning or replacement. This is a selection-distortion demonstration, not a repeated-sample bias estimate.
+
+## Choice recovery: headline across eight generator seeds
+
+Original partner truths, noise, capacities, prior, sampler settings and seeds are retained. The pure no-capacity control uses the same considered cohorts and the same pre-capacity intentions; selection is held fixed. V1's older no-capacity/no-selection control remains in the unchanged report above and is not relabelled as this narrower control.
+
+| Scenario | Decider | Median L1 | Worst L1 | Pass <=.30 and converged | Converged |
+|---|---|---|---|---|---|
+| capacity_and_selection | d0 | 0.170270 | 0.230103 | 8/8 | 8/8 |
+| capacity_and_selection | d1 | 0.157254 | 0.350015 | 6/8 | 8/8 |
+| capacity_and_selection | d2 | 0.203554 | 0.435789 | 7/8 | 8/8 |
+| no_capacity_same_selection | d0 | 0.054129 | 0.081111 | 8/8 | 8/8 |
+| no_capacity_same_selection | d1 | 0.054587 | 0.079076 | 8/8 | 8/8 |
+| no_capacity_same_selection | d2 | 0.049552 | 0.101844 | 8/8 | 8/8 |
+
+| Generator seed | Scenario | Decider | Cases | Advances | L1 | Pass |
+|---|---|---|---|---|---|---|
+| 2026120502 | capacity_and_selection | d0 | 5484 | 360 | 0.098631 | True |
+| 2026120502 | capacity_and_selection | d1 | 5292 | 288 | 0.113265 | True |
+| 2026120502 | capacity_and_selection | d2 | 5501 | 216 | 0.196830 | True |
+| 2026120502 | no_capacity_same_selection | d0 | 5484 | 2591 | 0.059863 | True |
+| 2026120502 | no_capacity_same_selection | d1 | 5292 | 2414 | 0.056028 | True |
+| 2026120502 | no_capacity_same_selection | d2 | 5501 | 2596 | 0.033084 | True |
+| 2026121502 | capacity_and_selection | d0 | 5377 | 360 | 0.132401 | True |
+| 2026121502 | capacity_and_selection | d1 | 5486 | 288 | 0.350015 | False |
+| 2026121502 | capacity_and_selection | d2 | 5506 | 216 | 0.197861 | True |
+| 2026121502 | no_capacity_same_selection | d0 | 5377 | 2516 | 0.066547 | True |
+| 2026121502 | no_capacity_same_selection | d1 | 5486 | 2617 | 0.064350 | True |
+| 2026121502 | no_capacity_same_selection | d2 | 5506 | 2553 | 0.043801 | True |
+| 2026122502 | capacity_and_selection | d0 | 5252 | 360 | 0.161922 | True |
+| 2026122502 | capacity_and_selection | d1 | 5356 | 288 | 0.128496 | True |
+| 2026122502 | capacity_and_selection | d2 | 5412 | 216 | 0.069532 | True |
+| 2026122502 | no_capacity_same_selection | d0 | 5252 | 2367 | 0.031576 | True |
+| 2026122502 | no_capacity_same_selection | d1 | 5356 | 2487 | 0.061903 | True |
+| 2026122502 | no_capacity_same_selection | d2 | 5412 | 2505 | 0.054474 | True |
+| 2026123502 | capacity_and_selection | d0 | 5566 | 360 | 0.178618 | True |
+| 2026123502 | capacity_and_selection | d1 | 5579 | 288 | 0.340272 | False |
+| 2026123502 | capacity_and_selection | d2 | 5488 | 216 | 0.435789 | False |
+| 2026123502 | no_capacity_same_selection | d0 | 5566 | 2607 | 0.033797 | True |
+| 2026123502 | no_capacity_same_selection | d1 | 5579 | 2640 | 0.053146 | True |
+| 2026123502 | no_capacity_same_selection | d2 | 5488 | 2531 | 0.101844 | True |
+| 2026124502 | capacity_and_selection | d0 | 5385 | 360 | 0.144092 | True |
+| 2026124502 | capacity_and_selection | d1 | 5356 | 288 | 0.251304 | True |
+| 2026124502 | capacity_and_selection | d2 | 5372 | 216 | 0.249521 | True |
+| 2026124502 | no_capacity_same_selection | d0 | 5385 | 2519 | 0.081111 | True |
+| 2026124502 | no_capacity_same_selection | d1 | 5356 | 2455 | 0.013549 | True |
+| 2026124502 | no_capacity_same_selection | d2 | 5372 | 2470 | 0.032715 | True |
+| 2026125502 | capacity_and_selection | d0 | 5558 | 360 | 0.190165 | True |
+| 2026125502 | capacity_and_selection | d1 | 5669 | 288 | 0.150027 | True |
+| 2026125502 | capacity_and_selection | d2 | 5615 | 216 | 0.177160 | True |
+| 2026125502 | no_capacity_same_selection | d0 | 5558 | 2602 | 0.039060 | True |
+| 2026125502 | no_capacity_same_selection | d1 | 5669 | 2663 | 0.079076 | True |
+| 2026125502 | no_capacity_same_selection | d2 | 5615 | 2635 | 0.044630 | True |
+| 2026126502 | capacity_and_selection | d0 | 5764 | 360 | 0.197443 | True |
+| 2026126502 | capacity_and_selection | d1 | 5658 | 288 | 0.110286 | True |
+| 2026126502 | capacity_and_selection | d2 | 5672 | 216 | 0.224037 | True |
+| 2026126502 | no_capacity_same_selection | d0 | 5764 | 2802 | 0.062703 | True |
+| 2026126502 | no_capacity_same_selection | d1 | 5658 | 2729 | 0.026898 | True |
+| 2026126502 | no_capacity_same_selection | d2 | 5672 | 2776 | 0.067430 | True |
+| 2026127502 | capacity_and_selection | d0 | 5680 | 360 | 0.230103 | True |
+| 2026127502 | capacity_and_selection | d1 | 5530 | 288 | 0.164481 | True |
+| 2026127502 | capacity_and_selection | d2 | 5492 | 216 | 0.209247 | True |
+| 2026127502 | no_capacity_same_selection | d0 | 5680 | 2725 | 0.048395 | True |
+| 2026127502 | no_capacity_same_selection | d1 | 5530 | 2612 | 0.036839 | True |
+| 2026127502 | no_capacity_same_selection | d2 | 5492 | 2486 | 0.083223 | True |
+
+## DD11: original truths, ten SMC seeds each, controls
+
+The .50 ratio at 15 questions is unchanged. Equal within-group truths sit on the ranking-prior boundaries; d0/d1 also conflict with parts of the Technical/IP-led top-level order. They are not moved into the prior or adjusted to pass. The bar is hard to reach even for truths drawn from the prior itself. The prior control uses ten fixed draws and base SMC seed, matching Agent 1; each original partner uses all ten SMC seeds.
+
+| Truth/control | Median ratio | Minimum | Maximum | Pass <=.50 by 15 |
+|---|---|---|---|---|
+| d0 | 0.684743 | 0.494956 | 1.009673 | 1/10 |
+| d1 | 0.652527 | 0.571195 | 0.834705 | 0/10 |
+| d2 | 0.657320 | 0.558423 | 0.784699 | 0/10 |
+| prior_draw | 0.592045 | 0.350801 | 0.810486 | 3/10 |
+| Repo DD11 reference (not rerun) | 0.560000 | — | — | fail |
+
+| Partner/control | SMC seed | Prior draw | Ratio | Pass |
+|---|---|---|---|---|
+| d0 | 2026120503 | — | 0.608056 | False |
+| d0 | 2026120504 | — | 0.697952 | False |
+| d0 | 2026120505 | — | 0.648915 | False |
+| d0 | 2026120506 | — | 0.721707 | False |
+| d0 | 2026120507 | — | 0.548534 | False |
+| d0 | 2026120508 | — | 0.494956 | True |
+| d0 | 2026120509 | — | 0.712057 | False |
+| d0 | 2026120510 | — | 0.699771 | False |
+| d0 | 2026120511 | — | 1.009673 | False |
+| d0 | 2026120512 | — | 0.671534 | False |
+| d1 | 2026120503 | — | 0.672101 | False |
+| d1 | 2026120504 | — | 0.615943 | False |
+| d1 | 2026120505 | — | 0.834705 | False |
+| d1 | 2026120506 | — | 0.700877 | False |
+| d1 | 2026120507 | — | 0.605767 | False |
+| d1 | 2026120508 | — | 0.722826 | False |
+| d1 | 2026120509 | — | 0.589020 | False |
+| d1 | 2026120510 | — | 0.632952 | False |
+| d1 | 2026120511 | — | 0.571195 | False |
+| d1 | 2026120512 | — | 0.718625 | False |
+| d2 | 2026120503 | — | 0.661843 | False |
+| d2 | 2026120504 | — | 0.652797 | False |
+| d2 | 2026120505 | — | 0.687090 | False |
+| d2 | 2026120506 | — | 0.558423 | False |
+| d2 | 2026120507 | — | 0.591987 | False |
+| d2 | 2026120508 | — | 0.625690 | False |
+| d2 | 2026120509 | — | 0.669174 | False |
+| d2 | 2026120510 | — | 0.676191 | False |
+| d2 | 2026120511 | — | 0.612356 | False |
+| d2 | 2026120512 | — | 0.784699 | False |
+| prior_draw | 2026120503 | 0 | 0.399645 | True |
+| prior_draw | 2026120503 | 1 | 0.447007 | True |
+| prior_draw | 2026120503 | 2 | 0.810486 | False |
+| prior_draw | 2026120503 | 3 | 0.600226 | False |
+| prior_draw | 2026120503 | 4 | 0.590939 | False |
+| prior_draw | 2026120503 | 5 | 0.350801 | True |
+| prior_draw | 2026120503 | 6 | 0.593151 | False |
+| prior_draw | 2026120503 | 7 | 0.519278 | False |
+| prior_draw | 2026120503 | 8 | 0.621824 | False |
+| prior_draw | 2026120503 | 9 | 0.771379 | False |
+
+Reference source: docs/design/tradeoff-elicitation.md, ‘What the synthetic study found’. Its .56 result is quoted as an existing reference, not a new run or a changed bar.
+
+## Realism: design-visible v1 versus v2
+
+Design-visible pass counts: v1 54/74; v2 71/74. The 2020..2024 stage counts and amounts were calibrated before any recovery. The first global-stream calibration trace (24 evaluations, two remaining count misses) is retained. The registered stable-innovation refinement reached all 20 count bands in four evaluations. 2025 stage-count targets algebraically reveal the held-out annual total, so all 2025 count targets were validation-only. No recovery outcome was a calibration objective. All original bands are unchanged.
+
+| Metric | V1 generated | V2 generated | Target | Low | High | V1 | V2 |
+|---|---|---|---|---|---|---|---|
+| funding_count_2020 | 66 | 139 | 140 | 91.000000 | 189.000000 | fail | pass |
+| funding_count_2020_Pre-seed | 31 | 20 | 22.400000 | 14.560000 | 30.240000 | fail | pass |
+| median_nzd_2020_Pre-seed | 538939.000000 | 500000.000000 | 500000 | 300000.000000 | 700000.000000 | pass | pass |
+| funding_count_2020_Seed | 24 | 95 | 91.000000 | 59.150000 | 122.850000 | fail | pass |
+| median_nzd_2020_Seed | 1752601.000000 | 1500000.000000 | 1500000 | 900000.000000 | 2100000.000000 | pass | pass |
+| funding_count_2020_Series A | 10 | 13 | 15.400000 | 10.010000 | 20.790000 | fail | pass |
+| median_nzd_2020_Series A | 5095081.500000 | 6000000.000000 | 6000000 | 3600000.000000 | 8400000.000000 | pass | pass |
+| funding_count_2020_Series B+ | 1 | 11 | 11.200000 | 7.280000 | 15.120000 | fail | pass |
+| median_nzd_2020_Series B+ | 14679933.000000 | 18000000.000000 | 18000000 | 10800000.000000 | 25200000.000000 | pass | pass |
+| funding_count_2021 | 129 | 176 | 175 | 113.750000 | 236.250000 | pass | pass |
+| funding_count_2021_Pre-seed | 60 | 28 | 28.000000 | 18.200000 | 37.800000 | fail | pass |
+| median_nzd_2021_Pre-seed | 513161.000000 | 500000.500000 | 500000 | 300000.000000 | 700000.000000 | pass | pass |
+| funding_count_2021_Seed | 46 | 118 | 113.750000 | 73.937500 | 153.562500 | fail | pass |
+| median_nzd_2021_Seed | 1752535.500000 | 1499999.500000 | 1500000 | 900000.000000 | 2100000.000000 | pass | pass |
+| funding_count_2021_Series A | 18 | 18 | 19.250000 | 12.512500 | 25.987500 | pass | pass |
+| median_nzd_2021_Series A | 4376525.500000 | 6000000.500000 | 6000000 | 3600000.000000 | 8400000.000000 | pass | pass |
+| funding_count_2021_Series B+ | 5 | 12 | 14.000000 | 9.100000 | 18.900000 | fail | pass |
+| median_nzd_2021_Series B+ | 13315227.000000 | 18000000.000000 | 18000000 | 10800000.000000 | 25200000.000000 | pass | pass |
+| funding_count_2022 | 94 | 137 | 135 | 87.750000 | 182.250000 | pass | pass |
+| funding_count_2022_Pre-seed | 40 | 22 | 21.600000 | 14.040000 | 29.160000 | fail | pass |
+| median_nzd_2022_Pre-seed | 372342.500000 | 500000.000000 | 500000 | 300000.000000 | 700000.000000 | pass | pass |
+| funding_count_2022_Seed | 36 | 88 | 87.750000 | 57.037500 | 118.462500 | fail | pass |
+| median_nzd_2022_Seed | 1291099.000000 | 1500000.500000 | 1500000 | 900000.000000 | 2100000.000000 | pass | pass |
+| funding_count_2022_Series A | 15 | 16 | 14.850000 | 9.652500 | 20.047500 | pass | pass |
+| median_nzd_2022_Series A | 6436621.000000 | 6000000.000000 | 6000000 | 3600000.000000 | 8400000.000000 | pass | pass |
+| funding_count_2022_Series B+ | 3 | 11 | 10.800000 | 7.020000 | 14.580000 | fail | pass |
+| median_nzd_2022_Series B+ | 20105700.000000 | 18000000.000000 | 18000000 | 10800000.000000 | 25200000.000000 | pass | pass |
+| funding_count_2023 | 80 | 141 | 144 | 93.600000 | 194.400000 | fail | pass |
+| funding_count_2023_Pre-seed | 26 | 22 | 23.040000 | 14.976000 | 31.104000 | pass | pass |
+| median_nzd_2023_Pre-seed | 727385.000000 | 500000.000000 | 500000 | 300000.000000 | 700000.000000 | fail | pass |
+| funding_count_2023_Seed | 32 | 92 | 93.600000 | 60.840000 | 126.360000 | fail | pass |
+| median_nzd_2023_Seed | 1936642.000000 | 1500000.000000 | 1500000 | 900000.000000 | 2100000.000000 | pass | pass |
+| funding_count_2023_Series A | 16 | 15 | 15.840000 | 10.296000 | 21.384000 | pass | pass |
+| median_nzd_2023_Series A | 5367033.000000 | 6000000.000000 | 6000000 | 3600000.000000 | 8400000.000000 | pass | pass |
+| funding_count_2023_Series B+ | 6 | 12 | 11.520000 | 7.488000 | 15.552000 | fail | pass |
+| median_nzd_2023_Series B+ | 14232235.000000 | 18000000.000000 | 18000000 | 10800000.000000 | 25200000.000000 | pass | pass |
+| funding_count_2024 | 112 | 144 | 146 | 94.900000 | 197.100000 | pass | pass |
+| funding_count_2024_Pre-seed | 31 | 19 | 23.360000 | 15.184000 | 31.536000 | pass | pass |
+| median_nzd_2024_Pre-seed | 904109.000000 | 500000.000000 | 500000 | 300000.000000 | 700000.000000 | fail | pass |
+| funding_count_2024_Seed | 53 | 95 | 94.900000 | 61.685000 | 128.115000 | fail | pass |
+| median_nzd_2024_Seed | 1518802.000000 | 1500000.000000 | 1500000 | 900000.000000 | 2100000.000000 | pass | pass |
+| funding_count_2024_Series A | 18 | 18 | 16.060000 | 10.439000 | 21.681000 | pass | pass |
+| median_nzd_2024_Series A | 4015794.500000 | 6000000.000000 | 6000000 | 3600000.000000 | 8400000.000000 | pass | pass |
+| funding_count_2024_Series B+ | 10 | 12 | 11.680000 | 7.592000 | 15.768000 | pass | pass |
+| median_nzd_2024_Series B+ | 19313106.000000 | 18000000.000000 | 18000000 | 10800000.000000 | 25200000.000000 | pass | pass |
+| funding_count_2025_Pre-seed | 42 | 16 | 26.560000 | 17.264000 | 35.856000 | fail | fail |
+| median_nzd_2025_Pre-seed | 581487.000000 | 434936.500000 | 500000 | 300000.000000 | 700000.000000 | pass | pass |
+| funding_count_2025_Seed | 42 | 65 | 107.900000 | 70.135000 | 145.665000 | fail | fail |
+| median_nzd_2025_Seed | 1597357.000000 | 1330250.000000 | 1500000 | 900000.000000 | 2100000.000000 | pass | pass |
+| funding_count_2025_Series A | 20 | 21 | 18.260000 | 11.869000 | 24.651000 | pass | pass |
+| median_nzd_2025_Series A | 6550847.000000 | 6230313.000000 | 6000000 | 3600000.000000 | 8400000.000000 | pass | pass |
+| funding_count_2025_Series B+ | 4 | 11 | 13.280000 | 8.632000 | 17.928000 | fail | pass |
+| median_nzd_2025_Series B+ | 17536606.500000 | 12387546.000000 | 18000000 | 10800000.000000 | 25200000.000000 | pass | pass |
+| seed_next_priced_24m | 0.236467 | 0.226218 | 0.180000 | 0.080000 | 0.280000 | pass | pass |
+| seed_next_priced_36m | 0.299145 | 0.299304 | 0.260000 | 0.160000 | 0.360000 | pass | pass |
+| closed_36m | 0.219283 | 0.234559 | 0.200000 | 0.100000 | 0.300000 | pass | pass |
+| exited_36m | 0.032423 | 0.051471 | 0.040000 | 0 | 0.140000 | pass | pass |
+| population_sector_enterprise_software | 0.346000 | 0.337333 | 0.340000 | 0.240000 | 0.440000 | pass | pass |
+| population_sector_fintech | 0.060000 | 0.064667 | 0.070000 | 0 | 0.170000 | pass | pass |
+| population_sector_retail_ecommerce | 0.040667 | 0.040000 | 0.040000 | 0 | 0.140000 | pass | pass |
+| population_sector_media | 0.028667 | 0.028667 | 0.030000 | 0 | 0.130000 | pass | pass |
+| population_sector_healthtech | 0.138667 | 0.120667 | 0.130000 | 0.030000 | 0.230000 | pass | pass |
+| population_sector_biotech | 0.040667 | 0.039333 | 0.050000 | 0 | 0.150000 | pass | pass |
+| population_sector_agritech | 0.085333 | 0.069333 | 0.080000 | 0 | 0.180000 | pass | pass |
+| population_sector_cleantech | 0.113333 | 0.148000 | 0.120000 | 0.020000 | 0.220000 | pass | pass |
+| population_sector_advanced_materials | 0.036667 | 0.030667 | 0.030000 | 0 | 0.130000 | pass | pass |
+| population_sector_manufacturing | 0.022667 | 0.030000 | 0.025000 | 0 | 0.125000 | pass | pass |
+| population_sector_aerospace | 0.022667 | 0.030667 | 0.025000 | 0 | 0.125000 | pass | pass |
+| population_sector_energy | 0.028667 | 0.023333 | 0.025000 | 0 | 0.125000 | pass | pass |
+| population_sector_food_beverage | 0.020000 | 0.019333 | 0.020000 | 0 | 0.120000 | pass | pass |
+| population_sector_consumer_products | 0.016000 | 0.018000 | 0.015000 | 0 | 0.115000 | pass | pass |
+| reporting_lag_median_nonintake_days | 35.000000 | 35.000000 | 35 | 15 | 90 | pass | pass |
+| unknown_share | 0.534667 | 0.483333 | 0.400000 | 0.250000 | 0.550000 | pass | pass |
+| quiet_closure_unknown_minus_raised_unknown | 0.133552 | -0.202257 | 0.300000 | 0.100000 | 1.000000 | pass | fail |
+
+## Realism: the two original held-out comparators
+
+Their v1 values were already disclosed in the prompt and cannot be made unseen. Neither target, nor the derived 2025 stage counts, was used to choose parameters. Scoring was blocked until all 48 choice fits, 40 DD11/control runs and six outcome fits completed.
+
+| Held-out metric | V1 | V2 | Target | Low | High | V1 result | V2 result |
+|---|---|---|---|---|---|---|---|
+| funding_count_2025 | 108 | 113 | 166 | 116.200000 | 215.800000 | fail | fail |
+| clean_health_2024_deal_share | 0.285714 | 0.284722 | 0.280000 | 0.180000 | 0.380000 | pass | pass |
+
+Remaining failed realism metrics: funding_count_2025, funding_count_2025_Pre-seed, funding_count_2025_Seed, quiet_closure_unknown_minus_raised_unknown. No parameters were changed after recovery to remove these failures.
+
+## Remaining visibility trade-off and endpoint balance
+
+Quietly closed ventures' primary unknown rate is 0.555556; the true-raised cohort rate is 0.757812. The single closure-hiding mechanism increases visible closure events but no longer reproduces the original quiet-closure-versus-raised primary visibility ordering. This is a systematic remaining design mismatch, not sampling noise. No post-recovery adjustment was made to hide it. Closure-event ascertainment and the primary funding endpoint compare different cohorts and should not be conflated.
+
+| Endpoint | event | no_event | censored | competing_event | unknown |
+|---|---|---|---|---|---|
+| closed | 149 | 667 | 91 | 19 | 574 |
+| exited | 19 | 667 | 91 | 149 | 574 |
+| next_priced_round_36m | 93 | 471 | 69 | 142 | 725 |
+
+## V2 table counts and information panels
+
+| Table | panel-v2-info25 | panel-v2-info08 |
+|---|---|---|
+| deciders | 3 | 3 |
+| decisions | 16277 | 16277 |
+| events | 4438 | 4438 |
+| evidence | 35569 | 35569 |
+| founders | 2654 | 2654 |
+| investors | 77 | 77 |
+| observations | 288000 | 288000 |
+| outcomes | 4500 | 4500 |
+| ventures | 1500 | 1500 |
+
+The 25% and 8% panels differ in snippet text AND the observations derived from it. Ventures, founders, investors, events, outcomes, decisions and deciders are identical. Decisions reference the public deciders.id; true weights stay in truth/.
+
+| Panel | Informative rate | Informative recall | Precision | Nested folds |
+|---|---|---|---|---|
+| panel-v2-info25 | 0.249852 | 1.000000 | 1.000000 | 3 outer / 3 inner GroupKFold by venture |
+| panel-v2-info08 | 0.079676 | 1.000000 | 1.000000 | 3 outer / 3 inner GroupKFold by venture |
+
+Template learnability remains trivial; this says nothing about real-prose classifier performance.
+
+## Source revision, optional approvals and loader gaps
+
+VEE commit 1c1316741f43874ad25e10424b9e9695de9c3b30; conservative blocklist 5692 strings, 254 rejected candidates, zero remaining full-name or bare-token matches within edit distance 2. The blocklist is never output. N3 was unticked, so this existing clone was not refreshed; newer local checkouts and names encoded in binary/image assets remain outside the audit. N1 unticked: no pyarrow or Parquet copies. N2 unticked: no committed generated fixture; 120-venture external fixtures are byte-reproducible.
+
+The v2 project loads with 1500 alternatives and 7223 proposed claims, 0 structural errors and 0 dossier issues. Full semantic validation has 13796 errors, all missing measurements; these remain absent rather than zero. No human acceptance, schema change or mandate mapping is invented. Historical capacity/outcomes stay in sidecars.
+
+## Frozen v2 controls (differences from v1)
+
+| Control | V2 value |
+|---|---|
+| calibration_amount_scale_bounds | [0.5,2.0] |
+| calibration_annual_counts | [140,175,135,144,146] |
+| calibration_count_tolerance | 0.350000 |
+| calibration_damping | 0.600000 |
+| calibration_max_iterations | 24 |
+| calibration_rate_bounds | [0.03,0.25] |
+| calibration_stage_shares | [0.16,0.65,0.11,0.08] |
+| calibration_years | [2020,2021,2022,2023,2024] |
+| choice_generator_seeds | [2026120502,2026121502,2026122502,2026123502,2026124502,2026125502,2026126502,2026127502] |
+| closure_coef | [-0.8,-0.8,-0.8,-0.8] |
+| closure_hiding_probability | 0.600000 |
+| closure_hiding_sweep | [0.1,0.3,0.5,0.7,0.9] |
+| config_version | synthetic-nz.v2.0 |
+| dd11_reference_ratio | 0.560000 |
+| entry_stage_p | [0.16,0.64,0.12,0.08] |
+| funding_base_by_year | [[0.09993287231988514,0.0820741375589795,0.07225430669409778,0.08454917847417993],[0.12680098957663077,0.13560748191926886,0.05910704363499844,0.10053695491312818],[0.14236031129238064,0.13155761248730413,0.0377173290639594,0.038490331734289666],[0.21613983636279185,0.15577962183526686,0.045494894230538624,0.04162250944631596],[0.18889509952772138,0.21730942349566107,0.047548886514783145,0.0652364664323916],[0.18246508239429793,0.16821555260607735,0.04358703660309373,0.048449769204332416]] |
+| funding_coef | [0.8,0.8,0.8,0.8] |
+| independent_venture_hazards | True |
+| initial_tracking_delay_days | 0 |
+| power_alpha | 0.050000 |
+| power_required | 0.800000 |
+| pre2020_population_share | 0.850000 |
+| prior_truth_draws | 10 |
+| prior_truth_seed | 20261205 |
+| recoverable_effects | {"closure":[true,true,true,true],"exit":[false,false,false,false],"funding":[true,true,true,true]} |
+| round_log_sd | 0.550000 |
+| round_scale_by_year | [[1.1906604593568053,0.8528731305731705,1.0222086760642854,1.0728654447921324],[1.275223929321989,0.893434418488851,1.3048679294236083,0.8715482422651365],[1.099502804831655,0.9976001066767047,1.1723866597639145,1.2025344616313343],[0.895595105035394,0.9550739577437078,1.18716038556595,0.7919327221475226],[0.9725128955209946,0.9601634582271286,1.1894487569120602,0.9181792607279682],[1.0,1.0,1.0,1.0]] |
+| smc_seeds | [2026120503,2026120504,2026120505,2026120506,2026120507,2026120508,2026120509,2026120510,2026120511,2026120512] |
+| thesis_version | synthetic-v2 |
+| trait_sd | 2.000000 |
+| visible_closure_min | 30 |
+
+All numerical bases, ranges and assumptions are in PARAMETERS.md; the complete generation controls are in config_v2.py. No decider truth, root/recovery seed, pass bar, tolerance or engine setting was changed after recovery. The 53-file historical v1 inventory and its original small-fixture digests were independently rechecked unchanged.
+
+## Verification scope
+
+29 tests passed, including all original synthetic tests, the new v2 contracts and the existing calibration boundary file. Only v1 test output destinations were redirected into the v2 directory to preserve old files; no assertion was changed. Both full panels passed row schemas, identities, all FKs, provenance/as-of and missingness checks. Full names and tokens were checked on the pinned clone. Two full builds and external fixtures passed byte determinism. Ruff check and format --check passed. The whole repository suite, Parquet, committed-data fixture and VEE refresh were not run. No graph refresh, push, PR or merge was performed. Final Git diff/status are recorded in the external HANDOFF-SYNTH.md after the results commit.
