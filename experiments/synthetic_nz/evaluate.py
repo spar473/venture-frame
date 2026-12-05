@@ -244,7 +244,7 @@ def tradeoff_recovery(root, project):
     return result
 
 
-def classifier_check(root):
+def classifier_check(root, panel_names=("panel-v1-info25", "panel-v1-info08")):
     from sklearn.feature_extraction.text import TfidfVectorizer
     from sklearn.linear_model import LogisticRegression
     from sklearn.metrics import balanced_accuracy_score, precision_score, recall_score
@@ -252,7 +252,7 @@ def classifier_check(root):
     from sklearn.pipeline import Pipeline
 
     results = []
-    for panel in ("panel-v1-info25", "panel-v1-info08"):
+    for panel in panel_names:
         rows = read_csv(root / panel / "evidence.csv")
         flags = {
             r["snippet_id"]: r["informative"]
@@ -310,12 +310,9 @@ def classifier_check(root):
     return results
 
 
-def realism(root):
+def realism(root, panel="panel-v1-info25"):
     config = read_json(root / "truth/config.json")
-    tables = {
-        t: read_csv(root / "panel-v1-info25" / f"{t}.csv")
-        for t in ("ventures", "events", "outcomes")
-    }
+    tables = {t: read_csv(root / panel / f"{t}.csv") for t in ("ventures", "events", "outcomes")}
     all_events = read_json(root / "truth/events.json")
     latent = read_json(root / "truth/ventures.json")
     truth = read_json(root / "truth/outcomes.json")

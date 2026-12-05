@@ -30,8 +30,14 @@ def sensitivity(rows, truth):
         complete=baseline,
         sweep=result,
         chosen_hiding_probability=config["closure_hiding_probability"],
-        mechanism="Only event-dependent closure hiding; non-events fully observed in this controlled sweep.",
-        warning="Single-seed selection distortion, not a Monte Carlo bias estimate; error need not be monotone.",
+        mechanism=(
+            "Only event-dependent closure hiding; "
+            "non-events fully observed in this controlled sweep."
+        ),
+        warning=(
+            "Single-seed selection distortion, not a Monte Carlo bias estimate; "
+            "error need not be monotone."
+        ),
     )
 
 

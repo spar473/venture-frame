@@ -39,3 +39,26 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:src:$HOME/venvs/synthetic-nz/lib/python3.
 No engine, API, frontend, existing schema or fixture was changed. The graph was deliberately left unchanged, and graphify update was not run. No push, PR, tag or release.
 
 The loader reads only public panel CSVs and Case 2 definitions. It reconstructs supporting assertions with a strict deterministic template parser; it never reads truth/ or the informative flags. The parser is tested against all fixture snippets.
+
+## Panel v2 workflow (v1 preserved)
+
+V2_DESIGN.md and config_v2.py were committed before v2 data or recovery. The visible-only calibration is frozen; rebuilding does not recalibrate. V1's original report is preserved byte-for-byte as REPORT_V1.md, and its data/manifests remain unchanged. Do not rerun v1 commands against the historical output root.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 ~/venvs/synthetic-nz/bin/python -B -m experiments.synthetic_nz.build_v2
+```
+
+The default destination is ~/synthetic-nz-out/v2. V2 refuses the v1 output root, uses the existing pinned VEE clone, checks full names and bare tokens, adds the public deciders foreign key, and enforces expected oracle power before recovery. `--out ~/synthetic-nz-out/v2/replay` creates an independent replay. `--fixture --n 120 --out ~/synthetic-nz-out/v2/fixture-a` creates an external structural fixture; it is not declared powered for recovery. N1/N2/N3 are unticked: no Parquet backend installation/export, no generated fixture commit, and no reference-clone refresh.
+
+With the existing engine environment and the approved scientific packages on PYTHONPATH:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:src:$HOME/venvs/synthetic-nz/lib/python3.12/site-packages $HOME/Documents/venture-frame/.venv/bin/python -B -m experiments.synthetic_nz.evaluate_v2 --checks preflight
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:src:$HOME/venvs/synthetic-nz/lib/python3.12/site-packages $HOME/Documents/venture-frame/.venv/bin/python -B -m experiments.synthetic_nz.evaluate_v2 --checks choices outcomes tradeoffs classifier validate import realism
+```
+
+Preflight checks all eight fixed generator seeds before any recovery, storing compact labelled NPZ decision inputs rather than eight large panels. Choices have 48 unchanged default-sampler fits and a pure no-capacity control on the same selected cohorts. DD11 has 10 SMC seeds per original partner and 10 prior-truth controls. Exit effects stay weak by design. The controlled five-level closure sweep uses one hiding mechanism. Held-out scoring is blocked until all registered recovery fits are complete; 2025 stage-count targets are excluded from calibration because they reveal the held-out annual total.
+
+The public information-rate panels differ in snippet text **and derived observations**, with the seven other tables shared. Main v2 truth/manifest.json inventories final data and analysis. truth/data-manifest.json inventories the immutable generator data for byte-identity checks, excluding itself and both manifest files. All oracle/point-recovery errors and failed bars remain visible in REPORT.md.
+
+To run the original tests without overwriting historical v1 test artifacts, use a pytest collection plugin that only redirects test_panel.py's OUTPUT_ROOT to ~/synthetic-nz-out/v2/v1-compatibility-tests. No test assertions or statistical settings change. Run the v2 tests and the existing boundary file with bytecode/cache disabled and basetemp under the v2 directory; the final handoff records the exact invocation.

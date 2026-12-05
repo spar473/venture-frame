@@ -43,3 +43,16 @@ Name safety: all venture, founder and investor names are invented syllable strin
 Measured name audit for the full base build: 5,692 conservative blocklist strings from 286 VEE text files; 4,251 generated entity names checked; 276 rejected candidates regenerated; zero remaining distance-2 collisions. Binary/image completeness is unverified.
 
 The rejection audit separates 276 duplicate synthetic identities from 0 blocklist-distance rejections; all accepted names exactly reproduce the original stream.
+
+
+## Panel v2 additions and invariants
+
+V2 public paths are panel-v2-info25 and panel-v2-info08 under ~/synthetic-nz-out/v2, with a sibling truth/ directory. V1 paths and results are immutable. The 8% and 25% panels differ in snippet text **and the observations derived from that text**, while ventures, founders, investors, events, outcomes, decisions and deciders are shared. Every public observation still obeys its as-of date; missing never becomes zero.
+
+The new deciders table has `id` (d0/d1/d2), `decider_label`, `note`, plus the mandatory fixed `label`. `decisions.decider_id` references `deciders.id`. Display labels are invented; the note points to truth/decider_weights.json; public deciders contain no weights. Deciders has its own strict row schema and explicit FK check.
+
+V2 name safety tests both the full prefixed name and its bare invented token, normalized for case/accents, at edit distance <=2. The pinned VEE revision is 1c1316741f43874ad25e10424b9e9695de9c3b30. N3 is unticked, so the clone was not refreshed and no different local checkout was read. Binary/image name completeness is still unverified.
+
+Closure truth additionally records one uniform per venture, used by the single closure-hiding parameter. Interval truth records the actual per-stage/year base hazards, so oracle exposure integrates the frozen calibrated grid rather than an assumed constant rate. Oracle power, its gate result, and closure visibility counts are labelled truth artifacts. NPZ replicate inputs carry the fixed label as a label array and are confined to external analysis/.
+
+N1 and N2 remain unticked: no Parquet copies and no committed generated fixture. Structural tests use two external 120-venture fixtures and do not claim those fixtures have recovery power. Full recovery requires the full-cohort power preflight first.

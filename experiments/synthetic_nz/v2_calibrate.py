@@ -61,7 +61,8 @@ def calibrate(config):
             )
         )
         print(
-            f"calibration {iteration}: visible-count failures={(violation > 0).sum()}, loss={loss:.5f}",
+            f"calibration {iteration}: visible-count failures={(violation > 0).sum()}, "
+            f"loss={loss:.5f}",
             flush=True,
         )
         if loss < best_loss:

@@ -4,13 +4,12 @@
 
 import hashlib
 import json
-from pathlib import Path
 
 import numpy as np
 
 from .build import simulate
 from .common import LABEL, REFERENCE, read_json, validate_output, write_json
-from .v2_power import expected_power, endpoint_rows
+from .v2_power import endpoint_rows, expected_power
 
 
 def config_digest(config):
