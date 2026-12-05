@@ -389,6 +389,11 @@ def simulate(config, seed, reference, *, name_guard=None, core_only=False):
                 )
                 last_action[decider, vid] = action
                 first_action.setdefault(vid, (gate, action))
+    hiding_uniforms = (
+        {v["venture_id"]: float(rng["closure_hiding_v2"].random()) for v in ventures}
+        if c.get("config_version") == "synthetic-nz.v2.0"
+        else {}
+    )
     observed_events = []
     for e in all_events:
         t = traits[e["venture_id"]]
@@ -404,6 +409,9 @@ def simulate(config, seed, reference, *, name_guard=None, core_only=False):
         selection = first_action.get(e["venture_id"])
         if selection and selection[0].isoformat() < e["event_date"] and selection[1] != "advance":
             probability *= c["selection_multiplier"]
+        is_v2_closure = bool(hiding_uniforms) and e["event_type"] == "closure"
+        if is_v2_closure:
+            probability = 1 - c["closure_hiding_probability"]
         if e["intake"]:
             probability, lag, reported = 1.0, 1, True
         else:
@@ -416,6 +424,8 @@ def simulate(config, seed, reference, *, name_guard=None, core_only=False):
                 ),
             )
             reported = bool(rng["reporting"].random() < probability)
+            if is_v2_closure:
+                reported = hiding_uniforms[e["venture_id"]] >= c["closure_hiding_probability"]
         report_date = date.fromisoformat(e["event_date"]) + timedelta(days=lag)
         e.update(
             report_probability=probability,
@@ -498,6 +508,10 @@ def simulate(config, seed, reference, *, name_guard=None, core_only=False):
         unknown_p = (c["unknown_closed"] if terminal_closure else c["unknown_live"]) + (
             c["unknown_quiet_extra"] if traits[vid]["quiet"] else 0
         )
+        if hiding_uniforms:
+            unknown_p = c["unknown_live"] + (
+                c["unknown_quiet_extra"] if traits[vid]["quiet"] else 0
+            )
         lost = rng["followup"].random() < min(unknown_p, 1)
         for endpoint, causes in (
             ("next_priced_round_36m", ["funding_round", "closure", "exit"]),
@@ -522,7 +536,10 @@ def simulate(config, seed, reference, *, name_guard=None, core_only=False):
             actual.append(row)
             invisible = first and (not first["ever_reported"] or first["reported_date"] > iso(end))
             row = dict(row)
-            if lost or invisible:
+            row_lost = (
+                False if hiding_uniforms and first and first["event_type"] == "closure" else lost
+            )
+            if row_lost or invisible:
                 row.update(status="unknown", event_date="")
             public.append(row)
     shared = dict(
@@ -562,6 +579,8 @@ def simulate(config, seed, reference, *, name_guard=None, core_only=False):
         config=c,
         seed=seed,
     )
+    if hiding_uniforms:
+        truth["closure_hiding_uniforms"] = hiding_uniforms
     return shared, truth, opportunities, judgments, gates
 
 

@@ -32,6 +32,7 @@ PROCESSES = (
     "followup",
     "counterfactual",
     "assessment",
+    "closure_hiding_v2",
 )
 
 
