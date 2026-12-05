@@ -138,3 +138,16 @@ All controls are in config_v2.py; V2_DESIGN.md specifies the freeze and calibrat
 | Additional v2 control | Value | Basis | Reason |
 |---|---|---|---|
 | independent_venture_hazards | true | assumption, calibration implementation | Stable per-venture child of the existing hazard process; unchanged root seed; avoids random-stream cascades between unrelated ventures. Registered before any v2 power calculation or recovery. |
+
+### Frozen visible-target calibration
+
+Stable per-venture streams reached zero stage-count band violations after four evaluations (iterations 0..3). The original shared-stream 24-evaluation trace is retained separately; no recovery or power calculation had run. All 2020..2024 funding baselines are in [.03,.25]. The numerical grids and amount multipliers are now frozen in config_v2.py before full v2 generation and recovery. 2025 rates are the 2022..2024 mean and its amount scales stay 1. Neither held-out target was scored or used.
+
+| Year | Pre-seed baseline | Seed baseline | Series A baseline | Series B+ baseline | Amount multipliers |
+|---|---|---|---|---|---|
+| 2020 | 0.09993287 | 0.08207414 | 0.07225431 | 0.08454918 | [1.1906604593568053, 0.8528731305731705, 1.0222086760642854, 1.0728654447921324] |
+| 2021 | 0.12680099 | 0.13560748 | 0.05910704 | 0.10053695 | [1.275223929321989, 0.893434418488851, 1.3048679294236083, 0.8715482422651365] |
+| 2022 | 0.14236031 | 0.13155761 | 0.03771733 | 0.03849033 | [1.099502804831655, 0.9976001066767047, 1.1723866597639145, 1.2025344616313343] |
+| 2023 | 0.21613984 | 0.15577962 | 0.04549489 | 0.04162251 | [0.895595105035394, 0.9550739577437078, 1.18716038556595, 0.7919327221475226] |
+| 2024 | 0.18889510 | 0.21730942 | 0.04754889 | 0.06523647 | [0.9725128955209946, 0.9601634582271286, 1.1894487569120602, 0.9181792607279682] |
+| 2025 | 0.18246508 | 0.16821555 | 0.04358704 | 0.04844977 | [1.0, 1.0, 1.0, 1.0] |

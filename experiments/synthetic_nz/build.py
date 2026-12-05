@@ -14,6 +14,7 @@ import numpy as np
 
 from .common import (
     OUTPUT_ROOT,
+    PROCESSES,
     REFERENCE,
     REPO,
     digest_manifest,
@@ -92,6 +93,13 @@ def simulate(config, seed, reference, *, name_guard=None, core_only=False):
         )
     for i in range(c["ventures"]):
         vid = f"v{i:06x}"
+        hazard_rng = (
+            np.random.default_rng(
+                np.random.SeedSequence(seed, spawn_key=(PROCESSES.index("hazards"), i))
+            )
+            if c.get("independent_venture_hazards")
+            else rng["hazards"]
+        )
         if c.get("config_version") == "synthetic-nz.v2.0":
             if rng["population"].random() < c["pre2020_population_share"]:
                 born = founded_start + timedelta(
@@ -129,7 +137,7 @@ def simulate(config, seed, reference, *, name_guard=None, core_only=False):
         cr = np.clip(np.repeat(values, 4) + rng["traits"].normal(0, c["criterion_noise"], 16), 0, 1)
         pr = float(rng["traits"].beta(*c["pr_beta"]))
         quiet = bool(rng["traits"].random() < c["quiet_probability"])
-        frailty = float(rng["hazards"].normal(0, c["frailty_sd"]))
+        frailty = float(hazard_rng.normal(0, c["frailty_sd"]))
         assessed = np.clip(
             cr
             + rng["assessment"].normal(0, c["judgement_noise"], 16)
@@ -214,7 +222,7 @@ def simulate(config, seed, reference, *, name_guard=None, core_only=False):
             )
             coefficients = np.array([c["funding_coef"], c["closure_coef"], c["exit_coef"]])
             rates = bases * np.exp(coefficients @ (values - 0.5) + shift + frailty)
-            waits = rng["hazards"].exponential(365.25 / rates)
+            waits = hazard_rng.exponential(365.25 / rates)
             cause = int(np.argmin(waits))
             when = cursor + timedelta(days=max(1, math.ceil(float(waits[cause]))))
             stop = min(when, boundary)
@@ -267,7 +275,7 @@ def simulate(config, seed, reference, *, name_guard=None, core_only=False):
             amount = (
                 str(
                     int(
-                        rng["hazards"].lognormal(
+                        hazard_rng.lognormal(
                             math.log(c["round_medians"][funded_stage])
                             + (
                                 math.log(
@@ -297,7 +305,7 @@ def simulate(config, seed, reference, *, name_guard=None, core_only=False):
             if cause:
                 terminal = when
                 break
-            stage = min(stage + int(rng["hazards"].random() < c["stage_progress_probability"]), 3)
+            stage = min(stage + int(hazard_rng.random() < c["stage_progress_probability"]), 3)
             cursor = when
         traits[vid]["terminal"] = iso(terminal) if terminal <= end else ""
         all_events.extend(events)
