@@ -58,11 +58,11 @@ def rung(value, criterion):
     return str(min(len(criterion["labels"]), int(value * len(criterion["labels"])) + 1))
 
 
-def simulate(config, seed, reference):
+def simulate(config, seed, reference, *, name_guard=None, core_only=False):
     c = config
     rng = streams(seed)
     rub = rubric()
-    guard = NameGuard(reference)
+    guard = None if core_only else (name_guard or NameGuard(reference))
     sectors = [
         s
         for family in json.loads((reference / "schema/vocabulary/general-b1.json").read_text())[
@@ -81,7 +81,7 @@ def simulate(config, seed, reference):
     n_investors = max(
         c["investor_min"], int(c["ventures"] ** c["investor_exponent"] * c["investor_scale"])
     )
-    for i in range(n_investors):
+    for i in range(0 if core_only else n_investors):
         investors.append(
             dict(
                 investor_id=f"i{i:06x}",
@@ -92,17 +92,35 @@ def simulate(config, seed, reference):
         )
     for i in range(c["ventures"]):
         vid = f"v{i:06x}"
-        born = founded_start + timedelta(
-            days=int(rng["population"].integers((end - founded_start).days - 2))
-        )
-        entry = max(start, born)
-        entry += timedelta(
-            days=int(
-                rng["population"].integers(
-                    max(1, min(c["tracking_delay_cap_days"], (end - entry).days - 1))
+        if c.get("config_version") == "synthetic-nz.v2.0":
+            if rng["population"].random() < c["pre2020_population_share"]:
+                born = founded_start + timedelta(
+                    days=int(rng["population"].integers((start - founded_start).days))
+                )
+                entry = start + timedelta(days=c["initial_tracking_delay_days"])
+            else:
+                born = start + timedelta(
+                    days=int(rng["population"].integers((end - start).days - 2))
+                )
+                entry = born + timedelta(
+                    days=int(
+                        rng["population"].integers(
+                            max(1, min(c["tracking_delay_cap_days"], (end - born).days - 1))
+                        )
+                    )
+                )
+        else:
+            born = founded_start + timedelta(
+                days=int(rng["population"].integers((end - founded_start).days - 2))
+            )
+            entry = max(start, born)
+            entry += timedelta(
+                days=int(
+                    rng["population"].integers(
+                        max(1, min(c["tracking_delay_cap_days"], (end - entry).days - 1))
+                    )
                 )
             )
-        )
         sector = pick(rng["population"], sectors, c["sector_p"])
         stage = int(pick(rng["population"], list(range(4)), c["entry_stage_p"]))
         shift = c["sector_shift"] * (sectors.index(sector) % 3 - 1)
@@ -131,7 +149,11 @@ def simulate(config, seed, reference):
         ventures.append(
             dict(
                 venture_id=vid,
-                name=guard.invent(rng["names"], c["name_syllables"], "Venture"),
+                name=(
+                    "synthetic-calibration-placeholder"
+                    if core_only
+                    else guard.invent(rng["names"], c["name_syllables"], "Venture")
+                ),
                 founded_date=iso(born),
                 sector=sector,
                 region=pick(rng["population"], c["regions"], c["region_p"]),
@@ -139,7 +161,9 @@ def simulate(config, seed, reference):
                 first_tracked_date=iso(entry + timedelta(days=1)),
             )
         )
-        for j in range(pick(rng["founders"], c["founder_counts"], c["founder_count_p"])):
+        for j in range(
+            0 if core_only else pick(rng["founders"], c["founder_counts"], c["founder_count_p"])
+        ):
             founders.append(
                 dict(
                     founder_id=f"f{len(founders):06x}",
@@ -174,10 +198,16 @@ def simulate(config, seed, reference):
         terminal = end + timedelta(days=1)
         while cursor < end:
             boundary = min(date(cursor.year + 1, 1, 1), end + timedelta(days=1))
+            grid = c.get("funding_base_by_year")
+            funding_base = (
+                grid[cursor.year - start.year][stage]
+                if grid
+                else c["funding_base"][stage]
+                * c["annual_funding_multiplier"][cursor.year - start.year]
+            )
             bases = np.array(
                 [
-                    c["funding_base"][stage]
-                    * c["annual_funding_multiplier"][cursor.year - start.year],
+                    funding_base,
                     c["closure_base"][stage] * c["closure_multiplier"],
                     c["exit_base"][stage],
                 ]
@@ -188,9 +218,14 @@ def simulate(config, seed, reference):
             cause = int(np.argmin(waits))
             when = cursor + timedelta(days=max(1, math.ceil(float(waits[cause]))))
             stop = min(when, boundary)
-            risk_intervals.append(
-                dict(venture_id=vid, start=iso(cursor), end=iso(stop), stage=stage)
-            )
+            segment = dict(venture_id=vid, start=iso(cursor), end=iso(stop), stage=stage)
+            if c.get("config_version") == "synthetic-nz.v2.0":
+                segment.update(
+                    funding_base=float(bases[0]),
+                    closure_base=float(bases[1]),
+                    exit_base=float(bases[2]),
+                )
+            risk_intervals.append(segment)
             intensity = (
                 c["activity_rate"][stage]
                 * math.exp(c["activity_traction_effect"] * (values[3] - 0.5))
@@ -233,7 +268,15 @@ def simulate(config, seed, reference):
                 str(
                     int(
                         rng["hazards"].lognormal(
-                            math.log(c["round_medians"][funded_stage]), c["round_log_sd"]
+                            math.log(c["round_medians"][funded_stage])
+                            + (
+                                math.log(
+                                    c["round_scale_by_year"][when.year - start.year][funded_stage]
+                                )
+                                if c.get("config_version") == "synthetic-nz.v2.0"
+                                else 0
+                            ),
+                            c["round_log_sd"],
                         )
                     )
                 )
@@ -259,6 +302,8 @@ def simulate(config, seed, reference):
         traits[vid]["terminal"] = iso(terminal) if terminal <= end else ""
         all_events.extend(events)
     all_events.sort(key=lambda e: (e["event_date"], e["venture_id"], e["event_type"]))
+    if core_only:
+        return ventures, traits, all_events, risk_intervals
     for i, e in enumerate(all_events):
         e["event_id"] = f"e{i:07x}"
         e["lead_investor_id"] = (
@@ -305,7 +350,7 @@ def simulate(config, seed, reference):
                         venture_id=vid,
                         action="advance" if intention else "pass",
                         reason_code="unconstrained",
-                        thesis_version="synthetic-v1",
+                        thesis_version=c.get("thesis_version", "synthetic-v1"),
                         capacity_remaining=str(c["capacity"][decider]),
                     )
                 )
@@ -331,7 +376,7 @@ def simulate(config, seed, reference):
                         venture_id=vid,
                         action=action,
                         reason_code=reason,
-                        thesis_version="synthetic-v1",
+                        thesis_version=c.get("thesis_version", "synthetic-v1"),
                         capacity_remaining=str(remaining),
                     )
                 )
