@@ -172,8 +172,11 @@ V2 replaced that sensitivity convention with the fixed design-visible calibrated
 mix (all four stages retained); it did not state a new numerical sensitivity range.
 V2.1 keeps that mix fixed and explicitly restates its range as fixed for this run.
 `initial_tracking_delay_days=0` is a new v2 control replacing the v1 intake delay
-bounded by `tracking_delay_cap_days=180` (old cap sensitivity 30..365 days). Zero
-delay is outside that prior delay convention; its v2/v2.1 range is fixed zero.
+bounded by `tracking_delay_cap_days=180` (old cap sensitivity 30..365 days). For the
+pre-2020 cohort, v2 replaces a random delay by a fixed zero delay. Zero was already
+in the v1 random-delay support; the cap parameter and its range did not change.
+This is a changed distributional assumption, not another numerically moved range;
+the new pre-2020 delay control is fixed zero.
 Other existing changed numerical controls stay within their original ranges:
 funding/closure coefficients at inclusive +/- .8, round_log_sd .55, and funding
 baselines within [.03,.25]. V2's new grids, amount scales [.5,2], pre-2020 share

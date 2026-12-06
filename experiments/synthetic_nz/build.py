@@ -12,6 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
+from .closure_hiding import probability as hiding_probability
 from .common import (
     OUTPUT_ROOT,
     PROCESSES,
@@ -100,7 +101,7 @@ def simulate(config, seed, reference, *, name_guard=None, core_only=False):
             if c.get("independent_venture_hazards")
             else rng["hazards"]
         )
-        if c.get("config_version") == "synthetic-nz.v2.0":
+        if c.get("config_version") in {"synthetic-nz.v2.0", "synthetic-nz.v2.1"}:
             if rng["population"].random() < c["pre2020_population_share"]:
                 born = founded_start + timedelta(
                     days=int(rng["population"].integers((start - founded_start).days))
@@ -227,7 +228,7 @@ def simulate(config, seed, reference, *, name_guard=None, core_only=False):
             when = cursor + timedelta(days=max(1, math.ceil(float(waits[cause]))))
             stop = min(when, boundary)
             segment = dict(venture_id=vid, start=iso(cursor), end=iso(stop), stage=stage)
-            if c.get("config_version") == "synthetic-nz.v2.0":
+            if c.get("config_version") in {"synthetic-nz.v2.0", "synthetic-nz.v2.1"}:
                 segment.update(
                     funding_base=float(bases[0]),
                     closure_base=float(bases[1]),
@@ -281,7 +282,8 @@ def simulate(config, seed, reference, *, name_guard=None, core_only=False):
                                 math.log(
                                     c["round_scale_by_year"][when.year - start.year][funded_stage]
                                 )
-                                if c.get("config_version") == "synthetic-nz.v2.0"
+                                if c.get("config_version")
+                                in {"synthetic-nz.v2.0", "synthetic-nz.v2.1"}
                                 else 0
                             ),
                             c["round_log_sd"],
@@ -399,7 +401,7 @@ def simulate(config, seed, reference, *, name_guard=None, core_only=False):
                 first_action.setdefault(vid, (gate, action))
     hiding_uniforms = (
         {v["venture_id"]: float(rng["closure_hiding_v2"].random()) for v in ventures}
-        if c.get("config_version") == "synthetic-nz.v2.0"
+        if c.get("config_version") in {"synthetic-nz.v2.0", "synthetic-nz.v2.1"}
         else {}
     )
     observed_events = []
@@ -419,7 +421,7 @@ def simulate(config, seed, reference, *, name_guard=None, core_only=False):
             probability *= c["selection_multiplier"]
         is_v2_closure = bool(hiding_uniforms) and e["event_type"] == "closure"
         if is_v2_closure:
-            probability = 1 - c["closure_hiding_probability"]
+            probability = 1 - hiding_probability(c, t["quiet"])
         if e["intake"]:
             probability, lag, reported = 1.0, 1, True
         else:
@@ -433,7 +435,7 @@ def simulate(config, seed, reference, *, name_guard=None, core_only=False):
             )
             reported = bool(rng["reporting"].random() < probability)
             if is_v2_closure:
-                reported = hiding_uniforms[e["venture_id"]] >= c["closure_hiding_probability"]
+                reported = hiding_uniforms[e["venture_id"]] >= hiding_probability(c, t["quiet"])
         report_date = date.fromisoformat(e["event_date"]) + timedelta(days=lag)
         e.update(
             report_probability=probability,

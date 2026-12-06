@@ -29,3 +29,15 @@ Use existing Case 2 criterion definitions and schema loader, remove all real alt
 
 ## Dependency limit
 S2 permits only listed packages plus resolver dependencies. Neither approved venv nor existing repository environment supplies a Parquet engine; Parquet export is reported unavailable if this remains true. No extra package is installed. Engine experiments may use the existing main-checkout .venv (read-only, a repo path) plus approved venv site-packages. If unavailable, report the check not run.
+
+
+## V2.1 closure ascertainment
+
+V2.1 preserves v2's population, hazard paths and closure uniforms. Only closure
+ascertainment changes: p_hide=min(1,.78*(15/13)**quiet). This replaces the old
+single .60 hiding threshold. The .78/.90 levels inherit v1's closure-specific loss
+probabilities, implemented as a single event-visibility gate without a second loss
+mechanism. Delayed reporting after the administrative boundary still causes an
+unknown endpoint. Primary next-round outcomes and closure outcomes use different
+competing-event definitions; the quiet-versus-raised realism comparison remains
+on the original primary endpoint and is not redefined to improve its result.

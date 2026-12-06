@@ -697,3 +697,385 @@ All numerical bases, ranges and assumptions are in PARAMETERS.md; the complete g
 ## Verification scope
 
 29 tests passed, including all original synthetic tests, the new v2 contracts and the existing calibration boundary file. Only v1 test output destinations were redirected into the v2 directory to preserve old files; no assertion was changed. Both full panels passed row schemas, identities, all FKs, provenance/as-of and missingness checks. Full names and tokens were checked on the pinned clone. Two full builds and external fixtures passed byte determinism. Ruff check and format --check passed. The whole repository suite, Parquet, committed-data fixture and VEE refresh were not run. No graph refresh, push, PR or merge was performed. Final Git diff/status are recorded in the external HANDOFF-SYNTH.md after the results commit.
+
+# Panel v2.1: registered quiet hiding, 2026-12-06
+
+All results below are synthetic. Earlier v1/v2 text above is preserved byte for byte.
+Design committed at accfc5e before generation. Base closure hiding .78; quiet multiplier 15/13, inherited from v1 (.78+.12)/.78. No calibration, seed, prior, bar or tolerance changed. Two held-out targets remained excluded from parameter choices; scoring followed all registered recovery runs.
+
+## Realism side by side
+
+Design-visible targets
+
+| Metric | V1 | V2 | V2.1 | Allowed band | V1/V2/V2.1 |
+| --- | --- | --- | --- | --- | --- |
+| funding_count_2020 | 66 | 139 | 139 | [91.0, 189.0] | fail/pass/pass |
+| funding_count_2020_Pre-seed | 31 | 20 | 20 | [14.560000000000002, 30.240000000000006] | fail/pass/pass |
+| median_nzd_2020_Pre-seed | 538939.000000 | 500000.000000 | 500000.000000 | [300000.0, 700000.0] | pass/pass/pass |
+| funding_count_2020_Seed | 24 | 95 | 95 | [59.15, 122.85000000000001] | fail/pass/pass |
+| median_nzd_2020_Seed | 1752601.000000 | 1500000.000000 | 1500000.000000 | [900000.0, 2100000.0] | pass/pass/pass |
+| funding_count_2020_Series A | 10 | 13 | 13 | [10.01, 20.790000000000003] | fail/pass/pass |
+| median_nzd_2020_Series A | 5095081.500000 | 6000000.000000 | 6000000.000000 | [3600000.0, 8400000.0] | pass/pass/pass |
+| funding_count_2020_Series B+ | 1 | 11 | 11 | [7.280000000000001, 15.120000000000003] | fail/pass/pass |
+| median_nzd_2020_Series B+ | 14679933.000000 | 18000000.000000 | 18000000.000000 | [10800000.0, 25200000.0] | pass/pass/pass |
+| funding_count_2021 | 129 | 176 | 176 | [113.75, 236.25000000000003] | pass/pass/pass |
+| funding_count_2021_Pre-seed | 60 | 28 | 28 | [18.2, 37.800000000000004] | fail/pass/pass |
+| median_nzd_2021_Pre-seed | 513161.000000 | 500000.500000 | 500000.500000 | [300000.0, 700000.0] | pass/pass/pass |
+| funding_count_2021_Seed | 46 | 118 | 118 | [73.9375, 153.5625] | fail/pass/pass |
+| median_nzd_2021_Seed | 1752535.500000 | 1499999.500000 | 1499999.500000 | [900000.0, 2100000.0] | pass/pass/pass |
+| funding_count_2021_Series A | 18 | 18 | 18 | [12.512500000000001, 25.9875] | pass/pass/pass |
+| median_nzd_2021_Series A | 4376525.500000 | 6000000.500000 | 6000000.500000 | [3600000.0, 8400000.0] | pass/pass/pass |
+| funding_count_2021_Series B+ | 5 | 12 | 12 | [9.1, 18.900000000000002] | fail/pass/pass |
+| median_nzd_2021_Series B+ | 13315227.000000 | 18000000.000000 | 18000000.000000 | [10800000.0, 25200000.0] | pass/pass/pass |
+| funding_count_2022 | 94 | 137 | 137 | [87.75, 182.25] | pass/pass/pass |
+| funding_count_2022_Pre-seed | 40 | 22 | 22 | [14.040000000000001, 29.160000000000004] | fail/pass/pass |
+| median_nzd_2022_Pre-seed | 372342.500000 | 500000.000000 | 500000.000000 | [300000.0, 700000.0] | pass/pass/pass |
+| funding_count_2022_Seed | 36 | 88 | 88 | [57.0375, 118.4625] | fail/pass/pass |
+| median_nzd_2022_Seed | 1291099.000000 | 1500000.500000 | 1500000.500000 | [900000.0, 2100000.0] | pass/pass/pass |
+| funding_count_2022_Series A | 15 | 16 | 16 | [9.6525, 20.0475] | pass/pass/pass |
+| median_nzd_2022_Series A | 6436621.000000 | 6000000.000000 | 6000000.000000 | [3600000.0, 8400000.0] | pass/pass/pass |
+| funding_count_2022_Series B+ | 3 | 11 | 11 | [7.0200000000000005, 14.580000000000002] | fail/pass/pass |
+| median_nzd_2022_Series B+ | 20105700.000000 | 18000000.000000 | 18000000.000000 | [10800000.0, 25200000.0] | pass/pass/pass |
+| funding_count_2023 | 80 | 141 | 141 | [93.60000000000001, 194.4] | fail/pass/pass |
+| funding_count_2023_Pre-seed | 26 | 22 | 22 | [14.975999999999999, 31.104] | pass/pass/pass |
+| median_nzd_2023_Pre-seed | 727385.000000 | 500000.000000 | 500000.000000 | [300000.0, 700000.0] | fail/pass/pass |
+| funding_count_2023_Seed | 32 | 92 | 92 | [60.84000000000001, 126.36000000000001] | fail/pass/pass |
+| median_nzd_2023_Seed | 1936642.000000 | 1500000.000000 | 1500000.000000 | [900000.0, 2100000.0] | pass/pass/pass |
+| funding_count_2023_Series A | 16 | 15 | 15 | [10.296, 21.384] | pass/pass/pass |
+| median_nzd_2023_Series A | 5367033.000000 | 6000000.000000 | 6000000.000000 | [3600000.0, 8400000.0] | pass/pass/pass |
+| funding_count_2023_Series B+ | 6 | 12 | 12 | [7.4879999999999995, 15.552] | fail/pass/pass |
+| median_nzd_2023_Series B+ | 14232235.000000 | 18000000.000000 | 18000000.000000 | [10800000.0, 25200000.0] | pass/pass/pass |
+| funding_count_2024 | 112 | 144 | 144 | [94.9, 197.10000000000002] | pass/pass/pass |
+| funding_count_2024_Pre-seed | 31 | 19 | 19 | [15.184, 31.536] | pass/pass/pass |
+| median_nzd_2024_Pre-seed | 904109.000000 | 500000.000000 | 500000.000000 | [300000.0, 700000.0] | fail/pass/pass |
+| funding_count_2024_Seed | 53 | 95 | 95 | [61.685, 128.115] | fail/pass/pass |
+| median_nzd_2024_Seed | 1518802.000000 | 1500000.000000 | 1500000.000000 | [900000.0, 2100000.0] | pass/pass/pass |
+| funding_count_2024_Series A | 18 | 18 | 18 | [10.439, 21.681] | pass/pass/pass |
+| median_nzd_2024_Series A | 4015794.500000 | 6000000.000000 | 6000000.000000 | [3600000.0, 8400000.0] | pass/pass/pass |
+| funding_count_2024_Series B+ | 10 | 12 | 12 | [7.592, 15.768] | pass/pass/pass |
+| median_nzd_2024_Series B+ | 19313106.000000 | 18000000.000000 | 18000000.000000 | [10800000.0, 25200000.0] | pass/pass/pass |
+| funding_count_2025_Pre-seed | 42 | 16 | 16 | [17.264000000000003, 35.85600000000001] | fail/fail/fail |
+| median_nzd_2025_Pre-seed | 581487.000000 | 434936.500000 | 434936.500000 | [300000.0, 700000.0] | pass/pass/pass |
+| funding_count_2025_Seed | 42 | 65 | 65 | [70.135, 145.66500000000002] | fail/fail/fail |
+| median_nzd_2025_Seed | 1597357.000000 | 1330250.000000 | 1330250.000000 | [900000.0, 2100000.0] | pass/pass/pass |
+| funding_count_2025_Series A | 20 | 21 | 21 | [11.869000000000002, 24.651000000000003] | pass/pass/pass |
+| median_nzd_2025_Series A | 6550847.000000 | 6230313.000000 | 6230313.000000 | [3600000.0, 8400000.0] | pass/pass/pass |
+| funding_count_2025_Series B+ | 4 | 11 | 11 | [8.632000000000001, 17.928000000000004] | fail/pass/pass |
+| median_nzd_2025_Series B+ | 17536606.500000 | 12387546.000000 | 12387546.000000 | [10800000.0, 25200000.0] | pass/pass/pass |
+| seed_next_priced_24m | 0.236467 | 0.226218 | 0.226218 | [0.07999999999999999, 0.28] | pass/pass/pass |
+| seed_next_priced_36m | 0.299145 | 0.299304 | 0.299304 | [0.16, 0.36] | pass/pass/pass |
+| closed_36m | 0.219283 | 0.234559 | 0.234559 | [0.1, 0.3] | pass/pass/pass |
+| exited_36m | 0.032423 | 0.051471 | 0.051471 | [0, 0.14] | pass/pass/pass |
+| population_sector_enterprise_software | 0.346000 | 0.337333 | 0.337333 | [0.24000000000000002, 0.44000000000000006] | pass/pass/pass |
+| population_sector_fintech | 0.060000 | 0.064667 | 0.064667 | [0, 0.17] | pass/pass/pass |
+| population_sector_retail_ecommerce | 0.040667 | 0.040000 | 0.040000 | [0, 0.14] | pass/pass/pass |
+| population_sector_media | 0.028667 | 0.028667 | 0.028667 | [0, 0.13] | pass/pass/pass |
+| population_sector_healthtech | 0.138667 | 0.120667 | 0.120667 | [0.03, 0.23] | pass/pass/pass |
+| population_sector_biotech | 0.040667 | 0.039333 | 0.039333 | [0, 0.15000000000000002] | pass/pass/pass |
+| population_sector_agritech | 0.085333 | 0.069333 | 0.069333 | [0, 0.18] | pass/pass/pass |
+| population_sector_cleantech | 0.113333 | 0.148000 | 0.148000 | [0.01999999999999999, 0.22] | pass/pass/pass |
+| population_sector_advanced_materials | 0.036667 | 0.030667 | 0.030667 | [0, 0.13] | pass/pass/pass |
+| population_sector_manufacturing | 0.022667 | 0.030000 | 0.030000 | [0, 0.125] | pass/pass/pass |
+| population_sector_aerospace | 0.022667 | 0.030667 | 0.030667 | [0, 0.125] | pass/pass/pass |
+| population_sector_energy | 0.028667 | 0.023333 | 0.023333 | [0, 0.125] | pass/pass/pass |
+| population_sector_food_beverage | 0.020000 | 0.019333 | 0.019333 | [0, 0.12000000000000001] | pass/pass/pass |
+| population_sector_consumer_products | 0.016000 | 0.018000 | 0.018000 | [0, 0.115] | pass/pass/pass |
+| reporting_lag_median_nonintake_days | 35.000000 | 35.000000 | 35.000000 | [15, 90] | pass/pass/pass |
+| unknown_share | 0.534667 | 0.483333 | 0.526667 | [0.25, 0.55] | pass/pass/pass |
+| quiet_closure_unknown_minus_raised_unknown | 0.133552 | -0.202257 | 0.131076 | [0.1, 1.0] | pass/fail/pass |
+
+Held-out targets
+
+| Metric | V1 | V2 | V2.1 | Allowed band | V1/V2/V2.1 |
+| --- | --- | --- | --- | --- | --- |
+| funding_count_2025 | 108 | 113 | 113 | [116.19999999999999, 215.8] | fail/fail/fail |
+| clean_health_2024_deal_share | 0.285714 | 0.284722 | 0.284722 | [0.18, 0.38] | pass/pass/pass |
+
+## Expected power before recovery
+
+| Version | Funding events | Closure events | Minimum recoverable power |
+| --- | --- | --- | --- |
+| v1 | 329 | 302 | 0.058527 |
+| v2 | 384 | 332 | 0.973025 |
+| v2.1 | 384 | 332 | 0.973025 |
+
+| Seed | Endpoint | Trait | Planted | SE | Power | SD | Events | Expected events | Declaration | Gate |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026120502 | next_priced_round_36m | team | 0.800000 | 0.179524 | 0.993724 | 0.313995 | 384 | 387.083228 | recoverable | True |
+| 2026120502 | next_priced_round_36m | problem_solution | 0.800000 | 0.177001 | 0.994763 | 0.321397 | 384 | 387.083228 | recoverable | True |
+| 2026120502 | next_priced_round_36m | market | 0.800000 | 0.188106 | 0.989075 | 0.315143 | 384 | 387.083228 | recoverable | True |
+| 2026120502 | next_priced_round_36m | traction | 0.800000 | 0.191852 | 0.986444 | 0.314324 | 384 | 387.083228 | recoverable | True |
+| 2026120502 | closed | team | -0.800000 | 0.196310 | 0.982794 | 0.313995 | 332 | 330.382189 | recoverable | True |
+| 2026120502 | closed | problem_solution | -0.800000 | 0.199085 | 0.980225 | 0.321397 | 332 | 330.382189 | recoverable | True |
+| 2026120502 | closed | market | -0.800000 | 0.204068 | 0.975020 | 0.315143 | 332 | 330.382189 | recoverable | True |
+| 2026120502 | closed | traction | -0.800000 | 0.205803 | 0.973025 | 0.314324 | 332 | 330.382189 | recoverable | True |
+| 2026120502 | exited | team | 0.100000 | 0.423889 | 0.056400 | 0.313995 | 75 | 65.688863 | weak by design | True |
+| 2026120502 | exited | problem_solution | 0.150000 | 0.416045 | 0.065020 | 0.321397 | 75 | 65.688863 | weak by design | True |
+| 2026120502 | exited | market | 0.250000 | 0.448559 | 0.086277 | 0.315143 | 75 | 65.688863 | weak by design | True |
+| 2026120502 | exited | traction | 0.300000 | 0.459451 | 0.100093 | 0.314324 | 75 | 65.688863 | weak by design | True |
+| 2026121502 | next_priced_round_36m | team | 0.800000 | 0.178861 | 0.994011 | 0.316095 | 375 | 384.227738 | recoverable | True |
+| 2026121502 | next_priced_round_36m | problem_solution | 0.800000 | 0.178181 | 0.994295 | 0.314365 | 375 | 384.227738 | recoverable | True |
+| 2026121502 | next_priced_round_36m | market | 0.800000 | 0.187796 | 0.989275 | 0.312238 | 375 | 384.227738 | recoverable | True |
+| 2026121502 | next_priced_round_36m | traction | 0.800000 | 0.189715 | 0.987992 | 0.315396 | 375 | 384.227738 | recoverable | True |
+| 2026121502 | closed | team | -0.800000 | 0.191013 | 0.987068 | 0.316095 | 349 | 333.047020 | recoverable | True |
+| 2026121502 | closed | problem_solution | -0.800000 | 0.201821 | 0.977462 | 0.314365 | 349 | 333.047020 | recoverable | True |
+| 2026121502 | closed | market | -0.800000 | 0.205742 | 0.973097 | 0.312238 | 349 | 333.047020 | recoverable | True |
+| 2026121502 | closed | traction | -0.800000 | 0.204751 | 0.974246 | 0.315396 | 349 | 333.047020 | recoverable | True |
+| 2026121502 | exited | team | 0.100000 | 0.421063 | 0.056486 | 0.316095 | 88 | 64.559459 | weak by design | True |
+| 2026121502 | exited | problem_solution | 0.150000 | 0.431314 | 0.063967 | 0.314365 | 88 | 64.559459 | weak by design | True |
+| 2026121502 | exited | market | 0.250000 | 0.448356 | 0.086311 | 0.312238 | 88 | 64.559459 | weak by design | True |
+| 2026121502 | exited | traction | 0.300000 | 0.454265 | 0.101268 | 0.315396 | 88 | 64.559459 | weak by design | True |
+| 2026122502 | next_priced_round_36m | team | 0.800000 | 0.177734 | 0.994476 | 0.318022 | 378 | 377.216775 | recoverable | True |
+| 2026122502 | next_priced_round_36m | problem_solution | 0.800000 | 0.181459 | 0.992832 | 0.308868 | 378 | 377.216775 | recoverable | True |
+| 2026122502 | next_priced_round_36m | market | 0.800000 | 0.188829 | 0.988597 | 0.311113 | 378 | 377.216775 | recoverable | True |
+| 2026122502 | next_priced_round_36m | traction | 0.800000 | 0.197703 | 0.981533 | 0.318316 | 378 | 377.216775 | recoverable | True |
+| 2026122502 | closed | team | -0.800000 | 0.197074 | 0.982110 | 0.318022 | 366 | 319.104213 | recoverable | True |
+| 2026122502 | closed | problem_solution | -0.800000 | 0.198431 | 0.980851 | 0.308868 | 366 | 319.104213 | recoverable | True |
+| 2026122502 | closed | market | -0.800000 | 0.208633 | 0.969570 | 0.311113 | 366 | 319.104213 | recoverable | True |
+| 2026122502 | closed | traction | -0.800000 | 0.212684 | 0.964187 | 0.318316 | 366 | 319.104213 | recoverable | True |
+| 2026122502 | exited | team | 0.100000 | 0.431782 | 0.056167 | 0.318022 | 71 | 63.515306 | weak by design | True |
+| 2026122502 | exited | problem_solution | 0.150000 | 0.443281 | 0.063218 | 0.308868 | 71 | 63.515306 | weak by design | True |
+| 2026122502 | exited | market | 0.250000 | 0.448795 | 0.086239 | 0.311113 | 71 | 63.515306 | weak by design | True |
+| 2026122502 | exited | traction | 0.300000 | 0.462578 | 0.099404 | 0.318316 | 71 | 63.515306 | weak by design | True |
+| 2026123502 | next_priced_round_36m | team | 0.800000 | 0.179599 | 0.993692 | 0.311271 | 386 | 385.706514 | recoverable | True |
+| 2026123502 | next_priced_round_36m | problem_solution | 0.800000 | 0.178387 | 0.994210 | 0.314453 | 386 | 385.706514 | recoverable | True |
+| 2026123502 | next_priced_round_36m | market | 0.800000 | 0.191753 | 0.986519 | 0.310859 | 386 | 385.706514 | recoverable | True |
+| 2026123502 | next_priced_round_36m | traction | 0.800000 | 0.191866 | 0.986434 | 0.313368 | 386 | 385.706514 | recoverable | True |
+| 2026123502 | closed | team | -0.800000 | 0.193457 | 0.985197 | 0.311271 | 327 | 334.860628 | recoverable | True |
+| 2026123502 | closed | problem_solution | -0.800000 | 0.192743 | 0.985761 | 0.314453 | 327 | 334.860628 | recoverable | True |
+| 2026123502 | closed | market | -0.800000 | 0.201836 | 0.977446 | 0.310859 | 327 | 334.860628 | recoverable | True |
+| 2026123502 | closed | traction | -0.800000 | 0.199924 | 0.979402 | 0.313368 | 327 | 334.860628 | recoverable | True |
+| 2026123502 | exited | team | 0.100000 | 0.422617 | 0.056438 | 0.311271 | 67 | 66.155302 | weak by design | True |
+| 2026123502 | exited | problem_solution | 0.150000 | 0.420311 | 0.064714 | 0.314453 | 67 | 66.155302 | weak by design | True |
+| 2026123502 | exited | market | 0.250000 | 0.449858 | 0.086065 | 0.310859 | 67 | 66.155302 | weak by design | True |
+| 2026123502 | exited | traction | 0.300000 | 0.450378 | 0.102176 | 0.313368 | 67 | 66.155302 | weak by design | True |
+| 2026124502 | next_priced_round_36m | team | 0.800000 | 0.179252 | 0.993843 | 0.314064 | 368 | 377.136613 | recoverable | True |
+| 2026124502 | next_priced_round_36m | problem_solution | 0.800000 | 0.189363 | 0.988235 | 0.310845 | 368 | 377.136613 | recoverable | True |
+| 2026124502 | next_priced_round_36m | market | 0.800000 | 0.194945 | 0.983973 | 0.314796 | 368 | 377.136613 | recoverable | True |
+| 2026124502 | next_priced_round_36m | traction | 0.800000 | 0.190782 | 0.987236 | 0.310329 | 368 | 377.136613 | recoverable | True |
+| 2026124502 | closed | team | -0.800000 | 0.192402 | 0.986025 | 0.314064 | 347 | 327.478569 | recoverable | True |
+| 2026124502 | closed | problem_solution | -0.800000 | 0.206492 | 0.972208 | 0.310845 | 347 | 327.478569 | recoverable | True |
+| 2026124502 | closed | market | -0.800000 | 0.209905 | 0.967936 | 0.314796 | 347 | 327.478569 | recoverable | True |
+| 2026124502 | closed | traction | -0.800000 | 0.206414 | 0.972301 | 0.310329 | 347 | 327.478569 | recoverable | True |
+| 2026124502 | exited | team | 0.100000 | 0.425222 | 0.056359 | 0.314064 | 63 | 61.570107 | weak by design | True |
+| 2026124502 | exited | problem_solution | 0.150000 | 0.462075 | 0.062157 | 0.310845 | 63 | 61.570107 | weak by design | True |
+| 2026124502 | exited | market | 0.250000 | 0.478795 | 0.081773 | 0.314796 | 63 | 61.570107 | weak by design | True |
+| 2026124502 | exited | traction | 0.300000 | 0.468968 | 0.098040 | 0.310329 | 63 | 61.570107 | weak by design | True |
+| 2026125502 | next_priced_round_36m | team | 0.800000 | 0.170764 | 0.996784 | 0.317435 | 367 | 407.725973 | recoverable | True |
+| 2026125502 | next_priced_round_36m | problem_solution | 0.800000 | 0.174729 | 0.995585 | 0.322006 | 367 | 407.725973 | recoverable | True |
+| 2026125502 | next_priced_round_36m | market | 0.800000 | 0.183901 | 0.991580 | 0.314751 | 367 | 407.725973 | recoverable | True |
+| 2026125502 | next_priced_round_36m | traction | 0.800000 | 0.181201 | 0.992956 | 0.315134 | 367 | 407.725973 | recoverable | True |
+| 2026125502 | closed | team | -0.800000 | 0.187987 | 0.989152 | 0.317435 | 316 | 341.201156 | recoverable | True |
+| 2026125502 | closed | problem_solution | -0.800000 | 0.188329 | 0.988929 | 0.322006 | 316 | 341.201156 | recoverable | True |
+| 2026125502 | closed | market | -0.800000 | 0.203342 | 0.975826 | 0.314751 | 316 | 341.201156 | recoverable | True |
+| 2026125502 | closed | traction | -0.800000 | 0.199414 | 0.979905 | 0.315134 | 316 | 341.201156 | recoverable | True |
+| 2026125502 | exited | team | 0.100000 | 0.408632 | 0.056888 | 0.317435 | 57 | 66.498656 | weak by design | True |
+| 2026125502 | exited | problem_solution | 0.150000 | 0.406721 | 0.065722 | 0.322006 | 57 | 66.498656 | weak by design | True |
+| 2026125502 | exited | market | 0.250000 | 0.441882 | 0.087401 | 0.314751 | 57 | 66.498656 | weak by design | True |
+| 2026125502 | exited | traction | 0.300000 | 0.426111 | 0.108433 | 0.315134 | 57 | 66.498656 | weak by design | True |
+| 2026126502 | next_priced_round_36m | team | 0.800000 | 0.174709 | 0.995592 | 0.315392 | 420 | 398.208692 | recoverable | True |
+| 2026126502 | next_priced_round_36m | problem_solution | 0.800000 | 0.177021 | 0.994756 | 0.317685 | 420 | 398.208692 | recoverable | True |
+| 2026126502 | next_priced_round_36m | market | 0.800000 | 0.187561 | 0.989426 | 0.314273 | 420 | 398.208692 | recoverable | True |
+| 2026126502 | next_priced_round_36m | traction | 0.800000 | 0.180063 | 0.993485 | 0.319619 | 420 | 398.208692 | recoverable | True |
+| 2026126502 | closed | team | -0.800000 | 0.189133 | 0.988392 | 0.315392 | 327 | 329.065397 | recoverable | True |
+| 2026126502 | closed | problem_solution | -0.800000 | 0.192681 | 0.985809 | 0.317685 | 327 | 329.065397 | recoverable | True |
+| 2026126502 | closed | market | -0.800000 | 0.204733 | 0.974266 | 0.314273 | 327 | 329.065397 | recoverable | True |
+| 2026126502 | closed | traction | -0.800000 | 0.194684 | 0.984193 | 0.319619 | 327 | 329.065397 | recoverable | True |
+| 2026126502 | exited | team | 0.100000 | 0.423360 | 0.056416 | 0.315392 | 59 | 65.761342 | weak by design | True |
+| 2026126502 | exited | problem_solution | 0.150000 | 0.430662 | 0.064010 | 0.317685 | 59 | 65.761342 | weak by design | True |
+| 2026126502 | exited | market | 0.250000 | 0.452099 | 0.085702 | 0.314273 | 59 | 65.761342 | weak by design | True |
+| 2026126502 | exited | traction | 0.300000 | 0.432969 | 0.106555 | 0.319619 | 59 | 65.761342 | weak by design | True |
+| 2026127502 | next_priced_round_36m | team | 0.800000 | 0.173393 | 0.996021 | 0.313249 | 364 | 390.227051 | recoverable | True |
+| 2026127502 | next_priced_round_36m | problem_solution | 0.800000 | 0.176683 | 0.994885 | 0.314291 | 364 | 390.227051 | recoverable | True |
+| 2026127502 | next_priced_round_36m | market | 0.800000 | 0.185607 | 0.990619 | 0.313915 | 364 | 390.227051 | recoverable | True |
+| 2026127502 | next_priced_round_36m | traction | 0.800000 | 0.189339 | 0.988252 | 0.312711 | 364 | 390.227051 | recoverable | True |
+| 2026127502 | closed | team | -0.800000 | 0.188534 | 0.988794 | 0.313249 | 313 | 338.376362 | recoverable | True |
+| 2026127502 | closed | problem_solution | -0.800000 | 0.205707 | 0.973139 | 0.314291 | 313 | 338.376362 | recoverable | True |
+| 2026127502 | closed | market | -0.800000 | 0.207118 | 0.971452 | 0.313915 | 313 | 338.376362 | recoverable | True |
+| 2026127502 | closed | traction | -0.800000 | 0.196413 | 0.982704 | 0.312711 | 313 | 338.376362 | recoverable | True |
+| 2026127502 | exited | team | 0.100000 | 0.410201 | 0.056836 | 0.313249 | 61 | 65.671318 | weak by design | True |
+| 2026127502 | exited | problem_solution | 0.150000 | 0.427697 | 0.064206 | 0.314291 | 61 | 65.671318 | weak by design | True |
+| 2026127502 | exited | market | 0.250000 | 0.452812 | 0.085588 | 0.313915 | 61 | 65.671318 | weak by design | True |
+| 2026127502 | exited | traction | 0.300000 | 0.447037 | 0.102976 | 0.312711 | 61 | 65.671318 | weak by design | True |
+
+## Hazards and five-level MNAR sensitivity
+
+| Endpoint | Mode | Estimates (intercept then slopes) | L1 | Optimizer |
+| --- | --- | --- | --- | --- |
+| next_priced_round_36m | oracle_complete | [-0.030903051526910145, 0.8883544513593796, 0.8936032794996512, 0.7411258412839196, 0.8792840452534535] | 0.320116 | True |
+| next_priced_round_36m | observed_MNAR | [-0.9011096361530994, 1.0825885240219246, 1.176146687324012, 1.035789075187071, 1.1084391364873025] | 1.202963 | True |
+| closed | oracle_complete | [-0.01506318204560153, -0.7530593715596151, -0.6760280277571606, -1.008613070385805, -0.9255172029107375] | 0.505043 | True |
+| closed | observed_MNAR | [-1.0794226158479094, -1.0779619576544281, -0.5601364465743487, -0.8928389765316601, -1.5697451030369003] | 1.380410 | True |
+| exited | oracle_complete | [0.17108016167073511, -0.30762281570132183, 0.545990871593999, -0.07159887363897689, 0.018081911869634662] | 1.407131 | True |
+| exited | observed_MNAR | [-0.774027164630923, -1.4826814151231125, 0.20087060856051803, -0.01840577448080212, -0.2433141788888275] | 2.445272 | True |
+
+Visible closure events: 76 / 332; minimum 30.
+
+| Level | Mechanism | Visible events | Hidden quiet | Hidden nonquiet | Intercept distortion | Slope L1 | Direction |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.100000 | quiet_multiplier | 297 | 7 | 28 | -0.119038 | 0.624898 | True |
+| 0.100000 | homogeneous_equal_count | 297 | 5 | 30 | -0.108253 | 0.607191 | True |
+| 0.300000 | quiet_multiplier | 235 | 21 | 76 | -0.337949 | 1.004869 | True |
+| 0.300000 | homogeneous_equal_count | 235 | 19 | 78 | -0.342728 | 1.112155 | True |
+| 0.500000 | quiet_multiplier | 178 | 33 | 121 | -0.643246 | 1.144125 | True |
+| 0.500000 | homogeneous_equal_count | 178 | 30 | 124 | -0.626084 | 1.127213 | True |
+| 0.700000 | quiet_multiplier | 103 | 51 | 178 | -1.127589 | 1.747760 | True |
+| 0.700000 | homogeneous_equal_count | 103 | 44 | 185 | -1.144048 | 1.905888 | True |
+| 0.900000 | quiet_multiplier | 29 | 63 | 240 | -2.529065 | 3.595940 | True |
+| 0.900000 | homogeneous_equal_count | 29 | 58 | 245 | -2.427321 | 2.468528 | True |
+
+| Level | Changed hidden identities | Difference in fitted slopes at equal counts |
+| --- | --- | --- |
+| 0.100000 | 4 | [0.019919403474939368, -0.04479353525490237, -0.015455268492064023, -0.02712549018283772] |
+| 0.300000 | 4 | [0.01797258919862177, -0.04144702980243198, 0.04881886647912248, -0.00095238325823499] |
+| 0.500000 | 6 | [0.0008178829156881839, -0.03794033793770568, 0.061618061892087406, -0.11728820420027919] |
+| 0.700000 | 14 | [0.03170677071288175, -0.04346323288161846, -0.08809149697206986, 0.17104884835266154] |
+| 0.900000 | 10 | [-0.901453373092242, 0.2014217011714347, 0.144545020665938, 0.09897495271521173] |
+
+The equal-count controls isolate composition in this synthetic cohort. Differences in slopes may be small and nonmonotone; these are not Monte Carlo bias estimates. Quiet status is independent of substance at generation. Hiding composition also changes the primary endpoint's quiet-versus-raised unknown ordering. This check retains its original band whether it passes or fails.
+
+## Choice with capacity and same-selection control
+
+| Mode | Decider | Median L1 | Worst L1 | Passes | Converged |
+| --- | --- | --- | --- | --- | --- |
+| capacity_and_selection | d0 | 0.170270 | 0.230103 | 8/8 | 8/8 |
+| capacity_and_selection | d1 | 0.157254 | 0.350015 | 6/8 | 8/8 |
+| capacity_and_selection | d2 | 0.203554 | 0.435789 | 7/8 | 8/8 |
+| no_capacity_same_selection | d0 | 0.054129 | 0.081111 | 8/8 | 8/8 |
+| no_capacity_same_selection | d1 | 0.054587 | 0.079076 | 8/8 | 8/8 |
+| no_capacity_same_selection | d2 | 0.049552 | 0.101844 | 8/8 | 8/8 |
+
+| Seed | Mode | Decider | L1 | Pass |
+| --- | --- | --- | --- | --- |
+| 2026120502 | capacity_and_selection | d0 | 0.098631 | True |
+| 2026120502 | capacity_and_selection | d1 | 0.113265 | True |
+| 2026120502 | capacity_and_selection | d2 | 0.196830 | True |
+| 2026120502 | no_capacity_same_selection | d0 | 0.059863 | True |
+| 2026120502 | no_capacity_same_selection | d1 | 0.056028 | True |
+| 2026120502 | no_capacity_same_selection | d2 | 0.033084 | True |
+| 2026121502 | capacity_and_selection | d0 | 0.132401 | True |
+| 2026121502 | capacity_and_selection | d1 | 0.350015 | False |
+| 2026121502 | capacity_and_selection | d2 | 0.197861 | True |
+| 2026121502 | no_capacity_same_selection | d0 | 0.066547 | True |
+| 2026121502 | no_capacity_same_selection | d1 | 0.064350 | True |
+| 2026121502 | no_capacity_same_selection | d2 | 0.043801 | True |
+| 2026122502 | capacity_and_selection | d0 | 0.161922 | True |
+| 2026122502 | capacity_and_selection | d1 | 0.128496 | True |
+| 2026122502 | capacity_and_selection | d2 | 0.069532 | True |
+| 2026122502 | no_capacity_same_selection | d0 | 0.031576 | True |
+| 2026122502 | no_capacity_same_selection | d1 | 0.061903 | True |
+| 2026122502 | no_capacity_same_selection | d2 | 0.054474 | True |
+| 2026123502 | capacity_and_selection | d0 | 0.178618 | True |
+| 2026123502 | capacity_and_selection | d1 | 0.340272 | False |
+| 2026123502 | capacity_and_selection | d2 | 0.435789 | False |
+| 2026123502 | no_capacity_same_selection | d0 | 0.033797 | True |
+| 2026123502 | no_capacity_same_selection | d1 | 0.053146 | True |
+| 2026123502 | no_capacity_same_selection | d2 | 0.101844 | True |
+| 2026124502 | capacity_and_selection | d0 | 0.144092 | True |
+| 2026124502 | capacity_and_selection | d1 | 0.251304 | True |
+| 2026124502 | capacity_and_selection | d2 | 0.249521 | True |
+| 2026124502 | no_capacity_same_selection | d0 | 0.081111 | True |
+| 2026124502 | no_capacity_same_selection | d1 | 0.013549 | True |
+| 2026124502 | no_capacity_same_selection | d2 | 0.032715 | True |
+| 2026125502 | capacity_and_selection | d0 | 0.190165 | True |
+| 2026125502 | capacity_and_selection | d1 | 0.150027 | True |
+| 2026125502 | capacity_and_selection | d2 | 0.177160 | True |
+| 2026125502 | no_capacity_same_selection | d0 | 0.039060 | True |
+| 2026125502 | no_capacity_same_selection | d1 | 0.079076 | True |
+| 2026125502 | no_capacity_same_selection | d2 | 0.044630 | True |
+| 2026126502 | capacity_and_selection | d0 | 0.197443 | True |
+| 2026126502 | capacity_and_selection | d1 | 0.110286 | True |
+| 2026126502 | capacity_and_selection | d2 | 0.224037 | True |
+| 2026126502 | no_capacity_same_selection | d0 | 0.062703 | True |
+| 2026126502 | no_capacity_same_selection | d1 | 0.026898 | True |
+| 2026126502 | no_capacity_same_selection | d2 | 0.067430 | True |
+| 2026127502 | capacity_and_selection | d0 | 0.230103 | True |
+| 2026127502 | capacity_and_selection | d1 | 0.164481 | True |
+| 2026127502 | capacity_and_selection | d2 | 0.209247 | True |
+| 2026127502 | no_capacity_same_selection | d0 | 0.048395 | True |
+| 2026127502 | no_capacity_same_selection | d1 | 0.036839 | True |
+| 2026127502 | no_capacity_same_selection | d2 | 0.083223 | True |
+
+## DD11 unchanged bar and prior controls
+
+| Truth | Median ratio | Worst ratio | Passes |
+| --- | --- | --- | --- |
+| d0 | 0.684743 | 1.009673 | 1/10 |
+| d1 | 0.652527 | 0.834705 | 0/10 |
+| d2 | 0.657320 | 0.784699 | 0/10 |
+| prior_draw | 0.592045 | 0.810486 | 3/10 |
+
+The repo reference .56 is quoted, not rerun; .50 by question 15 stays the bar. Original partner truths and priors remain mismatched in places. Failures remain failures.
+
+| Truth | SMC seed | Draw | Ratio | Pass |
+| --- | --- | --- | --- | --- |
+| d0 | 2026120503 |  | 0.608056 | False |
+| d0 | 2026120504 |  | 0.697952 | False |
+| d0 | 2026120505 |  | 0.648915 | False |
+| d0 | 2026120506 |  | 0.721707 | False |
+| d0 | 2026120507 |  | 0.548534 | False |
+| d0 | 2026120508 |  | 0.494956 | True |
+| d0 | 2026120509 |  | 0.712057 | False |
+| d0 | 2026120510 |  | 0.699771 | False |
+| d0 | 2026120511 |  | 1.009673 | False |
+| d0 | 2026120512 |  | 0.671534 | False |
+| d1 | 2026120503 |  | 0.672101 | False |
+| d1 | 2026120504 |  | 0.615943 | False |
+| d1 | 2026120505 |  | 0.834705 | False |
+| d1 | 2026120506 |  | 0.700877 | False |
+| d1 | 2026120507 |  | 0.605767 | False |
+| d1 | 2026120508 |  | 0.722826 | False |
+| d1 | 2026120509 |  | 0.589020 | False |
+| d1 | 2026120510 |  | 0.632952 | False |
+| d1 | 2026120511 |  | 0.571195 | False |
+| d1 | 2026120512 |  | 0.718625 | False |
+| d2 | 2026120503 |  | 0.661843 | False |
+| d2 | 2026120504 |  | 0.652797 | False |
+| d2 | 2026120505 |  | 0.687090 | False |
+| d2 | 2026120506 |  | 0.558423 | False |
+| d2 | 2026120507 |  | 0.591987 | False |
+| d2 | 2026120508 |  | 0.625690 | False |
+| d2 | 2026120509 |  | 0.669174 | False |
+| d2 | 2026120510 |  | 0.676191 | False |
+| d2 | 2026120511 |  | 0.612356 | False |
+| d2 | 2026120512 |  | 0.784699 | False |
+| prior_draw | 2026120503 | 0 | 0.399645 | True |
+| prior_draw | 2026120503 | 1 | 0.447007 | True |
+| prior_draw | 2026120503 | 2 | 0.810486 | False |
+| prior_draw | 2026120503 | 3 | 0.600226 | False |
+| prior_draw | 2026120503 | 4 | 0.590939 | False |
+| prior_draw | 2026120503 | 5 | 0.350801 | True |
+| prior_draw | 2026120503 | 6 | 0.593151 | False |
+| prior_draw | 2026120503 | 7 | 0.519278 | False |
+| prior_draw | 2026120503 | 8 | 0.621824 | False |
+| prior_draw | 2026120503 | 9 | 0.771379 | False |
+
+## Recovery comparison across versions
+
+V1/v2 columns are preserved historical results, not new reruns. Hazard errors use each version's registered truth. V1 choice is one base cohort; v2/v2.1 choice columns are eight-cohort medians, so they are descriptive comparisons.
+
+| Endpoint | Mode | V1 L1 | V2 L1 | V2.1 L1 |
+| --- | --- | --- | --- | --- |
+| next_priced_round_36m | oracle_complete | 0.997102 | 0.320116 | 0.320116 |
+| next_priced_round_36m | observed_MNAR | 1.938170 | 1.367367 | 1.202963 |
+| closed | oracle_complete | 0.824910 | 0.505043 | 0.505043 |
+| closed | observed_MNAR | 7.047856 | 1.203824 | 1.380410 |
+| exited | oracle_complete | 3.347106 | 1.407131 | 1.407131 |
+| exited | observed_MNAR | 7.643338 | 2.346537 | 2.445272 |
+
+| Capacity decider | V1 base L1 | V2 median L1 | V2.1 median L1 |
+| --- | --- | --- | --- |
+| d0 | 0.130436 | 0.170270 | 0.170270 |
+| d1 | 0.195805 | 0.157254 | 0.157254 |
+| d2 | 0.309294 | 0.203554 | 0.203554 |
+
+| DD11 d2 | V1 single ratio | V2 median ratio | V2.1 median ratio |
+| --- | --- | --- | --- |
+| Different replication counts | 0.661843 | 0.657320 | 0.657320 |
+
+
+## Gate 1 verification and limits
+
+31 tests passed using the documented existing engine environment. Initial invocations failed because the source path, then engine dependencies, were missing; no test assertion changed. An initial byte comparison ran before the second build exited and was repeated after completion. A report-rendering error from treating v1 as having v2 recovery declarations was corrected to compare the same funding/closure endpoints; no analysis changed. Both complete builds match across 39 data files, including corrected approval/deferred-export metadata. All 437 snapshotted v1/v2 external files are unchanged. All eight power cohorts pass (minimum 0.964187). Main closure visibility is 76/332; the highest sweep level retains only 29, reported without dropping that level. Full panel/schema/provenance/name checks and Ruff check/format pass. The whole repository suite was not run.
+
+Realism failures: funding_count_2025, funding_count_2025_Pre-seed, funding_count_2025_Seed. Quiet check: pass at 0.13107638888888884 against [0.10,1.00]. No result-driven changes were made. N1/N2/N3 are approved and deferred to Block 2; P1 is approved and gated by Blocks 1–3. No item is skipped because it is unticked.

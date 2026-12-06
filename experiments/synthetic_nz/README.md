@@ -62,3 +62,25 @@ Preflight checks all eight fixed generator seeds before any recovery, storing co
 The public information-rate panels differ in snippet text **and derived observations**, with the seven other tables shared. Main v2 truth/manifest.json inventories final data and analysis. truth/data-manifest.json inventories the immutable generator data for byte-identity checks, excluding itself and both manifest files. All oracle/point-recovery errors and failed bars remain visible in REPORT.md.
 
 To run the original tests without overwriting historical v1 test artifacts, use a pytest collection plugin that only redirects test_panel.py's OUTPUT_ROOT to ~/synthetic-nz-out/v2/v1-compatibility-tests. No test assertions or statistical settings change. Run the v2 tests and the existing boundary file with bytecode/cache disabled and basetemp under the v2 directory; the final handoff records the exact invocation.
+
+
+## V2.1 (2026-12-06)
+
+Read V2_1_DESIGN.md first; committed before generation at accfc5e. The four approvals
+N1/N2/N3/P1 are now ticked. Historical v1/v2 approval statements above describe those
+runs only. V2.1 uses its own ~/synthetic-nz-out/v2.1 directory, config_v21.py,
+build_v21.py and evaluate_v21.py. Closure hiding is base .78 times 15/13 for quiet
+ventures (capped at 1), with equal-count controls across the original five levels.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 ~/venvs/synthetic-nz/bin/python -B -m experiments.synthetic_nz.build_v21
+PYTHONDONTWRITEBYTECODE=1 ~/venvs/synthetic-nz/bin/python -B -m experiments.synthetic_nz.build_v21 --out ~/synthetic-nz-out/v2.1/replay
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:src:$HOME/venvs/synthetic-nz/lib/python3.12/site-packages $HOME/Documents/venture-frame/.venv/bin/python -B -m experiments.synthetic_nz.evaluate_v21 --checks preflight
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:src:$HOME/venvs/synthetic-nz/lib/python3.12/site-packages $HOME/Documents/venture-frame/.venv/bin/python -B -m experiments.synthetic_nz.evaluate_v21 --checks choices tradeoffs outcomes validate classifier realism
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:src:$HOME/venvs/synthetic-nz/lib/python3.12/site-packages $HOME/Documents/venture-frame/.venv/bin/python -B -m experiments.synthetic_nz.run_tests_v21
+```
+
+The existing main-checkout Python provides engine dependencies; the scientific venv
+on PYTHONPATH supplies the recorded numpy/scipy versions. Run no recovery before all
+eight preflight cohorts pass. The test runner changes output destinations only, to
+avoid rewriting v1/v2 files. No tests, bars, seeds or tolerances are weakened.
