@@ -1079,3 +1079,22 @@ V1/v2 columns are preserved historical results, not new reruns. Hazard errors us
 31 tests passed using the documented existing engine environment. Initial invocations failed because the source path, then engine dependencies, were missing; no test assertion changed. An initial byte comparison ran before the second build exited and was repeated after completion. A report-rendering error from treating v1 as having v2 recovery declarations was corrected to compare the same funding/closure endpoints; no analysis changed. Both complete builds match across 39 data files, including corrected approval/deferred-export metadata. All 437 snapshotted v1/v2 external files are unchanged. All eight power cohorts pass (minimum 0.964187). Main closure visibility is 76/332; the highest sweep level retains only 29, reported without dropping that level. Full panel/schema/provenance/name checks and Ruff check/format pass. The whole repository suite was not run.
 
 Realism failures: funding_count_2025, funding_count_2025_Pre-seed, funding_count_2025_Seed. Quiet check: pass at 0.13107638888888884 against [0.10,1.00]. No result-driven changes were made. N1/N2/N3 are approved and deferred to Block 2; P1 is approved and gated by Blocks 1–3. No item is skipped because it is unticked.
+
+
+## Gate 2: approved infrastructure — PASS
+
+N1: installed pyarrow 26.0.1 in ~/venvs/synthetic-nz; 18 Parquet copies match every
+CSV row, preserving UTF-8 cells and empty strings. Defaults: no compression, format
+2.6. Both independent builds match on all 57 generated data files after export.
+N2: committed fixture/v21 contains 120 unique ventures in paired CSV panels, 18
+public table files plus labelled digest manifest (14 MiB). Regeneration compares
+all bytes. This structural fixture is intentionally underpowered; it is not used
+as a hazard-recovery demonstration. No truth weights are committed.
+N3: git pull --ff-only succeeded, Already up to date; VEE remains
+1c1316741f43874ad25e10424b9e9695de9c3b30. A fresh blocklist scan covers 5,692
+normalized strings from 286 text files. All 4,231 v2.1 names pass both full-name and
+bare-token edit-distance-2 checks, case/accent-insensitive; binary/image assets
+remain outside coverage. The existing public deciders schema and FK tests are reused.
+All 34 tests, Ruff check/format and diff checks pass; 437 historical v1/v2 external
+files remain unchanged. No item is skipped for lack of approval. No engine/schema,
+shared-fixture, graph, push, PR or merge changes. Block 3 follows this passing gate.

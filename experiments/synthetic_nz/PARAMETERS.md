@@ -185,3 +185,11 @@ baselines within [.03,.25]. V2's new grids, amount scales [.5,2], pre-2020 share
 V2.1 closure hiding uses base .78 (assumption, sensitivity [.1,.9]) and quiet
 multiplier 15/13 (fixed, inherited from v1 (.78+.12)/.78). The clipped product is
 the sole closure hiding probability. No recovery-selected calibration is allowed.
+
+
+Block 2 provenance: N3 public VEE pull completed 2026-12-06; HEAD remains
+`1c1316741f43874ad25e10424b9e9695de9c3b30`. Rebuilt name blocklist: 5,692 strings;
+4,231 v2.1 names rechecked, zero full-name or bare-token collisions within distance
+2 after case/accent normalization. N2 fixture_ventures=120 remains the original
+default; N1 pyarrow=26.0.1, Parquet fields are text, uncompressed format 2.6.
+These infrastructure choices do not change generation or recovery parameters.

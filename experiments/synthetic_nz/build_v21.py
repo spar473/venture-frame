@@ -74,7 +74,10 @@ def build(out, seed=None, n=None, fixture=False):
         text=True,
     ).stdout.strip()
     if actual_commit != PINNED_VEE_COMMIT:
-        raise RuntimeError("VEE revision differs from the registered unrefreshed clone")
+        raise RuntimeError(
+            "VEE revision differs from registered clone; "
+            "N3 pull 2026-12-06 confirmed the pinned revision"
+        )
     shared, truth, opportunities, judgments, gates = simulate(
         config, seed, REFERENCE, name_guard=NameGuardV2(REFERENCE)
     )

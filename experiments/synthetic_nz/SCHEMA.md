@@ -56,3 +56,13 @@ V2 name safety tests both the full prefixed name and its bare invented token, no
 Closure truth additionally records one uniform per venture, used by the single closure-hiding parameter. Interval truth records the actual per-stage/year base hazards, so oracle exposure integrates the frozen calibrated grid rather than an assumed constant rate. Oracle power, its gate result, and closure visibility counts are labelled truth artifacts. NPZ replicate inputs carry the fixed label as a label array and are confined to external analysis/.
 
 N1 and N2 remain unticked: no Parquet copies and no committed generated fixture. Structural tests use two external 120-venture fixtures and do not claim those fixtures have recovery power. Full recovery requires the full-cohort power preflight first.
+
+
+## V2.1 approved exports
+
+Every public CSV table, including `deciders`, has a Parquet copy. Parquet columns
+are UTF-8 strings matching the CSV cells exactly (including empty strings and the
+synthetic label). Original row schemas and foreign keys are unchanged. The N2
+fixture/v21 exception contains 120 unique ventures in paired public CSV panels;
+all other generated data stays external. Public decider IDs d0/d1/d2 and their
+schema are reused without exposing truth weights.

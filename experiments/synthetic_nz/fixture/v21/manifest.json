@@ -1,0 +1,26 @@
+{
+  "files": {
+    "panel-v21-info08/deciders.csv": "1e26f017d13b32fa4707e611e100dd2fbc53edb8042a4fccb65bf2456f1c196a",
+    "panel-v21-info08/decisions.csv": "5e20728dec87f85ac364e383101e54d8836ce37f90ee9ce735c862de563f87f3",
+    "panel-v21-info08/events.csv": "aecefba824f1904094fd028fd3a98fa05e4c6af0054c0c94a19c8f602fc0909c",
+    "panel-v21-info08/evidence.csv": "bdba8f34bbd68b48660020bdc3740ed723eba66b487bdf078c9b9c7ac10cd650",
+    "panel-v21-info08/founders.csv": "b5a1c4dac9c6fb999155d0113d7e9d7dc15dcfe53274814991f418be5d481636",
+    "panel-v21-info08/investors.csv": "8a152891c8b280dd9abdbec40e0e7b4fde79d8ca4eb90a71f4e48a29a243d2a7",
+    "panel-v21-info08/observations.csv": "b4fa70afc7a70200999783d68320cef4d3641d74a7e763e947f6ef079eeb1043",
+    "panel-v21-info08/outcomes.csv": "e6403b5856483d3265b9f423c164669ce20a666603e5f030dd11ae6c34ef3655",
+    "panel-v21-info08/ventures.csv": "826991758fed282419a88d9c4e6cea5974a208f668273951f60720008c04dbcf",
+    "panel-v21-info25/deciders.csv": "1e26f017d13b32fa4707e611e100dd2fbc53edb8042a4fccb65bf2456f1c196a",
+    "panel-v21-info25/decisions.csv": "5e20728dec87f85ac364e383101e54d8836ce37f90ee9ce735c862de563f87f3",
+    "panel-v21-info25/events.csv": "aecefba824f1904094fd028fd3a98fa05e4c6af0054c0c94a19c8f602fc0909c",
+    "panel-v21-info25/evidence.csv": "0a3df1dd5590f6669a70fe8c289be0a86ee9fffc2bb6bb3c3b6b0624d91130dc",
+    "panel-v21-info25/founders.csv": "b5a1c4dac9c6fb999155d0113d7e9d7dc15dcfe53274814991f418be5d481636",
+    "panel-v21-info25/investors.csv": "8a152891c8b280dd9abdbec40e0e7b4fde79d8ca4eb90a71f4e48a29a243d2a7",
+    "panel-v21-info25/observations.csv": "e31dde229b4d02bd90d29e24a7e9b1230564c43110ace693136412982db663d2",
+    "panel-v21-info25/outcomes.csv": "e6403b5856483d3265b9f423c164669ce20a666603e5f030dd11ae6c34ef3655",
+    "panel-v21-info25/ventures.csv": "826991758fed282419a88d9c4e6cea5974a208f668273951f60720008c04dbcf"
+  },
+  "label": "Synthetic NZ venture panel: invented ventures, founders and investors with planted rules. This checks methods and pipelines. It says nothing about any real company, investor or fund.",
+  "seed": 2026120502,
+  "source": "Synthetic panel v2.1; approved N2, Kevin 2026-12-06",
+  "ventures": 120
+}

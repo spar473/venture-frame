@@ -84,3 +84,20 @@ The existing main-checkout Python provides engine dependencies; the scientific v
 on PYTHONPATH supplies the recorded numpy/scipy versions. Run no recovery before all
 eight preflight cohorts pass. The test runner changes output destinations only, to
 avoid rewriting v1/v2 files. No tests, bars, seeds or tolerances are weakened.
+
+
+Block 2 infrastructure is approved: pyarrow 26.0.1 is installed only in the synthetic
+venv. `python -m experiments.synthetic_nz.exports_v21` writes 18 Parquet copies and
+checks all rows. Every Parquet field is UTF-8 text, retaining the CSV spelling,
+empty strings and fixed synthetic label; no implicit numeric/null conversion.
+The export uses no compression and Parquet format 2.6. Repeat for the replay folder
+before comparing manifests. The committed fixture is 120 unique ventures, CSV only,
+under fixture/v21; see its manifest and test_v21_exports.py.
+
+N3 `git pull --ff-only` completed successfully on 2026-12-06 and returned Already
+up to date. Public VEE revision: `1c1316741f43874ad25e10424b9e9695de9c3b30`.
+The blocklist was rebuilt after the pull (5,692 normalized strings, 286 text files),
+and all 4,231 full names and bare invented tokens passed case/accent-insensitive
+edit-distance-2 checks. Both paired panels have identical name tables. Binary and
+image names are not covered. The public deciders table/schema and its decision FK
+check already existed; v2.1 full-panel foreign keys are checked again.

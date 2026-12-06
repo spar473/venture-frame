@@ -7,3 +7,4 @@ statsmodels
 jsonschema
 pytest
 ruff
+pyarrow==26.0.1
