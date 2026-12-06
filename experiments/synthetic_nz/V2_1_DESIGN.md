@@ -54,3 +54,14 @@ Use public reported-before-gate evidence only. Later public outcomes are selecti
 biased; oracle outcomes, if printed as a diagnostic, must be separately labelled.
 No tuning to agreement. Proposal notes name existing functions and required tests,
 with no engine implementation.
+
+
+## Dated post-result deviation: Gate 3, Kevin approval 2026-12-06
+
+The original strict-completeness Gate 3 failed at 4e24a9a, after reporting 13,733
+missing-measurement errors. Kevin then approved replacing the defective gate with
+the four conditions in GATE3_AMENDMENT_2026-12-06.md. This amendment was made
+AFTER seeing the result. Preserve the original failure; do not call the amendment
+preregistered. Full semantic completeness continues to fail, even if the amended
+loader gate passes. Check all four conditions before proceeding to approved Block 4.
+No test, bar, tolerance, seed, engine, schema, or generated panel changes.
