@@ -1098,3 +1098,31 @@ remain outside coverage. The existing public deciders schema and FK tests are re
 All 34 tests, Ruff check/format and diff checks pass; 437 historical v1/v2 external
 files remain unchanged. No item is skipped for lack of approval. No engine/schema,
 shared-fixture, graph, push, PR or merge changes. Block 3 follows this passing gate.
+
+
+## Gate 3: loader gaps — FAIL; work stopped
+
+For 2022 H1 (2022-06-30), the existing Case 2 importer produces a schema-1 project
+and dossier under v2.1/project. The 1,340 eligible ventures have 7,707 entered
+measurements and 13,733 open cells. Project loading and structural validation pass;
+the dossier has zero issues and 4,791 proposed, unreviewed claims. All source dates
+are on or before the gate. The read-only mcda validate command exits 1 with 13,733
+MISSING_MEASUREMENT errors and no other error codes. Open Questions exits 0,
+returning 26,231 questions (13,733 missing cells, 7,707 measurements without
+accepted support, 4,791 unreviewed claims). Both input files remain byte unchanged.
+
+The precommitted interpretation requires full semantic validation to pass, so Gate
+3 fails. Structural loading is not reclassified as a pass. No cells were imputed or
+cohort filtered to obtain a pass. LOADER_GAPS.md distinguishes missing panel/time,
+capacity-log and reporting-lag semantics from existing ReferenceCasesV2 support
+for censoring/unknown/competing outcomes. Outcome censoring is not falsely called
+an engine-wide format gap. No schema patch is needed to retain a draft, but the
+incomplete draft cannot run the requested complete screen.
+
+Block 4 (replay_demo.py and proposal notes) was not started because Gate 3 failed;
+P1 approval remains recorded. Nothing was skipped because an approval was unticked.
+All three realism misses, three capacity-choice failures and 36 of 40 DD11/control
+failures remain. Exit recovery is weak by design; the .9 sweep has 29 visible
+closures although the main demonstration retains 76. Binary/image names, the full
+repository test suite, and any investment interpretation remain unverified. No
+push, PR, merge, graph refresh, engine/schema/shared-fixture edits or ~/mcda-data.

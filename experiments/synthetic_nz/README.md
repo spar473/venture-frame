@@ -101,3 +101,9 @@ and all 4,231 full names and bare invented tokens passed case/accent-insensitive
 edit-distance-2 checks. Both paired panels have identical name tables. Binary and
 image names are not covered. The public deciders table/schema and its decision FK
 check already existed; v2.1 full-panel foreign keys are checked again.
+
+
+Current v2.1 status: Gates 1 and 2 pass; Gate 3 fails. The 2022 H1 project loads and
+Open Questions runs, but mcda validate returns 13,733 missing-measurement errors.
+See LOADER_GAPS.md and v2.1/analysis/loader-2022-H1.json. Block 4 was not started
+because the gate failed, despite its approval. No push/PR/merge; wait for review.
