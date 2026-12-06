@@ -151,3 +151,34 @@ Stable per-venture streams reached zero stage-count band violations after four e
 | 2023 | 0.21613984 | 0.15577962 | 0.04549489 | 0.04162251 | [0.895595105035394, 0.9550739577437078, 1.18716038556595, 0.7919327221475226] |
 | 2024 | 0.18889510 | 0.21730942 | 0.04754889 | 0.06523647 | [0.9725128955209946, 0.9601634582271286, 1.1894487569120602, 0.9181792607279682] |
 | 2025 | 0.18246508 | 0.16821555 | 0.04358704 | 0.04844977 | [1.0, 1.0, 1.0, 1.0] |
+
+
+## V2.1 disclosure of moved ranges (v1/v2 tables above preserved)
+
+The stress-assumption parameter is exactly `trait_sd`: the standard deviation of
+the Gaussian input BEFORE the logistic transform. V1 set it to .8 with a stated
+range [.5,1.2]. V2 set it to 2.0, OUTSIDE that original range, and restated the
+range as [1.5,2.5]. It was chosen to span the rubric bands and improve expected
+hazard information, as a benchmark stress assumption rather than an NZ estimate.
+It is NOT the approximately .314 empirical SD of the resulting bounded latent
+traits: those are logistic-transformed correlated Gaussian draws (with small
+sector shifts); their SD is induced nonlinearly by the input SD and distribution.
+
+A comparison of all v1/v2 config differences and the design/parameter documents
+finds one other existing parameter whose old range does not cover the new value:
+`entry_stage_p` moved from [.58,.29,.10,.03], each +/- .1 and renormalised, to
+[.16,.64,.12,.08]. The first two components exceed those old component ranges.
+V2 replaced that sensitivity convention with the fixed design-visible calibrated
+mix (all four stages retained); it did not state a new numerical sensitivity range.
+V2.1 keeps that mix fixed and explicitly restates its range as fixed for this run.
+`initial_tracking_delay_days=0` is a new v2 control replacing the v1 intake delay
+bounded by `tracking_delay_cap_days=180` (old cap sensitivity 30..365 days). Zero
+delay is outside that prior delay convention; its v2/v2.1 range is fixed zero.
+Other existing changed numerical controls stay within their original ranges:
+funding/closure coefficients at inclusive +/- .8, round_log_sd .55, and funding
+baselines within [.03,.25]. V2's new grids, amount scales [.5,2], pre-2020 share
+[.75,.95], hiding and power settings are new controls, not silently moved v1 ranges.
+
+V2.1 closure hiding uses base .78 (assumption, sensitivity [.1,.9]) and quiet
+multiplier 15/13 (fixed, inherited from v1 (.78+.12)/.78). The clipped product is
+the sole closure hiding probability. No recovery-selected calibration is allowed.
