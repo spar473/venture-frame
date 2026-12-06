@@ -115,3 +115,23 @@ completeness still fails. `check_gate3_amendment.py` verifies exact missing-cell
 identity and count against observations, validation, and CLI Open Questions, and
 explains the pre-tracking and historical-version differences. GATE-3.md now records
 PASS under the amended conditions; proceed to Block 4. No tests/bars/seeds changed.
+
+
+Final Block 4 status: the replay is deterministic and the three proposal notes are
+written. All three actual SMAA-2 screens are blocked by missing public ratings;
+no engine picks, agreement, or counterfactual improvements are fabricated. Gate 4
+passes its original execution/limits conditions, not a screening-performance bar.
+39 targeted tests pass. See REPORT.md, REPLAY_DESIGN.md, proposals/, and the external
+v2.1/replay-demo/REPORT.md. No engine/schema/test-bar/seed changes; wait for review.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:src:$HOME/venvs/synthetic-nz/lib/python3.12/site-packages $HOME/Documents/venture-frame/.venv/bin/python -B -m experiments.synthetic_nz.check_gate3_amendment
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:src:$HOME/venvs/synthetic-nz/lib/python3.12/site-packages $HOME/Documents/venture-frame/.venv/bin/python -B -m experiments.synthetic_nz.replay_demo
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:src:$HOME/venvs/synthetic-nz/lib/python3.12/site-packages $HOME/Documents/venture-frame/.venv/bin/python -B -m experiments.synthetic_nz.replay_demo --out ~/synthetic-nz-out/v2.1/replay-demo-repeat
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:src:$HOME/venvs/synthetic-nz/lib/python3.12/site-packages $HOME/Documents/venture-frame/.venv/bin/python -B -m experiments.synthetic_nz.run_tests_v21
+```
+
+`check_gate3_amendment` preserves and supersedes the historical strict-completeness
+failure in loader_v21.py; it does not make that full validation pass. The amended
+gate record explains raw pre-tracking missing cells and corrects the historical
+15,202 count to v1, with v2 at 13,796 for 2025 H2. No old reports/data are rewritten.

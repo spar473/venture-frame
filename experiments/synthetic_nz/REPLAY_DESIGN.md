@@ -42,8 +42,8 @@ the engine, schema, tests, pass bars, tolerances, seeds, panels or held-out targ
   with existing Clopper-Pearson 95% intervals, and worst-case bounds retaining unknown
   and censored. Compare advance versus not-advance and report ordinal-action/future
   funding Spearman with the same bootstrap settings where defined.
-- Selection is planted in build.simulate: after the first non-advance, later event
-  reporting probability is multiplied by .45. Current-gate/decider associations need
+- Selection is planted in build.simulate: after the first non-advance, later non-closure event
+  reporting probability is multiplied by .45; closures use the registered hiding rule. Current-gate/decider associations need
   not reproduce that causal contrast. Observed-only outcomes are selected; none of
   these associations estimates the effect of screening or a fund's return. Later
   gates have many expired outcome windows and follow-up ends 2025-12-31.

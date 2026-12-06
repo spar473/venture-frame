@@ -1151,3 +1151,45 @@ quoted baseline: 15,202 - 1,406 (version at the same late gate) - 174 (gate/coho
 at v2) + 111 (closure-visibility change at 2022 H1) = 13,733. No missing rating was
 filled. Exact checks and CLI logs are in v2.1/analysis/gate3-amended.json. No tests,
 bars, tolerances or seeds changed. Block 4 may proceed under the amended gate.
+
+## Block 4: deterministic replay, blocked SMAA-2 screens, proposal notes
+
+Gate 4 meets its original execution/limits conditions: two independent executions match all eight artifact files, and limits are explicit. This is **not a successful screening comparison**. The actual existing SMAA-2 method refuses all three public-only projects for missing ratings. Numerical engine agreement, screen/outcome correlations, engine top-pick sets and counterfactual changes are unavailable, not zero, an empty advance set, or no change. No input is filled or cohort filtered to get a ranking. The five replay contracts were written before their first execution; all existing test files, bars and seeds remain unchanged.
+
+| Evidence cutoff | Decision date | Tracked ventures | Rated public cells | Missing cells / actual engine errors |
+| --- | --- | --- | --- | --- |
+| 2020-07-01 | 2020-06-30 | 1263 | 3117 | 17091 |
+| 2022-07-01 | 2022-06-30 | 1340 | 4791 | 16649 |
+| 2025-07-01 | 2025-06-30 | 1469 | 6756 | 16748 |
+
+Projects use the Case 2 scored rubric and Technical/IP-led ranking prior. Only parseable public snippets reported strictly before each cutoff enter ratings. No observation judgements, oracle traits/outcomes, decider truths or later snippets enter the project. At 2022 H1 the replay has 4,791 sourced values and 16,649 open cells: the amended loader project also contained 2,916 simulated judgement values, so 13,733 + 2,916 = 16,649. This difference is required by the public-only replay; it is not a change in the amended gate or the panel.
+
+The seed remains 2026120503; native SMAA-2 defaults stay at 10,000 samples and 95% confidence. No samples are actually drawn for blocked projects. If those projects were made complete, their full-cohort workload would also exceed the existing 10^8 draws × alternatives × leaves limit; that is a code-visible counterfactual limit, not another observed error from these blocked runs. No sample count, cohort, test tolerance or work cap was changed.
+
+### Recorded actions and later public funding outcomes
+
+| Cutoff | Decider | Considered | Actual advances | Potential future n: advance / other | Resolved funding n | Action/future-event Spearman (95% CI) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2020-07-01 | d0 | 887 | 30 | 25 / 839 | 394 | 0.1501 [0.0508, 0.2408] |
+| 2020-07-01 | d1 | 885 | 24 | 24 / 842 | 408 | 0.1159 [0.0110, 0.2131] |
+| 2020-07-01 | d2 | 910 | 18 | 15 / 879 | 411 | 0.1804 [0.0743, 0.2758] |
+| 2022-07-01 | d0 | 419 | 30 | 29 / 362 | 206 | 0.0309 [-0.1192, 0.1812] |
+| 2022-07-01 | d1 | 426 | 24 | 21 / 376 | 183 | 0.1884 [0.0915, 0.2717] |
+| 2022-07-01 | d2 | 419 | 18 | 15 / 373 | 195 | 0.1319 [0.0013, 0.2316] |
+| 2025-07-01 | d0 | 357 | 30 | 3 / 39 | 2 | unavailable |
+| 2025-07-01 | d1 | 337 | 24 | 6 / 42 | 4 | 1.0000 [1.0000, 1.0000] |
+| 2025-07-01 | d2 | 352 | 18 | 3 / 47 | 3 | unavailable |
+
+Action is ordinal (advance=2, watch=1, pass=0); these correlations compare recorded actions to resolved later public outcomes, not engine agreement. At 2025 d1 the apparent rho=1 and bootstrap interval [1,1] come from only four resolved cases, with 666/2,000 undefined resamples. This degenerate interval is not evidence of precision. The other two 2025 action/funding correlations are undefined. All missing/degenerate quantities retain explicit unavailable reasons.
+
+The full external report contains all three endpoints, status counts, existing Clopper-Pearson 95% intervals for coverage and resolved event shares, unresolved bounds, and advance/non-advance contrasts. Outcomes retain their original first-tracked 36-month windows: ended windows and public endpoints before each cutoff are excluded, never reanchored to the gate. Unknown and censored remain unresolved, and unknown cases may hide earlier events. Only 2–4 funding outcomes are resolved per decider in the 2025 comparison. Follow-up ends 2025-12-31.
+
+Selection is planted: later non-closure reporting is multiplied by .45 after the first non-advance; closures use the separate registered hiding mechanism. Current-gate/current-decider coverage contrasts can reverse and do not identify that causal effect. Resolved-only associations are selected. Neither observed outcomes nor these intervals establish a benefit from replacing a decider, investment performance, a success probability or empirical NZ validity.
+
+### Deliverables and verification
+
+`replay_demo.py` writes eight files under ~/synthetic-nz-out/v2.1/replay-demo: three existing-format projects, three public provenance files, summary.json and REPORT.md. The independent replay-demo-repeat directory matches every byte. Actual advance IDs are in summary.json; engine top picks and changed-call fields are null with reasons. No outcome/truth data enters project construction. Saved replay projects load as schema 7. Manifests and gate checks are in analysis/replay-demo-manifest.json and analysis/gate-4-checks.json.
+
+Three one-page notes are committed in proposals/: open-cell-decision-impact.md, three-assumption-display.md and decision-focused-tradeoff-questions.md. Each names exact existing functions, the additional work and tests needed, supported and unsupported claims. They acknowledge existing missing-measurement refusals and simulated-answer sidecar safeguards. No proposed engine feature is implemented.
+
+All 39 targeted tests pass, including all earlier tests and five new replay contracts: strict future-evidence exclusion, actual sparse-engine refusal, real SMAA-2 on a complete dominance case, agreement/bootstrap invariants, and original outcome-window/unknown-status semantics. Ruff check/format and diff checks pass. The 437 historical v1/v2 files and 57 generated panel files remain unchanged. The full repository suite was not run. All four approvals are ticked; no unticked skips. Numeric engine comparisons remain blocked by the existing method; no engine/schema/shared-fixture changes, push, PR, merge, graph refresh or ~/mcda-data.
