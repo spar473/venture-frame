@@ -1126,3 +1126,28 @@ failures remain. Exit recovery is weak by design; the .9 sweep has 29 visible
 closures although the main demonstration retains 76. Binary/image names, the full
 repository test suite, and any investment interpretation remain unverified. No
 push, PR, merge, graph refresh, engine/schema/shared-fixture edits or ~/mcda-data.
+
+
+## Gate 3 amendment — PASS under Kevin's post-result conditions, 2026-12-06
+
+Kevin approved replacing the defective gate AFTER seeing its failure. This is a
+dated deviation, not preregistration; the original failure and full-completeness
+errors remain in the sections above and GATE-3-ORIGINAL.md. The amendment is
+recorded in GATE3_AMENDMENT_2026-12-06.md (commit 8e47154).
+
+All four amended conditions pass: (1) only MISSING_MEASUREMENT error codes;
+(2) exactly 13,733 missing cells in the unchanged 1,340-venture project cohort,
+with identical cell IDs in the observations and validation errors; (3) the existing
+CLI Open Questions command exits 0 and lists exactly those 13,733 missing cells;
+(4) LOADER_GAPS.md gives concrete artifacts, field mappings and adjacent-format
+support. Full mcda validate still exits 1; this is explicitly allowed by the amendment.
+The raw 1,500-venture table has 16,293 missing cells at 2022 H1, including 2,560
+pre-tracking placeholders for 160 future entrants excluded by the original importer.
+No eligibility or completeness filter was changed after results.
+
+Correction: 15,202 was v1 at 2025 H2, not v2. V2 has 13,796 at 2025 H2 and 13,622
+at 2022 H1; v2.1 has 13,929 at 2025 H2 and 13,733 at 2022 H1. Relative to the
+quoted baseline: 15,202 - 1,406 (version at the same late gate) - 174 (gate/cohort
+at v2) + 111 (closure-visibility change at 2022 H1) = 13,733. No missing rating was
+filled. Exact checks and CLI logs are in v2.1/analysis/gate3-amended.json. No tests,
+bars, tolerances or seeds changed. Block 4 may proceed under the amended gate.

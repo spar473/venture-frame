@@ -2,7 +2,7 @@ Synthetic NZ venture panel: invented ventures, founders and investors with plant
 
 # Existing-format loader exercise: 2022 H1
 
-**Gate 3 FAIL.** The project loads, the dossier previews without issues, and Open
+**Original Gate 3 FAIL (historical result at 4e24a9a).** The project loads, the dossier previews without issues, and Open
 Questions runs, but full `mcda validate` exits 1 with 13,733 missing-measurement
 errors. The design committed at accfc5e registered that semantic validation must
 pass; structural loading alone does not meet that interpretation. No cell was
@@ -47,7 +47,9 @@ missing cells, unknown requirements, and dossier review/provenance gaps. Ranking
 weight/class sensitivity and method comparison cannot run on this incomplete draft;
 no SMAA-2 uncertainty section was supplied. Open Questions running is not evidence
 that the screen can rank the cohort. This count is for a different snapshot/version
-than the earlier 15,202-error v2 demonstration; it is not a claimed improvement.
+than the earlier demonstration; 15,202 belongs to v1 at 2025 H2, while v2 at
+that date has 13,796. The post-result amendment reconciliation below gives the
+full arithmetic; none of these count changes is a claimed completeness repair.
 
 Reproduce with the README's existing engine/scientific environment:
 
@@ -82,3 +84,37 @@ but inventing reviews or accepting every claim to remove warnings is not allowed
 No engine, schema, shared fixture, test bar, tolerance or seed changed. Resolving
 13,733 open cells or explicitly choosing an uncertainty policy requires a new
 reviewed task; this run stops at its failed gate.
+
+
+## Kevin's amended Gate 3 — post-result deviation, 2026-12-06
+
+Kevin explicitly approved changing the defective gate AFTER seeing the result.
+The original failure above is retained. The amended gate requires only missing
+measurement error codes, exact observation-cell count reconciliation, Open
+Questions listing those cells, and a concrete gap list. Verification is recorded
+in analysis/gate3-amended.json and GATE-3.md; no errors are removed or imputed.
+
+The original 2022 H1 project cohort is 1,340 ventures (21,440 cells). The full
+1,500-venture observation table has 16,293 `missing` cells that day; 2,560 are the
+sixteen pre-tracking placeholders for each of 160 ventures not yet in the project.
+Thus 16,293 - 2,560 = 13,733 missing cells in the unchanged eligible cohort. Match
+each (venture_id, criterion_id), not just the total, to validation and Open Questions.
+This eligibility rule predates the result; no complete-case filtering was introduced.
+
+| Version / gate | Eligible ventures | Eligible missing cells | Full-panel missing cells |
+| --- | --- | --- | --- |
+| v1 / 2025-12-31 | 1500 | 15202 | 15202 |
+| v2 / 2025-12-31 | 1500 | 13796 | 13796 |
+| v2 / 2022-06-30 | 1340 | 13622 | 16182 |
+| v2.1 / 2025-12-31 | 1500 | 13929 | 13929 |
+| v2.1 / 2022-06-30 | 1340 | 13733 | 16293 |
+
+My earlier v2.1 note incorrectly called 15,202 a v2 result. The preserved v1
+REPORT_V1.md and root analysis/import.json identify it as v1; v2/analysis/import.json
+records 13,796. Relative to the quoted 15,202, the full arithmetic is:
+15,202 - 1,406 (v1 to v2 at the same 2025 H2 gate) - 174 (v2 at 2022 H1 rather
+than 2025 H2, including its smaller eligible cohort) + 111 (v2 to v2.1 at the same
+2022 H1 gate) = 13,733. V2.1 changes closure visibility, which changes public
+snippets and derived observations. Comparing at the same 2025 H2 gate instead gives
+13,796 + 133 = 13,929; moving to 2022 H1 then subtracts 196. Neither decomposition
+is a measurement-filling improvement. Source panels and original imports are read-only.

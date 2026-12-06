@@ -107,3 +107,11 @@ Current v2.1 status: Gates 1 and 2 pass; Gate 3 fails. The 2022 H1 project loads
 Open Questions runs, but mcda validate returns 13,733 missing-measurement errors.
 See LOADER_GAPS.md and v2.1/analysis/loader-2022-H1.json. Block 4 was not started
 because the gate failed, despite its approval. No push/PR/merge; wait for review.
+
+
+2026-12-06 update: Kevin approved a dated Gate 3 amendment AFTER seeing the result.
+All four amended conditions pass. The original failure remains historical; full
+completeness still fails. `check_gate3_amendment.py` verifies exact missing-cell
+identity and count against observations, validation, and CLI Open Questions, and
+explains the pre-tracking and historical-version differences. GATE-3.md now records
+PASS under the amended conditions; proceed to Block 4. No tests/bars/seeds changed.
