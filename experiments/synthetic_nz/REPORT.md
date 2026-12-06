@@ -1193,3 +1193,45 @@ Selection is planted: later non-closure reporting is multiplied by .45 after the
 Three one-page notes are committed in proposals/: open-cell-decision-impact.md, three-assumption-display.md and decision-focused-tradeoff-questions.md. Each names exact existing functions, the additional work and tests needed, supported and unsupported claims. They acknowledge existing missing-measurement refusals and simulated-answer sidecar safeguards. No proposed engine feature is implemented.
 
 All 39 targeted tests pass, including all earlier tests and five new replay contracts: strict future-evidence exclusion, actual sparse-engine refusal, real SMAA-2 on a complete dominance case, agreement/bootstrap invariants, and original outcome-window/unknown-status semantics. Ruff check/format and diff checks pass. The 437 historical v1/v2 files and 57 generated panel files remain unchanged. The full repository suite was not run. All four approvals are ticked; no unticked skips. Numeric engine comparisons remain blocked by the existing method; no engine/schema/shared-fixture changes, push, PR, merge, graph refresh or ~/mcda-data.
+
+# Block 4b (v2.1b): replay on the considered cohort, 2026-12-07
+
+Added by Claude Code after taking over from the retired agent. Earlier sections above are
+unchanged. Design `REPLAY_V2_1B_DESIGN.md` was committed (`872f7b8`) before any v2.1b code; code
+and tests in `c2a882a`. Outputs: `~/synthetic-nz-out/v2.1b/cohort-replay/` (and an identical
+`cohort-replay-repeat/`); gate record `~/synthetic-nz-out/GATE-4B.md`. This checks the pipeline,
+not whether a screen helps. I wrote this step, so it has not been independently reviewed.
+
+**Why.** The v2.1 replay screened every tracked venture (1,263 to 1,469 per project), which no
+analyst rates at once. Block 4b screens only each decider's considered cohort at a gate (one
+`cohort_id` in `decisions.csv`: 328 to 910 ventures), from public snippets reported on or before
+the gate. Missing stays missing.
+
+**Result: every screen is still blocked, in all nine demo cohorts** (d0, d1, d2 at 2020-06-30,
+2022-06-30 and 2025-06-30, the gates the v2.1 replay registered):
+
+| Mechanism (existing function) | Status | Why |
+| --- | --- | --- |
+| Reduced view, criteria every venture in the cohort has (`complete_case`, Velocity all-winners view) | blocked | No criterion is publicly rated for every venture in any of the 36 cohorts; best coverage is 158 of 887 (2020-06-30 d0) to 139 of 352 (2025-06-30 d2). The view keeps no criterion. |
+| Unknown bounds (`screening_bounds`, main `7458043`) | unavailable | Refuses numeric unknowns by design; every cohort has open market size/growth cells (1,499 to 433). |
+| Native SMAA-2, all 16 criteria (context) | blocked | Missing measurements only: 2020 11,981 / 11,946 / 12,295; 2022 5,170 / 5,205 / 5,122; 2025 3,807 / 3,631 / 3,804. The 2020 cohorts also exceed the 10^8 work cap (max 625 ventures at 16 leaves); validation refuses first. |
+
+I checked coverage before writing the design and disclosed it there, so this outcome was expected
+and stated in advance; nothing was changed after the run to make a screen run. Engine picks against
+actual advances (overlap, Jaccard, rank correlation) and engine against outcomes are therefore
+**unavailable**, not zero. The decider-against-outcome figures repeat the v2.1 replay exactly (36 of
+36 fields), because that replay already worked within each considered set; for example 2020-06-30
+d0 (n = 887): Spearman(action, next priced round) 0.150 [0.051, 0.241] on 394 resolved; 2025-06-30
+d1 (n = 337): rho = 1 [1, 1] on 4 resolved with 666 of 2,000 bootstraps undefined, which is
+degenerate. These are selected follow-up under the planted .45 reporting rule, not causal.
+
+What it would take: for the reduced view, a smaller better-evidenced selection, which is a new
+selection policy needing Kevin's decision (the registered sub-cohort rule is for the work cap
+only and was never triggered); for unknown bounds, explicit numeric measurement bounds or an
+owner-approved scope without the two numeric leaves; for native SMAA-2, all 16 cells rated and
+cohorts within the work cap.
+
+Verification run: two executions byte-identical (20 files); 18 tests passed (10 new, including
+planted violations of gate dating, cohort identity and no-fill; 5 existing replay; 3 boundary);
+ruff clean; the v2.1 replay outputs still match their manifest. Not run: the full repository suite
+and the earlier recovery batch.
