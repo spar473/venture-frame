@@ -118,3 +118,19 @@ than 2025 H2, including its smaller eligible cohort) + 111 (v2 to v2.1 at the sa
 snippets and derived observations. Comparing at the same 2025 H2 gate instead gives
 13,796 + 133 = 13,929; moving to 2022 H1 then subtracts 196. Neither decomposition
 is a measurement-filling improvement. Source panels and original imports are read-only.
+
+
+## Panel v2.2 screener layer — 2026-12-08
+
+Added by Claude Code under Kevin's approval V1. Earlier text above is unchanged. Mechanics demo:
+any lift it shows measures the generator's own assumptions, not evidence about NZ ventures.
+
+| Panel content | Existing mapping used | Remaining gap |
+| --- | --- | --- |
+| Screener ratings (`v2.2/ratings/*.csv.gz`, judgement-only, rater `screener-s0`) | One complete `Project` per cohort and noise level; each cell also an `EvidenceDossier` `Claim` with `origin.kind = "tool"`, `tool_id = "synthetic-screener-v2.2"`, no review. 18 projects: 0 structure errors, 0 `validate_project` errors, 0 dossier issues, every claim unreviewed (`v2.2/analysis/loader-check.json`) | `Performance` stores only a value, so the judgement-only flag, rater id and noise setting live in the dossier claim and the panel CSV, not in the project. Nothing in the project stops an unreviewed proposal from being ranked; SMAA-2 ranks it as given. |
+| Analyst bias and noise | None in the project | Rater reliability, bias and per-cell noise have no typed field; the uncertainty model is not told the ratings are noisy (no `SmaaModel` measurement uncertainty is supplied), so ranking confidence reflects weight uncertainty only. |
+| Cohorts over the work cap (2020: 887/885/910) | Rule-based sub-cohort of 625 (DESIGN_V2_2 section 5) | The project does not record that it is a sub-sample; the label lives in the replay summary and report only. |
+| Gates other than the three H1 demo gates | Not generated | v2.2 rates only 2020-06-30, 2022-06-30 and 2025-06-30. |
+
+Missing measurements: none in v2.2 grids by construction; the public-evidence gaps recorded above
+are unchanged and not repaired by this layer.

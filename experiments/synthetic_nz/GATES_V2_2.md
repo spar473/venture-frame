@@ -22,3 +22,8 @@ Replay ran twice, byte-identical: 54 native SMAA-2 runs (9 cohorts x 2 noise lev
 the pre-registered rule; one control (b) exclusion is the degenerate 2025 d1 cohort (4 resolved).
 Main lift positive in all 2020/2022 cohorts; the expected low-versus-high noise difference is not
 clearly visible. No gate or criterion amended.
+
+## Gate 4 — PASS, 2026-12-08
+REPORT.md and LOADER_GAPS.md v2.2 sections appended (earlier bytes unchanged), handoff written to
+`~/mcda-data/HANDOFF-V22.md`. Results table, pre-registered criteria and which were met are in the
+REPORT section. Mechanics demo only: the lift measures the generator's own assumptions.

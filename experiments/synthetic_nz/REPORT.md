@@ -1235,3 +1235,77 @@ Verification run: two executions byte-identical (20 files); 18 tests passed (10 
 planted violations of gate dating, cohort identity and no-fill; 5 existing replay; 3 boundary);
 ruff clean; the v2.1 replay outputs still match their manifest. Not run: the full repository suite
 and the earlier recovery batch.
+
+# Panel v2.2: screener-rating layer and replay, 2026-12-08
+
+Added by Claude Code under Kevin's approval V1 (2026-12-08). Earlier sections are unchanged.
+**This is a mechanics demo. Any lift it shows measures the generator's own assumptions, not evidence
+about NZ ventures, and it does not validate Venture Frame or any screening method.** Design
+`DESIGN_V2_2.md` (committed alone, `127a6d1`); gate log `GATES_V2_2.md`; outputs
+`~/synthetic-nz-out/v2.2/`. Self-run, not independently reviewed.
+
+**Outcome.** With a synthetic screener rating every criterion, the considered-cohort replay now runs
+end to end: all 54 native SMAA-2 runs returned rankings with no refusals, and all six controls fall
+to the null under the pre-registered rule. The built-in lift shows up in the 2020 and 2022 cohorts,
+but the expected weakening from low to high rating noise is not visible at these outcome counts.
+
+**Layer.** Rating = clip(criterion latent + per-criterion analyst bias N(0, 0.05) + sigma x N(0, 1)),
+mapped by the existing `build.rung`; sigma 0.10 (low) and 0.30 (high), common noise draws; own seed
+stream `SeedSequence(2026120502, spawn_key=(16,))`. It reads only the v2.1 criterion latents and the
+public venture table, never decisions, outcomes or hazard fields. Every rating is judgement-only, an
+unreviewed tool proposal in Venture Frame terms. Grids are complete; 2020 cohorts are sub-sampled
+(625 of 887 / 885 / 910) by a sector x stage, sha256-ordered rule.
+
+**Results.** M1 = Spearman(-expected rank, next priced round within the original 36-month window)
+on resolved ventures, 95% bootstrap interval (2,000 resamples). (c2) is the resolved event share.
+
+| Cohort (screened, resolved n) | Noise | Main | (a) shuffled | (b) permuted latents | (c1) random | (c2) base rate |
+| --- | --- | --- | --- | --- | --- | --- |
+| g20200630d0 (sub-sampled (625 of 887), n=279) | low | 0.148 [0.048, 0.247] | 0.049 [-0.053, 0.154] | -0.023 [-0.143, 0.108] | 0.022 [-0.084, 0.127] | 0.100 (28/279) |
+| g20200630d0 (sub-sampled (625 of 887), n=279) | high | 0.138 [0.044, 0.229] | -0.037 [-0.144, 0.082] | -0.028 [-0.148, 0.101] | 0.022 [-0.084, 0.127] | 0.100 (28/279) |
+| g20200630d1 (sub-sampled (625 of 885), n=297) | low | 0.105 [-0.009, 0.215] | -0.060 [-0.176, 0.061] | -0.002 [-0.120, 0.118] | -0.041 [-0.145, 0.072] | 0.077 (23/297) |
+| g20200630d1 (sub-sampled (625 of 885), n=297) | high | 0.084 [-0.021, 0.184] | 0.045 [-0.053, 0.146] | -0.009 [-0.119, 0.103] | -0.041 [-0.145, 0.072] | 0.077 (23/297) |
+| g20200630d2 (sub-sampled (625 of 910), n=287) | low | 0.146 [0.041, 0.245] | -0.021 [-0.142, 0.096] | 0.003 [-0.117, 0.120] | -0.050 [-0.147, 0.055] | 0.080 (23/287) |
+| g20200630d2 (sub-sampled (625 of 910), n=287) | high | 0.125 [0.024, 0.219] | -0.056 [-0.164, 0.050] | -0.024 [-0.134, 0.091] | -0.050 [-0.147, 0.055] | 0.080 (23/287) |
+| g20220630d0 (419, n=206) | low | 0.024 [-0.131, 0.183] | -0.028 [-0.160, 0.103] | -0.035 [-0.154, 0.090] | 0.034 [-0.054, 0.114] | 0.029 (6/206) |
+| g20220630d0 (419, n=206) | high | 0.042 [-0.118, 0.207] | -0.012 [-0.193, 0.169] | -0.006 [-0.173, 0.161] | 0.034 [-0.054, 0.114] | 0.029 (6/206) |
+| g20220630d1 (426, n=183) | low | 0.121 [-0.029, 0.251] | 0.180 [0.045, 0.287] | 0.032 [-0.100, 0.129] | 0.012 [-0.126, 0.147] | 0.027 (5/183) |
+| g20220630d1 (426, n=183) | high | 0.121 [-0.022, 0.250] | -0.030 [-0.203, 0.165] | 0.047 [-0.107, 0.170] | 0.012 [-0.126, 0.147] | 0.027 (5/183) |
+| g20220630d2 (419, n=195) | low | 0.133 [-0.027, 0.258] | -0.055 [-0.221, 0.104] | 0.027 [-0.104, 0.140] | 0.091 [-0.006, 0.179] | 0.031 (6/195) |
+| g20220630d2 (419, n=195) | high | 0.150 [0.002, 0.265] | 0.070 [-0.070, 0.198] | 0.062 [-0.109, 0.201] | 0.091 [-0.006, 0.179] | 0.031 (6/195) |
+| g20250630d0 (357, n=2) | low | undef. | undef. | undef. | undef. | 0.000 (0/2) |
+| g20250630d0 (357, n=2) | high | undef. | undef. | undef. | undef. | 0.000 (0/2) |
+| g20250630d1 (337, n=4) | low | 0.258 [-1.000, 1.000] | -0.258 [-1.000, 1.000] | 0.775 [0.775, 1.000] | 0.258 [-1.000, 1.000] | 0.250 (1/4) |
+| g20250630d1 (337, n=4) | high | 0.775 [0.775, 1.000] | 0.258 [-1.000, 1.000] | 0.775 [0.775, 1.000] | 0.258 [-1.000, 1.000] | 0.250 (1/4) |
+| g20250630d2 (352, n=3) | low | undef. | undef. | undef. | undef. | 0.000 (0/3) |
+| g20250630d2 (352, n=3) | high | undef. | undef. | undef. | undef. | 0.000 (0/3) |
+
+**Pre-registered criteria and whether they were met.**
+
+| Criterion (DESIGN_V2_2 section 7) | Result | Met |
+| --- | --- | --- |
+| Mechanics: SMAA-2 returns a result for 9 cohorts x 2 noise x 3 conditions | 54 of 54, no refusals | yes |
+| Control (a), low: at most one defined cohort's interval excludes 0 | 1 of 7 (2022 d1, 0.180 [0.045, 0.287]) | yes |
+| Control (a), high | 0 of 7 | yes |
+| Control (b), low | 1 of 7 (2025 d1, 4 resolved, degenerate) | yes |
+| Control (b), high | 1 of 7 (2025 d1, 4 resolved, degenerate) | yes |
+| Control (c1) random, low and high | 0 of 7 each | yes |
+| Control (c2) base rate computed for every cohort with a resolved outcome | computed | yes |
+| Main: no pass bar; expected positive at low noise in 2020/2022, weaker at high | positive in 6 of 6 at both levels; intervals exclude 0 in 2020 d0, d2 (both levels) and 2022 d2 (high); no clear low-to-high weakening | expectation partly met |
+
+**What the lift does and does not mean.** The same latent drives the ratings, the outcome hazards
+and the deciders' assessments, so a positive association is planted. It shows the pipeline carries
+that planted signal from ratings through SMAA-2 to outcomes, and that removing it (controls a, b)
+removes the association. It does not show that Venture Frame or SMAA-2 picks better ventures, or
+anything about real NZ ventures, investors or screeners. The missing low-to-high noise difference
+most likely means the outcome comparison, not the rating noise, limits resolution here (183-297
+selected, partly resolved outcomes per cohort); that is an inference, not tested. Other limits:
+outcomes are selected by the planted .45 reporting rule; 2025 cohorts have 2-4 resolved outcomes;
+M2 top-k shares rest on 1-6 resolved top-k ventures; leader rank-1 acceptability is often 1.0
+because the project supplies no measurement uncertainty (only weight uncertainty varies); (c1)'s
+rank-1 values are 1.0 by construction.
+
+**Verification run.** Ratings built twice, byte-identical; replay run twice, byte-identical; 10 new
+tests plus the boundary and earlier replay tests pass; loader check on 18 projects clean; v2.1 files
+byte-identical to their manifests (57, 100, 8). Not run: the full repository suite and the earlier
+recovery batch.
