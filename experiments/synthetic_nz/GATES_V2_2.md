@@ -15,3 +15,10 @@ non-latent truth fields have no effect, new stream `spawn_key (16,)`); loader pa
 (9 demo cohorts x 2 noise levels): complete grids, zero structure/semantic errors, zero dossier
 issues, every cell an unreviewed tool proposal; 2020 cohorts sub-sampled 625 of 887/885/910. v2.1
 files byte-identical to their manifests (57, 100, 8 files).
+
+## Gate 3 — PASS, 2026-12-08
+Replay ran twice, byte-identical: 54 native SMAA-2 runs (9 cohorts x 2 noise levels x main, control
+(a), control (b)), zero refusals; 2020 cohorts sub-sampled 625 of 887/885/910. All six controls pass
+the pre-registered rule; one control (b) exclusion is the degenerate 2025 d1 cohort (4 resolved).
+Main lift positive in all 2020/2022 cohorts; the expected low-versus-high noise difference is not
+clearly visible. No gate or criterion amended.
