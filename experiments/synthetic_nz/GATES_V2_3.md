@@ -24,3 +24,8 @@ created by my test run) and the re-check passed. Details in `~/synthetic-nz-out/
 reproduce v2.2 exactly (18/18); control (a) relabelling check exact; outputs 1.1 MB; frozen inputs
 unchanged after the runs. Small analysis bug fixes made before the real run are listed in
 `~/synthetic-nz-out/v2.3/GATE-3.md`.
+
+## Gate 4 — PASS (2026-12-10)
+
+REPORT.md and LOADER_GAPS.md v2.3 sections appended (no removed lines); handoff written to
+`~/mcda-data/HANDOFF-V23.md`. Every Part 2 criterion met; every Part 1 expectation met. No amendment.

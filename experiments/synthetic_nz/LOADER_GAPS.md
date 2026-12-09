@@ -134,3 +134,14 @@ any lift it shows measures the generator's own assumptions, not evidence about N
 
 Missing measurements: none in v2.2 grids by construction; the public-evidence gaps recorded above
 are unchanged and not repaired by this layer.
+
+
+## Panel v2.3 rating intervals and oracle — 2026-12-10
+
+Added by Claude Code under Kevin's decision of 2026-12-09. Earlier text above is unchanged.
+
+| Need | Existing mapping used | Remaining gap |
+| --- | --- | --- |
+| Rating uncertainty for judgement-only cells | `SmaaModel.cells`: a `CategoricalDistribution` per ordinal cell and a `UniformDistribution` per numeric cell; standard SMAA-2 with `uncertainty = "combined"`. 36 projects of up to 10,000 cells ran with no validation issue or refusal | None in the engine. The interval rule (h = 1.645 sigma, uniform in latent units, analyst bias ignored) is an experiment choice; the product has no typed rater-reliability field to derive it from, so the v2.2 gap on rater bias and noise stands. Numeric cells cannot carry a point mass at a bound, so a cell at the domain edge is truncated and shifted inward. |
+| Memory and time with every cell uncertain | Engine unchanged | About 20 s and 1.2 GB per 625-venture run; inputs-to-check keeps every cell's draws in memory, so larger grids would need care. |
+| Oracle outcomes | Read from v2.1 truth by `oracle_v23.py` only | Synthetic-only oracle, never a product feature, never evidence about NZ. Not a loader gap: no product path should ever read it. |

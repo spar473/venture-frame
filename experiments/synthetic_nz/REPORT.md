@@ -1354,3 +1354,86 @@ minimum n, so 2025 d1 (n = 4) entered with a degenerate interval [0.775, 1.000] 
 change); and wherever M1 or M2 is quoted, the resolved set is selected on the outcome (point 4).
 Panel v2.3 (`DESIGN_V2_3.md`) addresses these with a synthetic-only oracle outcome, a paired
 main-minus-control rule and a minimum of 30 resolved cases for any claim.
+
+# Panel v2.3: synthetic-only oracle check and rating intervals in SMAA-2, 2026-12-10
+
+Added by Claude Code under Kevin's decision of 2026-12-09 (W1, W2). Earlier sections, including the
+erratum above, are unchanged. Design `DESIGN_V2_3.md` (committed alone, `2f6585c`); gate log
+`GATES_V2_3.md`; outputs `~/synthetic-nz-out/v2.3/`. Self-run, not independently reviewed.
+**Mechanics diagnostic on a synthetic panel. O1 and O2 are a synthetic-only oracle, never a product
+feature, never evidence about NZ. The same latents drive ratings and outcomes, so association is
+planted. Nothing here is evidence about NZ ventures or Venture Frame's validity.**
+
+**Outcome.** Against the generator's own truth, the replay ranks clearly better at low rating noise
+than at high noise in all 9 cohorts (pooled Spearman difference 0.073 [0.061, 0.087]), and every
+control falls well below the main condition; the resolved-only outcome used in v2.2 cannot show
+this because it hides 78-83% of true events in 2020 and 2022 and is "too few to read" outside 2020. Stated rating
+intervals run in standard SMAA-2 with no engine change; they turn every dominance-driven 1.0
+first-place share into 0.24-0.32 (matched) or about 0.06 (wider), so the reported confidence then
+tracks the interval width we choose, not the evidence.
+
+**Part 2: oracle check (the main part).** O1 = the venture's latent funding propensity, the exact
+log multiplier the generator put on the next-priced-round hazard (all screened ventures). O2 = the
+true next-priced-round event, reported or not. R = v2.2's resolved-only outcome.
+
+| Pre-registered criterion | Result | Met |
+| --- | --- | --- |
+| Per cohort: O1 noise contrast (low minus high) 95% paired interval above 0 | 9 of 9; 0.053 to 0.093; empirical smallest detectable 0.026 to 0.046 | yes, 9 of 9 |
+| Pooled O1 noise contrast, venture-cluster bootstrap over 1,249 unique ventures, interval above 0 | 0.073 [0.061, 0.087]; smallest detectable 0.018 | yes |
+| Control (a), relabelled main output, 20 seeds: main minus control on O1 above 0 in all 9 cohorts, each level | 9 of 9 at both levels; smallest difference 0.472 | yes |
+| Control (b), ratings from permuted latents: same rule | 9 of 9 at both levels; 0.545 to 0.778 | yes |
+| Control (c1), uniform random ranking, 20 seeds: same rule | 9 of 9 at both levels; smallest difference 0.492 | yes |
+| Readability rule (at least 30 cases and, v2.3 addition, 10 events) | O1 readable in 9; O2 in 6 (2020, 2022); R in 3 (2020 only) | applied |
+
+- O1 Spearman, main: 0.677 to 0.733 at low noise, 0.593 to 0.669 at high. The pre-run, parameter-only
+  estimate was a contrast of about 0.044 with an equal-weight score; SMAA-2's contrast is larger.
+- O2 (descriptive): 0.189 to 0.262 at low noise in the 6 readable cohorts; the noise contrast is
+  positive in all 6 (0.014 to 0.033) but no interval excludes 0: not detected, not shown absent.
+- R (descriptive): readable in 2020 only, equal to v2.2's M1 (0.148, 0.105, 0.146); noise contrast
+  0.010 to 0.021, intervals include 0. 2022 cohorts have 5-6 resolved events; 2025 has 2-4 cases.
+- Selection table: true events per 2020 cohort 128-137, visible 23-28 (the rest `unknown`); 2022:
+  27-35 true, 5-6 visible; 2025: 2-3 true among 33-43 cases. The engine's top fifth is more often
+  unresolved than a random fifth: 0.59-0.61 against 0.53-0.55 (2020, low noise) and 0.67-0.71 against
+  0.51-0.57 (2022). This confirms the review: resolution depends on the outcome and is worst where
+  the screen ranks highest.
+- All controls on O2 and R where readable: main minus (b) positive in every case; no control beats
+  main.
+
+**Part 1: rating intervals.** The engine accepts a stated distribution per judgement cell
+(`domain/uncertainty.py`, `methods/smaa/validation.py`, `methods/smaa/engine.py`; tests named in
+the design), so no gap. Each rating got a 90% interval (h = 1.645 sigma), matched or misspecified.
+
+| Pre-registered expectation | Result | Met |
+| --- | --- | --- |
+| Mechanics: 36 interval runs return | 36 of 36, no refusal | yes |
+| E1: without intervals, every dominance case is at 1.0 and every 1.0 is a dominance case | 5 of 5 dominance runs at 1.0 (v000199 in the three 2020 cohorts, v0005c7 in 2022 d0 and d2, all low noise); 0 of 13 others | yes |
+| E2: dominance cases fall below 1.0 (intervals overlap the maximum), leader usually unchanged, further with the wider interval | matched 0.239-0.321, wider 0.054-0.062; leader unchanged in 5 of 5; 0 of 5 at 1.0 | yes |
+| E3: non-dominance cases lose first-place share and spread out, more for the wider interval | high noise: 0.29-0.91 to 0.055-0.091 (matched, wide) and 0.128-0.397 (misspecified, narrow); low noise: 0.39-0.73 to 0.165-0.239 and 0.044-0.062; ventures with rank-1 > 0 rise from 5-18 to 41-162 | yes |
+| E4: O1 Spearman changes little | changes of -0.024 to 0.000; most intervals exclude 0 on the negative side | yes in size; a small consistent loss |
+
+- Conclusion fixed in the design: the v2.2 1.0 shares were dominance read with no stated measurement
+  uncertainty. With intervals, the figure reflects the width chosen here. In 2020 d0, high-noise
+  ratings with the narrow (misspecified) interval report more first-place confidence (0.313) than
+  low-noise ratings with their matched interval (0.239): stated uncertainty, not the true noise,
+  drives ranking confidence.
+- The leader changed in one run (2025 d1, high noise, both interval cases).
+
+**What the numbers do and do not mean.** They show the pipeline carries the planted signal from
+ratings through SMAA-2 to the generator's truth, that the signal weakens with more rating noise by
+about the expected amount, and that shuffled or decoupled ratings lose it. They also show the v2.2
+resolved-only outcome is too selected and too sparse to read that contrast. They do not show that
+Venture Frame or SMAA-2 picks better ventures, anything about NZ ventures, investors or screeners,
+or the size of any real effect. Limits: O1 intervals resample ventures given one draw of rating
+noise (shared by both levels), so they do not include variation from redrawing that noise; O1
+includes a frailty term no rating can see; cohorts overlap, handled only in the pooled test.
+
+**Deviations and incidents.** No amendment to the design. Analysis bug fixes after Gate 2 and before
+any real result was read (empty-subset guard, rounding of stored floats) are listed in `GATE-3.md`.
+Running the frozen v2.2 test file leaves scratch builds in `v2.2/test-temp/`; I deleted that folder
+(new files from my run only) and the frozen-file check then passed (`GATE-2.md`). `graphify update`
+was not run, because it writes outside `experiments/synthetic_nz/`.
+
+**Verification run.** Gate 2 determinism (36 interval specs and oracle digests, twice); 23 tests
+(10 new, v2.2 screener tests, boundary test); ruff clean on new files; 72 SMAA-2 runs twice,
+byte-identical; no-interval runs reproduce v2.2 exactly; frozen v2.1 (57, 100, 8) and v2.2 files
+unchanged before and after the runs. Not run: the full repository test suite.
