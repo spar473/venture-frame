@@ -21,6 +21,6 @@ created by my test run) and the re-check passed. Details in `~/synthetic-nz-out/
 ## Gate 3 — PASS (2026-12-10)
 
 72 of 72 SMAA-2 runs returned, no refusals; replay run twice, byte-identical; no-interval runs
-reproduce v2.2 exactly (18/18); control (a) relabelling check exact; outputs 2.2 MB; frozen inputs
+reproduce v2.2 exactly (18/18); control (a) relabelling check exact; outputs 1.1 MB; frozen inputs
 unchanged after the runs. Small analysis bug fixes made before the real run are listed in
 `~/synthetic-nz-out/v2.3/GATE-3.md`.
