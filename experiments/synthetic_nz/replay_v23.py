@@ -268,12 +268,12 @@ def weighted_spearman(x, y, w):
 
     rx, ry = ranks(x), ranks(y)
     total = w.sum(axis=1, keepdims=True)
-    mx = (w * rx).sum(axis=1, keepdims=True) / total
-    my = (w * ry).sum(axis=1, keepdims=True) / total
-    dx, dy = rx - mx, ry - my
-    sxy = (w * dx * dy).sum(axis=1)
-    denominator = np.sqrt((w * dx * dx).sum(axis=1) * (w * dy * dy).sum(axis=1))
     with np.errstate(invalid="ignore", divide="ignore"):
+        mx = (w * rx).sum(axis=1, keepdims=True) / total
+        my = (w * ry).sum(axis=1, keepdims=True) / total
+        dx, dy = rx - mx, ry - my
+        sxy = (w * dx * dy).sum(axis=1)
+        denominator = np.sqrt((w * dx * dx).sum(axis=1) * (w * dy * dy).sum(axis=1))
         rho = np.where(denominator > 1e-12, sxy / denominator, np.nan)
     return np.clip(rho, -1, 1)
 
@@ -303,6 +303,11 @@ def statistic(score, outcome, mask, weights):
 
 def summarise(point, boot):
     return dict(estimate=None if np.isnan(point) else point, **interval(boot))
+
+
+def least(values):
+    kept = [v for v in values if v is not None]
+    return min(kept) if kept else None
 
 
 def above_zero(i):
@@ -476,12 +481,16 @@ def analyse(out=V23_ROOT / "replay"):
                         seeds_passing=sum(
                             d["above_zero"] and (d["estimate"] or 0) > 0 for d in per_seed
                         ),
-                        min_difference=min(d["estimate"] for d in per_seed),
-                        min_lower_bound=min(d["interval_95"][0] for d in per_seed),
+                        min_difference=least(d["estimate"] for d in per_seed),
+                        min_lower_bound=least(
+                            d["interval_95"][0] if d["interval_95"] else None for d in per_seed
+                        ),
                         per_seed=[
                             dict(estimate=d["estimate"], interval_95=d["interval_95"])
                             for d in per_seed
-                        ],
+                        ]
+                        if name == "O1"
+                        else None,
                     )
             block["interval_effect"] = {
                 f"{s}/{case}": diff(name, f"{s}/{case}", f"{s}/main")
@@ -592,9 +601,21 @@ def analyse(out=V23_ROOT / "replay"):
     pooled["empirical_mde"] = MDE_FACTOR * pooled["bootstrap_sd"]
     summary["pooled_noise_contrast_O1"] = pooled
     summary["criteria"] = criteria(summary)
+    summary = rounded(summary)
     write_json(out / "summary.json", summary)
     (out / "REPORT.md").write_text(render(summary), encoding="utf-8")
     return summary
+
+
+def rounded(value, digits=6):
+    """Floats to 6 decimals for a small, stable summary file (statistics are computed unrounded)."""
+    if isinstance(value, float):
+        return round(value, digits)
+    if isinstance(value, dict):
+        return {k: rounded(v, digits) for k, v in value.items()}
+    if isinstance(value, list | tuple):
+        return [rounded(v, digits) for v in value]
+    return value
 
 
 def criteria(summary):

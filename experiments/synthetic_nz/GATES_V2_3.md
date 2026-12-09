@@ -17,3 +17,10 @@ Interval specification (36 specs) and oracle digests identical across two builds
 v2.2 screener tests and the boundary test); ruff clean. Incident: the v2.2 test file leaves scratch
 builds in `v2.2/test-temp/`; the first check flagged them, I deleted that folder (new files only,
 created by my test run) and the re-check passed. Details in `~/synthetic-nz-out/v2.3/GATE-2.md`.
+
+## Gate 3 — PASS (2026-12-10)
+
+72 of 72 SMAA-2 runs returned, no refusals; replay run twice, byte-identical; no-interval runs
+reproduce v2.2 exactly (18/18); control (a) relabelling check exact; outputs 2.2 MB; frozen inputs
+unchanged after the runs. Small analysis bug fixes made before the real run are listed in
+`~/synthetic-nz-out/v2.3/GATE-3.md`.
