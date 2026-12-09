@@ -1,0 +1,5 @@
+founder_uuid,success,industry,ipos,acquisitions,educations_json,jobs_json,anonymised_prose
+inv-0001,0,Invented Sector A,[],[],"[{""degree"": ""BSc"", ""qs_ranking"": ""200+""}]","[{""role"": ""Engineer"", ""company_size"": ""11-50"", ""industry"": ""Invented Sector A"", ""duration"": ""2-3""}]","Invented text for a test fixture. Not a real person."
+inv-0002,1,Invented Sector B,[],"[""Invented Co""]",[],"[{""role"": ""Founder"", ""company_size"": ""1-10"", ""industry"": ""Invented Sector B""}]","Invented text, with a comma and
+a line break, for a test fixture."
+inv-0003,0,Invented Sector A,[],[],[],[],

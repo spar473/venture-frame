@@ -1,0 +1,11 @@
+# Rung 5 only (Laya as shipped). Approved by Kevin on 5 Dec 2026, outside the B2 list.
+# Install into experiments/.venv only, with hashes and without dependency resolution:
+#   .venv/bin/python -m pip install --no-deps --require-hashes -r requirements-laya.txt
+# Licences: laya Apache-2.0; vegaml Apache-2.0; cryptography Apache-2.0 OR BSD-3-Clause;
+# cffi MIT-0; pycparser BSD-3-Clause. Wheel hashes are for macOS arm64 / CPython 3.12
+# (cryptography and cffi ship per-platform wheels; other platforms need their own hashes).
+laya==0.5.12 --hash=sha256:546c1db9e43e208ee3813127e4d3644867e857fa85464c6d1840a8b628d02b04
+vegaml==0.20.8 --hash=sha256:05a7a04886a4aaf98955091fe0e005cfa506ba74f37596a5704045f2f2ab3c30
+cryptography==51.0.1 --hash=sha256:bd30acaa76c9f3a0037cb2a9250558bf207b98b9fc97dc1322654986f8a789c2
+cffi==2.1.1 --hash=sha256:f81b3b8f3d4e343550fa4baa0e479bba9f2d29ce9c2e9b51d1ce1718d7442fcf
+pycparser==3.12 --hash=sha256:a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e
