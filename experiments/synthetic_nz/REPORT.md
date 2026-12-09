@@ -1309,3 +1309,48 @@ rank-1 values are 1.0 by construction.
 tests plus the boundary and earlier replay tests pass; loader check on 18 projects clean; v2.1 files
 byte-identical to their manifests (57, 100, 8). Not run: the full repository suite and the earlier
 recovery batch.
+
+# Erratum, v2.3 (2026-12-10): corrections to the panel v2.2 report and handoff
+
+Added by Claude Code on branch `exp/synthetic-nz-v23` under Kevin's decision of 2026-12-09, after
+the independent v2.2 review (`~/synthetic-nz-out/v2.2-review/REVIEW-V22.md`, PASS WITH NOTES).
+Additions only: the v2.2 section above, its numbers and `~/mcda-data/HANDOFF-V22.md` are unchanged
+and stay frozen. The v2.2 numbers reproduce; these corrections are to the wording and to one
+explanation. Synthetic panel; nothing here is evidence about NZ ventures or Venture Frame's validity.
+
+1. **"All six controls fall to the null"** (report and handoff) overstates the evidence. Correct
+   reading: all six control checks pass the pre-registered rule, which tests only that each control
+   is not significantly non-zero in more than one cohort; it never compares a control with the main
+   condition. They are five distinct computations, not six: control (c1) is one random ranking used
+   at both noise levels. Control (a) is the main SMAA-2 output with the venture labels shuffled, so
+   it is a relabelling rather than a separate engine computation.
+2. **"Removing it (controls a, b) removes the association"** (report) and **"shuffling or decoupling
+   the ratings removes it"** (handoff) were never tested: v2.2 has no main-minus-control contrast.
+   One cohort contradicts the sentence: in 2022 d1 at low noise, control (a) gave 0.180
+   [0.045, 0.287] against main 0.121. Both sentences are withdrawn.
+3. **"The built-in lift shows up in the 2020 and 2022 cohorts"** (report; "the planted lift shows in
+   the 2020 and 2022 cohorts" in the handoff) should read: the M1 interval excludes zero only in
+   2020 d0 and 2020 d2 (both noise levels) and 2022 d2 at high noise. Point estimates are positive in
+   6 of 6 of those cohorts, but 2 to 4 of 6 control point estimates are positive too, and 2022 d0 at
+   low noise is 0.024.
+4. **The noise contrast.** v2.2 said the expected weakening from low to high noise "is not visible at
+   these outcome counts" and that "most likely" the outcome comparison limits resolution. Correct
+   reading: the test was underpowered by design. Attenuation from reliability about 0.91 to about
+   0.53 moves an M1 of about 0.14 to about 0.11, far below the interval half-width of about 0.1, and
+   that could have been computed before the run. The binding limits are the event counts (23 to 28
+   per 2020 cohort, 5 or 6 per 2022 cohort) and outcome-dependent hiding: unreported events become
+   `unknown` and are dropped, with the reporting probability multiplied by 0.45 for non-advanced
+   ventures, so the screen's top-ranked ventures lose most of their events from the resolved set.
+5. **The cause given for the 1.0 first-place shares was wrong.** v2.2 said leader rank-1
+   acceptability is often 1.0 "because the project supplies no measurement uncertainty". The 11 of
+   54 runs with a leader at 1.0 are all at low noise, and in each the leader is one ceiling-saturated
+   venture rated at the scale maximum on all 16 criteria that weakly dominates every other venture,
+   so it ranks first under any weights: v000199 in the three 2020 cohorts and v0005c7 in 2022 d0 and
+   2022 d2. The cause is dominance from ceiling clipping, not missing measurement uncertainty.
+   Ranking confidence also does not track noise (2022 d1 leader: 0.388 at low noise, 0.538 at high).
+
+Two further review notes, recorded here for completeness: the v2.2 control rule's "defined" has no
+minimum n, so 2025 d1 (n = 4) entered with a degenerate interval [0.775, 1.000] (the result does not
+change); and wherever M1 or M2 is quoted, the resolved set is selected on the outcome (point 4).
+Panel v2.3 (`DESIGN_V2_3.md`) addresses these with a synthetic-only oracle outcome, a paired
+main-minus-control rule and a minimum of 30 resolved cases for any claim.
