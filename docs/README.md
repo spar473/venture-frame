@@ -11,6 +11,7 @@
 | Run the tests | [Testing](development/testing.md) |
 | Know the limits | [Known limitations](development/known-limitations.md) |
 | Read about the original study | [Original study citation and summary](reference/original-study/) |
+| Read the whole story: research, decisions and methods | [The story so far](story.md) (a dated snapshot, 10 December 2026) |
 
 ## Design notes
 
