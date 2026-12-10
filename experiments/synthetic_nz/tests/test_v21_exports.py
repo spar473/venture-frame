@@ -4,6 +4,7 @@
 import json
 
 import pyarrow.parquet as pq
+from experiments.synthetic_nz import build_v21, common
 from experiments.synthetic_nz.build_v21 import PANELS, V2_ROOT, build
 from experiments.synthetic_nz.common import read_csv
 from experiments.synthetic_nz.exports_v21 import fixture_digests, fixture_directory, public_csvs
@@ -16,8 +17,12 @@ def test_csv_parquet_hold_identical_rows():
         assert pq.read_table(source.with_suffix(".parquet")).to_pylist() == read_csv(source)
 
 
-def test_committed_fixture_regenerates_byte_for_byte():
-    root = V2_ROOT / "fixture-regeneration"
+def test_committed_fixture_regenerates_byte_for_byte(tmp_path, monkeypatch):
+    # The builder refuses paths outside its authorized roots, so point both at the temporary
+    # folder instead of writing into the frozen v2.1 output.
+    monkeypatch.setattr(common, "OUTPUT_ROOT", tmp_path)
+    monkeypatch.setattr(build_v21, "V2_ROOT", tmp_path)
+    root = tmp_path / "fixture-regeneration"
     build(root, n=120, fixture=True)
     count, digests = fixture_digests(root)
     committed = fixture_directory()

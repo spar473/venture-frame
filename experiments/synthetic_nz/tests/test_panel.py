@@ -6,8 +6,9 @@ import copy
 import hashlib
 
 import pytest
+from experiments.synthetic_nz import common
 from experiments.synthetic_nz.build import build
-from experiments.synthetic_nz.common import OUTPUT_ROOT, REFERENCE, digest_manifest, read_json
+from experiments.synthetic_nz.common import REFERENCE, digest_manifest, read_json
 from experiments.synthetic_nz.names import within_two
 from experiments.synthetic_nz.validate import (
     load_panel,
@@ -17,11 +18,23 @@ from experiments.synthetic_nz.validate import (
 )
 
 
+# The generator refuses any output path outside its authorized root, so scratch builds go to
+# pytest's temporary folder by pointing that root at the folder, never into ~/synthetic-nz-out.
 @pytest.fixture(scope="session")
-def generated():
-    a, b = OUTPUT_ROOT / "test-build-a", OUTPUT_ROOT / "test-build-b"
-    build(a, n=120)
-    build(b, n=120)
+def scratch_panels(tmp_path_factory):
+    base = tmp_path_factory.mktemp("synthetic-nz-panel")
+    a, b = base / "test-build-a", base / "test-build-b"
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(common, "OUTPUT_ROOT", base)
+        build(a, n=120)
+        build(b, n=120)
+    return base, a, b
+
+
+@pytest.fixture
+def generated(scratch_panels, monkeypatch):
+    base, a, b = scratch_panels
+    monkeypatch.setattr(common, "OUTPUT_ROOT", base)
     return a, b
 
 

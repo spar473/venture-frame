@@ -41,3 +41,17 @@ only into `experiments/.venv`, and only once the owner has approved them.
 `$MCDA_DATA/vcbench/` holds the two input files (read-only). Outputs go to
 `$MCDA_DATA/vcbench/out/` and logs to `$MCDA_DATA/vcbench/logs/`. File digests and row counts are
 recorded in `$MCDA_DATA/HANDOFF-VCBENCH.md`, not here.
+
+## synthetic_nz/
+
+`synthetic_nz/` is a synthetic New Zealand venture panel (v2.1 to v2.3) with a replay demo.
+Every venture, founder and investor is invented, and the generator plants its own rules.
+
+- Experiment code only. The engine, API and app never import it
+  (`tests/unit/test_synthetic_nz_boundary.py` enforces this). Its data stays in `~/synthetic-nz-out/`.
+- Its numbers measure the generator's own assumptions. They are not evidence about New Zealand
+  ventures, and they say nothing about whether Venture Frame is valid.
+- Start with `synthetic_nz/REPORT.md`, then `synthetic_nz/LOADER_GAPS.md`.
+- Tests use the alternate recipe in `synthetic_nz/README.md` ("Existing engine diagnostics"): the main
+  `.venv` Python with the synthetic venv's `site-packages` on `PYTHONPATH`, run from the repo root:
+  `PYTHONPATH=.:src:$HOME/venvs/synthetic-nz/lib/python3.12/site-packages <main .venv python> -B -m pytest experiments/synthetic_nz/tests -q -p no:cacheprovider`

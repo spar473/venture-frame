@@ -2,9 +2,8 @@
 # This checks methods and pipelines. It says nothing about any real company, investor or fund.
 """Block 4b contracts: cohort identity, gate dating, no filled cell, determinism."""
 
-import shutil
-
 import pytest
+from experiments.synthetic_nz import common, replay_cohort
 from experiments.synthetic_nz.build import rubric
 from experiments.synthetic_nz.build_v21 import PANELS, V2_ROOT
 from experiments.synthetic_nz.common import read_csv
@@ -12,7 +11,6 @@ from experiments.synthetic_nz.replay_cohort import (
     BOUNDS,
     NATIVE,
     REDUCED,
-    V21B_ROOT,
     CheckFailedError,
     check_cohort,
     check_dates,
@@ -158,15 +156,18 @@ def test_every_panel_cohort_matches_decisions_dates_and_provenance():
         cohort_project(cohort_rows, by_id, data["evidence"])
 
 
-def fresh(name):
-    path = V21B_ROOT / "test-temp" / name
-    shutil.rmtree(path, ignore_errors=True)
+def fresh(base, name):
+    path = base / name
     path.mkdir(parents=True)
     return path
 
 
-def test_two_runs_are_byte_identical():
-    a, b = fresh("run-a"), fresh("run-b")
+def test_two_runs_are_byte_identical(tmp_path, monkeypatch):
+    # The runner refuses paths outside its authorized roots, so point both at the temporary
+    # folder; the frozen v2.1 inputs it reads keep their real paths.
+    monkeypatch.setattr(common, "OUTPUT_ROOT", tmp_path)
+    monkeypatch.setattr(replay_cohort, "V21B_ROOT", tmp_path)
+    a, b = fresh(tmp_path, "run-a"), fresh(tmp_path, "run-b")
     run(a, gates=("2025-06-30",))
     run(b, gates=("2025-06-30",))
     files = sorted(p.relative_to(a) for p in a.rglob("*") if p.is_file())
