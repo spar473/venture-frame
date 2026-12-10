@@ -5,10 +5,10 @@
 from collections import defaultdict
 
 import pytest
+from experiments.synthetic_nz import build_v2, common
 from experiments.synthetic_nz.build import simulate
 from experiments.synthetic_nz.build_v2 import (
     PANELS,
-    V2_ROOT,
     build,
     load_truth,
     manifest,
@@ -25,11 +25,29 @@ from experiments.synthetic_nz.validate import load_panel, validate_provenance
 from jsonschema import ValidationError
 
 
+# The generator refuses any output path outside its authorized roots, so scratch builds go to
+# pytest's temporary folder by pointing both roots at the folder, never into ~/synthetic-nz-out.
+# Tests that do not take this fixture (the v1-root refusal) keep the real roots.
+def point_roots_at(patch, base):
+    patch.setattr(common, "OUTPUT_ROOT", base)
+    patch.setattr(build_v2, "V2_ROOT", base)
+
+
 @pytest.fixture(scope="module")
-def fixture_v2():
-    a, b = V2_ROOT / "fixture-a", V2_ROOT / "fixture-b"
-    build(a, n=120, fixture=True)
-    build(b, n=120, fixture=True)
+def scratch_v2(tmp_path_factory):
+    base = tmp_path_factory.mktemp("synthetic-nz-v2")
+    a, b = base / "fixture-a", base / "fixture-b"
+    with pytest.MonkeyPatch.context() as patch:
+        point_roots_at(patch, base)
+        build(a, n=120, fixture=True)
+        build(b, n=120, fixture=True)
+    return base, a, b
+
+
+@pytest.fixture
+def fixture_v2(scratch_v2, monkeypatch):
+    base, a, b = scratch_v2
+    point_roots_at(monkeypatch, base)
     return a, b
 
 

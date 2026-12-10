@@ -6,11 +6,10 @@ import hashlib
 import inspect
 import json
 import re
-import shutil
 
 import numpy as np
 import pytest
-from experiments.synthetic_nz import screener_v22
+from experiments.synthetic_nz import common, screener_v22
 from experiments.synthetic_nz.build_v21 import V2_ROOT
 from experiments.synthetic_nz.common import LABEL, PROCESSES, read_csv
 from experiments.synthetic_nz.replay_v22 import CheckFailedError, grid_project, subcohort
@@ -19,7 +18,6 @@ from experiments.synthetic_nz.screener_v22 import (
     GATES,
     NOISE,
     SEED,
-    V22_ROOT,
     build,
     generate,
     read_latents,
@@ -42,9 +40,8 @@ FORBIDDEN = (
 )
 
 
-def fresh(name):
-    path = V22_ROOT / "test-temp" / name
-    shutil.rmtree(path, ignore_errors=True)
+def fresh(base, name):
+    path = base / name
     path.mkdir(parents=True)
     return path
 
@@ -58,8 +55,12 @@ def toy():
     return ventures, latents
 
 
-def test_same_seed_gives_the_same_bytes():
-    a, b = fresh("build-a"), fresh("build-b")
+def test_same_seed_gives_the_same_bytes(tmp_path, monkeypatch):
+    # The builder refuses paths outside its authorized roots, so point both at the temporary
+    # folder; the frozen v2.1 inputs it reads keep their real paths.
+    monkeypatch.setattr(common, "OUTPUT_ROOT", tmp_path)
+    monkeypatch.setattr(screener_v22, "V22_ROOT", tmp_path)
+    a, b = fresh(tmp_path, "build-a"), fresh(tmp_path, "build-b")
     assert build(a) == build(b)
     for name in sorted(p.name for p in (a / "ratings").iterdir()):
         assert (a / "ratings" / name).read_bytes() == (b / "ratings" / name).read_bytes(), name
