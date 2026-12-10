@@ -18,7 +18,7 @@ The read-only VEE clone must exist at ~/synthetic-nz-out/ref/venture_evidence_ex
 ## Checks
 
 ```sh
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:src ~/venvs/synthetic-nz/bin/python -B -m pytest experiments/synthetic_nz/tests tests/unit/test_synthetic_nz_boundary.py -q -p no:cacheprovider --basetemp="$HOME/synthetic-nz-out/test-temp"
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:src ~/venvs/synthetic-nz/bin/python -B -m pytest experiments/synthetic_nz/tests tests/unit/test_synthetic_nz_boundary.py -q -p no:cacheprovider --basetemp="${TMPDIR:-/tmp}/synthetic-nz-test-temp"
 ~/venvs/synthetic-nz/bin/ruff check --no-cache experiments/synthetic_nz tests/unit/test_synthetic_nz_boundary.py
 ~/venvs/synthetic-nz/bin/ruff format --no-cache --check experiments/synthetic_nz tests/unit/test_synthetic_nz_boundary.py
 ```
