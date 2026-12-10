@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Synthetic NZ venture panel: invented ventures, founders and investors with planted rules. This checks methods and pipelines. It says nothing about any real company, investor or fund.",
+  "title": "investors",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "investor_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "enum": [
+        "VC",
+        "angel group",
+        "corporate",
+        "government"
+      ]
+    },
+    "region": {
+      "type": "string",
+      "minLength": 1
+    },
+    "label": {
+      "const": "Synthetic NZ venture panel: invented ventures, founders and investors with planted rules. This checks methods and pipelines. It says nothing about any real company, investor or fund."
+    }
+  },
+  "required": [
+    "investor_id",
+    "name",
+    "type",
+    "region",
+    "label"
+  ]
+}

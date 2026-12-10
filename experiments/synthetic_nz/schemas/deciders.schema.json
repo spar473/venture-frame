@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Synthetic NZ venture panel: invented ventures, founders and investors with planted rules. This checks methods and pipelines. It says nothing about any real company, investor or fund.",
+  "title": "deciders",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "decider_label",
+    "note",
+    "label"
+  ],
+  "properties": {
+    "id": {
+      "enum": [
+        "d0",
+        "d1",
+        "d2"
+      ]
+    },
+    "decider_label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "note": {
+      "const": "Simulated decider. Weights are in truth/decider_weights.json."
+    },
+    "label": {
+      "const": "Synthetic NZ venture panel: invented ventures, founders and investors with planted rules. This checks methods and pipelines. It says nothing about any real company, investor or fund."
+    }
+  }
+}

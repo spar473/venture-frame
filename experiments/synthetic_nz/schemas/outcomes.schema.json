@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Synthetic NZ venture panel: invented ventures, founders and investors with planted rules. This checks methods and pipelines. It says nothing about any real company, investor or fund.",
+  "title": "outcomes",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "venture_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "anchor_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "endpoint": {
+      "enum": [
+        "next_priced_round_36m",
+        "closed",
+        "exited"
+      ]
+    },
+    "status": {
+      "enum": [
+        "event",
+        "no_event",
+        "censored",
+        "competing_event",
+        "unknown"
+      ]
+    },
+    "event_date": {
+      "type": "string",
+      "pattern": "^(|[0-9]{4}-[0-9]{2}-[0-9]{2})$"
+    },
+    "label": {
+      "const": "Synthetic NZ venture panel: invented ventures, founders and investors with planted rules. This checks methods and pipelines. It says nothing about any real company, investor or fund."
+    }
+  },
+  "required": [
+    "venture_id",
+    "anchor_date",
+    "endpoint",
+    "status",
+    "event_date",
+    "label"
+  ]
+}
