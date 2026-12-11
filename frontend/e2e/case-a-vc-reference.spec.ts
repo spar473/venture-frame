@@ -48,6 +48,7 @@ test.describe.serial("Case A - NZ deep-tech VC reference project", () => {
   test("validation: complete model, only the two documented local-anchor warnings", async ({ page }) => {
     await page.goto(`/#/p/${project.id}`);
     await expect(page.locator(".validation .badge.bad")).toHaveCount(0);
+    await expect(page.locator(".validation .badge.unknown")).toHaveCount(0);
     await expect(page.getByLabel("2 warnings")).toBeVisible();
     await page.getByRole("button", { name: "Show 2 notes", exact: true }).click();
     const issues = page.locator('.validation li[data-issue-code="LOCAL_ANCHORS"]');

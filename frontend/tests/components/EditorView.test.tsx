@@ -76,12 +76,28 @@ it("reveals a requested Build repair tab and makes the mode change explicit", as
   expect(screen.getByRole("tab", { name: "Classes" })).toHaveAttribute("aria-selected", "true");
 });
 it("keeps incomplete-model errors visible in Analyst and offers Builder without an edit", async () => {
-  vi.mocked(api.getProject).mockResolvedValue(doc("original", project, [{ code: "MISSING_MEASUREMENT", severity: "error", message: "A measurement is missing.", path: "performances" }]));
+  vi.mocked(api.getProject).mockResolvedValue(doc("original", project, [{ code: "MISSING_SCALE", severity: "error", message: "A scale is missing.", path: "criteria" }]));
   chooseEditorView(project.id, "analyst"); const edit = vi.spyOn(api, "edit"); mount();
   await screen.findByText("This model is incomplete —", { exact: false });
-  expect(screen.getByText("A measurement is missing.", { exact: true })).toBeVisible();
+  expect(screen.getByText("A scale is missing.", { exact: true })).toBeVisible();
   fireEvent.click(screen.getByRole("button", { name: "switch to Builder view to fix it" }));
   expect(screen.getByRole("button", { name: "Builder view" })).toHaveAttribute("aria-pressed", "true");
+  expect(edit).not.toHaveBeenCalled();
+});
+
+it("shows unknown ratings in Analyst as an open state, not an incomplete model", async () => {
+  vi.mocked(api.getProject).mockResolvedValue(doc("original", project, [
+    { code: "MISSING_MEASUREMENT", severity: "error", message: "A measurement is missing.", path: "performances" },
+    { code: "MISSING_MEASUREMENT", severity: "error", message: "Another measurement is missing.", path: "performances" },
+  ]));
+  chooseEditorView(project.id, "analyst"); const edit = vi.spyOn(api, "edit"); mount();
+  const banner = (await screen.findByText("Results shows the range each alternative could reach;", { exact: false })).closest(".banner");
+  expect(banner).toHaveTextContent("2 ratings are unknown: evidence needed.");
+  expect(screen.queryByText("This model is incomplete —", { exact: false })).toBeNull();
+  expect(screen.getByLabelText("2 unknown")).toBeVisible(); expect(screen.queryByLabelText("2 errors")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Open Questions" }));
+  expect(screen.getByRole("tab", { name: "Open Questions" })).toHaveAttribute("aria-selected", "true");
+  expect(screen.getByRole("button", { name: "Analyst view" })).toHaveAttribute("aria-pressed", "true");
   expect(edit).not.toHaveBeenCalled();
 });
 

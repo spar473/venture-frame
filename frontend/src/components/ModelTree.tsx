@@ -122,8 +122,9 @@ export function ModelTree({ project, index, validation, selectedId, presentation
     const count = counts.get(node.id);
     const setup = !group && !hasValueFunction(node);
     const attention = setup || Boolean(count?.errors) || Boolean(count?.warnings);
-    const status =setup ? "Setup needed" : count?.errors ? "Inputs need attention" : count?.warnings ? "Review warnings" : group ? "Groups criteria" : "Definition entered";
-    const issueText = `${count?.errors ? ` · ${plural(count.errors, "issue")}` : ""}${count?.warnings ? ` · ${plural(count.warnings, "warning")}` : ""}`;
+    const noted = attention || Boolean(count?.unknown);
+    const status =setup ? "Setup needed" : count?.errors ? "Inputs need attention" : count?.warnings ? "Review warnings" : count?.unknown ? "Ratings unknown" : group ? "Groups criteria" : "Definition entered";
+    const issueText = `${count?.errors ? ` · ${plural(count.errors, "issue")}` : ""}${count?.unknown ? ` · ${String(count.unknown)} unknown` : ""}${count?.warnings ? ` · ${plural(count.warnings, "warning")}` : ""}`;
     const goalShare = weights ? fixed(group ? weights.path_shares[node.id] : weights.global_weights[node.id]) : "";
     const weightText = weights ? `local ${fixed(weights.local_weights[node.id])} · of goal ${goalShare}` : null;
     const weightLabel = weights ? `local weight ${fixed(weights.local_weights[node.id])}, ${group ? "branch share" : "global weight"} ${goalShare}` : null;
@@ -147,7 +148,7 @@ export function ModelTree({ project, index, validation, selectedId, presentation
           {!canvas && <span className="model-kind">{group ? "Objective" : "Criterion"}</span>}
           <span className="tree-name">{node.name}</span>
           {canvas
-            ? <span className={`model-node-id${attention ? " attention" : ""}`}>{group ? "Objective" : "Criterion"}{duplicates.has(node.name) ? ` · ${node.id}` : ""}{attention ? ` · ${status}${issueText}` : ""}{group && closed.has(node.id) ? ` · ${String(index.children.get(node.id)?.length ?? 0)} hidden` : ""}</span>
+            ? <span className={`model-node-id${attention ? " attention" : ""}`}>{group ? "Objective" : "Criterion"}{duplicates.has(node.name) ? ` · ${node.id}` : ""}{noted ? ` · ${status}${issueText}` : ""}{group && closed.has(node.id) ? ` · ${String(index.children.get(node.id)?.length ?? 0)} hidden` : ""}</span>
             : <>
               <span className="model-node-id">{depth > 1 ? `${node.id} · Level ${String(depth)} · under ${node.parent_id ?? "Goal"}` : `${node.id} · under Goal`}</span>
               <span className={`model-status${attention ? " attention" : ""}`}>{status}{issueText}</span>

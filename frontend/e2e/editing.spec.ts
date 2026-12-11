@@ -116,15 +116,18 @@ test.describe("validation leads to the problem", () => {
     await openTab(page, "Measurements");
     const cell = page.getByLabel(`${FIRST_ALT} on Founder Expertise`, { exact: true });
     await cell.selectOption("");
-    await expect(page.getByLabel("1 errors")).toBeVisible();
+    await expect(page.getByLabel("1 unknown")).toBeVisible(); // a missing rating is an open question, not an error
+    await expect(page.locator(".validation .badge.bad")).toHaveCount(0);
     await openTab(page, "Model");
     await goToProblem(page, "MISSING_MEASUREMENT");
     await expect(tab(page, "Measurements")).toHaveAttribute("aria-selected", "true");
     await expect(cell).toBeFocused();
-    await expect(page.locator("td.cell-error")).toHaveCount(1);
+    await expect(page.locator("td.cell-unknown")).toHaveCount(1);
+    await expect(page.locator("td.cell-error")).toHaveCount(0);
     // fixing it clears the error
     await cell.selectOption("High");
     await expect(page.locator(".validation .badge.bad")).toHaveCount(0);
+    await expect(page.locator(".validation .badge.unknown")).toHaveCount(0);
   });
 
   test("a criterion without a scale: the issue selects it in the tree", async ({ page, request }) => {
@@ -147,7 +150,7 @@ test.describe("validation leads to the problem", () => {
     await open(page, id);
     await openTab(page, "Measurements");
     await page.getByLabel(`${FIRST_ALT} on Founder Expertise`, { exact: true }).selectOption("");
-    await expect(page.getByLabel("1 errors")).toBeVisible();
+    await expect(page.getByLabel("1 unknown")).toBeVisible();
     await page.getByRole("button", { name: "Save", exact: true }).click();
     await expect(saveState(page)).toHaveText("All changes saved");
     const saved = JSON.parse((await storedFile(request, id)).toString()) as { performances: unknown[] };

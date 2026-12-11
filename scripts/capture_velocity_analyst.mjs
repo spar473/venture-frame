@@ -39,6 +39,8 @@ try {
   await page.getByRole("button", { name: "Examples…" }).click();
   await page.getByRole("button", { name: /^Add Venture screening: Velocity winners \(analyst assessment\)/ }).click();
   await page.waitForURL(/#\/p\//);
+  // The example opens in Analyst view on Results; the build screens are in Builder view.
+  await page.getByRole("button", { name: "Builder view", exact: true }).click();
   await tab("Model");
   await shot("model");
   await tab("Evidence");

@@ -191,6 +191,7 @@ test.describe.serial("Case B - a new, unrelated project", () => {
     for (const [name, rating] of ratings) await numberInput(page, `Swing rating for ${name}`, rating);
     await waitIdle(page);
     await expect(page.locator(".validation .badge.bad")).toHaveCount(0);
+    await expect(page.locator(".validation .badge.unknown")).toHaveCount(0);
 
     // --- before saving: the application agrees with an independent calculation ---
     await expect.poll(async () => Object.keys(await readGlobalWeights(page)).length).toBe(5);
@@ -288,6 +289,7 @@ test.describe.serial("Case B - a new, unrelated project", () => {
     const newRatings: [string, number][] = [["Cost", 80], ["Lifestyle", 100], ["Rent", 100], ["Commute", 50], ["Environment", 100], ["Nightlife", 40], ["Climate", 100], ["Green space", 25]];
     for (const [name, rating] of newRatings) await numberInput(page, `Swing rating for ${name}`, rating);
     await expect(page.locator(".validation .badge.bad")).toHaveCount(0);
+    await expect(page.locator(".validation .badge.unknown")).toHaveCount(0);
     await page.getByLabel("Profile to edit").selectOption("");
     await expect(page.getByLabel("Swing rating for Cost")).toHaveValue("100");
     await page.getByLabel("Profile to edit").selectOption(profileId);

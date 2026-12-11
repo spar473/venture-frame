@@ -1,6 +1,6 @@
 // Presentation-only indexing. The engine remains the authority on model validity.
 import type { CriterionNode, ValidationReport } from "../api/types";
-import { parseIssuePath } from "./issues";
+import { isUnknown, parseIssuePath } from "./issues";
 
 export interface TreeRow {
   node: CriterionNode;
@@ -87,20 +87,20 @@ export function descendantIds(index: TreeIndex, id: string): Set<string> {
 }
 
 export function treeIssues(index: TreeIndex, report: ValidationReport) {
-  const counts = new Map(index.rows.map(row => [row.node.id, { errors: 0, warnings: 0 }]));
+  const counts = new Map(index.rows.map(row => [row.node.id, { errors: 0, unknown: 0, warnings: 0 }]));
   for (const issue of report.issues) {
     const target = parseIssuePath(issue.path);
     const id = target.kind === "criterion" ? target.id : target.kind === "performance" ? target.criterionId : target.kind === "judgement" ? target.nodeId : null;
     const count = id ? counts.get(id) : null;
     if (count) {
-      if (issue.severity === "error") count.errors++; else count.warnings++;
+      if (isUnknown(issue)) count.unknown++; else if (issue.severity === "error") count.errors++; else count.warnings++;
     }
   }
   for (let i = index.rows.length - 1; i >= 0; i--) {
     const row = index.rows[i];
     if (!row?.node.parent_id) continue;
     const own = counts.get(row.node.id), parent = counts.get(row.node.parent_id);
-    if (own && parent) { parent.errors += own.errors; parent.warnings += own.warnings; }
+    if (own && parent) { parent.errors += own.errors; parent.unknown += own.unknown; parent.warnings += own.warnings; }
   }
   return counts;
 }
