@@ -28,6 +28,8 @@ in the app, **Venture screening** on the start page.
 
 ## The model
 
+This case uses the **seed to Series A framework** ([screening frameworks](../../docs/design/screening-frameworks.md)).
+
 - **Mandate, screened and not scored:** head office in New Zealand, stage at most Series A, and a
   sector on the fund's list. A failure is shown beside the ranking; no score offsets it.
 - **Sixteen scored criteria in four groups** (team, problem and solution, market, traction), each
