@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### README refresh: Case 2 leads, Velocity second
+
+- The README is rewritten in layers: a 30-second summary, what makes the method different, a Case 2
+  tour with four new screenshots, a short Velocity section on ranges for unknowns, the case table,
+  methodology for analysts and an architecture section for engineers. Owner decision, 11 December
+  2026: Case 2 is the showcase and Velocity is second.
+- The full Velocity seven-step tour, the award-day tour and the December 2026 comparison move
+  unchanged to `docs/velocity-walkthrough.md`.
+- New `scripts/capture_case2_screens.mjs` captures the Case 2 screenshots; the Velocity analyst
+  screenshots are recaptured after the pre-seed rubric v2.
+
 ### Whole-team rubric for team completeness; case 3 re-rated
 
 - The team-completeness rubric shared by cases 2 and 3 (the seed to Series A framework) now asks
