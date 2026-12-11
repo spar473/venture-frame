@@ -95,15 +95,15 @@ test("Analyst numbers use three decimals with full values on hover; Builder keep
   await openStudy(page);
   const upstock = summaryTable(page).getByRole("row").filter({ has: page.getByRole("rowheader", { name: "Upstock" }) });
   const value = upstock.locator(".value-text").first();
-  await expect(value).toHaveText("0.641");
-  expect(Number(await value.getAttribute("title"))).toBeCloseTo(0.641415, 6);
-  await expect(upstock).toContainText("Moves to Monitor if Problem severity and willingness to pay gains 6.1 pts of weight");
+  await expect(value).toHaveText("0.662");
+  expect(Number(await value.getAttribute("title"))).toBeCloseTo(0.661607, 6);
+  await expect(upstock).toContainText("Moves to Monitor if Problem severity and willingness to pay gains 9.1 pts of weight");
   await expect(page.getByText("pts = percentage points of the total weight.", { exact: false })).toBeVisible();
   await page.getByRole("button", { name: "Builder view", exact: true }).click();
   await page.getByRole("tab", { name: "Results", exact: true }).click();
   const builderRow = summaryTable(page).getByRole("row").filter({ has: page.getByRole("rowheader", { name: "Upstock" }) });
-  await expect(builderRow).toContainText("0.6414");
-  await expect(builderRow).toContainText("+0.0615 of total weight on Problem severity and willingness to pay → moves to Monitor");
+  await expect(builderRow).toContainText("0.6616");
+  await expect(builderRow).toContainText("+0.0914 of total weight on Problem severity and willingness to pay → moves to Monitor");
   await expect(builderRow.locator(".value-text")).toHaveCount(0);
 });
 
@@ -113,12 +113,12 @@ test("case 2 shows rank ranges, one too-close group and the lead sentence", asyn
   const table = summaryTable(page);
   await expect(table.getByRole("columnheader", { name: "Rank (range)" })).toBeVisible();
   const ranks = await table.locator("td.rank-cell .rank-range").allTextContents();
-  expect(ranks).toEqual(["(1–1)", "(2–6)", "(2–4)", "(2–4)", "(4–7)", "(3–6)", "(5–7)", "(8–8)"]);
+  expect(ranks).toEqual(["(1–1)", "(2–6)", "(2–4)", "(2–4)", "(5–7)", "(3–6)", "(5–7)", "(8–8)"]);
   await expect(table.locator("td.rank-cell.in-group")).toHaveCount(6);
   await expect(table.getByText("Group 2 of 3: too close to separate")).toHaveCount(6);
   await expect(table.locator(".band-label")).toHaveText(["Too close to separate"]);
   await expect(page.locator(".summary-lead")).toContainText(
-    "Upstock is first in 93% of draws. Wellumio, Hectre, Wych, Captivate Technology, Scentian Bio and Hnry overlap in rank under the stated uncertainty.");
+    "Upstock is first in 97% of draws. Wellumio, Hectre, Wych, Captivate Technology, Scentian Bio and Hnry overlap in rank under the stated uncertainty.");
   if (screenshots) await expect(page).toHaveScreenshot("analyst-summary.png", { animations: "disabled", caret: "hide" });
   await axe(page, "analyst-summary");
   // Another weighting re-requests; an old reply is never shown under the new one.
@@ -133,7 +133,7 @@ test("case 2 shows decision confidence under the summary, from the same draws", 
   await expect(table).toBeVisible({ timeout: 30_000 });
   await expect(table.getByRole("columnheader")).toHaveText(["Alternative", "First", "Top 3", "Prioritise for diligence", "Monitor", "Not now"]);
   await expect(table.getByRole("rowheader")).toHaveText(["Upstock", "Wellumio", "Hectre", "Wych", "Captivate Technology", "Scentian Bio", "Hnry", "Kea Aerospace"]);
-  await expect(table.getByRole("row").nth(1).getByRole("cell")).toHaveText(["93% (92–94%)", "> 99% (99–100%)", "97% (97–98%)", "3% (2–3%)", "0% (0–1%)"]);
+  await expect(table.getByRole("row").nth(1).getByRole("cell")).toHaveText(["97% (96–98%)", "> 99% (99–100%)", "> 99% (99–100%)", "< 1% (0–1%)", "0% (0–1%)"]);
   await expect(table.getByRole("row").nth(4).getByRole("cell").nth(2)).toHaveText("36% (34–37%)"); // Wych, Prioritise
   await expect(page.getByText("Share of draws under the uncertainty stated in the project; not probabilities of success.")).toBeVisible();
   await axe(page, "decision confidence");
@@ -145,14 +145,14 @@ test("the company drawer and partner comparison read in the Analyst view's terms
   await summaryTable(page).getByText("Upstock", { exact: true }).click();
   const drawer = page.getByRole("dialog");
   await expect(drawer.getByRole("heading", { name: "All scored contributions" })).toBeVisible();
-  await expect(drawer.getByRole("region", { name: "Company closest change" })).toContainText("Moves to Monitor if Problem severity and willingness to pay gains 6.1 pts of weight.");
+  await expect(drawer.getByRole("region", { name: "Company closest change" })).toContainText("Moves to Monitor if Problem severity and willingness to pay gains 9.1 pts of weight.");
   await settled(page);
   if (screenshots) await expect(page).toHaveScreenshot("company-drawer.png", { animations: "disabled", caret: "hide" });
   await axe(page, "company-drawer");
   await page.keyboard.press("Escape");
   await page.getByLabel("Compare partners").check();
   const comparison = page.getByRole("region", { name: "Partner comparison" });
-  await expect(comparison.getByRole("table", { name: "Partner rankings and movements" })).toContainText("1 · 0.641 · Prioritise for diligence");
+  await expect(comparison.getByRole("table", { name: "Partner rankings and movements" })).toContainText("1 · 0.662 · Prioritise for diligence");
   await settled(page);
   await comparison.scrollIntoViewIfNeeded();
   if (screenshots) await expect(page).toHaveScreenshot("partner-comparison.png", { animations: "disabled", caret: "hide" });

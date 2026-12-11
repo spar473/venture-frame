@@ -2,6 +2,29 @@
 
 ## Unreleased
 
+### Whole-team rubric for team completeness; case 3 re-rated
+
+- The team-completeness rubric shared by cases 2 and 3 (the seed to Series A framework) now asks
+  whether the team as a whole covers build, sell and domain, with one person allowed to cover two.
+  Labels: One function covered, Two functions covered, All three, one thin, All three full-time,
+  Plus next-stage leads. Owner decision, 11 December 2026.
+- Case 2: Scentian Bio and Kea Aerospace move from 2 to 3 and Upstock from 3 to 4. Upstock is
+  0.6616 (Technical/IP-led) and first in 0.972 of the stated-uncertainty draws; no class changes;
+  under Commercial/traction-led, Scentian Bio passes Captivate Technology into sixth.
+- Case 3: eight cells re-rated from new in-window sources (NZ Herald 14 December 2021, University
+  of Auckland news 1 November 2021 and 27 January 2022, Croptide's patent application). A second
+  owner-approved window exception covers Croptide's defensibility. Order is now Vertus Energy,
+  Croptide, RosterLab, Argo Navis Aerospace, Helico; neighbours are 2.4 to 11.5 points apart.
+- Regenerated: both example builds, the starter template, the golden report, the frontend
+  fixtures, and the case 2 and 3 reports and previews.
+
+### Two named screening frameworks
+
+- Documented the pre-seed framework (Case 5, nine criteria) and the seed to Series A framework
+  (Cases 2 and 3, sixteen criteria plus a mandate check), with a crosswalk to each other and to
+  Case 1. No model, rating or output changes. Design:
+  [screening frameworks](docs/design/screening-frameworks.md).
+
 ### Velocity rubric v2: rungs set for pre-seed evidence
 
 - The current Velocity analyst assessment uses rubric v2 (11 December 2026). Its rungs describe

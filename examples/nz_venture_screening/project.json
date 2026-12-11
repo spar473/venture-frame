@@ -227,21 +227,21 @@
         "upper": null,
         "anchor_mode": "fixed",
         "labels": [
-          "One key role named",
-          "Two key roles named",
-          "All three, one part-time",
+          "One function covered",
+          "Two functions covered",
+          "All three, one thin",
           "All three full-time",
-          "Next-stage leads named"
+          "Plus next-stage leads"
         ]
       },
       "value_function": {
         "kind": "qualitative",
         "mapping": {
-          "One key role named": 0.0,
-          "Two key roles named": 0.25,
-          "All three, one part-time": 0.5,
+          "One function covered": 0.0,
+          "Two functions covered": 0.25,
+          "All three, one thin": 0.5,
           "All three full-time": 0.75,
-          "Next-stage leads named": 1.0
+          "Plus next-stage leads": 1.0
         }
       }
     },
@@ -697,7 +697,7 @@
     {
       "alternative_id": "captivate",
       "criterion_id": "team_completeness",
-      "value": "All three, one part-time"
+      "value": "All three, one thin"
     },
     {
       "alternative_id": "captivate",
@@ -792,7 +792,7 @@
     {
       "alternative_id": "wellumio",
       "criterion_id": "team_completeness",
-      "value": "Next-stage leads named"
+      "value": "Plus next-stage leads"
     },
     {
       "alternative_id": "wellumio",
@@ -887,7 +887,7 @@
     {
       "alternative_id": "scentian_bio",
       "criterion_id": "team_completeness",
-      "value": "Two key roles named"
+      "value": "All three, one thin"
     },
     {
       "alternative_id": "scentian_bio",
@@ -1077,7 +1077,7 @@
     {
       "alternative_id": "wych",
       "criterion_id": "team_completeness",
-      "value": "One key role named"
+      "value": "One function covered"
     },
     {
       "alternative_id": "wych",
@@ -1172,7 +1172,7 @@
     {
       "alternative_id": "upstock",
       "criterion_id": "team_completeness",
-      "value": "All three, one part-time"
+      "value": "All three full-time"
     },
     {
       "alternative_id": "upstock",
@@ -1267,7 +1267,7 @@
     {
       "alternative_id": "kea_aerospace",
       "criterion_id": "team_completeness",
-      "value": "Two key roles named"
+      "value": "All three, one thin"
     },
     {
       "alternative_id": "kea_aerospace",
@@ -1362,7 +1362,7 @@
     {
       "alternative_id": "hnry",
       "criterion_id": "team_completeness",
-      "value": "Two key roles named"
+      "value": "Two functions covered"
     },
     {
       "alternative_id": "hnry",
@@ -1590,8 +1590,8 @@
         "distribution": {
           "kind": "categorical",
           "labels": [
-            "Two key roles named",
-            "All three, one part-time",
+            "Two functions covered",
+            "All three, one thin",
             "All three full-time"
           ],
           "probabilities": [
@@ -1775,7 +1775,7 @@
           "kind": "categorical",
           "labels": [
             "All three full-time",
-            "Next-stage leads named"
+            "Plus next-stage leads"
           ],
           "probabilities": [
             0.5,
@@ -1926,9 +1926,9 @@
         "distribution": {
           "kind": "categorical",
           "labels": [
-            "One key role named",
-            "Two key roles named",
-            "All three, one part-time"
+            "Two functions covered",
+            "All three, one thin",
+            "All three full-time"
           ],
           "probabilities": [
             0.25,
@@ -2224,8 +2224,8 @@
         "distribution": {
           "kind": "categorical",
           "labels": [
-            "One key role named",
-            "Two key roles named"
+            "One function covered",
+            "Two functions covered"
           ],
           "probabilities": [
             0.5,
@@ -2374,9 +2374,9 @@
         "distribution": {
           "kind": "categorical",
           "labels": [
-            "Two key roles named",
-            "All three, one part-time",
-            "All three full-time"
+            "All three, one thin",
+            "All three full-time",
+            "Plus next-stage leads"
           ],
           "probabilities": [
             0.25,
@@ -2522,9 +2522,9 @@
         "distribution": {
           "kind": "categorical",
           "labels": [
-            "One key role named",
-            "Two key roles named",
-            "All three, one part-time"
+            "Two functions covered",
+            "All three, one thin",
+            "All three full-time"
           ],
           "probabilities": [
             0.25,
@@ -2723,9 +2723,9 @@
         "distribution": {
           "kind": "categorical",
           "labels": [
-            "One key role named",
-            "Two key roles named",
-            "All three, one part-time"
+            "One function covered",
+            "Two functions covered",
+            "All three, one thin"
           ],
           "probabilities": [
             0.25,
@@ -2968,11 +2968,11 @@
           "p": 2.0
         },
         "coding": {
-          "One key role named": 1.0,
-          "Two key roles named": 2.0,
-          "All three, one part-time": 3.0,
+          "One function covered": 1.0,
+          "Two functions covered": 2.0,
+          "All three, one thin": 3.0,
           "All three full-time": 4.0,
-          "Next-stage leads named": 5.0
+          "Plus next-stage leads": 5.0
         }
       },
       {

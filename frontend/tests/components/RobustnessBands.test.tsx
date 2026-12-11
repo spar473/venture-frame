@@ -44,7 +44,7 @@ const layoutOf = (result: ScreeningRobustness) => {
 describe("the lead sentence", () => {
   it("names the leader's share and the engine's overlapping group in its own order", () => {
     expect(leadSentence(layoutOf(robustness()), names)).toBe(
-      "Upstock is first in 92% of draws. Hectre, Wych, Hnry, Wellumio, Captivate Technology and Scentian Bio overlap in rank under the stated uncertainty.");
+      "Upstock is first in 92% of draws. Hectre, Wych, Hnry, Wellumio, Scentian Bio and Captivate Technology overlap in rank under the stated uncertainty.");
   });
   it("says when the leader itself overlaps, and when every rank is separated", () => {
     const joined = robustness({ groups: [order.slice(0, 2), order.slice(2, 3), ...order.slice(3).map((id) => [id])] });

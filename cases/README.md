@@ -18,11 +18,12 @@ briefs. The award-day and first December reports in the table remain historical 
 The engine generated the screening reports for cases 1–3 and 5 with `mcda report screening` and the
 project and evidence files under [`examples/`](../examples/README.md). The engine generated cases 1
 and 3 on 17 November 2026. It regenerated case 2 on 2 December 2026 after the source replacements,
-and that report shows decision confidence by profile. Case 5 applies a venture rubric to the
+and that report shows decision confidence by profile. It regenerated cases 2 and 3 on 11 December
+2026 after the whole-team rubric and the case 3 re-rating. Case 5 applies a venture rubric to the
 dated award records and keeps open ratings visible.
 To regenerate one, for example case 2:
 
 ```sh
 .venv/bin/mcda report screening examples/nz_venture_screening/project.json \
-  --evidence examples/nz_venture_screening/evidence.json --generated-on 2026-12-02 -o report.html
+  --evidence examples/nz_venture_screening/evidence.json --generated-on 2026-12-11 -o report.html
 ```

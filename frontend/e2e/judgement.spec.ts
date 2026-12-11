@@ -44,7 +44,7 @@ test("rank, state conviction, compare decision confidence and apply a proposal",
   const table = page.getByRole("table", { name: "Decision confidence by proposal" });
   await expect(table).toBeVisible({ timeout: 60_000 });
   // now, medium conviction bands, ranking only, and the true Dirichlet conviction (deep dive 7)
-  await expect(table.getByRole("row", { name: /Upstock/ }).getByRole("cell")).toHaveText(["93%", "97%", "82%", "83%", "40%", "48%", "82%", "83%"]);
+  await expect(table.getByRole("row", { name: /Upstock/ }).getByRole("cell")).toHaveText(["97%", "> 99%", "91%", "93%", "51%", "63%", "91%", "93%"]);
   const choice = page.getByRole("group", { name: "Weight uncertainty" });
   await choice.getByRole("radio", { name: "True conviction (Dirichlet κ)" }).check();
   await expect(page.getByLabel("Concentration used")).toContainText("κ used: the top level 136");

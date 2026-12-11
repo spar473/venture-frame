@@ -159,7 +159,7 @@ def test_study_questions_exclude_screened_nodes_and_round_prose_without_editing(
         " ".join(f"{q.question} {q.why} {q.evidence}" for q in result.questions),
     )
     if scenario is None:
-        assert len(result.questions) == {"technical_ip": 65, "commercial_traction": 64}[profile]
+        assert len(result.questions) == {"technical_ip": 59, "commercial_traction": 63}[profile]
     assert result.configuration == cfg
     assert result.project_fingerprint == p.fingerprint()
     assert to_json_text(p) == before

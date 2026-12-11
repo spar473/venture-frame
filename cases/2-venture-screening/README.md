@@ -28,6 +28,8 @@ in the app, **Venture screening** on the start page.
 
 ## The model
 
+This case uses the **seed to Series A framework** ([screening frameworks](../../docs/design/screening-frameworks.md)).
+
 - **Mandate, screened and not scored:** head office in New Zealand, stage at most Series A, and a
   sector on the fund's list. A failure is shown beside the ranking; no score offsets it.
 - **Sixteen scored criteria in four groups** (team, problem and solution, market, traction), each
@@ -42,7 +44,7 @@ in the app, **Venture screening** on the start page.
 ## What the screen shows
 
 - **Upstock leads under both partners** and is the only company in *Prioritise for diligence*
-  (0.6414 under the Technical/IP-led weighting). At the 4 November 2026 snapshot, 12 of Upstock's
+  (0.6616 under the Technical/IP-led weighting). At the 4 November 2026 snapshot, 12 of Upstock's
   19 evidence claims are marked outdated. The other seven use market estimates dated 31 July 2026
   or undated pages retrieved on 4 November 2026. Refresh the outdated evidence before diligence.
 - **The middle of the queue is close.** Neighbours swap places for 0.01–0.04 of the total weight.

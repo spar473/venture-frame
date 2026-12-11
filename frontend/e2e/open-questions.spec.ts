@@ -19,7 +19,7 @@ test("study weight questions exclude the mandate and display four significant di
     await panel.getByRole("button", { name: "About: No overall importance score is calculated." }).click();
     await expect(panel).not.toContainText("How strongly should Mandate");
     await expect(panel).not.toContainText(/\b\d\.\d{7,}\b/);
-    await expect(panel).toContainText("How strongly should Team be weighted?");
+    await expect(panel).toContainText("How strongly should Market be weighted?");
   }
   expect((await storedFile(request, project.id)).equals(before)).toBe(true);
   const after = await (await request.get(`/api/projects/${project.id}`)).json() as { fingerprint: string };

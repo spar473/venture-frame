@@ -163,6 +163,9 @@ def render(data):
         "",
         "## Current analyst review",
         "",
+        "The current assessment uses the **pre-seed framework**, rubric v2 "
+        "([screening frameworks](../../docs/design/screening-frameworks.md)).",
+        "",
         "Start with the [current analyst screening report](analyst-2026/screening-report.html) "
         "and [revised project](../../examples/velocity_100k_winners_analyst_2026/README.md): "
         "all six ventures, nine criteria, Generalist/Technical/Commercial profiles, full-weight "

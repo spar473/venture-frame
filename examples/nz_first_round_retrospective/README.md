@@ -46,7 +46,7 @@ or `rubrics.json`. Outcomes are never used to tune a criterion, weight, class or
 | Company | Observed | Absence rule | Sector judgement | Window exception | Cells |
 | --- | --- | --- | --- | --- | --- |
 | Vertus Energy | 16 | 2 | 1 | 0 | 19 |
-| Croptide | 13 | 5 | 1 | 0 | 19 |
+| Croptide | 12 | 5 | 1 | 1 | 19 |
 | RosterLab | 13 | 5 | 1 | 0 | 19 |
 | Argo Navis Aerospace | 10 | 7 | 1 | 1 | 19 |
 | Helico | 15 | 3 | 1 | 0 | 19 |
@@ -60,7 +60,21 @@ intensity names funded players from an in-window publisher page. Every such clai
 in `evidence.json`. **This rule penalises a thin public record.** Companies that later closed
 tend to leave fewer public traces, so the rule biases against them. Argo Navis Aerospace's stage
 uses one stated window exception: a 2023 report of its 2020 pre-seed round, for that mandate cell
-only. Observed counts include the market cells and every rating drafted before 14 November.
+only. On 11 December 2026 the owner allowed a second: Croptide's defensibility rests on a patent
+application with a priority date six days after its round, published in 2024. Neither exception
+enters the reference set. Observed counts include the market cells and every other rating.
+
+## Re-rating, 11 December 2026
+
+The owner asked for team completeness to credit the team as a whole, for both this case and the
+venture study, and for more research where companies looked almost identical. The shared rubric
+now asks whether the team covers build, sell and domain (one person may cover two), and eight
+cells changed: team completeness for Vertus Energy (CCO named in University of Auckland news),
+Croptide, RosterLab (a judgement; strict reading one step lower) and Argo Navis; Croptide's track
+record and defensibility; RosterLab's readiness and customer validation (nursing wards trialling,
+November 2021). New sources: NZ Herald (14 December 2021), University of Auckland news (1 November
+2021) and Croptide's patent application. LinkedIn could not be read. These are still drafts made
+with hindsight: the three companies that later raised larger rounds now rank first to third.
 
 ## Results beside what happened next
 
@@ -70,10 +84,10 @@ nothing. Five companies cannot show whether the method predicts anything.
 
 | Company | Technical/IP-led | Commercial/traction-led | What happened next (as of) |
 | --- | --- | --- | --- |
-| Vertus Energy | 1 (0.3565, Not now) | 1 (0.2816, Not now) | [Larger follow-on round raised](https://tech.eu/2024/06/27/vertus-energy-raises-eur875m-seed-funding-for-waste-to-x-biotech-solutions/) (2024-06-27) |
-| Croptide | 2 (0.2895, Not now) | 2 (0.2289, Not now) | [Larger follow-on round raised](https://www.fruitnet.com/produce-plus/croptide-to-launch-commercial-pilots-following-seed-funding-raise/257555.article) (2023-12-13) |
-| Argo Navis Aerospace | 3 (0.2871, Not now) | 3 (0.2273, Not now) | [Liquidator appointed](https://gazette.govt.nz/notice/id/2023-al5719) (2023-12-05) |
-| RosterLab | 4 (0.2328, Not now) | 4 (0.1652, Not now) | [Larger follow-on round raised](https://www.auckland.ac.nz/en/news/2024/11/27/rosterlab-levels-support-healthcare-workers.html) (2024-11-27) |
+| Vertus Energy | 1 (0.3969, Not now) | 1 (0.3247, Not now) | [Larger follow-on round raised](https://tech.eu/2024/06/27/vertus-energy-raises-eur875m-seed-funding-for-waste-to-x-biotech-solutions/) (2024-06-27) |
+| Croptide | 2 (0.3731, Not now) | 2 (0.2976, Not now) | [Larger follow-on round raised](https://www.fruitnet.com/produce-plus/croptide-to-launch-commercial-pilots-following-seed-funding-raise/257555.article) (2023-12-13) |
+| RosterLab | 3 (0.3432, Not now) | 3 (0.2762, Not now) | [Larger follow-on round raised](https://www.auckland.ac.nz/en/news/2024/11/27/rosterlab-levels-support-healthcare-workers.html) (2024-11-27) |
+| Argo Navis Aerospace | 4 (0.3073, Not now) | 4 (0.2489, Not now) | [Liquidator appointed](https://gazette.govt.nz/notice/id/2023-al5719) (2023-12-05) |
 | Helico | 5 (0.1921, Not now) | 5 (0.1518, Not now) | [Liquidator appointed](https://gazette.govt.nz/notice/id/2026-al121) (2025-12-19) |
 
 Every company falls in the lowest class: the venture study's classes were set for a seed/Series
@@ -93,8 +107,8 @@ Raw pages stay in
 | --- | --- | --- | --- | --- |
 | Vertus Energy | 42.835 | 4.9 | 2 | Broad biogas segment, not a digester-control equipment TAM; publishers disagree substantially. |
 | Croptide | 1.32 | 14.4 | 2 | Two publishers; 2021 and latest-earlier 2020 values are not extrapolated to a common year. |
-| Argo Navis Aerospace | 6.7 | 16.2 | 1 | One paired estimate; broad space propulsion includes satellites as well as launch vehicles. |
 | RosterLab | 6.335 | 9.9 | 2 | Two publishers; broad workforce management, not healthcare scheduling software alone. |
+| Argo Navis Aerospace | 6.7 | 16.2 | 1 | One paired estimate; broad space propulsion includes satellites as well as launch vehicles. |
 | Helico | 0.0194 | 3.4 | 1 | One eligible publisher; 2020 value, not extrapolated to 2022; no biosimilars proxy used. |
 
 **Vertus Energy.** Grand View Research: Biogas; 2021 US$60.06 bn; 4.4% CAGR (2021–2028); captured 2021-10-29; https://web.archive.org/web/20211029/https://www.grandviewresearch.com/industry-analysis/biogas-market (original https://www.grandviewresearch.com/industry-analysis/biogas-market). Fortune Business Insights: Biogas; 2021 US$25.61 bn; 5.4% CAGR (2021–2028); captured 2021-11-25; https://web.archive.org/web/20211125/https://www.fortunebusinessinsights.com/industry-reports/biogas-market-100910 (original https://www.fortunebusinessinsights.com/industry-reports/biogas-market-100910). Broad biogas segment, not a digester-control equipment TAM; publishers disagree substantially.

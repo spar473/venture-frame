@@ -4,6 +4,8 @@
 
 *A dated snapshot, as of 10 December 2026 (`main` = `bd9413d` when written). It was compiled from the repository, its design notes, and the project's planning records. Numbers are quoted from those records. A few were re-derived while writing (marked "checked here"); the rest were not re-run. Where a figure was an owner's report of an agent's work and not something checked independently, it says so. Read it as history: the code and the design notes under `docs/design/` are the source of truth.*
 
+> **Update, 11 December 2026.** After this snapshot the Velocity analyst case was re-rated against a pre-seed rubric (PR #41), and the shared team-completeness rubric of cases 2 and 3 now asks whether the team as a whole covers build, sell and domain. In case 2 that moved Scentian Bio, Kea Aerospace and Upstock up one team step: Upstock is now 0.6616 (Technical/IP-led) and first in 0.972 of the stated-uncertainty draws, and no class changed. Case 3 was re-rated with new in-window sources: Vertus Energy 0.3969, Croptide 0.3731, RosterLab 0.3432, Argo Navis 0.3073, Helico 0.1921. Case 2 and 3 figures quoted below are the earlier ones.
+
 ---
 
 ## How to read this document

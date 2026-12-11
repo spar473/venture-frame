@@ -318,9 +318,15 @@ the [December all-winners report](cases/5-velocity-100k-winners/december-2026/al
 | --- | --- | --- |
 | **1 · Venture screening: four NZ deep-tech startups**, the author's September 2026 DECERNS study reproduced; its numbers anchor the engine's regression tests | [Brief](cases/1-original-deep-tech-study/README.md) | [Open](https://spar473.github.io/venture-frame/cases/1-original-deep-tech-study/screening-report.html) |
 | **2 · Venture screening: eight NZ startups**, public information as of 4 November 2026 | [Brief](cases/2-venture-screening/README.md) | [Open](https://spar473.github.io/venture-frame/cases/2-venture-screening/screening-report.html) |
-| **3 · Venture screening: five NZ first rounds**, sources from 12 months before to 180 days after each anchor date; one later source (SatNews, 13 March 2023) used only for Argo Navis Aerospace's stage; AI-assisted draft ratings beside later outcomes; it does not test predictive validity | [Brief](cases/3-first-round-retrospective/README.md) | [Open](https://spar473.github.io/venture-frame/cases/3-first-round-retrospective/screening-report.html) |
+| **3 · Venture screening: five NZ first rounds**, sources from 12 months before to 180 days after each anchor date; two later sources used for one cell each (SatNews, 13 March 2023, for Argo Navis Aerospace's stage; Croptide's patent application, published 2024, filed six days after its round); AI-assisted draft ratings beside later outcomes; it does not test predictive validity | [Brief](cases/3-first-round-retrospective/README.md) | [Open](https://spar473.github.io/venture-frame/cases/3-first-round-retrospective/screening-report.html) |
 | **4 · Model suggestions, reviewed by a person** (invented data) | [Brief](cases/4-model-proposals-reviewed/README.md) | — |
 | **5 · Venture screening: Velocity $100k Challenge winners (2025–2026)**, current analyst assessment with full-weight uncertainty, plus historical snapshots | [Brief and sources](cases/5-velocity-100k-winners/README.md) | [Current analyst report](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/analyst-2026/screening-report.html) · [award-day archive](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/screening-report.html) · [all-winners evidence view](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/evidence-only-report.html) · [December 2026 all-winners view](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/december-2026/all-winners-report.html) |
+
+The venture cases use **two screening frameworks**, chosen by stage: a nine-criterion
+**pre-seed** set (Case 5) and a sixteen-criterion **seed to Series A** set with a mandate check
+(Cases 2 and 3). Both share the same four branches; Case 1 keeps the coursework study's eight
+criteria. [Screening frameworks](docs/design/screening-frameworks.md) explains why, with a
+crosswalk between them.
 
 Cases 1–3 and 5 use public information about real ventures. The ventures were not contacted and
 are not affiliated with this project (see the author's
