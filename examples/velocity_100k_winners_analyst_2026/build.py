@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / "cases/5-velocity-100k-winners/analyst-2026"
 TITLE = "Venture screening: Velocity winners (analyst assessment)"
 SCOPE = (
-    "Six 2025-2026 Velocity podium ventures, public information observed by 4 December 2026. "
+    "Six 2025-2026 Velocity podium ventures, public information observed by 11 December 2026. "
     "Generalist New Zealand pre-seed/seed diligence mandate. All ratings and exact weights are "
     "illustrative analyst proposals, not reviewed company facts or a partner's "
     "elicited preferences. "
@@ -133,8 +133,26 @@ def build():
         raise ValueError("Every cell needs exactly one rating or explicit unknown reason")
     if not all(o["reason"] for o in inputs["open"]):
         raise ValueError("Unknown without a reason")
+    if not all(1 <= o.get("judgement_rung", 0) <= 5 for o in inputs["open"]):
+        raise ValueError("Unknown without a judgement rung")
     dossier = EvidenceDossier(project_fingerprint=project.fingerprint(), claims=claims)
     return project, dossier, inputs
+
+
+def judgement_reading(project, inputs):
+    """The same model with each unknown filled by its disclosed analyst judgement rung.
+
+    It is a second reading beside the evidence-only ranges, never a replacement for them.
+    """
+    levels = {leaf["id"]: leaf["levels"] for g in inputs["groups"] for leaf in g["criteria"]}
+    for o in inputs["open"]:
+        project = ps.set_performance(
+            project,
+            o["venture"],
+            o["criterion"],
+            levels[o["criterion"]][o["judgement_rung"] - 1],
+        )
+    return project
 
 
 def artifacts():
@@ -153,7 +171,10 @@ def artifacts():
         "## Weights and results",
         "",
         "The fixed anchors map to 0, 0.25, 0.5, 0.75 and 1. Equal value spacing and swing "
-        "weights are analyst preferences. Missing evidence is never a lowest-rung assumption. "
+        "weights are analyst preferences. Rubric v2 (11 December 2026) sets its rungs for "
+        "pre-seed evidence, so a strong student or university venture can reach rung 5. "
+        "Unknown economics and opportunity are never a lowest-rung assumption: they keep "
+        "their full weight as ranges, and a disclosed judgement rung gives a second reading. "
         "All nine criteria stay in every profile; no sector receives a bonus "
         "for its forecast growth.",
         "",
@@ -192,6 +213,34 @@ def artifacts():
                 f"{row.lower:.4f} to {row.upper:.4f} | {above} |"
             )
         lines.extend(["", summary.bounds.basis])
+    judged = judgement_reading(project, inputs)
+    lines.extend(
+        [
+            "",
+            "## Judgement reading",
+            "",
+            "The same model with each unknown cell set to the analyst's disclosed judgement "
+            "rung (listed under Explicit unknowns). It sits beside the evidence-only ranges "
+            "above and does not replace them.",
+            "",
+            "| Venture | " + " | ".join(p.name for p in project.weight_profiles) + " |",
+            "| --- | " + " | ".join("---:" for _ in project.weight_profiles) + " |",
+        ]
+    )
+    values = {}
+    for profile in project.weight_profiles:
+        summary = screening_summary(
+            judged, judged.analysis.model_copy(update={"weight_profile_id": profile.id})
+        )
+        assert summary.status == "available"
+        values[profile.id] = {row.alternative_id: row.value for row in summary.rows}
+    order = sorted(project.alternatives, key=lambda a: -values["generalist"][a.id])
+    for alt in order:
+        lines.append(
+            f"| {alt.name} | "
+            + " | ".join(f"{values[p.id][alt.id]:.4f}" for p in project.weight_profiles)
+            + " |"
+        )
     lines.extend(
         ["", "## Rubric", "", "Rungs run from 1 to 5; the same anchors apply to every venture.", ""]
     )
@@ -209,8 +258,9 @@ def artifacts():
         [
             "## Rating rationales",
             "",
-            "Every entry is an unreviewed analyst proposal. Published self-reports are "
-            "labelled in the dossier.",
+            "Every entry is an unreviewed analyst proposal, reviewed with the owner on "
+            "11 December 2026 against rubric v2. Published self-reports are labelled in the "
+            "dossier.",
             "",
             "| Venture | Criterion | Rung | Rationale | Sources |",
             "| --- | --- | ---: | --- | --- |",
@@ -228,7 +278,7 @@ def artifacts():
     for o in inputs["open"]:
         lines.append(
             f"- **{names[o['venture']]} / {project.tree().node(o['criterion']).name}:** "
-            f"{o['reason']}"
+            f"{o['reason']} Judgement rung: {o['judgement_rung']}."
         )
     lines.extend(
         [

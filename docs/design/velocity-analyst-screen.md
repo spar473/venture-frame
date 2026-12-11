@@ -31,9 +31,21 @@ a future elicitation should check preferential independence before attaching hig
 Regulatory, IP, cap-table and capital-to-milestone unknowns remain diligence gates in the briefs.
 Regulation is not scored again as a generic risk penalty. Sector forecasts are research context.
 
+## Rubric v2 (11 December 2026)
+
+The first analyst rubric used rungs such as "repeat paid uptake" and "scalable margins". Those are
+Series A evidence, so all six ventures sat at rungs 1 to 3 and no rung separated them. Rubric v2
+keeps the nine criteria and the weights and rewrites the rungs for pre-seed evidence. Rung 5 is now
+reachable by a strong pre-seed venture: a founder who has built and scaled a comparable venture, or
+repeated live use by hundreds of users. Rung 1 is an observed weak state, never "no information":
+cells with no public evidence stay unknown. The owner reviewed every rating against v2 on
+11 December, and the ratings were re-sourced where new primary pages were found. Each remaining
+unknown has a disclosed judgement rung, used only for a separately labelled judgement reading.
+
 ## Unknowns and results
 
-The new screen has nine leaves, 38 sourced draft judgements and 16 explicit unknowns. No market
+The new screen has nine leaves, 42 sourced draft judgements and 12 explicit unknowns (rubric v2,
+11 December 2026: rungs set for pre-seed evidence; before it, 38 and 16). No market
 estimate is invented for comparability. Every venture retains every criterion and the full weight
 profile. Missing economics and reachable opportunity remain unresolved for all six.
 

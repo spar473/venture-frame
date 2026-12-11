@@ -60,7 +60,7 @@ def test_partial_analyst_screen_exposes_bounds_and_exports_without_library_write
     result = client.post("/api/screening-summary", json={"project": project}).json()
     assert result["rows"] == [] and result["bounds"]["status"] == "available"
     assert len(result["bounds"]["rows"]) == 6
-    assert abs(result["bounds"]["rows"][0]["lower"] - 0.3325) < 1e-12
+    assert abs(result["bounds"]["rows"][0]["lower"] - 0.3625) < 1e-12
     exported = client.post(
         "/api/screening-report",
         json={
@@ -69,6 +69,6 @@ def test_partial_analyst_screen_exposes_bounds_and_exports_without_library_write
         },
     )
     assert exported.status_code == 200
-    assert "0.3325 to 0.4825" in exported.text
+    assert "0.3625 to 0.5125" in exported.text
     assert "Commercial thesis" in exported.text and "Evidence to request" in exported.text
     assert client.get("/api/projects").json() == before

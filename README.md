@@ -34,7 +34,8 @@ evidence and every call shown with how close it is.
 
 The current [Velocity analyst assessment](examples/velocity_100k_winners_analyst_2026/README.md)
 screens all six 2025-2026 winners for a hypothetical **generalist pre-seed/seed fund** as of
-4 December 2026. It retains all nine criteria, **38 draft judgements and 16 explicit unknowns**.
+11 December 2026. It retains all nine criteria, **42 draft judgements and 12 explicit unknowns**,
+rated against a rubric set for pre-seed evidence (v2, 11 December), so rungs 1 to 5 all occur.
 [Commercial research](cases/5-velocity-100k-winners/december-2026/ANALYST-REVIEW.md) supplies
 buyers, alternatives, hypotheses and falsifiers. All ratings remain unreviewed proposals; programme
 involvement is disclosed in the case brief.
@@ -80,16 +81,22 @@ weights and entered ratings. It is not a confidence interval or probability of s
 
 | Venture | Generalist range | Covered weight |
 | --- | ---: | ---: |
-| IVF Decision Support Tool | 0.3325–0.4825 | 85% |
-| Deployable Space Optics | 0.4075–0.5575 | 85% |
-| NextPlay (Pollsport) | 0.2450–0.5450 | 70% |
-| Scentsation | 0.1750–0.4450 | 73% |
-| Tango | 0.2200–0.4900 | 73% |
-| Automated Breast MRI Reporting | 0.2000–0.4700 | 73% |
+| IVF Decision Support Tool | 0.3625–0.5125 | 85% |
+| Deployable Space Optics | 0.4375–0.5875 | 85% |
+| NextPlay (Pollsport) | 0.3950–0.5450 | 85% |
+| Scentsation | 0.1750–0.3250 | 85% |
+| Tango | 0.2200–0.3700 | 85% |
+| Automated Breast MRI Reporting | 0.4500–0.6000 | 85% |
 
-**No strict pairwise order is certified under Generalist.** Under Technical, Space Optics is above
-Scentsation and Breast MRI for every unknown completion, conditional on the entered ratings.
-Changing an entered rating can remove that relation. Do not rank by interval midpoints.
+**Two tiers are certified under Generalist:** Breast MRI, Space Optics and NextPlay are above
+Scentsation and Tango for every unknown completion, and IVF is above Scentsation. Inside the top
+tier no order is certified. Under Technical, Breast MRI is also above IVF. These relations are
+conditional on the entered ratings. Do not rank by interval midpoints.
+
+A second, labelled **judgement reading** fills the two unknown criteria with disclosed analyst
+rungs (Generalist: Breast MRI 0.4875, Space Optics 0.4750, NextPlay 0.4325, IVF 0.4000, Tango
+0.2575, Scentsation 0.1875). It sits beside the ranges and never replaces them; the closest pair,
+Breast MRI and Space Optics, turns on whether Space Optics' baffle has flown.
 
 ![All six ventures with score ranges at the generalist weights](docs/images/readme/current-results.jpg)
 
@@ -413,7 +420,8 @@ statistical tests and cross-platform byte-identity comparisons. See
 
 ## Scope and limitations
 
-- **AI-assisted inputs.** The current Case 5 has 38 draft ratings; its award-day archive has 36.
+- **AI-assisted inputs.** The current Case 5 has 42 draft ratings, checked with the owner on
+  11 December but not yet reviewed claim by claim; its award-day archive has 36.
   These and Case 3's ratings were drafted with AI
   assistance and await human review. Model output enters only as a proposal that a person accepts,
   corrects or rejects.

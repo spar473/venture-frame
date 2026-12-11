@@ -22,7 +22,7 @@ def test_build_and_source_coverage():
     dossier = EvidenceDossier.model_validate_json((HERE / "evidence.json").read_bytes())
     data = json.loads((HERE / "inputs.json").read_text(encoding="utf-8"))
     assert len(project.alternatives) == 6 and len(project.tree().leaves()) == 9
-    assert len(project.performances) == 38 and len(data["open"]) == 16
+    assert len(project.performances) == 42 and len(data["open"]) == 12
     assert {(c.alternative_id, c.criterion_id) for c in dossier.claims} == set(
         project.performance_index()
     )
@@ -42,12 +42,9 @@ def test_build_and_source_coverage():
         "market",
         "traction",
     }
-    assert {o["criterion"] for o in data["open"]} == {
-        "economics",
-        "opportunity",
-        "advantage",
-        "validation",
-    }
+    assert {o["criterion"] for o in data["open"]} == {"economics", "opportunity"}
+    # Every unknown carries a disclosed judgement rung for the second reading.
+    assert all(1 <= o["judgement_rung"] <= 5 for o in data["open"])
 
 
 def test_generalist_bounds_against_independent_direct_sum():
@@ -67,13 +64,29 @@ def test_generalist_bounds_against_independent_direct_sum():
         "validation": 0.12,
     }
     data = json.loads((HERE / "inputs.json").read_text(encoding="utf-8"))
+    expected = {}
     for row in result.bounds.rows:
         known = [r for r in data["ratings"] if r["venture"] == row.alternative_id]
         lower = sum(weights[r["criterion"]] * (r["rung"] - 1) / 4 for r in known)
         covered = sum(weights[r["criterion"]] for r in known)
         assert abs(row.lower - lower) < 1e-12
         assert abs(row.upper - (lower + 1 - covered)) < 1e-12
-        assert not row.above
+        expected[row.alternative_id] = (lower, lower + 1 - covered)
+    # A venture is certified above another only when its lowest completion beats the other's
+    # highest; unknowns are independent per venture, so no completion can reverse that pair.
+    for row in result.bounds.rows:
+        certified = {
+            other
+            for other, (_, upper) in expected.items()
+            if other != row.alternative_id and expected[row.alternative_id][0] > upper + 1e-12
+        }
+        assert set(row.above) == certified
+    assert {r.alternative_id for r in result.bounds.rows if r.above} == {
+        "ivf-decision-support-tool",
+        "deployable-space-optics",
+        "pollsport",
+        "automated-breast-mri-reporting",
+    }
 
 
 @pytest.mark.parametrize("corruption", ["date", "silent_cell"])

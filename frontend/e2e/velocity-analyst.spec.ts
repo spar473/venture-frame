@@ -14,13 +14,13 @@ test("all six analyst briefs and full-weight unknown ranges survive profile chan
   const table = page.getByRole("table", { name: "Attainable score ranges" });
   await expect(table).toBeVisible();
   await expect(table.getByRole("rowheader")).toHaveCount(6);
-  await expect(table).toContainText("0.3325 to 0.4825");
+  await expect(table).toContainText("0.3625 to 0.5125");
   await expect(page.getByRole("article", { name: "Scentsation analyst assessment" })).toContainText("Controlled retail validation");
   await expect(page.getByRole("article", { name: "NextPlay (Pollsport) analyst assessment" })).toContainText("monetisation");
   await page.getByLabel("Weight profile", { exact: true }).selectOption("technical");
-  await expect(table).toContainText("0.4400 to 0.5300");
+  await expect(table).toContainText("0.4700 to 0.5600");
   await page.getByLabel("Weight profile", { exact: true }).selectOption("commercial");
-  await expect(table).toContainText("0.3825 to 0.5625");
+  await expect(table).toContainText("0.4200 to 0.6000");
   const downloaded = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download screening report", exact: true }).click();
   const download = await downloaded;
