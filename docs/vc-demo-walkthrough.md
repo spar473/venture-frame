@@ -1,6 +1,6 @@
 # Venture screening: a six-minute guided tour
 
-For the current Velocity analyst case, use the [README walkthrough](../README.md#venture-screening-step-by-step).
+For the current Velocity analyst case, use the [Velocity walkthrough](velocity-walkthrough.md#current-analyst-assessment-step-by-step).
 It demonstrates all-six full-weight ranges and commercial briefs with unknown evidence. This
 separate Case 2 tour demonstrates completed rankings, mandate checks and decision confidence.
 
