@@ -18,6 +18,13 @@
 - Regenerated: both example builds, the starter template, the golden report, the frontend
   fixtures, and the case 2 and 3 reports and previews.
 
+### Two named screening frameworks
+
+- Documented the pre-seed framework (Case 5, nine criteria) and the seed to Series A framework
+  (Cases 2 and 3, sixteen criteria plus a mandate check), with a crosswalk to each other and to
+  Case 1. No model, rating or output changes. Design:
+  [screening frameworks](docs/design/screening-frameworks.md).
+
 ### Velocity rubric v2: rungs set for pre-seed evidence
 
 - The current Velocity analyst assessment uses rubric v2 (11 December 2026). Its rungs describe

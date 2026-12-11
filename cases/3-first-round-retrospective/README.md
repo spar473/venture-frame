@@ -15,6 +15,8 @@ happened next?
 
 ## How it was built
 
+This case uses the **seed to Series A framework** ([screening frameworks](../../docs/design/screening-frameworks.md)).
+
 - **Same rubrics, same two partner weightings** as case 2, copied word for word.
 - **Point-in-time sources.** Each company is anchored on its first round. Sources count only if
   published or captured from 12 months before the anchor to 180 days after it, plus earlier

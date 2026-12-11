@@ -322,6 +322,12 @@ the [December all-winners report](cases/5-velocity-100k-winners/december-2026/al
 | **4 · Model suggestions, reviewed by a person** (invented data) | [Brief](cases/4-model-proposals-reviewed/README.md) | — |
 | **5 · Venture screening: Velocity $100k Challenge winners (2025–2026)**, current analyst assessment with full-weight uncertainty, plus historical snapshots | [Brief and sources](cases/5-velocity-100k-winners/README.md) | [Current analyst report](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/analyst-2026/screening-report.html) · [award-day archive](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/screening-report.html) · [all-winners evidence view](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/evidence-only-report.html) · [December 2026 all-winners view](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/december-2026/all-winners-report.html) |
 
+The venture cases use **two screening frameworks**, chosen by stage: a nine-criterion
+**pre-seed** set (Case 5) and a sixteen-criterion **seed to Series A** set with a mandate check
+(Cases 2 and 3). Both share the same four branches; Case 1 keeps the coursework study's eight
+criteria. [Screening frameworks](docs/design/screening-frameworks.md) explains why, with a
+crosswalk between them.
+
 Cases 1–3 and 5 use public information about real ventures. The ventures were not contacted and
 are not affiliated with this project (see the author's
 [disclosure](#scope-and-limitations)). Nothing here is investment advice or a statement about any
