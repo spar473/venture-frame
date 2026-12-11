@@ -8,7 +8,8 @@ import type {
   StarterTemplate,
   TemplateInfo,
 } from "../api/types";
-import { PRODUCT_TAGLINE, START_PAGE_STARTERS } from "../product";
+import { ANALYST_FIRST_EXAMPLES, PRODUCT_TAGLINE, START_PAGE_EXAMPLES, START_PAGE_STARTERS } from "../product";
+import { chooseEditorView } from "../state/viewMode";
 import { saveDownload } from "./results/downloads";
 import { Banner, ConfirmDialog, Field, formatDateTime, Modal } from "./ui";
 
@@ -66,6 +67,23 @@ export function Dashboard({ onOpen }: Props) {
     api.starterTemplates().then((value) => { if (alive) setStarters(value); }).catch(() => undefined);
     return () => { alive = false; };
   }, []);
+
+  const [examples, setExamples] = useState<ExampleInfo[]>([]);
+  useEffect(() => {
+    let alive = true;
+    api.examples().then((value) => { if (alive) setExamples(value); }).catch(() => undefined);
+    return () => { alive = false; };
+  }, []);
+  const exampleCards = START_PAGE_EXAMPLES.flatMap((card) => {
+    const example = examples.find((ex) => ex.name === card.name);
+    return example ? [{ ...card, example }] : [];
+  });
+
+  /** A finished example opens where it is read: Analyst view, Results. A session preference only. */
+  const openExample = (ex: ExampleInfo, projectId: string) => {
+    if (ANALYST_FIRST_EXAMPLES.includes(ex.name)) chooseEditorView(projectId, "analyst");
+    onOpen(projectId);
+  };
 
   const fail = (e: unknown) => setError(e instanceof ApiError ? e.message : String(e));
 
@@ -129,7 +147,7 @@ export function Dashboard({ onOpen }: Props) {
     try {
       const doc = await api.importExample(ex.name, onConflict);
       setDialog({ kind: "none" });
-      onOpen(doc.project.id);
+      openExample(ex, doc.project.id);
     } catch (e) {
       if (e instanceof ApiError && e.code === "PROJECT_EXISTS") {
         setDialog({ kind: "example-conflict", example: ex });
@@ -145,7 +163,7 @@ export function Dashboard({ onOpen }: Props) {
       <section className="hero" aria-label="Start a screen">
         <h1>Screen companies for due diligence</h1>
         <p className="hero-lead">{PRODUCT_TAGLINE}</p>
-        {starters.length > 0 && (
+        {(starters.length > 0 || exampleCards.length > 0) && (
           <div className="starter-cards">
             {startPageStarters(starters).map((t) => (
               <button
@@ -157,6 +175,18 @@ export function Dashboard({ onOpen }: Props) {
                 <StarterIcon id={t.id} />
                 <span className="starter-title">{t.title}</span>
                 <span className="starter-desc">{STARTER_TAGLINES[t.id] ?? t.description}</span>
+              </button>
+            ))}
+            {exampleCards.map((card) => (
+              <button
+                key={card.name}
+                type="button"
+                className="starter-card"
+                onClick={() => void addExample(card.example, "error")}
+              >
+                <StarterIcon id={card.name} />
+                <span className="starter-title">{card.title}</span>
+                <span className="starter-desc">{card.tagline}</span>
               </button>
             ))}
           </div>
@@ -381,7 +411,7 @@ export function Dashboard({ onOpen }: Props) {
             </>
           }
           extra={
-            <button type="button" onClick={() => onOpen(dialog.example.project_id)}>
+            <button type="button" onClick={() => openExample(dialog.example, dialog.example.project_id)}>
               Open the existing one
             </button>
           }
@@ -415,6 +445,7 @@ function StarterIcon({ id }: { id: string }) {
     infrastructure_procurement: "M2 18h20M4 18V10M20 18V10M2 10c4-5 16-5 20 0M9 18v-5M15 18v-5",
     venture_screening_study: "M3 17l6-6 4 4 8-8M15 7h6v6",
     venture_screening: "M7 3h7l5 5v13H7zM14 3v5h5M10 14l2 2 4-4",
+    velocity_100k_winners_analyst_2026: "M4 20V10M10 20V6M16 20v-8M3 20h18M14 4h6M17 1v6",
   };
   return (
     <svg className="starter-icon" viewBox="0 0 24 24" aria-hidden="true">

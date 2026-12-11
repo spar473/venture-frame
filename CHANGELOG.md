@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### Unknown ratings are an open state, and Velocity opens on Results
+
+- A missing measurement is now shown as **unknown**, not as an error: a blue "N unknown" badge in
+  Model checks, entries named by company and criterion instead of ids, blue cells in Measurements
+  and "Ratings unknown" in the model tree. Real errors stay red and open. The engine's validation
+  is unchanged; this is display only.
+- In Analyst view, a model whose only gaps are unknown ratings shows an information banner pointing
+  to the ranges in Results and to Open Questions, instead of "This model is incomplete".
+- New start-page card **Pre-seed screening: Velocity winners** adds the Velocity analyst example and
+  opens it in Analyst view on Results; adding it from Examples… does the same.
+
 ### README refresh: Case 2 leads, Velocity second
 
 - The README is rewritten in layers: a 30-second summary, what makes the method different, a Case 2

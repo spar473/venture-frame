@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { PRODUCT_NAME, START_PAGE_STARTERS } from "../src/product";
+import { PRODUCT_NAME, START_PAGE_EXAMPLES, START_PAGE_STARTERS } from "../src/product";
 import { starterCard } from "./helpers";
 
 // Venture Frame's partner view (run 02): the product shell, the Analyst header, Analyst precision,
@@ -47,8 +47,8 @@ test("the start page names the product and shows only the configured starters", 
   await expect(page.locator(".brand")).toHaveText(PRODUCT_NAME);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Screen companies for due diligence");
   const cards = page.locator(".starter-card");
-  await expect(cards).toHaveCount(START_PAGE_STARTERS.length);
-  await expect(cards.locator(".starter-title")).toHaveText(["Blank", "Venture screening", "Venture screening: evidence and model workflows (invented data)"]);
+  await expect(cards).toHaveCount(START_PAGE_STARTERS.length + START_PAGE_EXAMPLES.length);
+  await expect(cards.locator(".starter-title")).toHaveText(["Blank", "Venture screening", "Venture screening: evidence and model workflows (invented data)", "Pre-seed screening: Velocity winners"]);
   await expect(page.getByText("Runs locally · your files stay on this computer")).toBeVisible();
   await settled(page);
   if (screenshots) {

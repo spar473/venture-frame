@@ -12,7 +12,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { api } from "../api/client";
 import type { CalculationAssignment, EvidenceDossier, Issue, Meta, Operation, Project } from "../api/types";
 import { buildCoverage, reconcileCoverageCell, type CoverageCell } from "../model/coverage";
-import { parseIssuePath, tabForIssue, type EditorTab } from "../model/issues";
+import { blockingErrorsOf, parseIssuePath, tabForIssue, unknownsOf, type EditorTab } from "../model/issues";
 import { isDirty } from "../model/session";
 import { canonical, resolveContext, type AnalysisContext } from "../state/analysisContext";
 import { useStructureWeights } from "../state/usePreviews";
@@ -470,8 +470,12 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
         </Banner>
       )}
 
-      {view === "analyst" && validation.issues.some(issue => issue.severity === "error") && <Banner kind="warning">
+      {view === "analyst" && blockingErrorsOf(validation).length > 0 && <Banner kind="warning">
         This model is incomplete — <button type="button" onClick={() => selectView("builder")}>switch to Builder view to fix it</button>.
+      </Banner>}
+      {view === "analyst" && blockingErrorsOf(validation).length === 0 && unknownsOf(validation).length > 0 && <Banner kind="info">
+        {unknownsOf(validation).length === 1 ? "One rating is" : `${String(unknownsOf(validation).length)} ratings are`} unknown: evidence needed.
+        Results shows the range each alternative could reach; <button type="button" className="link" onClick={() => setTab("questions")}>Open Questions</button> lists what to find out.
       </Banner>}
       <AnalysisControls onOpenTab={setTab} project={project} context={context} disabled={busy} onSelect={(patch) => store.selectAnalysis(patch)}
         methods={meta?.methods} onUseMethodAsDefault={useMethodAsDefault} />
@@ -513,7 +517,7 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
               </div>
             ))}
           </nav>
-          <ValidationPanel report={validation} onGo={goToIssue} />
+          <ValidationPanel report={validation} onGo={goToIssue} project={project} />
         </div>
         <main className="editor-main">
         <div className="tabpanel" id="tabpanel" role="tabpanel" aria-labelledby={`tab-${tab}`}>

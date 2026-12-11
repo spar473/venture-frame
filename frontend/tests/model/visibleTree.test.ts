@@ -39,8 +39,10 @@ it("aggregates only actual engine issues and does not invent a validity judgemen
   const counts = treeIssues(index, { issues: [
     { severity: "error", code: "MISSING_MEASUREMENT", message: "Missing", path: "performances[x,leaf]" },
     { severity: "warning", code: "LOCAL_ANCHORS", message: "Review", path: "criteria[leaf]" },
+    { severity: "error", code: "MISSING_SCALE", message: "Add a scale", path: "criteria[leaf]" },
     { severity: "error", code: "NO_ALTERNATIVES", message: "Add alternatives", path: "" },
   ] });
-  expect(counts.get("a")).toEqual({ errors: 1, warnings: 1 });
-  expect(counts.get("leaf")).toEqual({ errors: 1, warnings: 1 });
+  // A missing measurement is counted as unknown, apart from errors that need a fix.
+  expect(counts.get("a")).toEqual({ errors: 1, unknown: 1, warnings: 1 });
+  expect(counts.get("leaf")).toEqual({ errors: 1, unknown: 1, warnings: 1 });
 });

@@ -3,6 +3,7 @@ import type { CriterionNode, Measurement, Operation, Project, ValidationReport }
 import { isNumeric } from "../model/defaults";
 import { buildCoverage, coveragePage, pagesForCell, pairKey, type CoverageIndex } from "../model/coverage";
 import { pathNames } from "../model/tree";
+import { isUnknown } from "../model/issues";
 import { CoveragePaging } from "./CoverageMatrix";
 import { CommitNumber } from "./ui";
 
@@ -65,7 +66,7 @@ export function MeasurementsPanel({ project, validation, busy, apply, focusCell,
     const alt = altId;
     const current = value(alt, crit.id);
     const issues = coverage.pairIssues.get(pairKey({ alternativeId: alt, criterionId: crit.id })) ?? [];
-    const invalid = issues.some((i) => i.severity === "error");
+    const invalid = issues.some((i) => i.severity === "error" && !isUnknown(i)); // an unknown rating is open, not invalid
     const title = issues.map((i) => i.message).join("\n") || undefined;
     const scale = crit.scale;
     if (!scale) return <span className="muted small">set the measurement type</span>;
@@ -119,8 +120,8 @@ export function MeasurementsPanel({ project, validation, busy, apply, focusCell,
     <section className="panel" aria-label="Measurements">
       <h2>Measurements</h2>
       <p className="muted">
-        How each alternative performs on each criterion. Leave a cell empty if unknown; the model is
-        incomplete until every cell is filled.
+        How each alternative performs on each criterion. Leave a cell empty if unknown: it stays an open
+        question, never a zero. A point ranking needs every cell; Results shows ranges until then.
       </p>
       <CoveragePaging rows={rows} columns={columns} alternatives={coverage.alternatives.length} criteria={coverage.leaves.length}
         onRows={row => setPages(p => ({ ...p, row }))} onColumns={column => setPages(p => ({ ...p, column }))} />
@@ -148,13 +149,14 @@ export function MeasurementsPanel({ project, validation, busy, apply, focusCell,
                 {leafNodes.map((c) => {
                   const key = pairKey({ alternativeId: a.id, criterionId: c.id });
                   const issues = coverage.pairIssues.get(key) ?? [];
-                  const bad = issues.some((i) => i.severity === "error");
+                  const bad = issues.some((i) => i.severity === "error" && !isUnknown(i));
+                  const unknown = issues.some(isUnknown);
                   return (
                     <td
                       key={c.id}
                       ref={element => { if (element) cells.current.set(key, element); else cells.current.delete(key); }}
                       data-cell={`${a.id}|${c.id}`}
-                      className={bad ? "cell-error" : issues.length ? "cell-warn" : ""}
+                      className={bad ? "cell-error" : unknown ? "cell-unknown" : issues.length ? "cell-warn" : ""}
                       title={issues.map((i) => i.message).join("\n") || undefined}
                     >
                       {cell(a.id, a.name, c)}

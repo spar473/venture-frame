@@ -39,3 +39,24 @@ test("all six analyst briefs and full-weight unknown ranges survive profile chan
   const after = await (await request.get(`/api/projects/${project.id}`)).json() as { fingerprint: string };
   expect(after.fingerprint).toBe(before.fingerprint);
 });
+
+test("the Velocity start card opens Analyst Results with unknown ratings shown as an open state", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /^Pre-seed screening: Velocity winners/ }).click();
+  const existing = page.getByRole("button", { name: "Open the existing one" });
+  // The first test may already have stored this project; then the example offers to open it.
+  await Promise.race([page.waitForURL(/#\/p\//), existing.waitFor()]);
+  if (await existing.isVisible()) await existing.click();
+  await page.waitForURL(/#\/p\//);
+  await expect(page.getByRole("button", { name: "Analyst view" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("tab", { name: "Results", exact: true })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("table", { name: "Attainable score ranges" })).toBeVisible();
+  await expect(page.getByText("12 ratings are unknown: evidence needed.", { exact: false }).first()).toBeVisible();
+  await expect(page.getByText("This model is incomplete", { exact: false })).toHaveCount(0);
+  const problems = page.getByRole("complementary", { name: "Problems" });
+  await expect(problems.getByLabel("12 unknown")).toBeVisible();
+  await expect(problems.locator(".badge.bad")).toHaveCount(0);
+  await problems.getByRole("button", { name: /^Show \d+ notes?$/ }).click();
+  await expect(problems.getByRole("button", { name: /Scentsation · Scalable unit economics$/ })).toBeVisible();
+  await expect(problems.getByText("'scentsation'", { exact: false })).toHaveCount(0); // names, not ids
+});

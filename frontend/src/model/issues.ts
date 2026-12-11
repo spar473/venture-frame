@@ -34,6 +34,23 @@ export function errorsOf(report: ValidationReport): Issue[] {
   return report.issues.filter((i) => i.severity === "error");
 }
 
+/** A missing measurement is an open question, not a fault: the cell is unknown until evidence fills it.
+ * The engine still reports it as an error because a point ranking needs every rating. */
+export const UNKNOWN_CODE = "MISSING_MEASUREMENT";
+
+export function isUnknown(issue: Issue): boolean {
+  return issue.severity === "error" && issue.code === UNKNOWN_CODE;
+}
+
+export function unknownsOf(report: ValidationReport): Issue[] {
+  return report.issues.filter(isUnknown);
+}
+
+/** Errors other than unknown ratings: these need a fix in the model before anything can be read. */
+export function blockingErrorsOf(report: ValidationReport): Issue[] {
+  return report.issues.filter((i) => i.severity === "error" && !isUnknown(i));
+}
+
 export function warningsOf(report: ValidationReport): Issue[] {
   return report.issues.filter((i) => i.severity === "warning");
 }

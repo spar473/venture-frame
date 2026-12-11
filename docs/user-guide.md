@@ -79,9 +79,12 @@ In **Model**:
 - **Removing items** shows their impact before you confirm.
 - **Save is explicit.** There is no autosave. Use **Save** or Ctrl/Cmd+S.
 
-**Model checks**, at the foot of the sidebar, counts errors and warnings. Errors open the list
-automatically; warnings stay folded until you choose **Show notes**. Click an issue to jump to the
-cell, node or rating it refers to. Incomplete drafts can be saved, but results need a complete, valid model.
+**Model checks**, at the foot of the sidebar, counts errors, unknown ratings and warnings. Errors
+open the list automatically; unknown ratings and warnings stay folded until you choose **Show notes**.
+An unknown rating (an empty measurement cell) is an open question, not a fault: it is listed by
+company and criterion, shaded blue in Measurements, and never treated as zero. A point ranking needs
+every cell, so until then Results shows attainable score ranges and Open Questions lists what to find
+out. Click an issue to jump to the cell, node or rating it refers to. Incomplete drafts can be saved.
 
 ## 4. Value functions
 
