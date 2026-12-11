@@ -3930,7 +3930,7 @@ FIRST_ROUND_BACKEND = [
     Mutation(
         "FIRST ROUND the README counts every rating as observed",
         FIRST_ROUND_BUILD,
-        '            counts[BASIS.get((alt, leaf), "observed")] += 1',
+        "            counts[BASIS.get((alt, leaf), later)] += 1",
         '            counts["observed"] += 1',
     ),
 ]
