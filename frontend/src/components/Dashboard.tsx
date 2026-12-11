@@ -8,7 +8,7 @@ import type {
   StarterTemplate,
   TemplateInfo,
 } from "../api/types";
-import { ANALYST_FIRST_EXAMPLES, PRODUCT_TAGLINE, START_PAGE_EXAMPLES, START_PAGE_STARTERS } from "../product";
+import { ANALYST_FIRST_EXAMPLES, HISTORICAL_EXAMPLES, PRODUCT_TAGLINE, START_PAGE_EXAMPLES, START_PAGE_STARTERS } from "../product";
 import { chooseEditorView } from "../state/viewMode";
 import { saveDownload } from "./results/downloads";
 import { Banner, ConfirmDialog, Field, formatDateTime, Modal } from "./ui";
@@ -559,6 +559,24 @@ function ExamplesDialog(props: { onClose: () => void; onAdd: (e: ExampleInfo) =>
       .then(setExamples)
       .catch(() => setExamples([]));
   }, []);
+  const current = (examples ?? []).filter((ex) => !HISTORICAL_EXAMPLES.includes(ex.name));
+  const historical = (examples ?? []).filter((ex) => HISTORICAL_EXAMPLES.includes(ex.name));
+  const item = (ex: ExampleInfo) => (
+    <li key={ex.name}>
+      <div>
+        <strong>{ex.title}</strong>
+        <div className="muted small">
+          {ex.alternatives} alternatives · {ex.criteria} criteria nodes
+        </div>
+        {(EXAMPLE_SUMMARIES[ex.name] ?? ex.description) && (
+          <div className="small">{EXAMPLE_SUMMARIES[ex.name] ?? ex.description}</div>
+        )}
+      </div>
+      <button type="button" className="primary" onClick={() => props.onAdd(ex)} aria-label={`Add ${ex.title}`}>
+        Add to my projects
+      </button>
+    </li>
+  );
   return (
     <Modal
       title="Bundled examples"
@@ -578,23 +596,15 @@ function ExamplesDialog(props: { onClose: () => void; onAdd: (e: ExampleInfo) =>
         </p>
       )}
       <ul className="example-list">
-        {examples?.map((ex) => (
-          <li key={ex.name}>
-            <div>
-              <strong>{ex.title}</strong>
-              <div className="muted small">
-                {ex.alternatives} alternatives · {ex.criteria} criteria nodes
-              </div>
-              {(EXAMPLE_SUMMARIES[ex.name] ?? ex.description) && (
-                <div className="small">{EXAMPLE_SUMMARIES[ex.name] ?? ex.description}</div>
-              )}
-            </div>
-            <button type="button" className="primary" onClick={() => props.onAdd(ex)} aria-label={`Add ${ex.title}`}>
-              Add to my projects
-            </button>
-          </li>
-        ))}
+        {current.map(item)}
       </ul>
+      {historical.length > 0 && (
+        <details className="example-history">
+          <summary>Historical snapshots ({historical.length})</summary>
+          <p className="muted small">Earlier builds of a case, kept for the record. They are not the current assessment.</p>
+          <ul className="example-list">{historical.map(item)}</ul>
+        </details>
+      )}
     </Modal>
   );
 }

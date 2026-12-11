@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Range chart, one current Velocity example, plainer wording
+
+- Results draws the engine's attainable score ranges as a chart on the full 0–1 value scale, above
+  the table, in the engine's row order. Drawing only: no midpoint, order or overlap is computed in
+  the interface.
+- When the only gaps are unknown ratings, the summary now reads "No single order yet: N ratings are
+  unknown, so each alternative is shown as the range of scores it can reach." instead of
+  "Ranking unavailable: N measurement(s) are missing.". The engine's own text and the committed
+  reports are unchanged.
+- Examples… folds the four earlier Velocity builds under "Historical snapshots", so the current
+  analyst assessment is the one Velocity example a visitor sees first. All stay addable.
+
 ### Unknown ratings are an open state, and Velocity opens on Results
 
 - A missing measurement is now shown as **unknown**, not as an error: a blue "N unknown" badge in

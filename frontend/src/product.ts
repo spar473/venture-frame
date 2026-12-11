@@ -21,5 +21,14 @@ export const START_PAGE_EXAMPLES: readonly { name: string; title: string; taglin
 /** Examples that open in Analyst view on Results when added, from the start page or Examples…. */
 export const ANALYST_FIRST_EXAMPLES: readonly string[] = START_PAGE_EXAMPLES.map((example) => example.name);
 
+/** Earlier snapshots of a case, kept for the record. Examples… folds them under "Historical
+ * snapshots" so the current assessment is the one a visitor sees first; each stays addable. */
+export const HISTORICAL_EXAMPLES: readonly string[] = [
+  "velocity_100k_winners",
+  "velocity_100k_winners_evidence_only",
+  "velocity_100k_winners_december_2026",
+  "velocity_100k_winners_december_2026_all_winners",
+];
+
 /** Decimal places for values, margins and contributions in the Analyst view only. */
 export const ANALYST_DECIMALS = 3;

@@ -40,3 +40,20 @@ it("leaves other examples in Builder view", async () => {
   await waitFor(() => expect(open).toHaveBeenCalledWith("supplier-copy"));
   expect(viewIntent("supplier-copy").view).toBe("builder");
 });
+
+it("folds historical snapshots in Examples… and keeps them addable", async () => {
+  const historical: ExampleInfo = { ...velocity, name: "velocity_100k_winners", project_id: "award-day", title: "Velocity winners: early venture diligence" };
+  vi.mocked(api.examples).mockResolvedValue([velocity, historical]);
+  vi.spyOn(api, "importExample").mockResolvedValue({ project: { id: "award-day-copy" } } as unknown as ProjectDocument);
+  const open = vi.fn();
+  render(<Dashboard onOpen={open} />);
+  fireEvent.click(await screen.findByRole("button", { name: "Examples…" }));
+  const history = (await screen.findByText("Historical snapshots (1)")).closest("details");
+  expect(history).not.toBeNull(); expect(history).not.toHaveAttribute("open");
+  expect(screen.getByRole("button", { name: `Add ${velocity.title}` }).closest("details")).toBeNull();
+  expect(screen.getByRole("button", { name: `Add ${historical.title}`, hidden: true }).closest("details")).toBe(history);
+  fireEvent.click(screen.getByText("Historical snapshots (1)"));
+  fireEvent.click(screen.getByRole("button", { name: `Add ${historical.title}` }));
+  await waitFor(() => expect(open).toHaveBeenCalledWith("award-day-copy"));
+  expect(viewIntent("award-day-copy").view).toBe("builder");
+});

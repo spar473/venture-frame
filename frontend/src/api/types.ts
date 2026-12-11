@@ -74,6 +74,7 @@ export type ScreeningWhatIf = S["ScreeningWhatIf"];
 export type ProfileComparison = S["ProfileComparison"];
 export type ScreeningDetails = S["ScreeningDetails"];
 export type ScreeningSummary = S["ScreeningSummary"];
+export type BoundsRow = S["BoundsRow"];
 export type ScreeningRobustness = S["ScreeningRobustness"];
 export type Elicitation = S["Elicitation-Output"];
 export type GroupElicitation = S["GroupElicitation"];
