@@ -3,7 +3,9 @@
 This replaces the removed two-current-company draft's coverage and strengthens it for the
 five-company retrospective. Source dates and expected market values are checked independently.
 On 14 November 2026 the owner chose the venture study's convention for the 39 formerly missing
-cells (each claim states its basis) and one window exception (Argo Navis's stage).
+cells (each claim states its basis) and one window exception (Argo Navis's stage). On 11
+December 2026 the owner adopted the whole-team rubric, approved eight re-rated cells and a second
+window exception (Croptide's defensibility, a patent application published after its window).
 """
 
 import importlib.util
@@ -37,13 +39,15 @@ ANCHORS = {
 }
 STARTS = {key: d.replace(year=d.year - 1) for key, d in ANCHORS.items()}
 EXCEPTION_CELL = ("argo_navis", "stage")
+PATENT_CELL = ("croptide", "defensibility")
+PATENT_PREFIX = "Window exception (owner decision, 11 Dec 2026): "
 BASIS_PREFIX = {
     "absence": "Absence rule (owner decision, 14 Nov 2026; the venture study's convention): ",
     "sector": "Sector judgement (owner decision, 14 Nov 2026; the venture study's convention): ",
     "exception": "Window exception (owner decision, 14 Nov 2026): ",
 }
-# Engine ranks under each profile, recorded from this build (14 November 2026).
-EXPECTED_ORDER = ["vertus_energy", "croptide", "argo_navis", "rosterlab", "helico"]
+# Engine ranks under each profile, recorded from this build (re-rated 11 December 2026).
+EXPECTED_ORDER = ["vertus_energy", "croptide", "rosterlab", "argo_navis", "helico"]
 repo = JsonProjectRepository()
 
 
@@ -109,6 +113,11 @@ def test_one_unreviewed_dated_evidence_claim_per_performance() -> None:
             assert claim.source.date == date(2023, 3, 13)
             assert claim.source.description.startswith("Judgement: " + BASIS_PREFIX["exception"])
             continue
+        if (claim.alternative_id, claim.criterion_id) == PATENT_CELL:
+            assert claim.source.date == date(2024, 10, 30)
+            assert claim.source.description.startswith("Judgement: " + PATENT_PREFIX)
+            assert "20 December 2021" in claim.source.description
+            continue
         start = STARTS[claim.alternative_id]
         assert start <= claim.source.date <= ANCHORS[claim.alternative_id] + timedelta(days=180)
         assert claim.review is None and claim.origin.tool_id == "claude-code"
@@ -132,7 +141,9 @@ def test_sidecar_snapshot_dates_rating_parity_and_outcomes() -> None:
         expected = {
             leaf: value
             for (alt, leaf), value in cells.items()
-            if alt == case.id and isinstance(value, str) and (alt, leaf) != EXCEPTION_CELL
+            if alt == case.id
+            and isinstance(value, str)
+            and (alt, leaf) not in {EXCEPTION_CELL, PATENT_CELL}
         }
         assert {r.criterion_id: r.label for r in case.ratings} == expected
         claims = {c.id: c for c in case.claims}
@@ -333,9 +344,17 @@ def test_every_gap_rule_claim_states_its_basis_and_the_counts_match_the_readme()
     assert "| Vertus Energy | 16 | 2 | 1 | 0 | 19 |" in readme
 
 
-def test_the_window_exception_covers_only_argo_navis_stage(tmp_path: Path) -> None:
+def test_the_window_exceptions_cover_only_their_own_cells(tmp_path: Path) -> None:
     build = module()
     build.check_date("argo_navis", "argo_satnews", "stage")
+    build.check_date("croptide", "croptide_patent", "defensibility")
+    for alt, leaf in (
+        ("croptide", "track_record"),
+        ("croptide", None),
+        ("vertus_energy", "defensibility"),
+    ):
+        with pytest.raises(ValueError, match="outside the permitted window"):
+            build.check_date(alt, "croptide_patent", leaf)
     for alt, leaf in (
         ("argo_navis", "readiness"),
         ("argo_navis", None),
@@ -347,6 +366,9 @@ def test_the_window_exception_covers_only_argo_navis_stage(tmp_path: Path) -> No
     argo = next(case for case in raw["cases"] if case["id"] == "argo_navis")
     assert "stage" not in {r["criterion_id"] for r in argo["ratings"]}
     assert "argo_satnews" not in raw["sources"]
+    croptide = next(case for case in raw["cases"] if case["id"] == "croptide")
+    assert "defensibility" not in {r["criterion_id"] for r in croptide["ratings"]}
+    assert "croptide_patent" not in raw["sources"]
 
 
 def test_build_refuses_a_gap_rule_cell_that_overwrites_a_drafted_rating(tmp_path: Path) -> None:

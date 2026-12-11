@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "digest": "4923378438907c36f36d3594b076538b3fb702134f3acdb6f009aaa7da01ad84",
+  "digest": "ff47d9bd09045f8aed6916b4437712c620cd139c87696a4fa8a7c4412fe7544d",
   "previous_digest": null,
   "predecessor": null,
   "decision": {
@@ -306,21 +306,21 @@
           "upper": null,
           "anchor_mode": "fixed",
           "labels": [
-            "One key role named",
-            "Two key roles named",
-            "All three, one part-time",
+            "One function covered",
+            "Two functions covered",
+            "All three, one thin",
             "All three full-time",
-            "Next-stage leads named"
+            "Plus next-stage leads"
           ]
         },
         "value_function": {
           "kind": "qualitative",
           "mapping": {
-            "One key role named": 0.0,
-            "Two key roles named": 0.25,
-            "All three, one part-time": 0.5,
+            "One function covered": 0.0,
+            "Two functions covered": 0.25,
+            "All three, one thin": 0.5,
             "All three full-time": 0.75,
-            "Next-stage leads named": 1.0
+            "Plus next-stage leads": 1.0
           }
         }
       },
@@ -776,7 +776,7 @@
       {
         "alternative_id": "captivate",
         "criterion_id": "team_completeness",
-        "value": "All three, one part-time"
+        "value": "All three, one thin"
       },
       {
         "alternative_id": "captivate",
@@ -871,7 +871,7 @@
       {
         "alternative_id": "wellumio",
         "criterion_id": "team_completeness",
-        "value": "Next-stage leads named"
+        "value": "Plus next-stage leads"
       },
       {
         "alternative_id": "wellumio",
@@ -966,7 +966,7 @@
       {
         "alternative_id": "scentian_bio",
         "criterion_id": "team_completeness",
-        "value": "Two key roles named"
+        "value": "All three, one thin"
       },
       {
         "alternative_id": "scentian_bio",
@@ -1156,7 +1156,7 @@
       {
         "alternative_id": "wych",
         "criterion_id": "team_completeness",
-        "value": "One key role named"
+        "value": "One function covered"
       },
       {
         "alternative_id": "wych",
@@ -1251,7 +1251,7 @@
       {
         "alternative_id": "upstock",
         "criterion_id": "team_completeness",
-        "value": "All three, one part-time"
+        "value": "All three full-time"
       },
       {
         "alternative_id": "upstock",
@@ -1346,7 +1346,7 @@
       {
         "alternative_id": "kea_aerospace",
         "criterion_id": "team_completeness",
-        "value": "Two key roles named"
+        "value": "All three, one thin"
       },
       {
         "alternative_id": "kea_aerospace",
@@ -1441,7 +1441,7 @@
       {
         "alternative_id": "hnry",
         "criterion_id": "team_completeness",
-        "value": "Two key roles named"
+        "value": "Two functions covered"
       },
       {
         "alternative_id": "hnry",
@@ -1669,8 +1669,8 @@
           "distribution": {
             "kind": "categorical",
             "labels": [
-              "Two key roles named",
-              "All three, one part-time",
+              "Two functions covered",
+              "All three, one thin",
               "All three full-time"
             ],
             "probabilities": [
@@ -1854,7 +1854,7 @@
             "kind": "categorical",
             "labels": [
               "All three full-time",
-              "Next-stage leads named"
+              "Plus next-stage leads"
             ],
             "probabilities": [
               0.5,
@@ -2005,9 +2005,9 @@
           "distribution": {
             "kind": "categorical",
             "labels": [
-              "One key role named",
-              "Two key roles named",
-              "All three, one part-time"
+              "Two functions covered",
+              "All three, one thin",
+              "All three full-time"
             ],
             "probabilities": [
               0.25,
@@ -2303,8 +2303,8 @@
           "distribution": {
             "kind": "categorical",
             "labels": [
-              "One key role named",
-              "Two key roles named"
+              "One function covered",
+              "Two functions covered"
             ],
             "probabilities": [
               0.5,
@@ -2453,9 +2453,9 @@
           "distribution": {
             "kind": "categorical",
             "labels": [
-              "Two key roles named",
-              "All three, one part-time",
-              "All three full-time"
+              "All three, one thin",
+              "All three full-time",
+              "Plus next-stage leads"
             ],
             "probabilities": [
               0.25,
@@ -2601,9 +2601,9 @@
           "distribution": {
             "kind": "categorical",
             "labels": [
-              "One key role named",
-              "Two key roles named",
-              "All three, one part-time"
+              "Two functions covered",
+              "All three, one thin",
+              "All three full-time"
             ],
             "probabilities": [
               0.25,
@@ -2802,9 +2802,9 @@
           "distribution": {
             "kind": "categorical",
             "labels": [
-              "One key role named",
-              "Two key roles named",
-              "All three, one part-time"
+              "One function covered",
+              "Two functions covered",
+              "All three, one thin"
             ],
             "probabilities": [
               0.25,
@@ -3047,11 +3047,11 @@
             "p": 2.0
           },
           "coding": {
-            "One key role named": 1.0,
-            "Two key roles named": 2.0,
-            "All three, one part-time": 3.0,
+            "One function covered": 1.0,
+            "Two functions covered": 2.0,
+            "All three, one thin": 3.0,
             "All three full-time": 4.0,
-            "Next-stage leads named": 5.0
+            "Plus next-stage leads": 5.0
           }
         },
         {
@@ -3303,7 +3303,7 @@
       }
     ]
   },
-  "project_fingerprint": "4de10336353f1c969ce5a43187682504be152f2120e59b8affdb94a8373e627d",
+  "project_fingerprint": "35ce96a5e74ec03486e6da3827b4b7fff599afefac5d5626980060b85d326447",
   "analyses": [
     {
       "configuration": {
@@ -3315,7 +3315,7 @@
       "status": "completed",
       "record": {
         "record_version": "2",
-        "record_digest": "468601b6b874e8eee0229a2a999fff8a890665088cc8cc1af8737711c7eb6f2f",
+        "record_digest": "71c5ca99ee8c85a7c3e06f1395bce3462477b7bdef9e60450559719cac66a0a4",
         "method": "mavt_sorting",
         "method_label": "Value-based sorting (MAVT)",
         "calculation_path": "mavt_sorting.math_fsum.v1",
@@ -3515,21 +3515,21 @@
               "upper": null,
               "anchor_mode": "fixed",
               "labels": [
-                "One key role named",
-                "Two key roles named",
-                "All three, one part-time",
+                "One function covered",
+                "Two functions covered",
+                "All three, one thin",
                 "All three full-time",
-                "Next-stage leads named"
+                "Plus next-stage leads"
               ]
             },
             "value_function": {
               "kind": "qualitative",
               "mapping": {
-                "One key role named": 0.0,
-                "Two key roles named": 0.25,
-                "All three, one part-time": 0.5,
+                "One function covered": 0.0,
+                "Two functions covered": 0.25,
+                "All three, one thin": 0.5,
                 "All three full-time": 0.75,
-                "Next-stage leads named": 1.0
+                "Plus next-stage leads": 1.0
               }
             },
             "function_source": "base",
@@ -4110,14 +4110,14 @@
           "milestone_delivery": 0.034482758620689655
         },
         "contribution_totals": {
-          "upstock": 0.64141484409679,
+          "upstock": 0.6616071517890976,
           "wellumio": 0.5756973811628984,
           "hectre": 0.5579777883036504,
           "wych": 0.5346046597737238,
           "captivate": 0.5289801337312113,
-          "scentian_bio": 0.506466857395478,
+          "scentian_bio": 0.5266591650877858,
           "hnry": 0.47168729895583345,
-          "kea_aerospace": 0.3526607837564734
+          "kea_aerospace": 0.3728530914487811
         },
         "dominance_enabled": true,
         "dominance_relations": {
@@ -4206,7 +4206,7 @@
           "method": "mavt_sorting",
           "schema_version": 6,
           "project_id": "nz_venture_screening_study",
-          "project_fingerprint": "4de10336353f1c969ce5a43187682504be152f2120e59b8affdb94a8373e627d",
+          "project_fingerprint": "35ce96a5e74ec03486e6da3827b4b7fff599afefac5d5626980060b85d326447",
           "configuration": {
             "method": "mavt_sorting",
             "weight_profile_id": "technical_ip",
@@ -4219,7 +4219,7 @@
             {
               "alternative_id": "upstock",
               "name": "Upstock",
-              "value": 0.64141484409679,
+              "value": 0.6616071517890976,
               "rank": 1
             },
             {
@@ -4249,7 +4249,7 @@
             {
               "alternative_id": "scentian_bio",
               "name": "Scentian Bio",
-              "value": 0.506466857395478,
+              "value": 0.5266591650877858,
               "rank": 6
             },
             {
@@ -4261,7 +4261,7 @@
             {
               "alternative_id": "kea_aerospace",
               "name": "Kea Aerospace",
-              "value": 0.3526607837564734,
+              "value": 0.3728530914487811,
               "rank": 8
             }
           ],
@@ -4376,13 +4376,13 @@
               "alternative_id": "upstock",
               "name": "Upstock",
               "rank": 1,
-              "overall_value": 0.64141484409679,
+              "overall_value": 0.6616071517890976,
               "raw_measurements": {
                 "hq_country": "New Zealand",
                 "stage": "Seed",
                 "sector": "Consumer and marketplaces",
                 "founder_problem_fit": "3+ years in the domain",
-                "team_completeness": "All three, one part-time",
+                "team_completeness": "All three full-time",
                 "track_record": "Several founders at that level",
                 "board_advisors": "Sector and investor directors",
                 "problem_severity": "Company statement only",
@@ -4403,7 +4403,7 @@
                 "stage": 0.3333333333333333,
                 "sector": 1.0,
                 "founder_problem_fit": 0.5,
-                "team_completeness": 0.5,
+                "team_completeness": 0.75,
                 "track_record": 1.0,
                 "board_advisors": 0.75,
                 "problem_severity": 0.0,
@@ -4424,7 +4424,7 @@
                 "stage": 0.0,
                 "sector": 0.0,
                 "founder_problem_fit": 0.057692307692307696,
-                "team_completeness": 0.04038461538461538,
+                "team_completeness": 0.06057692307692307,
                 "track_record": 0.057692307692307696,
                 "board_advisors": 0.03461538461538462,
                 "problem_severity": 0.0,
@@ -4452,7 +4452,7 @@
                 "stage": "Seed",
                 "sector": "Health and medtech",
                 "founder_problem_fit": "Recognised domain expert",
-                "team_completeness": "Next-stage leads named",
+                "team_completeness": "Plus next-stage leads",
                 "track_record": "Senior role at scale or funded venture",
                 "board_advisors": "Independent chair or domain advisor",
                 "problem_severity": "Cost independently quantified",
@@ -4592,7 +4592,7 @@
                 "stage": "Seed",
                 "sector": "Fintech and B2B software",
                 "founder_problem_fit": "3+ years in the domain",
-                "team_completeness": "One key role named",
+                "team_completeness": "One function covered",
                 "track_record": "Prior venture or 5+ years operating",
                 "board_advisors": "None named",
                 "problem_severity": "Independently confirmed",
@@ -4662,7 +4662,7 @@
                 "stage": "Seed",
                 "sector": "Climate and energy",
                 "founder_problem_fit": "Recognised domain expert",
-                "team_completeness": "All three, one part-time",
+                "team_completeness": "All three, one thin",
                 "track_record": "Senior role at scale or funded venture",
                 "board_advisors": "Independent chair or domain advisor",
                 "problem_severity": "Independently confirmed",
@@ -4726,13 +4726,13 @@
               "alternative_id": "scentian_bio",
               "name": "Scentian Bio",
               "rank": 6,
-              "overall_value": 0.506466857395478,
+              "overall_value": 0.5266591650877858,
               "raw_measurements": {
                 "hq_country": "New Zealand",
                 "stage": "Seed",
                 "sector": "Agritech and food",
                 "founder_problem_fit": "Recognised domain expert",
-                "team_completeness": "Two key roles named",
+                "team_completeness": "All three, one thin",
                 "track_record": "Prior exit or scaled-company executive",
                 "board_advisors": "Independent chair or domain advisor",
                 "problem_severity": "Independently confirmed",
@@ -4753,7 +4753,7 @@
                 "stage": 0.3333333333333333,
                 "sector": 1.0,
                 "founder_problem_fit": 0.75,
-                "team_completeness": 0.25,
+                "team_completeness": 0.5,
                 "track_record": 0.75,
                 "board_advisors": 0.5,
                 "problem_severity": 0.25,
@@ -4774,7 +4774,7 @@
                 "stage": 0.0,
                 "sector": 0.0,
                 "founder_problem_fit": 0.08653846153846154,
-                "team_completeness": 0.02019230769230769,
+                "team_completeness": 0.04038461538461538,
                 "track_record": 0.04326923076923077,
                 "board_advisors": 0.023076923076923078,
                 "problem_severity": 0.017241379310344827,
@@ -4802,7 +4802,7 @@
                 "stage": "Series B or later",
                 "sector": "Fintech and B2B software",
                 "founder_problem_fit": "Adjacent experience",
-                "team_completeness": "Two key roles named",
+                "team_completeness": "Two functions covered",
                 "track_record": "None public",
                 "board_advisors": "Independent chair or domain advisor",
                 "problem_severity": "Independently confirmed",
@@ -4866,13 +4866,13 @@
               "alternative_id": "kea_aerospace",
               "name": "Kea Aerospace",
               "rank": 8,
-              "overall_value": 0.3526607837564734,
+              "overall_value": 0.3728530914487811,
               "raw_measurements": {
                 "hq_country": "New Zealand",
                 "stage": "Series A",
                 "sector": "Space and advanced hardware",
                 "founder_problem_fit": "3+ years in the domain",
-                "team_completeness": "Two key roles named",
+                "team_completeness": "All three, one thin",
                 "track_record": "Prior exit or scaled-company executive",
                 "board_advisors": "None named",
                 "problem_severity": "Independently confirmed",
@@ -4893,7 +4893,7 @@
                 "stage": 0.6666666666666666,
                 "sector": 1.0,
                 "founder_problem_fit": 0.5,
-                "team_completeness": 0.25,
+                "team_completeness": 0.5,
                 "track_record": 0.75,
                 "board_advisors": 0.0,
                 "problem_severity": 0.25,
@@ -4914,7 +4914,7 @@
                 "stage": 0.0,
                 "sector": 0.0,
                 "founder_problem_fit": 0.057692307692307696,
-                "team_completeness": 0.02019230769230769,
+                "team_completeness": 0.04038461538461538,
                 "track_record": 0.04326923076923077,
                 "board_advisors": 0.0,
                 "problem_severity": 0.017241379310344827,
@@ -4979,7 +4979,7 @@
               "class_rank": 1,
               "on_boundary": false,
               "nearest_boundary_class_id": "prioritise_for_diligence",
-              "distance_to_nearest_boundary": 0.04141484409678997
+              "distance_to_nearest_boundary": 0.06160715178909759
             },
             {
               "alternative_id": "wellumio",
@@ -5019,7 +5019,7 @@
               "class_rank": 2,
               "on_boundary": false,
               "nearest_boundary_class_id": "prioritise_for_diligence",
-              "distance_to_nearest_boundary": 0.09353314260452195
+              "distance_to_nearest_boundary": 0.07334083491221421
             },
             {
               "alternative_id": "hnry",
@@ -5035,7 +5035,7 @@
               "class_rank": 3,
               "on_boundary": false,
               "nearest_boundary_class_id": "monitor",
-              "distance_to_nearest_boundary": 0.047339216243526605
+              "distance_to_nearest_boundary": 0.02714690855121893
             }
           ],
           "audit_sample": {
@@ -5065,7 +5065,7 @@
       "status": "completed",
       "record": {
         "record_version": "2",
-        "record_digest": "47bc84c1b5cc7e63fd057619e343233336520a586401037493c3443a10eafed3",
+        "record_digest": "04016b54925c19f5a80715fb13e7bafea9e1840fe0db86f7cb0cad2168a08204",
         "method": "mavt_sorting",
         "method_label": "Value-based sorting (MAVT)",
         "calculation_path": "mavt_sorting.math_fsum.v1",
@@ -5265,21 +5265,21 @@
               "upper": null,
               "anchor_mode": "fixed",
               "labels": [
-                "One key role named",
-                "Two key roles named",
-                "All three, one part-time",
+                "One function covered",
+                "Two functions covered",
+                "All three, one thin",
                 "All three full-time",
-                "Next-stage leads named"
+                "Plus next-stage leads"
               ]
             },
             "value_function": {
               "kind": "qualitative",
               "mapping": {
-                "One key role named": 0.0,
-                "Two key roles named": 0.25,
-                "All three, one part-time": 0.5,
+                "One function covered": 0.0,
+                "Two functions covered": 0.25,
+                "All three, one thin": 0.5,
                 "All three full-time": 0.75,
-                "Next-stage leads named": 1.0
+                "Plus next-stage leads": 1.0
               }
             },
             "function_source": "base",
@@ -5860,14 +5860,14 @@
           "milestone_delivery": 0.07056451612903225
         },
         "contribution_totals": {
-          "upstock": 0.702784059669474,
+          "upstock": 0.724335783807405,
           "hectre": 0.5990618743047831,
           "wych": 0.5824084048413581,
           "hnry": 0.5475808537263626,
           "wellumio": 0.5153801098442714,
+          "scentian_bio": 0.47290446792732665,
           "captivate": 0.4600387583426029,
-          "scentian_bio": 0.4513527437893956,
-          "kea_aerospace": 0.34454007925472746
+          "kea_aerospace": 0.3660918033926585
         },
         "dominance_enabled": true,
         "dominance_relations": {
@@ -5956,7 +5956,7 @@
           "method": "mavt_sorting",
           "schema_version": 6,
           "project_id": "nz_venture_screening_study",
-          "project_fingerprint": "4de10336353f1c969ce5a43187682504be152f2120e59b8affdb94a8373e627d",
+          "project_fingerprint": "35ce96a5e74ec03486e6da3827b4b7fff599afefac5d5626980060b85d326447",
           "configuration": {
             "method": "mavt_sorting",
             "weight_profile_id": "commercial_traction",
@@ -5969,7 +5969,7 @@
             {
               "alternative_id": "upstock",
               "name": "Upstock",
-              "value": 0.702784059669474,
+              "value": 0.724335783807405,
               "rank": 1
             },
             {
@@ -5997,21 +5997,21 @@
               "rank": 5
             },
             {
-              "alternative_id": "captivate",
-              "name": "Captivate Technology",
-              "value": 0.4600387583426029,
+              "alternative_id": "scentian_bio",
+              "name": "Scentian Bio",
+              "value": 0.47290446792732665,
               "rank": 6
             },
             {
-              "alternative_id": "scentian_bio",
-              "name": "Scentian Bio",
-              "value": 0.4513527437893956,
+              "alternative_id": "captivate",
+              "name": "Captivate Technology",
+              "value": 0.4600387583426029,
               "rank": 7
             },
             {
               "alternative_id": "kea_aerospace",
               "name": "Kea Aerospace",
-              "value": 0.34454007925472746,
+              "value": 0.3660918033926585,
               "rank": 8
             }
           ],
@@ -6126,13 +6126,13 @@
               "alternative_id": "upstock",
               "name": "Upstock",
               "rank": 1,
-              "overall_value": 0.702784059669474,
+              "overall_value": 0.724335783807405,
               "raw_measurements": {
                 "hq_country": "New Zealand",
                 "stage": "Seed",
                 "sector": "Consumer and marketplaces",
                 "founder_problem_fit": "3+ years in the domain",
-                "team_completeness": "All three, one part-time",
+                "team_completeness": "All three full-time",
                 "track_record": "Several founders at that level",
                 "board_advisors": "Sector and investor directors",
                 "problem_severity": "Company statement only",
@@ -6153,7 +6153,7 @@
                 "stage": 0.3333333333333333,
                 "sector": 1.0,
                 "founder_problem_fit": 0.5,
-                "team_completeness": 0.5,
+                "team_completeness": 0.75,
                 "track_record": 1.0,
                 "board_advisors": 0.75,
                 "problem_severity": 0.0,
@@ -6174,7 +6174,7 @@
                 "stage": 0.0,
                 "sector": 0.0,
                 "founder_problem_fit": 0.034482758620689655,
-                "team_completeness": 0.04310344827586207,
+                "team_completeness": 0.06465517241379311,
                 "track_record": 0.0603448275862069,
                 "board_advisors": 0.02586206896551724,
                 "problem_severity": 0.0,
@@ -6272,7 +6272,7 @@
                 "stage": "Seed",
                 "sector": "Fintech and B2B software",
                 "founder_problem_fit": "3+ years in the domain",
-                "team_completeness": "One key role named",
+                "team_completeness": "One function covered",
                 "track_record": "Prior venture or 5+ years operating",
                 "board_advisors": "None named",
                 "problem_severity": "Independently confirmed",
@@ -6342,7 +6342,7 @@
                 "stage": "Series B or later",
                 "sector": "Fintech and B2B software",
                 "founder_problem_fit": "Adjacent experience",
-                "team_completeness": "Two key roles named",
+                "team_completeness": "Two functions covered",
                 "track_record": "None public",
                 "board_advisors": "Independent chair or domain advisor",
                 "problem_severity": "Independently confirmed",
@@ -6412,7 +6412,7 @@
                 "stage": "Seed",
                 "sector": "Health and medtech",
                 "founder_problem_fit": "Recognised domain expert",
-                "team_completeness": "Next-stage leads named",
+                "team_completeness": "Plus next-stage leads",
                 "track_record": "Senior role at scale or funded venture",
                 "board_advisors": "Independent chair or domain advisor",
                 "problem_severity": "Cost independently quantified",
@@ -6473,16 +6473,86 @@
               "clamped_criteria": []
             },
             {
+              "alternative_id": "scentian_bio",
+              "name": "Scentian Bio",
+              "rank": 6,
+              "overall_value": 0.47290446792732665,
+              "raw_measurements": {
+                "hq_country": "New Zealand",
+                "stage": "Seed",
+                "sector": "Agritech and food",
+                "founder_problem_fit": "Recognised domain expert",
+                "team_completeness": "All three, one thin",
+                "track_record": "Prior exit or scaled-company executive",
+                "board_advisors": "Independent chair or domain advisor",
+                "problem_severity": "Independently confirmed",
+                "defensibility": "Filed patent or proprietary data",
+                "readiness": "Pilot-ready",
+                "regulatory_burden": "No approval required",
+                "market_size": 0.86314,
+                "market_growth": 11.18,
+                "competitive_intensity": "One or two funded leaders",
+                "route_to_market": "Offshore markets named",
+                "customer_validation": "Paid pilot",
+                "commercial_stage": "First revenue",
+                "partnerships": "Partner in an active programme",
+                "milestone_delivery": "Announced, none yet due"
+              },
+              "partial_values": {
+                "hq_country": 1.0,
+                "stage": 0.3333333333333333,
+                "sector": 1.0,
+                "founder_problem_fit": 0.75,
+                "team_completeness": 0.5,
+                "track_record": 0.75,
+                "board_advisors": 0.5,
+                "problem_severity": 0.25,
+                "defensibility": 0.5,
+                "readiness": 0.6666666666666666,
+                "regulatory_burden": 1.0,
+                "market_size": 0.31958666666666663,
+                "market_growth": 0.27949999999999997,
+                "competitive_intensity": 0.3333333333333333,
+                "route_to_market": 0.25,
+                "customer_validation": 0.6666666666666666,
+                "commercial_stage": 0.3333333333333333,
+                "partnerships": 0.5,
+                "milestone_delivery": 0.25
+              },
+              "weighted_contributions": {
+                "hq_country": 0.0,
+                "stage": 0.0,
+                "sector": 0.0,
+                "founder_problem_fit": 0.05172413793103448,
+                "team_completeness": 0.04310344827586207,
+                "track_record": 0.04525862068965517,
+                "board_advisors": 0.017241379310344827,
+                "problem_severity": 0.015120967741935484,
+                "defensibility": 0.021169354838709676,
+                "readiness": 0.03225806451612903,
+                "regulatory_burden": 0.03629032258064516,
+                "market_size": 0.02577311827956989,
+                "market_growth": 0.01577822580645161,
+                "competitive_intensity": 0.016129032258064516,
+                "route_to_market": 0.016129032258064516,
+                "customer_validation": 0.06048387096774194,
+                "commercial_stage": 0.033602150537634407,
+                "partnerships": 0.025201612903225805,
+                "milestone_delivery": 0.017641129032258063
+              },
+              "clamped_criteria": []
+            },
+            {
               "alternative_id": "captivate",
               "name": "Captivate Technology",
-              "rank": 6,
+              "rank": 7,
               "overall_value": 0.4600387583426029,
               "raw_measurements": {
                 "hq_country": "New Zealand",
                 "stage": "Seed",
                 "sector": "Climate and energy",
                 "founder_problem_fit": "Recognised domain expert",
-                "team_completeness": "All three, one part-time",
+                "team_completeness": "All three, one thin",
                 "track_record": "Senior role at scale or funded venture",
                 "board_advisors": "Independent chair or domain advisor",
                 "problem_severity": "Independently confirmed",
@@ -6543,86 +6613,16 @@
               "clamped_criteria": []
             },
             {
-              "alternative_id": "scentian_bio",
-              "name": "Scentian Bio",
-              "rank": 7,
-              "overall_value": 0.4513527437893956,
-              "raw_measurements": {
-                "hq_country": "New Zealand",
-                "stage": "Seed",
-                "sector": "Agritech and food",
-                "founder_problem_fit": "Recognised domain expert",
-                "team_completeness": "Two key roles named",
-                "track_record": "Prior exit or scaled-company executive",
-                "board_advisors": "Independent chair or domain advisor",
-                "problem_severity": "Independently confirmed",
-                "defensibility": "Filed patent or proprietary data",
-                "readiness": "Pilot-ready",
-                "regulatory_burden": "No approval required",
-                "market_size": 0.86314,
-                "market_growth": 11.18,
-                "competitive_intensity": "One or two funded leaders",
-                "route_to_market": "Offshore markets named",
-                "customer_validation": "Paid pilot",
-                "commercial_stage": "First revenue",
-                "partnerships": "Partner in an active programme",
-                "milestone_delivery": "Announced, none yet due"
-              },
-              "partial_values": {
-                "hq_country": 1.0,
-                "stage": 0.3333333333333333,
-                "sector": 1.0,
-                "founder_problem_fit": 0.75,
-                "team_completeness": 0.25,
-                "track_record": 0.75,
-                "board_advisors": 0.5,
-                "problem_severity": 0.25,
-                "defensibility": 0.5,
-                "readiness": 0.6666666666666666,
-                "regulatory_burden": 1.0,
-                "market_size": 0.31958666666666663,
-                "market_growth": 0.27949999999999997,
-                "competitive_intensity": 0.3333333333333333,
-                "route_to_market": 0.25,
-                "customer_validation": 0.6666666666666666,
-                "commercial_stage": 0.3333333333333333,
-                "partnerships": 0.5,
-                "milestone_delivery": 0.25
-              },
-              "weighted_contributions": {
-                "hq_country": 0.0,
-                "stage": 0.0,
-                "sector": 0.0,
-                "founder_problem_fit": 0.05172413793103448,
-                "team_completeness": 0.021551724137931036,
-                "track_record": 0.04525862068965517,
-                "board_advisors": 0.017241379310344827,
-                "problem_severity": 0.015120967741935484,
-                "defensibility": 0.021169354838709676,
-                "readiness": 0.03225806451612903,
-                "regulatory_burden": 0.03629032258064516,
-                "market_size": 0.02577311827956989,
-                "market_growth": 0.01577822580645161,
-                "competitive_intensity": 0.016129032258064516,
-                "route_to_market": 0.016129032258064516,
-                "customer_validation": 0.06048387096774194,
-                "commercial_stage": 0.033602150537634407,
-                "partnerships": 0.025201612903225805,
-                "milestone_delivery": 0.017641129032258063
-              },
-              "clamped_criteria": []
-            },
-            {
               "alternative_id": "kea_aerospace",
               "name": "Kea Aerospace",
               "rank": 8,
-              "overall_value": 0.34454007925472746,
+              "overall_value": 0.3660918033926585,
               "raw_measurements": {
                 "hq_country": "New Zealand",
                 "stage": "Series A",
                 "sector": "Space and advanced hardware",
                 "founder_problem_fit": "3+ years in the domain",
-                "team_completeness": "Two key roles named",
+                "team_completeness": "All three, one thin",
                 "track_record": "Prior exit or scaled-company executive",
                 "board_advisors": "None named",
                 "problem_severity": "Independently confirmed",
@@ -6643,7 +6643,7 @@
                 "stage": 0.6666666666666666,
                 "sector": 1.0,
                 "founder_problem_fit": 0.5,
-                "team_completeness": 0.25,
+                "team_completeness": 0.5,
                 "track_record": 0.75,
                 "board_advisors": 0.0,
                 "problem_severity": 0.25,
@@ -6664,7 +6664,7 @@
                 "stage": 0.0,
                 "sector": 0.0,
                 "founder_problem_fit": 0.034482758620689655,
-                "team_completeness": 0.021551724137931036,
+                "team_completeness": 0.04310344827586207,
                 "track_record": 0.04525862068965517,
                 "board_advisors": 0.0,
                 "problem_severity": 0.015120967741935484,
@@ -6707,8 +6707,8 @@
                 "wych",
                 "hnry",
                 "wellumio",
-                "captivate",
-                "scentian_bio"
+                "scentian_bio",
+                "captivate"
               ]
             },
             {
@@ -6729,7 +6729,7 @@
               "class_rank": 1,
               "on_boundary": false,
               "nearest_boundary_class_id": "prioritise_for_diligence",
-              "distance_to_nearest_boundary": 0.10278405966947401
+              "distance_to_nearest_boundary": 0.12433578380740506
             },
             {
               "alternative_id": "hectre",
@@ -6764,6 +6764,14 @@
               "distance_to_nearest_boundary": 0.08461989015572857
             },
             {
+              "alternative_id": "scentian_bio",
+              "class_id": "monitor",
+              "class_rank": 2,
+              "on_boundary": false,
+              "nearest_boundary_class_id": "monitor",
+              "distance_to_nearest_boundary": 0.07290446792732663
+            },
+            {
               "alternative_id": "captivate",
               "class_id": "monitor",
               "class_rank": 2,
@@ -6772,20 +6780,12 @@
               "distance_to_nearest_boundary": 0.06003875834260286
             },
             {
-              "alternative_id": "scentian_bio",
-              "class_id": "monitor",
-              "class_rank": 2,
-              "on_boundary": false,
-              "nearest_boundary_class_id": "monitor",
-              "distance_to_nearest_boundary": 0.05135274378939558
-            },
-            {
               "alternative_id": "kea_aerospace",
               "class_id": "not_now",
               "class_rank": 3,
               "on_boundary": false,
               "nearest_boundary_class_id": "monitor",
-              "distance_to_nearest_boundary": 0.05545992074527256
+              "distance_to_nearest_boundary": 0.03390819660734151
             }
           ],
           "audit_sample": {
@@ -6815,7 +6815,7 @@
       "status": "completed",
       "record": {
         "record_version": "1",
-        "record_digest": "a3284366f30d1c4b22cb54b9c3e075bed74531bcb46c47d50a376853bcd51ee8",
+        "record_digest": "77b606f63011a56fffd85bb8626837766794bfbcdd888c0bad5254db5e0dfdf2",
         "project_title": "Venture screening: NZ startups for due diligence (public information)",
         "scenario_name": "Linear market size (same fixed range)",
         "resolved_profile_name": "Technical/IP-led",
@@ -7007,21 +7007,21 @@
               "upper": null,
               "anchor_mode": "fixed",
               "labels": [
-                "One key role named",
-                "Two key roles named",
-                "All three, one part-time",
+                "One function covered",
+                "Two functions covered",
+                "All three, one thin",
                 "All three full-time",
-                "Next-stage leads named"
+                "Plus next-stage leads"
               ]
             },
             "value_function": {
               "kind": "qualitative",
               "mapping": {
-                "One key role named": 0.0,
-                "Two key roles named": 0.25,
-                "All three, one part-time": 0.5,
+                "One function covered": 0.0,
+                "Two functions covered": 0.25,
+                "All three, one thin": 0.5,
                 "All three full-time": 0.75,
-                "Next-stage leads named": 1.0
+                "Plus next-stage leads": 1.0
               }
             },
             "function_source": "base",
@@ -7577,14 +7577,14 @@
           "milestone_delivery": 0.034482758620689655
         },
         "contribution_totals": {
-          "upstock": 0.5901306735311188,
+          "upstock": 0.6103229812234264,
           "wellumio": 0.5398260103622156,
           "hectre": 0.5320313820547665,
+          "scentian_bio": 0.5041362541327142,
           "captivate": 0.48415969293238564,
-          "scentian_bio": 0.4839439464404065,
           "wych": 0.48263560360662977,
           "hnry": 0.42494638646378025,
-          "kea_aerospace": 0.32718937581107616
+          "kea_aerospace": 0.34738168350338383
         },
         "dominance_enabled": true,
         "dominance_relations": {
@@ -7673,7 +7673,7 @@
           "method": "mavt",
           "schema_version": 6,
           "project_id": "nz_venture_screening_study",
-          "project_fingerprint": "4de10336353f1c969ce5a43187682504be152f2120e59b8affdb94a8373e627d",
+          "project_fingerprint": "35ce96a5e74ec03486e6da3827b4b7fff599afefac5d5626980060b85d326447",
           "configuration": {
             "method": "mavt",
             "weight_profile_id": "technical_ip",
@@ -7686,7 +7686,7 @@
             {
               "alternative_id": "upstock",
               "name": "Upstock",
-              "value": 0.5901306735311188,
+              "value": 0.6103229812234264,
               "rank": 1
             },
             {
@@ -7702,15 +7702,15 @@
               "rank": 3
             },
             {
-              "alternative_id": "captivate",
-              "name": "Captivate Technology",
-              "value": 0.48415969293238564,
+              "alternative_id": "scentian_bio",
+              "name": "Scentian Bio",
+              "value": 0.5041362541327142,
               "rank": 4
             },
             {
-              "alternative_id": "scentian_bio",
-              "name": "Scentian Bio",
-              "value": 0.4839439464404065,
+              "alternative_id": "captivate",
+              "name": "Captivate Technology",
+              "value": 0.48415969293238564,
               "rank": 5
             },
             {
@@ -7728,7 +7728,7 @@
             {
               "alternative_id": "kea_aerospace",
               "name": "Kea Aerospace",
-              "value": 0.32718937581107616,
+              "value": 0.34738168350338383,
               "rank": 8
             }
           ],
@@ -7842,13 +7842,13 @@
               "alternative_id": "upstock",
               "name": "Upstock",
               "rank": 1,
-              "overall_value": 0.5901306735311188,
+              "overall_value": 0.6103229812234264,
               "raw_measurements": {
                 "hq_country": "New Zealand",
                 "stage": "Seed",
                 "sector": "Consumer and marketplaces",
                 "founder_problem_fit": "3+ years in the domain",
-                "team_completeness": "All three, one part-time",
+                "team_completeness": "All three full-time",
                 "track_record": "Several founders at that level",
                 "board_advisors": "Sector and investor directors",
                 "problem_severity": "Company statement only",
@@ -7869,7 +7869,7 @@
                 "stage": 0.3333333333333333,
                 "sector": 1.0,
                 "founder_problem_fit": 0.5,
-                "team_completeness": 0.5,
+                "team_completeness": 0.75,
                 "track_record": 1.0,
                 "board_advisors": 0.75,
                 "problem_severity": 0.0,
@@ -7890,7 +7890,7 @@
                 "stage": 0.0,
                 "sector": 0.0,
                 "founder_problem_fit": 0.057692307692307696,
-                "team_completeness": 0.04038461538461538,
+                "team_completeness": 0.06057692307692307,
                 "track_record": 0.057692307692307696,
                 "board_advisors": 0.03461538461538462,
                 "problem_severity": 0.0,
@@ -7918,7 +7918,7 @@
                 "stage": "Seed",
                 "sector": "Health and medtech",
                 "founder_problem_fit": "Recognised domain expert",
-                "team_completeness": "Next-stage leads named",
+                "team_completeness": "Plus next-stage leads",
                 "track_record": "Senior role at scale or funded venture",
                 "board_advisors": "Independent chair or domain advisor",
                 "problem_severity": "Cost independently quantified",
@@ -8049,16 +8049,86 @@
               "clamped_criteria": []
             },
             {
+              "alternative_id": "scentian_bio",
+              "name": "Scentian Bio",
+              "rank": 4,
+              "overall_value": 0.5041362541327142,
+              "raw_measurements": {
+                "hq_country": "New Zealand",
+                "stage": "Seed",
+                "sector": "Agritech and food",
+                "founder_problem_fit": "Recognised domain expert",
+                "team_completeness": "All three, one thin",
+                "track_record": "Prior exit or scaled-company executive",
+                "board_advisors": "Independent chair or domain advisor",
+                "problem_severity": "Independently confirmed",
+                "defensibility": "Filed patent or proprietary data",
+                "readiness": "Pilot-ready",
+                "regulatory_burden": "No approval required",
+                "market_size": 0.86314,
+                "market_growth": 11.18,
+                "competitive_intensity": "One or two funded leaders",
+                "route_to_market": "Offshore markets named",
+                "customer_validation": "Paid pilot",
+                "commercial_stage": "First revenue",
+                "partnerships": "Partner in an active programme",
+                "milestone_delivery": "Announced, none yet due"
+              },
+              "partial_values": {
+                "hq_country": 1.0,
+                "stage": 0.3333333333333333,
+                "sector": 1.0,
+                "founder_problem_fit": 0.75,
+                "team_completeness": 0.5,
+                "track_record": 0.75,
+                "board_advisors": 0.5,
+                "problem_severity": 0.25,
+                "defensibility": 0.5,
+                "readiness": 0.6666666666666666,
+                "regulatory_burden": 1.0,
+                "market_size": 0.004265913295664783,
+                "market_growth": 0.27949999999999997,
+                "competitive_intensity": 0.3333333333333333,
+                "route_to_market": 0.25,
+                "customer_validation": 0.6666666666666666,
+                "commercial_stage": 0.3333333333333333,
+                "partnerships": 0.5,
+                "milestone_delivery": 0.25
+              },
+              "weighted_contributions": {
+                "hq_country": 0.0,
+                "stage": 0.0,
+                "sector": 0.0,
+                "founder_problem_fit": 0.08653846153846154,
+                "team_completeness": 0.04038461538461538,
+                "track_record": 0.04326923076923077,
+                "board_advisors": 0.023076923076923078,
+                "problem_severity": 0.017241379310344827,
+                "defensibility": 0.05747126436781609,
+                "readiness": 0.06130268199233716,
+                "regulatory_burden": 0.05747126436781609,
+                "market_size": 0.00030470809254748454,
+                "market_growth": 0.011978571428571427,
+                "competitive_intensity": 0.016666666666666666,
+                "route_to_market": 0.00892857142857143,
+                "customer_validation": 0.038314176245210725,
+                "commercial_stage": 0.009578544061302681,
+                "partnerships": 0.022988505747126436,
+                "milestone_delivery": 0.008620689655172414
+              },
+              "clamped_criteria": []
+            },
+            {
               "alternative_id": "captivate",
               "name": "Captivate Technology",
-              "rank": 4,
+              "rank": 5,
               "overall_value": 0.48415969293238564,
               "raw_measurements": {
                 "hq_country": "New Zealand",
                 "stage": "Seed",
                 "sector": "Climate and energy",
                 "founder_problem_fit": "Recognised domain expert",
-                "team_completeness": "All three, one part-time",
+                "team_completeness": "All three, one thin",
                 "track_record": "Senior role at scale or funded venture",
                 "board_advisors": "Independent chair or domain advisor",
                 "problem_severity": "Independently confirmed",
@@ -8119,76 +8189,6 @@
               "clamped_criteria": []
             },
             {
-              "alternative_id": "scentian_bio",
-              "name": "Scentian Bio",
-              "rank": 5,
-              "overall_value": 0.4839439464404065,
-              "raw_measurements": {
-                "hq_country": "New Zealand",
-                "stage": "Seed",
-                "sector": "Agritech and food",
-                "founder_problem_fit": "Recognised domain expert",
-                "team_completeness": "Two key roles named",
-                "track_record": "Prior exit or scaled-company executive",
-                "board_advisors": "Independent chair or domain advisor",
-                "problem_severity": "Independently confirmed",
-                "defensibility": "Filed patent or proprietary data",
-                "readiness": "Pilot-ready",
-                "regulatory_burden": "No approval required",
-                "market_size": 0.86314,
-                "market_growth": 11.18,
-                "competitive_intensity": "One or two funded leaders",
-                "route_to_market": "Offshore markets named",
-                "customer_validation": "Paid pilot",
-                "commercial_stage": "First revenue",
-                "partnerships": "Partner in an active programme",
-                "milestone_delivery": "Announced, none yet due"
-              },
-              "partial_values": {
-                "hq_country": 1.0,
-                "stage": 0.3333333333333333,
-                "sector": 1.0,
-                "founder_problem_fit": 0.75,
-                "team_completeness": 0.25,
-                "track_record": 0.75,
-                "board_advisors": 0.5,
-                "problem_severity": 0.25,
-                "defensibility": 0.5,
-                "readiness": 0.6666666666666666,
-                "regulatory_burden": 1.0,
-                "market_size": 0.004265913295664783,
-                "market_growth": 0.27949999999999997,
-                "competitive_intensity": 0.3333333333333333,
-                "route_to_market": 0.25,
-                "customer_validation": 0.6666666666666666,
-                "commercial_stage": 0.3333333333333333,
-                "partnerships": 0.5,
-                "milestone_delivery": 0.25
-              },
-              "weighted_contributions": {
-                "hq_country": 0.0,
-                "stage": 0.0,
-                "sector": 0.0,
-                "founder_problem_fit": 0.08653846153846154,
-                "team_completeness": 0.02019230769230769,
-                "track_record": 0.04326923076923077,
-                "board_advisors": 0.023076923076923078,
-                "problem_severity": 0.017241379310344827,
-                "defensibility": 0.05747126436781609,
-                "readiness": 0.06130268199233716,
-                "regulatory_burden": 0.05747126436781609,
-                "market_size": 0.00030470809254748454,
-                "market_growth": 0.011978571428571427,
-                "competitive_intensity": 0.016666666666666666,
-                "route_to_market": 0.00892857142857143,
-                "customer_validation": 0.038314176245210725,
-                "commercial_stage": 0.009578544061302681,
-                "partnerships": 0.022988505747126436,
-                "milestone_delivery": 0.008620689655172414
-              },
-              "clamped_criteria": []
-            },
-            {
               "alternative_id": "wych",
               "name": "Wych",
               "rank": 6,
@@ -8198,7 +8198,7 @@
                 "stage": "Seed",
                 "sector": "Fintech and B2B software",
                 "founder_problem_fit": "3+ years in the domain",
-                "team_completeness": "One key role named",
+                "team_completeness": "One function covered",
                 "track_record": "Prior venture or 5+ years operating",
                 "board_advisors": "None named",
                 "problem_severity": "Independently confirmed",
@@ -8268,7 +8268,7 @@
                 "stage": "Series B or later",
                 "sector": "Fintech and B2B software",
                 "founder_problem_fit": "Adjacent experience",
-                "team_completeness": "Two key roles named",
+                "team_completeness": "Two functions covered",
                 "track_record": "None public",
                 "board_advisors": "Independent chair or domain advisor",
                 "problem_severity": "Independently confirmed",
@@ -8332,13 +8332,13 @@
               "alternative_id": "kea_aerospace",
               "name": "Kea Aerospace",
               "rank": 8,
-              "overall_value": 0.32718937581107616,
+              "overall_value": 0.34738168350338383,
               "raw_measurements": {
                 "hq_country": "New Zealand",
                 "stage": "Series A",
                 "sector": "Space and advanced hardware",
                 "founder_problem_fit": "3+ years in the domain",
-                "team_completeness": "Two key roles named",
+                "team_completeness": "All three, one thin",
                 "track_record": "Prior exit or scaled-company executive",
                 "board_advisors": "None named",
                 "problem_severity": "Independently confirmed",
@@ -8359,7 +8359,7 @@
                 "stage": 0.6666666666666666,
                 "sector": 1.0,
                 "founder_problem_fit": 0.5,
-                "team_completeness": 0.25,
+                "team_completeness": 0.5,
                 "track_record": 0.75,
                 "board_advisors": 0.0,
                 "problem_severity": 0.25,
@@ -8380,7 +8380,7 @@
                 "stage": 0.0,
                 "sector": 0.0,
                 "founder_problem_fit": 0.057692307692307696,
-                "team_completeness": 0.02019230769230769,
+                "team_completeness": 0.04038461538461538,
                 "track_record": 0.04326923076923077,
                 "board_advisors": 0.0,
                 "problem_severity": 0.017241379310344827,
@@ -8402,7 +8402,7 @@
           "dominance": []
         },
         "comparison": {
-          "project_fingerprint": "4de10336353f1c969ce5a43187682504be152f2120e59b8affdb94a8373e627d",
+          "project_fingerprint": "35ce96a5e74ec03486e6da3827b4b7fff599afefac5d5626980060b85d326447",
           "configuration": {
             "method": "mavt",
             "weight_profile_id": "technical_ip",
@@ -8474,14 +8474,14 @@
               "kea_aerospace"
             ],
             "values": {
-              "upstock": 0.64141484409679,
+              "upstock": 0.6616071517890976,
               "wellumio": 0.5756973811628984,
               "hectre": 0.5579777883036504,
               "wych": 0.5346046597737238,
               "captivate": 0.5289801337312113,
-              "scentian_bio": 0.506466857395478,
+              "scentian_bio": 0.5266591650877858,
               "hnry": 0.47168729895583345,
-              "kea_aerospace": 0.3526607837564734
+              "kea_aerospace": 0.3728530914487811
             },
             "rank_by_alternative": {
               "upstock": 1,
@@ -8548,8 +8548,8 @@
                 "upstock": -0.05128417056567114,
                 "wellumio": -0.03587137080068281,
                 "hectre": -0.02594640624888389,
-                "captivate": -0.04482044079882569,
                 "scentian_bio": -0.02252291095507153,
+                "captivate": -0.04482044079882569,
                 "wych": -0.051969056167094074,
                 "hnry": -0.0467409124920532,
                 "kea_aerospace": -0.025471407945397262
@@ -8558,28 +8558,28 @@
                 "upstock",
                 "wellumio",
                 "hectre",
-                "captivate",
                 "scentian_bio",
+                "captivate",
                 "wych",
                 "hnry",
                 "kea_aerospace"
               ],
               "values": {
-                "upstock": 0.5901306735311188,
+                "upstock": 0.6103229812234264,
                 "wellumio": 0.5398260103622156,
                 "hectre": 0.5320313820547665,
+                "scentian_bio": 0.5041362541327142,
                 "captivate": 0.48415969293238564,
-                "scentian_bio": 0.4839439464404065,
                 "wych": 0.48263560360662977,
                 "hnry": 0.42494638646378025,
-                "kea_aerospace": 0.32718937581107616
+                "kea_aerospace": 0.34738168350338383
               },
               "rank_by_alternative": {
                 "upstock": 1,
                 "wellumio": 2,
                 "hectre": 3,
-                "captivate": 4,
-                "scentian_bio": 5,
+                "scentian_bio": 4,
+                "captivate": 5,
                 "wych": 6,
                 "hnry": 7,
                 "kea_aerospace": 8
@@ -8608,7 +8608,7 @@
       "status": "completed",
       "record": {
         "record_version": "2",
-        "record_digest": "689721b56a8a7f652a060b2f4c5b9148d3c1dc6d39a140d72623f8d1bbaefbb3",
+        "record_digest": "692825c617ae61859a129b34d7d34cfdb3cec316b774b1fbd61a89acc98a78d1",
         "method": "smaa2",
         "method_label": "SMAA-2 (sampled acceptability)",
         "calculation_path": "smaa2.pcg64.v1",
@@ -8641,7 +8641,7 @@
           "method": "smaa2",
           "schema_version": 6,
           "project_id": "nz_venture_screening_study",
-          "project_fingerprint": "4de10336353f1c969ce5a43187682504be152f2120e59b8affdb94a8373e627d",
+          "project_fingerprint": "35ce96a5e74ec03486e6da3827b4b7fff599afefac5d5626980060b85d326447",
           "configuration": {
             "method": "smaa2",
             "weight_profile_id": "technical_ip",
@@ -8658,7 +8658,7 @@
             {
               "alternative_id": "upstock",
               "name": "Upstock",
-              "value": 0.64141484409679,
+              "value": 0.6616071517890976,
               "rank": 1
             },
             {
@@ -8688,7 +8688,7 @@
             {
               "alternative_id": "scentian_bio",
               "name": "Scentian Bio",
-              "value": 0.506466857395478,
+              "value": 0.5266591650877858,
               "rank": 6
             },
             {
@@ -8700,7 +8700,7 @@
             {
               "alternative_id": "kea_aerospace",
               "name": "Kea Aerospace",
-              "value": 0.3526607837564734,
+              "value": 0.3728530914487811,
               "rank": 8
             }
           ],
@@ -8768,8 +8768,8 @@
                 "distribution": {
                   "kind": "categorical",
                   "labels": [
-                    "Two key roles named",
-                    "All three, one part-time",
+                    "Two functions covered",
+                    "All three, one thin",
                     "All three full-time"
                   ],
                   "probabilities": [
@@ -8953,7 +8953,7 @@
                   "kind": "categorical",
                   "labels": [
                     "All three full-time",
-                    "Next-stage leads named"
+                    "Plus next-stage leads"
                   ],
                   "probabilities": [
                     0.5,
@@ -9104,9 +9104,9 @@
                 "distribution": {
                   "kind": "categorical",
                   "labels": [
-                    "One key role named",
-                    "Two key roles named",
-                    "All three, one part-time"
+                    "Two functions covered",
+                    "All three, one thin",
+                    "All three full-time"
                   ],
                   "probabilities": [
                     0.25,
@@ -9402,8 +9402,8 @@
                 "distribution": {
                   "kind": "categorical",
                   "labels": [
-                    "One key role named",
-                    "Two key roles named"
+                    "One function covered",
+                    "Two functions covered"
                   ],
                   "probabilities": [
                     0.5,
@@ -9552,9 +9552,9 @@
                 "distribution": {
                   "kind": "categorical",
                   "labels": [
-                    "Two key roles named",
-                    "All three, one part-time",
-                    "All three full-time"
+                    "All three, one thin",
+                    "All three full-time",
+                    "Plus next-stage leads"
                   ],
                   "probabilities": [
                     0.25,
@@ -9700,9 +9700,9 @@
                 "distribution": {
                   "kind": "categorical",
                   "labels": [
-                    "One key role named",
-                    "Two key roles named",
-                    "All three, one part-time"
+                    "Two functions covered",
+                    "All three, one thin",
+                    "All three full-time"
                   ],
                   "probabilities": [
                     0.25,
@@ -9901,9 +9901,9 @@
                 "distribution": {
                   "kind": "categorical",
                   "labels": [
-                    "One key role named",
-                    "Two key roles named",
-                    "All three, one part-time"
+                    "One function covered",
+                    "Two functions covered",
+                    "All three, one thin"
                   ],
                   "probabilities": [
                     0.25,
@@ -10076,9 +10076,9 @@
             "shared_draws": []
           },
           "environment": {
-            "python": "3.12.15",
+            "python": "3.12.3",
             "numpy": "2.5.4",
-            "system": "Darwin arm64"
+            "system": "Linux x86_64"
           },
           "classes": [
             {
@@ -10110,59 +10110,59 @@
               "name": "Captivate Technology",
               "ranks": [
                 {
-                  "count": 105,
-                  "frequency": 0.0105,
-                  "lower": 0.008595766408623473,
-                  "upper": 0.012696813436172336
+                  "count": 43,
+                  "frequency": 0.0043,
+                  "lower": 0.00311362682484765,
+                  "upper": 0.005787748393064451
                 },
                 {
-                  "count": 697,
-                  "frequency": 0.0697,
-                  "lower": 0.06478499739229493,
-                  "upper": 0.07486734350321966
+                  "count": 659,
+                  "frequency": 0.0659,
+                  "lower": 0.06111415328204929,
+                  "upper": 0.07094050297830004
                 },
                 {
-                  "count": 907,
-                  "frequency": 0.0907,
-                  "lower": 0.08514112623346087,
-                  "upper": 0.09649854663207857
+                  "count": 803,
+                  "frequency": 0.0803,
+                  "lower": 0.07504645577773325,
+                  "upper": 0.08579946782468612
                 },
                 {
-                  "count": 1390,
-                  "frequency": 0.139,
-                  "lower": 0.132275416381416,
-                  "upper": 0.1459355590457545
+                  "count": 1156,
+                  "frequency": 0.1156,
+                  "lower": 0.10939571914841781,
+                  "upper": 0.12202910855459048
                 },
                 {
-                  "count": 1967,
-                  "frequency": 0.1967,
-                  "lower": 0.18894825239523133,
-                  "upper": 0.20462878095015835
+                  "count": 1787,
+                  "frequency": 0.1787,
+                  "lower": 0.17123574003035108,
+                  "upper": 0.1863518588497889
                 },
                 {
-                  "count": 2876,
-                  "frequency": 0.2876,
-                  "lower": 0.2787412342358647,
-                  "upper": 0.2965826149571934
+                  "count": 3365,
+                  "frequency": 0.3365,
+                  "lower": 0.32723764817619927,
+                  "upper": 0.34585765813630975
                 },
                 {
-                  "count": 2024,
-                  "frequency": 0.2024,
-                  "lower": 0.1945626168240091,
-                  "upper": 0.21041107395173775
+                  "count": 2102,
+                  "frequency": 0.2102,
+                  "lower": 0.20224939403049919,
+                  "upper": 0.218319724866688
                 },
                 {
-                  "count": 34,
-                  "frequency": 0.0034,
-                  "lower": 0.0023557131947906174,
-                  "upper": 0.0047479482725734205
+                  "count": 85,
+                  "frequency": 0.0085,
+                  "lower": 0.0067949803065996284,
+                  "upper": 0.010499801999071225
                 }
               ],
               "sole_first": {
-                "count": 105,
-                "frequency": 0.0105,
-                "lower": 0.008595766408623473,
-                "upper": 0.012696813436172336
+                "count": 43,
+                "frequency": 0.0043,
+                "lower": 0.00311362682484765,
+                "upper": 0.005787748393064451
               },
               "tied_first": {
                 "count": 0,
@@ -10174,20 +10174,20 @@
                 "prioritise_for_diligence": {
                   "count": 331,
                   "frequency": 0.0331,
-                  "lower": 0.02968021084358377,
+                  "lower": 0.02968021084357341,
                   "upper": 0.036795092843524016
                 },
                 "monitor": {
                   "count": 9655,
                   "frequency": 0.9655,
-                  "lower": 0.961734626245204,
-                  "upper": 0.968990994773334
+                  "lower": 0.9617346262451918,
+                  "upper": 0.9689909947733335
                 },
                 "not_now": {
                   "count": 14,
                   "frequency": 0.0014,
-                  "lower": 0.0007655977311772904,
-                  "upper": 0.0023478475639093924
+                  "lower": 0.0007655977311788347,
+                  "upper": 0.0023478475639126164
                 }
               }
             },
@@ -10196,46 +10196,46 @@
               "name": "Wellumio",
               "ranks": [
                 {
-                  "count": 589,
-                  "frequency": 0.0589,
-                  "lower": 0.05436450692767625,
-                  "upper": 0.06369444091438006
+                  "count": 262,
+                  "frequency": 0.0262,
+                  "lower": 0.023157955105470696,
+                  "upper": 0.02952202859740566
                 },
                 {
-                  "count": 2682,
-                  "frequency": 0.2682,
-                  "lower": 0.2595354249859807,
-                  "upper": 0.2769997578864234
+                  "count": 2685,
+                  "frequency": 0.2685,
+                  "lower": 0.25983226418637295,
+                  "upper": 0.277302743369766
                 },
                 {
-                  "count": 2172,
-                  "frequency": 0.2172,
-                  "lower": 0.20915154210521253,
-                  "upper": 0.22541347578117865
+                  "count": 2004,
+                  "frequency": 0.2004,
+                  "lower": 0.1925923808598266,
+                  "upper": 0.20838248258904268
                 },
                 {
-                  "count": 1908,
-                  "frequency": 0.1908,
-                  "lower": 0.18313956368786682,
-                  "upper": 0.19864093103692398
+                  "count": 1893,
+                  "frequency": 0.1893,
+                  "lower": 0.18166322278205332,
+                  "upper": 0.19711815221640688
                 },
                 {
-                  "count": 1499,
-                  "frequency": 0.1499,
-                  "lower": 0.14295614726153388,
-                  "upper": 0.15704839724373348
+                  "count": 1733,
+                  "frequency": 0.1733,
+                  "lower": 0.16592735016119164,
+                  "upper": 0.1808634217710713
                 },
                 {
-                  "count": 893,
-                  "frequency": 0.0893,
-                  "lower": 0.08378084250759157,
-                  "upper": 0.09505966966005375
+                  "count": 1120,
+                  "frequency": 0.112,
+                  "lower": 0.1058825695679877,
+                  "upper": 0.11834439640882455
                 },
                 {
-                  "count": 257,
-                  "frequency": 0.0257,
-                  "lower": 0.022687326099785576,
-                  "upper": 0.02899300682899003
+                  "count": 303,
+                  "frequency": 0.0303,
+                  "lower": 0.027027768470766093,
+                  "upper": 0.033849406991670994
                 },
                 {
                   "count": 0,
@@ -10245,10 +10245,10 @@
                 }
               ],
               "sole_first": {
-                "count": 589,
-                "frequency": 0.0589,
-                "lower": 0.05436450692767625,
-                "upper": 0.06369444091438006
+                "count": 262,
+                "frequency": 0.0262,
+                "lower": 0.023157955105470696,
+                "upper": 0.02952202859740566
               },
               "tied_first": {
                 "count": 0,
@@ -10260,14 +10260,14 @@
                 "prioritise_for_diligence": {
                   "count": 1648,
                   "frequency": 0.1648,
-                  "lower": 0.15757692914906185,
-                  "upper": 0.1722188410800775
+                  "lower": 0.15757692914903915,
+                  "upper": 0.17221884108007746
                 },
                 "monitor": {
                   "count": 8352,
                   "frequency": 0.8352,
                   "lower": 0.8277811589199282,
-                  "upper": 0.8424230708509266
+                  "upper": 0.8424230708509493
                 },
                 "not_now": {
                   "count": 0,
@@ -10282,46 +10282,46 @@
               "name": "Scentian Bio",
               "ranks": [
                 {
-                  "count": 33,
-                  "frequency": 0.0033,
-                  "lower": 0.0022726238879984895,
-                  "upper": 0.004631333724347953
+                  "count": 56,
+                  "frequency": 0.0056,
+                  "lower": 0.004232870640243507,
+                  "upper": 0.007265981315412052
                 },
                 {
-                  "count": 602,
-                  "frequency": 0.0602,
-                  "lower": 0.055616706768498544,
-                  "upper": 0.0650414411413481
+                  "count": 1550,
+                  "frequency": 0.155,
+                  "lower": 0.147958022854644,
+                  "upper": 0.16224351639975831
                 },
                 {
-                  "count": 1153,
-                  "frequency": 0.1153,
-                  "lower": 0.10910288137518398,
-                  "upper": 0.12172212443216762
+                  "count": 1999,
+                  "frequency": 0.1999,
+                  "lower": 0.19209986947517171,
+                  "upper": 0.20787528716834236
                 },
                 {
-                  "count": 2085,
-                  "frequency": 0.2085,
-                  "lower": 0.20057368885185833,
-                  "upper": 0.2165964262775381
+                  "count": 2378,
+                  "frequency": 0.2378,
+                  "lower": 0.22948302556819655,
+                  "upper": 0.24626993298260025
                 },
                 {
-                  "count": 2808,
-                  "frequency": 0.2808,
-                  "lower": 0.27200697312642086,
-                  "upper": 0.28972084793336705
+                  "count": 2362,
+                  "frequency": 0.2362,
+                  "lower": 0.22790288326029007,
+                  "upper": 0.24465101148566581
                 },
                 {
-                  "count": 2458,
-                  "frequency": 0.2458,
-                  "lower": 0.23738615313942218,
-                  "upper": 0.2543621254619117
+                  "count": 1315,
+                  "frequency": 0.1315,
+                  "lower": 0.12493438172579596,
+                  "upper": 0.13828102583872592
                 },
                 {
-                  "count": 861,
-                  "frequency": 0.0861,
-                  "lower": 0.08067319226000258,
-                  "upper": 0.09176924067778225
+                  "count": 340,
+                  "frequency": 0.034,
+                  "lower": 0.030534249401640373,
+                  "upper": 0.037740459053246245
                 },
                 {
                   "count": 0,
@@ -10331,10 +10331,10 @@
                 }
               ],
               "sole_first": {
-                "count": 33,
-                "frequency": 0.0033,
-                "lower": 0.0022726238879984895,
-                "upper": 0.004631333724347953
+                "count": 56,
+                "frequency": 0.0056,
+                "lower": 0.004232870640243507,
+                "upper": 0.007265981315412052
               },
               "tied_first": {
                 "count": 0,
@@ -10344,16 +10344,16 @@
               },
               "classes": {
                 "prioritise_for_diligence": {
-                  "count": 98,
-                  "frequency": 0.0098,
-                  "lower": 0.007963072592686658,
-                  "upper": 0.011930242326916096
+                  "count": 599,
+                  "frequency": 0.0599,
+                  "lower": 0.05532768225505329,
+                  "upper": 0.06473065012643545
                 },
                 "monitor": {
-                  "count": 9902,
-                  "frequency": 0.9902,
-                  "lower": 0.9880697576730835,
-                  "upper": 0.9920369274073129
+                  "count": 9401,
+                  "frequency": 0.9401,
+                  "lower": 0.9352693498735678,
+                  "upper": 0.9446723177449483
                 },
                 "not_now": {
                   "count": 0,
@@ -10368,46 +10368,46 @@
               "name": "Hectre",
               "ranks": [
                 {
-                  "count": 250,
-                  "frequency": 0.025,
-                  "lower": 0.022028967353267218,
-                  "upper": 0.0282518573859276
+                  "count": 73,
+                  "frequency": 0.0073,
+                  "lower": 0.005726273251988309,
+                  "upper": 0.009170022443986223
                 },
                 {
-                  "count": 3029,
-                  "frequency": 0.3029,
-                  "lower": 0.29390217818613706,
-                  "upper": 0.3120127369925916
+                  "count": 2653,
+                  "frequency": 0.2653,
+                  "lower": 0.25666624163225993,
+                  "upper": 0.27407063605697213
                 },
                 {
-                  "count": 3460,
-                  "frequency": 0.346,
-                  "lower": 0.33667254667071445,
-                  "upper": 0.35541721772125046
+                  "count": 3294,
+                  "frequency": 0.3294,
+                  "lower": 0.3201890351468145,
+                  "upper": 0.33871041361510923
                 },
                 {
-                  "count": 2080,
-                  "frequency": 0.208,
-                  "lower": 0.2000808744983325,
-                  "upper": 0.21608953366158712
+                  "count": 2346,
+                  "frequency": 0.2346,
+                  "lower": 0.22632290463257299,
+                  "upper": 0.2430319263797726
                 },
                 {
-                  "count": 912,
-                  "frequency": 0.0912,
-                  "lower": 0.08562704057024118,
-                  "upper": 0.09701233269020096
+                  "count": 1222,
+                  "frequency": 0.1222,
+                  "lower": 0.11584148517667264,
+                  "upper": 0.12877942787398955
                 },
                 {
-                  "count": 249,
-                  "frequency": 0.0249,
-                  "lower": 0.02193496705518963,
-                  "upper": 0.028145928230111764
+                  "count": 381,
+                  "frequency": 0.0381,
+                  "lower": 0.03443295657335732,
+                  "upper": 0.042039072933616764
                 },
                 {
-                  "count": 20,
-                  "frequency": 0.002,
-                  "lower": 0.0012220666213220953,
-                  "upper": 0.003087155989218089
+                  "count": 31,
+                  "frequency": 0.0031,
+                  "lower": 0.0021072418389223,
+                  "upper": 0.00439734110764408
                 },
                 {
                   "count": 0,
@@ -10417,10 +10417,10 @@
                 }
               ],
               "sole_first": {
-                "count": 250,
-                "frequency": 0.025,
-                "lower": 0.022028967353267218,
-                "upper": 0.0282518573859276
+                "count": 73,
+                "frequency": 0.0073,
+                "lower": 0.005726273251988309,
+                "upper": 0.009170022443986223
               },
               "tied_first": {
                 "count": 0,
@@ -10433,12 +10433,12 @@
                   "count": 734,
                   "frequency": 0.0734,
                   "lower": 0.06836336475636587,
-                  "upper": 0.07868672980640865
+                  "upper": 0.07868672980642577
                 },
                 "monitor": {
                   "count": 9266,
                   "frequency": 0.9266,
-                  "lower": 0.9213132701935924,
+                  "lower": 0.9213132701935753,
                   "upper": 0.931636635243636
                 },
                 "not_now": {
@@ -10454,59 +10454,59 @@
               "name": "Wych",
               "ranks": [
                 {
-                  "count": 367,
-                  "frequency": 0.0367,
-                  "lower": 0.03310027131376524,
-                  "upper": 0.04057266742259641
+                  "count": 157,
+                  "frequency": 0.0157,
+                  "lower": 0.01335536009561487,
+                  "upper": 0.0183324833301977
                 },
                 {
-                  "count": 1896,
-                  "frequency": 0.1896,
-                  "lower": 0.18195847634697043,
-                  "upper": 0.1974227225879881
+                  "count": 1892,
+                  "frequency": 0.1892,
+                  "lower": 0.1815648065563421,
+                  "upper": 0.1970166271309297
                 },
                 {
-                  "count": 1855,
-                  "frequency": 0.1855,
-                  "lower": 0.17792398371054785,
-                  "upper": 0.19325962181397205
+                  "count": 1653,
+                  "frequency": 0.1653,
+                  "lower": 0.1580679425600211,
+                  "upper": 0.1727275335187467
                 },
                 {
-                  "count": 2038,
-                  "frequency": 0.2038,
-                  "lower": 0.19594196197866315,
-                  "upper": 0.2118309080248078
+                  "count": 1869,
+                  "frequency": 0.1869,
+                  "lower": 0.17930145944427817,
+                  "upper": 0.19468132422268347
                 },
                 {
-                  "count": 1895,
-                  "frequency": 0.1895,
-                  "lower": 0.18186005767787267,
-                  "upper": 0.19732119994446407
+                  "count": 2134,
+                  "frequency": 0.2134,
+                  "lower": 0.20540422899694083,
+                  "upper": 0.22156301493283476
                 },
                 {
-                  "count": 1466,
-                  "frequency": 0.1466,
-                  "lower": 0.13972112537795045,
-                  "upper": 0.15368536490861562
+                  "count": 1751,
+                  "frequency": 0.1751,
+                  "lower": 0.16769652541410585,
+                  "upper": 0.18269318864235234
                 },
                 {
-                  "count": 483,
-                  "frequency": 0.0483,
-                  "lower": 0.0441799289548713,
-                  "upper": 0.05268560560769853
+                  "count": 543,
+                  "frequency": 0.0543,
+                  "lower": 0.04993888361553911,
+                  "upper": 0.05892290731592334
                 },
                 {
-                  "count": 0,
-                  "frequency": 0.0,
-                  "lower": 0.0,
-                  "upper": 0.0003688199146187898
+                  "count": 1,
+                  "frequency": 0.0001,
+                  "lower": 2.531777593461962e-06,
+                  "upper": 0.0005570369979470454
                 }
               ],
               "sole_first": {
-                "count": 367,
-                "frequency": 0.0367,
-                "lower": 0.03310027131376524,
-                "upper": 0.04057266742259641
+                "count": 157,
+                "frequency": 0.0157,
+                "lower": 0.01335536009561487,
+                "upper": 0.0183324833301977
               },
               "tied_first": {
                 "count": 0,
@@ -10518,13 +10518,13 @@
                 "prioritise_for_diligence": {
                   "count": 1073,
                   "frequency": 0.1073,
-                  "lower": 0.1012990191089782,
-                  "upper": 0.11353074206063915
+                  "lower": 0.1012990191089787,
+                  "upper": 0.11353074206065888
                 },
                 "monitor": {
                   "count": 8927,
                   "frequency": 0.8927,
-                  "lower": 0.8864692579393629,
+                  "lower": 0.8864692579393445,
                   "upper": 0.8987009808910285
                 },
                 "not_now": {
@@ -10540,40 +10540,40 @@
               "name": "Upstock",
               "ranks": [
                 {
-                  "count": 8651,
-                  "frequency": 0.8651,
-                  "lower": 0.8582480649571425,
-                  "upper": 0.8717385375066762
+                  "count": 9408,
+                  "frequency": 0.9408,
+                  "lower": 0.9359946573838358,
+                  "upper": 0.9453465795032066
                 },
                 {
-                  "count": 1006,
-                  "frequency": 0.1006,
-                  "lower": 0.09477139131028495,
-                  "upper": 0.10666236230331766
+                  "count": 487,
+                  "frequency": 0.0487,
+                  "lower": 0.044563334781844155,
+                  "upper": 0.0531019487524394
                 },
                 {
-                  "count": 248,
-                  "frequency": 0.0248,
-                  "lower": 0.02184097971890294,
-                  "upper": 0.028039986186484983
+                  "count": 86,
+                  "frequency": 0.0086,
+                  "lower": 0.006884481059510013,
+                  "upper": 0.010610182806286478
                 },
                 {
-                  "count": 74,
-                  "frequency": 0.0074,
-                  "lower": 0.005814929234588746,
-                  "upper": 0.009281232996206947
+                  "count": 17,
+                  "frequency": 0.0017,
+                  "lower": 0.0009906147329945937,
+                  "upper": 0.0027204739138888805
                 },
                 {
-                  "count": 20,
-                  "frequency": 0.002,
-                  "lower": 0.0012220666213220953,
-                  "upper": 0.003087155989218089
+                  "count": 2,
+                  "frequency": 0.0002,
+                  "lower": 2.4221845640434424e-05,
+                  "upper": 0.0007222800577243761
                 },
                 {
-                  "count": 1,
-                  "frequency": 0.0001,
-                  "lower": 2.531777593499272e-06,
-                  "upper": 0.0005570369979470454
+                  "count": 0,
+                  "frequency": 0.0,
+                  "lower": 0.0,
+                  "upper": 0.0003688199146187898
                 },
                 {
                   "count": 0,
@@ -10589,10 +10589,10 @@
                 }
               ],
               "sole_first": {
-                "count": 8651,
-                "frequency": 0.8651,
-                "lower": 0.8582480649571425,
-                "upper": 0.8717385375066762
+                "count": 9408,
+                "frequency": 0.9408,
+                "lower": 0.9359946573838358,
+                "upper": 0.9453465795032066
               },
               "tied_first": {
                 "count": 0,
@@ -10602,16 +10602,16 @@
               },
               "classes": {
                 "prioritise_for_diligence": {
-                  "count": 8706,
-                  "frequency": 0.8706,
-                  "lower": 0.8638635005016098,
-                  "upper": 0.8771198497490253
+                  "count": 9625,
+                  "frequency": 0.9625,
+                  "lower": 0.9585892151833635,
+                  "upper": 0.966138366288287
                 },
                 "monitor": {
-                  "count": 1294,
-                  "frequency": 0.1294,
-                  "lower": 0.12288015025097623,
-                  "upper": 0.1361364994983978
+                  "count": 375,
+                  "frequency": 0.0375,
+                  "lower": 0.03386163371171633,
+                  "upper": 0.04141078481664141
                 },
                 "not_now": {
                   "count": 0,
@@ -10650,28 +10650,28 @@
                   "upper": 0.0003688199146187898
                 },
                 {
-                  "count": 0,
-                  "frequency": 0.0,
-                  "lower": 0.0,
-                  "upper": 0.0003688199146187898
+                  "count": 1,
+                  "frequency": 0.0001,
+                  "lower": 2.531777593461962e-06,
+                  "upper": 0.0005570369979470454
                 },
                 {
-                  "count": 6,
-                  "frequency": 0.0006,
-                  "lower": 0.0002202202386576378,
-                  "upper": 0.0013054864830112645
+                  "count": 28,
+                  "frequency": 0.0028,
+                  "lower": 0.0018613613584115367,
+                  "upper": 0.004044256248844856
                 },
                 {
-                  "count": 219,
-                  "frequency": 0.0219,
-                  "lower": 0.01912135564004378,
-                  "upper": 0.02496169413389422
+                  "count": 494,
+                  "frequency": 0.0494,
+                  "lower": 0.04523448367841931,
+                  "upper": 0.05383036109644651
                 },
                 {
-                  "count": 9775,
-                  "frequency": 0.9775,
-                  "lower": 0.9744004223914853,
-                  "upper": 0.98031696516878
+                  "count": 9477,
+                  "frequency": 0.9477,
+                  "lower": 0.9431543869359689,
+                  "upper": 0.9519825791489613
                 }
               ],
               "sole_first": {
@@ -10694,16 +10694,16 @@
                   "upper": 0.0003688199146187898
                 },
                 "monitor": {
-                  "count": 2165,
-                  "frequency": 0.2165,
-                  "lower": 0.2084611711862871,
-                  "upper": 0.22470425672252153
+                  "count": 4067,
+                  "frequency": 0.4067,
+                  "lower": 0.397050647106446,
+                  "upper": 0.41640372405110515
                 },
                 "not_now": {
-                  "count": 7835,
-                  "frequency": 0.7835,
-                  "lower": 0.7752957432774754,
-                  "upper": 0.7915388288137217
+                  "count": 5933,
+                  "frequency": 0.5933,
+                  "lower": 0.5835962759489028,
+                  "upper": 0.6029493528935468
                 }
               }
             },
@@ -10712,59 +10712,59 @@
               "name": "Hnry",
               "ranks": [
                 {
-                  "count": 5,
-                  "frequency": 0.0005,
-                  "lower": 0.0001623679341982015,
-                  "upper": 0.0011664442090667032
+                  "count": 1,
+                  "frequency": 0.0001,
+                  "lower": 2.531777593461962e-06,
+                  "upper": 0.0005570369979470454
                 },
                 {
-                  "count": 88,
-                  "frequency": 0.0088,
-                  "lower": 0.007063668692752897,
-                  "upper": 0.010830761334577922
+                  "count": 74,
+                  "frequency": 0.0074,
+                  "lower": 0.005814929234584217,
+                  "upper": 0.00928123299621312
                 },
                 {
-                  "count": 205,
-                  "frequency": 0.0205,
-                  "lower": 0.01781300231819876,
-                  "upper": 0.023471082596989358
+                  "count": 161,
+                  "frequency": 0.0161,
+                  "lower": 0.013724891249091542,
+                  "upper": 0.01876262298786957
                 },
                 {
-                  "count": 425,
-                  "frequency": 0.0425,
-                  "lower": 0.03863000030281194,
-                  "upper": 0.046639202701621446
+                  "count": 341,
+                  "frequency": 0.0341,
+                  "lower": 0.03062918423271349,
+                  "upper": 0.037845458259973874
                 },
                 {
-                  "count": 899,
-                  "frequency": 0.0899,
-                  "lower": 0.08436377104329013,
-                  "upper": 0.09567638134900613
+                  "count": 759,
+                  "frequency": 0.0759,
+                  "lower": 0.07078333918936958,
+                  "upper": 0.08126524161043402
                 },
                 {
-                  "count": 2051,
-                  "frequency": 0.2051,
-                  "lower": 0.19722291405425268,
-                  "upper": 0.21314919387502057
+                  "count": 2040,
+                  "frequency": 0.204,
+                  "lower": 0.19613902330598454,
+                  "upper": 0.21203372945088877
                 },
                 {
-                  "count": 6136,
-                  "frequency": 0.6136,
-                  "lower": 0.6039744970440513,
-                  "upper": 0.6231592978738463
+                  "count": 6187,
+                  "frequency": 0.6187,
+                  "lower": 0.6090968779583301,
+                  "upper": 0.6282339435334778
                 },
                 {
-                  "count": 191,
-                  "frequency": 0.0191,
-                  "lower": 0.016508032459229,
-                  "upper": 0.021977111138483982
+                  "count": 437,
+                  "frequency": 0.0437,
+                  "lower": 0.03977673267697568,
+                  "upper": 0.047891706550465596
                 }
               ],
               "sole_first": {
-                "count": 5,
-                "frequency": 0.0005,
-                "lower": 0.0001623679341982015,
-                "upper": 0.0011664442090667032
+                "count": 1,
+                "frequency": 0.0001,
+                "lower": 2.531777593461962e-06,
+                "upper": 0.0005570369979470454
               },
               "tied_first": {
                 "count": 0,
@@ -10776,8 +10776,8 @@
                 "prioritise_for_diligence": {
                   "count": 18,
                   "frequency": 0.0018,
-                  "lower": 0.0010671320583674846,
-                  "upper": 0.002843289841053789
+                  "lower": 0.0010671320583637805,
+                  "upper": 0.0028432898410573615
                 },
                 "monitor": {
                   "count": 9799,
@@ -10789,7 +10789,7 @@
                   "count": 183,
                   "frequency": 0.0183,
                   "lower": 0.01576399473851252,
-                  "upper": 0.021121766078454868
+                  "upper": 0.021121766078464006
                 }
               }
             }
@@ -10798,37 +10798,37 @@
             {
               "input": "Upstock on Differentiation and defensibility",
               "path": "smaa.cells[upstock,defensibility]",
-              "leader_rank1_upper_half": 0.9424168694241687,
-              "leader_rank1_lower_half": 0.7898579321231255,
-              "difference": 0.1525589373010432
+              "leader_rank1_upper_half": 0.980940794809408,
+              "leader_rank1_lower_half": 0.9017363851617995,
+              "difference": 0.07920440964760844
             },
             {
               "input": "Upstock on Team completeness",
               "path": "smaa.cells[upstock,team_completeness]",
-              "leader_rank1_upper_half": 0.9215491559086395,
-              "leader_rank1_lower_half": 0.8078549848942598,
-              "difference": 0.11369417101437973
+              "leader_rank1_upper_half": 0.9717974180734856,
+              "leader_rank1_lower_half": 0.9093655589123867,
+              "difference": 0.062431859161098946
             },
             {
               "input": "Upstock on Competitive intensity (minimise)",
               "path": "smaa.cells[upstock,competitive_intensity]",
-              "leader_rank1_upper_half": 0.915871121718377,
-              "leader_rank1_lower_half": 0.8137570394207563,
-              "difference": 0.10211408229762076
-            },
-            {
-              "input": "Upstock on Regulatory and certification burden (minimise)",
-              "path": "smaa.cells[upstock,regulatory_burden]",
-              "leader_rank1_upper_half": 0.9125498007968128,
-              "leader_rank1_lower_half": 0.8172690763052208,
-              "difference": 0.09528072449159197
+              "leader_rank1_upper_half": 0.9657915672235481,
+              "leader_rank1_lower_half": 0.915526950925181,
+              "difference": 0.05026461629836709
             },
             {
               "input": "Upstock on Problem severity and willingness to pay",
               "path": "smaa.cells[upstock,problem_severity]",
-              "leader_rank1_upper_half": 0.912214498510427,
-              "leader_rank1_lower_half": 0.8173212487411883,
-              "difference": 0.09489324976923874
+              "leader_rank1_upper_half": 0.9656405163853029,
+              "leader_rank1_lower_half": 0.9156092648539779,
+              "difference": 0.05003125153132504
+            },
+            {
+              "input": "Upstock on Regulatory and certification burden (minimise)",
+              "path": "smaa.cells[upstock,regulatory_burden]",
+              "leader_rank1_upper_half": 0.9639442231075698,
+              "leader_rank1_lower_half": 0.9174698795180722,
+              "difference": 0.046474343589497535
             }
           ],
           "inputs_to_check_label": "heuristic: association in these draws, not causation or value of information"
@@ -10851,7 +10851,7 @@
       "status": "completed",
       "record": {
         "record_version": "2",
-        "record_digest": "36ed753f52200b4a64ebe7a70f1c8ed846baa55ca6733218e905fd1865a3f236",
+        "record_digest": "cc60ed7b083da4dd93ef3f1ebf3b4b6de80913d329a32e09b193dfbfb2d2313e",
         "method": "smaa2",
         "method_label": "SMAA-2 (sampled acceptability)",
         "calculation_path": "smaa2.pcg64.v1",
@@ -10884,7 +10884,7 @@
           "method": "smaa2",
           "schema_version": 6,
           "project_id": "nz_venture_screening_study",
-          "project_fingerprint": "4de10336353f1c969ce5a43187682504be152f2120e59b8affdb94a8373e627d",
+          "project_fingerprint": "35ce96a5e74ec03486e6da3827b4b7fff599afefac5d5626980060b85d326447",
           "configuration": {
             "method": "smaa2",
             "weight_profile_id": "technical_ip",
@@ -10901,7 +10901,7 @@
             {
               "alternative_id": "upstock",
               "name": "Upstock",
-              "value": 0.64141484409679,
+              "value": 0.6616071517890976,
               "rank": 1
             },
             {
@@ -10931,7 +10931,7 @@
             {
               "alternative_id": "scentian_bio",
               "name": "Scentian Bio",
-              "value": 0.506466857395478,
+              "value": 0.5266591650877858,
               "rank": 6
             },
             {
@@ -10943,7 +10943,7 @@
             {
               "alternative_id": "kea_aerospace",
               "name": "Kea Aerospace",
-              "value": 0.3526607837564734,
+              "value": 0.3728530914487811,
               "rank": 8
             }
           ],
@@ -11011,8 +11011,8 @@
                 "distribution": {
                   "kind": "categorical",
                   "labels": [
-                    "Two key roles named",
-                    "All three, one part-time",
+                    "Two functions covered",
+                    "All three, one thin",
                     "All three full-time"
                   ],
                   "probabilities": [
@@ -11196,7 +11196,7 @@
                   "kind": "categorical",
                   "labels": [
                     "All three full-time",
-                    "Next-stage leads named"
+                    "Plus next-stage leads"
                   ],
                   "probabilities": [
                     0.5,
@@ -11347,9 +11347,9 @@
                 "distribution": {
                   "kind": "categorical",
                   "labels": [
-                    "One key role named",
-                    "Two key roles named",
-                    "All three, one part-time"
+                    "Two functions covered",
+                    "All three, one thin",
+                    "All three full-time"
                   ],
                   "probabilities": [
                     0.25,
@@ -11645,8 +11645,8 @@
                 "distribution": {
                   "kind": "categorical",
                   "labels": [
-                    "One key role named",
-                    "Two key roles named"
+                    "One function covered",
+                    "Two functions covered"
                   ],
                   "probabilities": [
                     0.5,
@@ -11795,9 +11795,9 @@
                 "distribution": {
                   "kind": "categorical",
                   "labels": [
-                    "Two key roles named",
-                    "All three, one part-time",
-                    "All three full-time"
+                    "All three, one thin",
+                    "All three full-time",
+                    "Plus next-stage leads"
                   ],
                   "probabilities": [
                     0.25,
@@ -11943,9 +11943,9 @@
                 "distribution": {
                   "kind": "categorical",
                   "labels": [
-                    "One key role named",
-                    "Two key roles named",
-                    "All three, one part-time"
+                    "Two functions covered",
+                    "All three, one thin",
+                    "All three full-time"
                   ],
                   "probabilities": [
                     0.25,
@@ -12144,9 +12144,9 @@
                 "distribution": {
                   "kind": "categorical",
                   "labels": [
-                    "One key role named",
-                    "Two key roles named",
-                    "All three, one part-time"
+                    "One function covered",
+                    "Two functions covered",
+                    "All three, one thin"
                   ],
                   "probabilities": [
                     0.25,
@@ -12319,9 +12319,9 @@
             "shared_draws": []
           },
           "environment": {
-            "python": "3.12.15",
+            "python": "3.12.3",
             "numpy": "2.5.4",
-            "system": "Darwin arm64"
+            "system": "Linux x86_64"
           },
           "classes": [
             {
@@ -12377,22 +12377,22 @@
                   "upper": 0.0003688199146187898
                 },
                 {
-                  "count": 8637,
-                  "frequency": 0.8637,
-                  "lower": 0.8568192822566356,
-                  "upper": 0.8703681474774854
+                  "count": 4648,
+                  "frequency": 0.4648,
+                  "lower": 0.4549859448445338,
+                  "upper": 0.47463456606436283
                 },
                 {
-                  "count": 1363,
-                  "frequency": 0.1363,
-                  "lower": 0.12963185252251763,
-                  "upper": 0.14318071774335595
+                  "count": 3999,
+                  "frequency": 0.3999,
+                  "lower": 0.3902788949125914,
+                  "upper": 0.4095794400736522
                 },
                 {
-                  "count": 0,
-                  "frequency": 0.0,
-                  "lower": 0.0,
-                  "upper": 0.0003688199146187898
+                  "count": 1353,
+                  "frequency": 0.1353,
+                  "lower": 0.12865297805827858,
+                  "upper": 0.1421601830923555
                 },
                 {
                   "count": 0,
@@ -12447,8 +12447,8 @@
                 {
                   "count": 2511,
                   "frequency": 0.2511,
-                  "lower": 0.2426241469516538,
-                  "upper": 0.2597210320755947
+                  "lower": 0.24262414695166706,
+                  "upper": 0.25972103207560726
                 },
                 {
                   "count": 1561,
@@ -12460,7 +12460,7 @@
                   "count": 5928,
                   "frequency": 0.5928,
                   "lower": 0.5830945659707267,
-                  "upper": 0.6024513543208148
+                  "upper": 0.6024513543208294
                 },
                 {
                   "count": 0,
@@ -12549,22 +12549,22 @@
                   "upper": 0.0003688199146187898
                 },
                 {
-                  "count": 0,
-                  "frequency": 0.0,
-                  "lower": 0.0,
-                  "upper": 0.0003688199146187898
+                  "count": 4980,
+                  "frequency": 0.498,
+                  "lower": 0.4881520416557996,
+                  "upper": 0.5078491237173994
                 },
                 {
-                  "count": 5336,
-                  "frequency": 0.5336,
-                  "lower": 0.5237637379946316,
-                  "upper": 0.5434166834395722
+                  "count": 4999,
+                  "frequency": 0.4999,
+                  "lower": 0.49005140992024077,
+                  "upper": 0.5097486483484
                 },
                 {
-                  "count": 4664,
-                  "frequency": 0.4664,
-                  "lower": 0.45658331656042783,
-                  "upper": 0.4762362620053683
+                  "count": 21,
+                  "frequency": 0.0021,
+                  "lower": 0.00130038847422153,
+                  "upper": 0.0032082911452356554
                 },
                 {
                   "count": 0,
@@ -12619,19 +12619,19 @@
                 {
                   "count": 213,
                   "frequency": 0.0213,
-                  "lower": 0.01856023976572667,
-                  "upper": 0.024323251004288948
+                  "lower": 0.0185602397657349,
+                  "upper": 0.02432325100430851
                 },
                 {
                   "count": 7059,
                   "frequency": 0.7059,
-                  "lower": 0.6968606267586115,
+                  "lower": 0.6968606267586259,
                   "upper": 0.7148193199793282
                 },
                 {
                   "count": 2728,
                   "frequency": 0.2728,
-                  "lower": 0.26408751345642234,
+                  "lower": 0.2640875134563946,
                   "upper": 0.2816449814258287
                 },
                 {
@@ -12705,14 +12705,14 @@
                 {
                   "count": 7276,
                   "frequency": 0.7276,
-                  "lower": 0.7187589042259912,
-                  "upper": 0.7363083671696518
+                  "lower": 0.7187589042259845,
+                  "upper": 0.7363083671696451
                 },
                 {
                   "count": 1380,
                   "frequency": 0.138,
                   "lower": 0.13129621692353577,
-                  "upper": 0.14491534909250553
+                  "upper": 0.1449153490925273
                 },
                 {
                   "count": 1344,
@@ -12761,7 +12761,7 @@
                 "prioritise_for_diligence": {
                   "count": 1,
                   "frequency": 0.0001,
-                  "lower": 2.531777593499272e-06,
+                  "lower": 2.531777593461962e-06,
                   "upper": 0.0005570369979470454
                 },
                 "monitor": {
@@ -12979,22 +12979,22 @@
                   "upper": 0.0003688199146187898
                 },
                 {
-                  "count": 1363,
-                  "frequency": 0.1363,
-                  "lower": 0.12963185252251763,
-                  "upper": 0.14318071774335595
+                  "count": 372,
+                  "frequency": 0.0372,
+                  "lower": 0.033576068427330186,
+                  "upper": 0.0410965449723954
                 },
                 {
-                  "count": 3301,
-                  "frequency": 0.3301,
-                  "lower": 0.3208838637492043,
-                  "upper": 0.339415176578478
+                  "count": 1002,
+                  "frequency": 0.1002,
+                  "lower": 0.09438193102540213,
+                  "upper": 0.10625206126120679
                 },
                 {
-                  "count": 5336,
-                  "frequency": 0.5336,
-                  "lower": 0.5237637379946316,
-                  "upper": 0.5434166834395722
+                  "count": 8626,
+                  "frequency": 0.8626,
+                  "lower": 0.8556968340835365,
+                  "upper": 0.8692912454954038
                 },
                 {
                   "count": 0,
@@ -13090,7 +13090,7 @@
       "status": "completed",
       "record": {
         "record_version": "2",
-        "record_digest": "f651a3cac24d75637e83ea6ebf50af9d52402328293f989746808e8c53535fbb",
+        "record_digest": "541f6d538f83f249df2e142e6d23c9846005ff698fa6d8cee50649ad0515af47",
         "method": "promethee2",
         "method_label": "PROMETHEE II (outranking flows)",
         "calculation_path": "promethee2.v1",
@@ -13119,7 +13119,7 @@
           "method": "promethee2",
           "schema_version": 6,
           "project_id": "nz_venture_screening_study",
-          "project_fingerprint": "4de10336353f1c969ce5a43187682504be152f2120e59b8affdb94a8373e627d",
+          "project_fingerprint": "35ce96a5e74ec03486e6da3827b4b7fff599afefac5d5626980060b85d326447",
           "configuration": {
             "method": "promethee2",
             "weight_profile_id": "technical_ip",
@@ -13132,49 +13132,49 @@
             {
               "alternative_id": "upstock",
               "name": "Upstock",
-              "value": 0.3018197838345865,
+              "value": 0.3196769266917293,
               "rank": 1
             },
             {
               "alternative_id": "wych",
               "name": "Wych",
-              "value": 0.1062996358082707,
+              "value": 0.09737106437969928,
               "rank": 2
             },
             {
               "alternative_id": "wellumio",
               "name": "Wellumio",
-              "value": 0.03031513627819546,
+              "value": 0.02585085056390976,
               "rank": 3
             },
             {
               "alternative_id": "hectre",
               "name": "Hectre",
-              "value": 0.029162652725563926,
+              "value": 0.015769795582706775,
               "rank": 4
             },
             {
               "alternative_id": "captivate",
               "name": "Captivate Technology",
-              "value": -0.03531250704887218,
+              "value": -0.0487053641917293,
               "rank": 5
-            },
-            {
-              "alternative_id": "hnry",
-              "name": "Hnry",
-              "value": -0.06333177396616543,
-              "rank": 6
             },
             {
               "alternative_id": "scentian_bio",
               "name": "Scentian Bio",
-              "value": -0.0786233928571429,
+              "value": -0.060766249999999994,
+              "rank": 6
+            },
+            {
+              "alternative_id": "hnry",
+              "name": "Hnry",
+              "value": -0.07672463110902258,
               "rank": 7
             },
             {
               "alternative_id": "kea_aerospace",
               "name": "Kea Aerospace",
-              "value": -0.290329534774436,
+              "value": -0.2724723919172932,
               "rank": 8
             }
           ],
@@ -13200,7 +13200,7 @@
             {
               "severity": "info",
               "code": "INCOMPARABLE_PAIRS",
-              "message": "PROMETHEE I finds 4 incomparable pair(s): the positive and negative flows disagree on their order, which the net flow hides",
+              "message": "PROMETHEE I finds 6 incomparable pair(s): the positive and negative flows disagree on their order, which the net flow hides",
               "path": ""
             }
           ],
@@ -13319,11 +13319,11 @@
                 "p": 2.0
               },
               "coding": {
-                "One key role named": 1.0,
-                "Two key roles named": 2.0,
-                "All three, one part-time": 3.0,
+                "One function covered": 1.0,
+                "Two functions covered": 2.0,
+                "All three, one thin": 3.0,
                 "All three full-time": 4.0,
-                "Next-stage leads named": 5.0
+                "Plus next-stage leads": 5.0
               }
             },
             {
@@ -13583,15 +13583,15 @@
               "alternative_id": "upstock",
               "name": "Upstock",
               "rank": 1,
-              "positive_flow": 0.3955139802631579,
-              "negative_flow": 0.09369419642857144,
-              "net_flow": 0.3018197838345865,
+              "positive_flow": 0.4044425516917293,
+              "negative_flow": 0.084765625,
+              "net_flow": 0.3196769266917293,
               "criterion_flows": {
                 "hq_country": 0.0,
                 "stage": -0.42857142857142855,
                 "sector": 1.0,
                 "founder_problem_fit": -0.14285714285714285,
-                "team_completeness": 0.14285714285714285,
+                "team_completeness": 0.42857142857142855,
                 "track_record": 0.7857142857142857,
                 "board_advisors": 0.7142857142857143,
                 "problem_severity": -0.5,
@@ -13613,14 +13613,14 @@
               "name": "Wych",
               "rank": 2,
               "positive_flow": 0.32113281250000003,
-              "negative_flow": 0.21483317669172933,
-              "net_flow": 0.1062996358082707,
+              "negative_flow": 0.22376174812030075,
+              "net_flow": 0.09737106437969928,
               "criterion_flows": {
                 "hq_country": 0.0,
                 "stage": -0.42857142857142855,
                 "sector": 0.2857142857142857,
                 "founder_problem_fit": -0.14285714285714285,
-                "team_completeness": -0.7857142857142857,
+                "team_completeness": -0.9285714285714286,
                 "track_record": -0.6428571428571429,
                 "board_advisors": -0.7142857142857143,
                 "problem_severity": 0.07142857142857142,
@@ -13641,15 +13641,15 @@
               "alternative_id": "wellumio",
               "name": "Wellumio",
               "rank": 3,
-              "positive_flow": 0.2739411936090225,
+              "positive_flow": 0.26947690789473683,
               "negative_flow": 0.24362605733082707,
-              "net_flow": 0.03031513627819546,
+              "net_flow": 0.02585085056390976,
               "criterion_flows": {
                 "hq_country": 0.0,
                 "stage": -0.42857142857142855,
                 "sector": -0.7142857142857143,
                 "founder_problem_fit": 0.42857142857142855,
-                "team_completeness": 0.9285714285714286,
+                "team_completeness": 0.8571428571428571,
                 "track_record": -0.14285714285714285,
                 "board_advisors": 0.35714285714285715,
                 "problem_severity": 0.6428571428571429,
@@ -13670,15 +13670,15 @@
               "alternative_id": "hectre",
               "name": "Hectre",
               "rank": 4,
-              "positive_flow": 0.25,
+              "positive_flow": 0.23660714285714285,
               "negative_flow": 0.22083734727443607,
-              "net_flow": 0.029162652725563926,
+              "net_flow": 0.015769795582706775,
               "criterion_flows": {
                 "hq_country": 0.0,
                 "stage": 0.5714285714285714,
                 "sector": -0.2857142857142857,
                 "founder_problem_fit": -0.14285714285714285,
-                "team_completeness": 0.6428571428571429,
+                "team_completeness": 0.42857142857142855,
                 "track_record": 0.35714285714285715,
                 "board_advisors": -0.7142857142857143,
                 "problem_severity": -0.5,
@@ -13699,15 +13699,15 @@
               "alternative_id": "captivate",
               "name": "Captivate Technology",
               "rank": 5,
-              "positive_flow": 0.20010983787593986,
-              "negative_flow": 0.23542234492481204,
-              "net_flow": -0.03531250704887218,
+              "positive_flow": 0.19118126644736844,
+              "negative_flow": 0.23988663063909774,
+              "net_flow": -0.0487053641917293,
               "criterion_flows": {
                 "hq_country": 0.0,
                 "stage": -0.42857142857142855,
                 "sector": -1.0,
                 "founder_problem_fit": 0.42857142857142855,
-                "team_completeness": 0.14285714285714285,
+                "team_completeness": -0.07142857142857142,
                 "track_record": -0.14285714285714285,
                 "board_advisors": 0.35714285714285715,
                 "problem_severity": 0.07142857142857142,
@@ -13725,47 +13725,18 @@
               }
             },
             {
-              "alternative_id": "hnry",
-              "name": "Hnry",
-              "rank": 6,
-              "positive_flow": 0.218370234962406,
-              "negative_flow": 0.28170200892857145,
-              "net_flow": -0.06333177396616543,
-              "criterion_flows": {
-                "hq_country": 0.0,
-                "stage": 1.0,
-                "sector": 0.2857142857142857,
-                "founder_problem_fit": -0.7142857142857143,
-                "team_completeness": -0.35714285714285715,
-                "track_record": -0.9285714285714286,
-                "board_advisors": 0.35714285714285715,
-                "problem_severity": 0.07142857142857142,
-                "defensibility": -0.35714285714285715,
-                "readiness": 0.35714285714285715,
-                "regulatory_burden": -0.14285714285714285,
-                "market_size": -0.07750481203007518,
-                "market_growth": -0.43580357142857146,
-                "competitive_intensity": -0.07142857142857142,
-                "route_to_market": 0.7142857142857143,
-                "customer_validation": 0.5,
-                "commercial_stage": 0.6428571428571429,
-                "partnerships": -0.8571428571428571,
-                "milestone_delivery": 0.2857142857142857
-              }
-            },
-            {
               "alternative_id": "scentian_bio",
               "name": "Scentian Bio",
-              "rank": 7,
-              "positive_flow": 0.19384486607142856,
-              "negative_flow": 0.27246825892857146,
-              "net_flow": -0.0786233928571429,
+              "rank": 6,
+              "positive_flow": 0.20277343750000001,
+              "negative_flow": 0.2635396875,
+              "net_flow": -0.060766249999999994,
               "criterion_flows": {
                 "hq_country": 0.0,
                 "stage": -0.42857142857142855,
                 "sector": -0.2857142857142857,
                 "founder_problem_fit": 0.42857142857142855,
-                "team_completeness": -0.35714285714285715,
+                "team_completeness": -0.07142857142857142,
                 "track_record": 0.35714285714285715,
                 "board_advisors": 0.35714285714285715,
                 "problem_severity": 0.07142857142857142,
@@ -13783,18 +13754,47 @@
               }
             },
             {
+              "alternative_id": "hnry",
+              "name": "Hnry",
+              "rank": 7,
+              "positive_flow": 0.218370234962406,
+              "negative_flow": 0.2950948660714286,
+              "net_flow": -0.07672463110902258,
+              "criterion_flows": {
+                "hq_country": 0.0,
+                "stage": 1.0,
+                "sector": 0.2857142857142857,
+                "founder_problem_fit": -0.7142857142857143,
+                "team_completeness": -0.5714285714285714,
+                "track_record": -0.9285714285714286,
+                "board_advisors": 0.35714285714285715,
+                "problem_severity": 0.07142857142857142,
+                "defensibility": -0.35714285714285715,
+                "readiness": 0.35714285714285715,
+                "regulatory_burden": -0.14285714285714285,
+                "market_size": -0.07750481203007518,
+                "market_growth": -0.43580357142857146,
+                "competitive_intensity": -0.07142857142857142,
+                "route_to_market": 0.7142857142857143,
+                "customer_validation": 0.5,
+                "commercial_stage": 0.6428571428571429,
+                "partnerships": -0.8571428571428571,
+                "milestone_delivery": 0.2857142857142857
+              }
+            },
+            {
               "alternative_id": "kea_aerospace",
               "name": "Kea Aerospace",
               "rank": 8,
-              "positive_flow": 0.09199218750000002,
-              "negative_flow": 0.38232172227443606,
-              "net_flow": -0.290329534774436,
+              "positive_flow": 0.10092075892857144,
+              "negative_flow": 0.37339315084586466,
+              "net_flow": -0.2724723919172932,
               "criterion_flows": {
                 "hq_country": 0.0,
                 "stage": 0.5714285714285714,
                 "sector": 0.7142857142857143,
                 "founder_problem_fit": -0.14285714285714285,
-                "team_completeness": -0.35714285714285715,
+                "team_completeness": -0.07142857142857142,
                 "track_record": 0.35714285714285715,
                 "board_advisors": -0.7142857142857143,
                 "problem_severity": 0.07142857142857142,
@@ -13816,11 +13816,11 @@
             "captivate": {
               "captivate": 0.0,
               "wellumio": 0.11741981907894736,
-              "scentian_bio": 0.11896582236842104,
+              "scentian_bio": 0.08771582236842104,
               "hectre": 0.24312911184210526,
               "wych": 0.25,
               "upstock": 0.09375,
-              "kea_aerospace": 0.2603947368421053,
+              "kea_aerospace": 0.22914473684210526,
               "hnry": 0.317109375
             },
             "wellumio": {
@@ -13829,7 +13829,7 @@
               "scentian_bio": 0.2545455921052632,
               "hectre": 0.28449013157894737,
               "wych": 0.28125,
-              "upstock": 0.21875,
+              "upstock": 0.1875,
               "kea_aerospace": 0.34730263157894736,
               "hnry": 0.34375
             },
@@ -13838,19 +13838,19 @@
               "wellumio": 0.1781640625,
               "scentian_bio": 0.0,
               "hectre": 0.20359375,
-              "wych": 0.25,
+              "wych": 0.28125,
               "upstock": 0.09375,
               "kea_aerospace": 0.28125,
-              "hnry": 0.25640625
+              "hnry": 0.28765625
             },
             "hectre": {
               "captivate": 0.28125,
               "wellumio": 0.25,
-              "scentian_bio": 0.3125,
+              "scentian_bio": 0.28125,
               "hectre": 0.0,
               "wych": 0.21875,
-              "upstock": 0.0625,
-              "kea_aerospace": 0.40625,
+              "upstock": 0.03125,
+              "kea_aerospace": 0.375,
               "hnry": 0.21875
             },
             "wych": {
@@ -13864,24 +13864,24 @@
               "hnry": 0.28125
             },
             "upstock": {
-              "captivate": 0.40625,
+              "captivate": 0.4375,
               "wellumio": 0.46875,
               "scentian_bio": 0.466171875,
               "hectre": 0.27914062500000003,
               "wych": 0.25383223684210526,
               "upstock": 0.0,
               "kea_aerospace": 0.53125,
-              "hnry": 0.363203125
+              "hnry": 0.394453125
             },
             "kea_aerospace": {
               "captivate": 0.03125,
               "wellumio": 0.081953125,
               "scentian_bio": 0.0756640625,
               "hectre": 0.1386328125,
-              "wych": 0.09375,
+              "wych": 0.125,
               "upstock": 0.03125,
               "kea_aerospace": 0.0,
-              "hnry": 0.19144531250000002
+              "hnry": 0.22269531250000002
             },
             "hnry": {
               "captivate": 0.25850328947368423,
@@ -13903,7 +13903,7 @@
             {
               "alternative_a": "captivate",
               "alternative_b": "scentian_bio",
-              "relation": "preferred"
+              "relation": "incomparable"
             },
             {
               "alternative_a": "hectre",
@@ -13986,9 +13986,9 @@
               "relation": "incomparable"
             },
             {
-              "alternative_a": "wych",
-              "alternative_b": "hectre",
-              "relation": "preferred"
+              "alternative_a": "hectre",
+              "alternative_b": "wych",
+              "relation": "incomparable"
             },
             {
               "alternative_a": "upstock",
@@ -14073,15 +14073,15 @@
                 "promethee_rank": 5
               },
               {
-                "alternative_id": "hnry",
-                "name": "Hnry",
-                "mavt_rank": 7,
-                "promethee_rank": 6
-              },
-              {
                 "alternative_id": "scentian_bio",
                 "name": "Scentian Bio",
                 "mavt_rank": 6,
+                "promethee_rank": 6
+              },
+              {
+                "alternative_id": "hnry",
+                "name": "Hnry",
+                "mavt_rank": 7,
                 "promethee_rank": 7
               },
               {
@@ -14100,9 +14100,9 @@
                 "promethee_rank_a": 3,
                 "promethee_rank_b": 2,
                 "value_gap": 0.041092721389174525,
-                "flow_gap": -0.07598449953007524,
+                "flow_gap": -0.07152021381578952,
                 "head_to_head": -0.026785714285714284,
-                "via_others": -0.04919878524436096,
+                "via_others": -0.04473449953007523,
                 "detailed": true,
                 "criteria": [
                   {
@@ -14171,7 +14171,7 @@
                     "capped": true,
                     "q": null,
                     "p": 2.0,
-                    "promethee_contribution": 0.10714285714285715,
+                    "promethee_contribution": 0.11160714285714285,
                     "promethee_head_to_head": 0.017857142857142856,
                     "mavt_contribution": 0.08076923076923076
                   },
@@ -14374,7 +14374,7 @@
                 ],
                 "reasons": [
                   "Market growth: favours Wych in PROMETHEE (-0.0888 of the flow gap); Wych is 16.425 % CAGR higher, beyond p = 10, so PROMETHEE counts full preference and no more.",
-                  "Team completeness: MAVT's advantage for Wellumio (+0.0808 value) is reduced; Wellumio is Next-stage leads named and Wych is One key role named, 4 apart in codes, beyond p = 2, so PROMETHEE counts full preference and no more.",
+                  "Team completeness: MAVT's advantage for Wellumio (+0.0808 value) is reduced; Wellumio is Plus next-stage leads and Wych is One function covered, 4 apart in codes, beyond p = 2, so PROMETHEE counts full preference and no more.",
                   "Addressable market size: favours Wych in PROMETHEE (-0.072 of the flow gap); Wych is 32.475 US$ bn higher, beyond p = 20, so PROMETHEE counts full preference and no more."
                 ]
               },
@@ -14386,9 +14386,9 @@
                 "promethee_rank_a": 4,
                 "promethee_rank_b": 2,
                 "value_gap": 0.023373128529926568,
-                "flow_gap": -0.07713698308270678,
+                "flow_gap": -0.0816012687969925,
                 "head_to_head": -0.008928571428571428,
-                "via_others": -0.06820841165413535,
+                "via_others": -0.07267269736842108,
                 "detailed": true,
                 "criteria": [
                   {
@@ -14457,7 +14457,7 @@
                     "capped": true,
                     "q": null,
                     "p": 2.0,
-                    "promethee_contribution": 0.08928571428571429,
+                    "promethee_contribution": 0.08482142857142858,
                     "promethee_head_to_head": 0.017857142857142856,
                     "mavt_contribution": 0.06057692307692307
                   },
@@ -14660,294 +14660,8 @@
                 ],
                 "reasons": [
                   "Strategic partnerships and channels: favours Wych in PROMETHEE (-0.0893 of the flow gap); Wych is Commercial agreement with an established firm and Hectre is None public, 3 apart in codes, beyond p = 2, so PROMETHEE counts full preference and no more.",
-                  "Team completeness: MAVT's advantage for Hectre (+0.0606 value) is reduced; Hectre is All three full-time and Wych is One key role named, 3 apart in codes, beyond p = 2, so PROMETHEE counts full preference and no more.",
+                  "Team completeness: MAVT's advantage for Hectre (+0.0606 value) is reduced; Hectre is All three full-time and Wych is One function covered, 3 apart in codes, beyond p = 2, so PROMETHEE counts full preference and no more.",
                   "Market growth: favours Wych in PROMETHEE (-0.086 of the flow gap); Wych is 15.68 % CAGR higher, beyond p = 10, so PROMETHEE counts full preference and no more."
-                ]
-              },
-              {
-                "alternative_a": "scentian_bio",
-                "alternative_b": "hnry",
-                "mavt_rank_a": 6,
-                "mavt_rank_b": 7,
-                "promethee_rank_a": 7,
-                "promethee_rank_b": 6,
-                "value_gap": 0.03477955843964459,
-                "flow_gap": -0.015291618890977465,
-                "head_to_head": -0.004792631578947366,
-                "via_others": -0.0104989873120301,
-                "detailed": true,
-                "criteria": [
-                  {
-                    "criterion_id": "hq_country",
-                    "name": "HQ country",
-                    "difference": 0.0,
-                    "favours": null,
-                    "zone": "no_preference",
-                    "preference_degree": 0.0,
-                    "capped": false,
-                    "q": null,
-                    "p": null,
-                    "promethee_contribution": 0.0,
-                    "promethee_head_to_head": 0.0,
-                    "mavt_contribution": 0.0
-                  },
-                  {
-                    "criterion_id": "stage",
-                    "name": "Stage",
-                    "difference": -2.0,
-                    "favours": "hnry",
-                    "zone": "full",
-                    "preference_degree": 1.0,
-                    "capped": true,
-                    "q": null,
-                    "p": null,
-                    "promethee_contribution": -0.0,
-                    "promethee_head_to_head": -0.0,
-                    "mavt_contribution": 0.0
-                  },
-                  {
-                    "criterion_id": "sector",
-                    "name": "Sector",
-                    "difference": -1.0,
-                    "favours": "hnry",
-                    "zone": "full",
-                    "preference_degree": 1.0,
-                    "capped": true,
-                    "q": null,
-                    "p": null,
-                    "promethee_contribution": -0.0,
-                    "promethee_head_to_head": -0.0,
-                    "mavt_contribution": 0.0
-                  },
-                  {
-                    "criterion_id": "founder_problem_fit",
-                    "name": "Founder-problem expertise",
-                    "difference": 2.0,
-                    "favours": "scentian_bio",
-                    "zone": "full",
-                    "preference_degree": 1.0,
-                    "capped": false,
-                    "q": null,
-                    "p": 2.0,
-                    "promethee_contribution": 0.07142857142857142,
-                    "promethee_head_to_head": 0.017857142857142856,
-                    "mavt_contribution": 0.05769230769230769
-                  },
-                  {
-                    "criterion_id": "team_completeness",
-                    "name": "Team completeness",
-                    "difference": 0.0,
-                    "favours": null,
-                    "zone": "no_preference",
-                    "preference_degree": 0.0,
-                    "capped": false,
-                    "q": null,
-                    "p": 2.0,
-                    "promethee_contribution": 0.0,
-                    "promethee_head_to_head": 0.0,
-                    "mavt_contribution": 0.0
-                  },
-                  {
-                    "criterion_id": "track_record",
-                    "name": "Prior venture or operating track record",
-                    "difference": 3.0,
-                    "favours": "scentian_bio",
-                    "zone": "full",
-                    "preference_degree": 1.0,
-                    "capped": true,
-                    "q": null,
-                    "p": 2.0,
-                    "promethee_contribution": 0.08035714285714286,
-                    "promethee_head_to_head": 0.017857142857142856,
-                    "mavt_contribution": 0.04326923076923077
-                  },
-                  {
-                    "criterion_id": "board_advisors",
-                    "name": "Advisors, board and key hires",
-                    "difference": 0.0,
-                    "favours": null,
-                    "zone": "no_preference",
-                    "preference_degree": 0.0,
-                    "capped": false,
-                    "q": null,
-                    "p": 2.0,
-                    "promethee_contribution": 0.0,
-                    "promethee_head_to_head": 0.0,
-                    "mavt_contribution": 0.0
-                  },
-                  {
-                    "criterion_id": "problem_severity",
-                    "name": "Problem severity and willingness to pay",
-                    "difference": 0.0,
-                    "favours": null,
-                    "zone": "no_preference",
-                    "preference_degree": 0.0,
-                    "capped": false,
-                    "q": null,
-                    "p": 2.0,
-                    "promethee_contribution": 0.0,
-                    "promethee_head_to_head": 0.0,
-                    "mavt_contribution": 0.0
-                  },
-                  {
-                    "criterion_id": "defensibility",
-                    "name": "Differentiation and defensibility",
-                    "difference": 1.0,
-                    "favours": "scentian_bio",
-                    "zone": "partial",
-                    "preference_degree": 0.5,
-                    "capped": false,
-                    "q": null,
-                    "p": 2.0,
-                    "promethee_contribution": 0.03571428571428571,
-                    "promethee_head_to_head": 0.008928571428571428,
-                    "mavt_contribution": 0.028735632183908046
-                  },
-                  {
-                    "criterion_id": "readiness",
-                    "name": "Product or technology readiness",
-                    "difference": -1.0,
-                    "favours": "hnry",
-                    "zone": "partial",
-                    "preference_degree": 0.5,
-                    "capped": false,
-                    "q": null,
-                    "p": 2.0,
-                    "promethee_contribution": -0.03571428571428571,
-                    "promethee_head_to_head": -0.008928571428571428,
-                    "mavt_contribution": -0.030651340996168584
-                  },
-                  {
-                    "criterion_id": "regulatory_burden",
-                    "name": "Regulatory and certification burden (minimise)",
-                    "difference": 1.0,
-                    "favours": "scentian_bio",
-                    "zone": "partial",
-                    "preference_degree": 0.5,
-                    "capped": false,
-                    "q": null,
-                    "p": 2.0,
-                    "promethee_contribution": 0.03571428571428571,
-                    "promethee_head_to_head": 0.008928571428571428,
-                    "mavt_contribution": 0.019157088122605366
-                  },
-                  {
-                    "criterion_id": "market_size",
-                    "name": "Addressable market size",
-                    "difference": -8.04686,
-                    "favours": "hnry",
-                    "zone": "partial",
-                    "preference_degree": 0.3708873684210527,
-                    "capped": false,
-                    "q": 1.0,
-                    "p": 20.0,
-                    "promethee_contribution": -0.01860077067669173,
-                    "promethee_head_to_head": -0.006622988721804513,
-                    "mavt_contribution": -0.027092023809523816
-                  },
-                  {
-                    "criterion_id": "market_growth",
-                    "name": "Market growth",
-                    "difference": 2.8200000000000003,
-                    "favours": "scentian_bio",
-                    "zone": "partial",
-                    "preference_degree": 0.10250000000000004,
-                    "capped": false,
-                    "q": 2.0,
-                    "p": 10.0,
-                    "promethee_contribution": 0.01670200892857143,
-                    "promethee_head_to_head": 0.0018303571428571436,
-                    "mavt_contribution": 0.0030214285714285707
-                  },
-                  {
-                    "criterion_id": "competitive_intensity",
-                    "name": "Competitive intensity (minimise)",
-                    "difference": 0.0,
-                    "favours": null,
-                    "zone": "no_preference",
-                    "preference_degree": 0.0,
-                    "capped": false,
-                    "q": null,
-                    "p": 2.0,
-                    "promethee_contribution": 0.0,
-                    "promethee_head_to_head": 0.0,
-                    "mavt_contribution": 0.0
-                  },
-                  {
-                    "criterion_id": "route_to_market",
-                    "name": "Route to global markets",
-                    "difference": -3.0,
-                    "favours": "hnry",
-                    "zone": "full",
-                    "preference_degree": 1.0,
-                    "capped": true,
-                    "q": null,
-                    "p": 2.0,
-                    "promethee_contribution": -0.09821428571428571,
-                    "promethee_head_to_head": -0.017857142857142856,
-                    "mavt_contribution": -0.026785714285714288
-                  },
-                  {
-                    "criterion_id": "customer_validation",
-                    "name": "Customer validation",
-                    "difference": -1.0,
-                    "favours": "hnry",
-                    "zone": "partial",
-                    "preference_degree": 0.5,
-                    "capped": false,
-                    "q": null,
-                    "p": 2.0,
-                    "promethee_contribution": -0.03571428571428571,
-                    "promethee_head_to_head": -0.008928571428571428,
-                    "mavt_contribution": -0.019157088122605366
-                  },
-                  {
-                    "criterion_id": "commercial_stage",
-                    "name": "Commercial stage",
-                    "difference": -2.0,
-                    "favours": "hnry",
-                    "zone": "full",
-                    "preference_degree": 1.0,
-                    "capped": false,
-                    "q": null,
-                    "p": 2.0,
-                    "promethee_contribution": -0.05803571428571429,
-                    "promethee_head_to_head": -0.017857142857142856,
-                    "mavt_contribution": -0.019157088122605366
-                  },
-                  {
-                    "criterion_id": "partnerships",
-                    "name": "Strategic partnerships and channels",
-                    "difference": 2.0,
-                    "favours": "scentian_bio",
-                    "zone": "full",
-                    "preference_degree": 1.0,
-                    "capped": false,
-                    "q": null,
-                    "p": 2.0,
-                    "promethee_contribution": 0.0625,
-                    "promethee_head_to_head": 0.017857142857142856,
-                    "mavt_contribution": 0.022988505747126436
-                  },
-                  {
-                    "criterion_id": "milestone_delivery",
-                    "name": "Milestone delivery",
-                    "difference": -2.0,
-                    "favours": "hnry",
-                    "zone": "full",
-                    "preference_degree": 1.0,
-                    "capped": false,
-                    "q": null,
-                    "p": 2.0,
-                    "promethee_contribution": -0.07142857142857142,
-                    "promethee_head_to_head": -0.017857142857142856,
-                    "mavt_contribution": -0.017241379310344827
-                  }
-                ],
-                "reasons": [
-                  "Route to global markets: favours Hnry in PROMETHEE (-0.0982 of the flow gap); Hnry is Operating in 2+ offshore markets and Scentian Bio is Offshore markets named, 3 apart in codes, beyond p = 2, so PROMETHEE counts full preference and no more.",
-                  "Prior venture or operating track record: MAVT's advantage for Scentian Bio (+0.0433 value) is reduced; Scentian Bio is Prior exit or scaled-company executive and Hnry is None public, 3 apart in codes, beyond p = 2, so PROMETHEE counts full preference and no more.",
-                  "Milestone delivery: favours Hnry in PROMETHEE (-0.0714 of the flow gap); Hnry is Delivered on or near plan and Scentian Bio is Announced, none yet due, 2 apart in codes, at p = 2, so PROMETHEE counts full preference."
                 ]
               }
             ]
@@ -14963,7 +14677,7 @@
     "result": {
       "label": "feasibility: each requirement is tested on its own measurement; no score offsets a failure",
       "project_id": "nz_venture_screening_study",
-      "project_fingerprint": "4de10336353f1c969ce5a43187682504be152f2120e59b8affdb94a8373e627d",
+      "project_fingerprint": "35ce96a5e74ec03486e6da3827b4b7fff599afefac5d5626980060b85d326447",
       "requirements": [
         {
           "kind": "labels",
@@ -15299,7 +15013,7 @@
     {
       "alternative_id": "captivate",
       "criterion_id": "team_completeness",
-      "value": "All three, one part-time",
+      "value": "All three, one thin",
       "origin": "entered",
       "artifact_digest": null,
       "reference_id": null,
@@ -15489,7 +15203,7 @@
     {
       "alternative_id": "wellumio",
       "criterion_id": "team_completeness",
-      "value": "Next-stage leads named",
+      "value": "Plus next-stage leads",
       "origin": "entered",
       "artifact_digest": null,
       "reference_id": null,
@@ -15679,7 +15393,7 @@
     {
       "alternative_id": "scentian_bio",
       "criterion_id": "team_completeness",
-      "value": "Two key roles named",
+      "value": "All three, one thin",
       "origin": "entered",
       "artifact_digest": null,
       "reference_id": null,
@@ -16059,7 +15773,7 @@
     {
       "alternative_id": "wych",
       "criterion_id": "team_completeness",
-      "value": "One key role named",
+      "value": "One function covered",
       "origin": "entered",
       "artifact_digest": null,
       "reference_id": null,
@@ -16249,7 +15963,7 @@
     {
       "alternative_id": "upstock",
       "criterion_id": "team_completeness",
-      "value": "All three, one part-time",
+      "value": "All three full-time",
       "origin": "entered",
       "artifact_digest": null,
       "reference_id": null,
@@ -16439,7 +16153,7 @@
     {
       "alternative_id": "kea_aerospace",
       "criterion_id": "team_completeness",
-      "value": "Two key roles named",
+      "value": "All three, one thin",
       "origin": "entered",
       "artifact_digest": null,
       "reference_id": null,
@@ -16629,7 +16343,7 @@
     {
       "alternative_id": "hnry",
       "criterion_id": "team_completeness",
-      "value": "Two key roles named",
+      "value": "Two functions covered",
       "origin": "entered",
       "artifact_digest": null,
       "reference_id": null,

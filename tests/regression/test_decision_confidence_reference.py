@@ -96,11 +96,11 @@ def test_case_2_reads_as_the_design_note_says() -> None:
         project, project.analysis.model_copy(update={"weight_profile_id": "technical_ip"})
     )
     by = {r.alternative_id: r for r in technical.rows}
-    assert by["upstock"].first.share == 0.9302
-    assert by["upstock"].top_ranks.share == 0.9991
-    assert by["upstock"].classes[0].share == 0.9744
+    assert by["upstock"].first.share == 0.972
+    assert by["upstock"].top_ranks.share == 0.9999
+    assert by["upstock"].classes[0].share == 0.9952
     assert by["wych"].classes[0].share == 0.357
-    assert by["kea_aerospace"].classes[2].share == 0.719
+    assert by["kea_aerospace"].classes[2].share == 0.5374
     assert by["kea_aerospace"].top_ranks.share == 0.0
 
 

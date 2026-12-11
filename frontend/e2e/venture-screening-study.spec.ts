@@ -32,7 +32,7 @@ test("venture screening study: profiles, classes, mandate beside the ranking, me
   // --- the Commercial/traction-led profile reorders the middle of the queue ---
   await page.getByLabel("Weight profile", { exact: true }).selectOption("commercial_traction");
   await expect.poll(async () => (await readRanking(page)).map((r) => r.name)).toEqual([
-    "Upstock", "Hectre", "Wych", "Hnry", "Wellumio", "Captivate Technology", "Scentian Bio", "Kea Aerospace",
+    "Upstock", "Hectre", "Wych", "Hnry", "Wellumio", "Scentian Bio", "Captivate Technology", "Kea Aerospace",
   ]);
   // looking at another profile never changes the project
   const after = (await (await request.get(`/api/projects/${project.id}`)).json() as { fingerprint: string }).fingerprint;

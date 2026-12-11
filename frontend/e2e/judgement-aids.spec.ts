@@ -16,9 +16,9 @@ test("the Judgement tab shows break-even weights, anchored swings and the refere
   await expect(page.getByRole("heading", { name: "Judgement: Technical/IP-led" })).toBeVisible();
 
   const leader = page.getByRole("list", { name: "Where the leader changes" });
-  await expect(leader).toContainText("Upstock stays first unless Team falls below 4.0% or rises above 58%", { timeout: 30_000 });
+  await expect(leader).toContainText("Upstock stays first unless Team falls below 3.4% or rises above 82%", { timeout: 30_000 });
   await expect(page.getByLabel("Nearest change")).toContainText("Wellumio draws level");
-  await expect(page.getByRole("list", { name: "Anchored swings" })).toContainText("to Wellumio's (Next-stage leads named) on Team completeness");
+  await expect(page.getByRole("list", { name: "Anchored swings" })).toContainText("to Wellumio's (Plus next-stage leads) on Team completeness");
 
   const reference = page.getByRole("region", { name: /^Reference profile:/ });
   await expect(reference.getByLabel("Your order")).toHaveText("Your order: Problem and solution > Team > Market");

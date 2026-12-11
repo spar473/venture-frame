@@ -118,26 +118,27 @@ about partners' real uncertainty only when weights are elicited with ranges (dee
 
 | Profile | Groups (MAVT order) | Leader's rank-1 share |
 | --- | --- | --- |
-| Technical/IP-led | [Upstock] · [Wellumio, Hectre, Wych, Captivate Technology, Scentian Bio, Hnry] · [Kea Aerospace] | 0.9302 |
-| Commercial/traction-led | [Upstock] · [Hectre, Wych, Hnry, Wellumio, Captivate Technology, Scentian Bio] · [Kea Aerospace] | 0.9247 |
+| Technical/IP-led | [Upstock] · [Wellumio, Hectre, Wych, Captivate Technology, Scentian Bio, Hnry] · [Kea Aerospace] | 0.972 |
+| Commercial/traction-led | [Upstock] · [Hectre, Wych, Hnry, Wellumio, Scentian Bio, Captivate Technology] · [Kea Aerospace] | 0.9787 |
 
-Technical/IP-led ranges, in MAVT order: 1–1, 2–6, 2–4, 2–4, 4–7, 3–6, 5–7, 8–8.
+Technical/IP-led ranges, in MAVT order: 1–1, 2–6, 2–4, 2–4, 5–7, 3–6, 5–7, 8–8.
 
 Decision confidence, Technical/IP-led (shares of 10,000 draws):
 
 | Alternative | First | Top 3 | Prioritise for diligence | Monitor | Not now |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Upstock | 0.9302 | 0.9991 | 0.9744 | 0.0256 | 0 |
-| Wellumio | 0.0060 | 0.2800 | 0.0599 | 0.9401 | 0 |
-| Hectre | 0.0061 | 0.6907 | 0.1224 | 0.8776 | 0 |
-| Wych | 0.0555 | 0.7700 | 0.3570 | 0.6430 | 0 |
-| Captivate Technology | 0.0017 | 0.0910 | 0.0156 | 0.9799 | 0.0045 |
-| Scentian Bio | 0.0004 | 0.1138 | 0.0064 | 0.9936 | 0 |
-| Hnry | 0.0001 | 0.0554 | 0.0072 | 0.9900 | 0.0028 |
-| Kea Aerospace | 0 | 0 | 0 | 0.2810 | 0.7190 |
+| Upstock | 0.9720 | 0.9999 | 0.9952 | 0.0048 | 0 |
+| Wellumio | 0.0014 | 0.2530 | 0.0599 | 0.9401 | 0 |
+| Hectre | 0.0009 | 0.6395 | 0.1224 | 0.8776 | 0 |
+| Wych | 0.0245 | 0.7363 | 0.3570 | 0.6430 | 0 |
+| Captivate Technology | 0.0006 | 0.0817 | 0.0156 | 0.9799 | 0.0045 |
+| Scentian Bio | 0.0006 | 0.2406 | 0.0333 | 0.9667 | 0 |
+| Hnry | 0 | 0.0490 | 0.0072 | 0.9900 | 0.0028 |
+| Kea Aerospace | 0 | 0 | 0 | 0.4626 | 0.5374 |
 
 Wych, fourth by MAVT, is in *Prioritise for diligence* in about a third of draws; Kea Aerospace,
-last, is in *Monitor* in more than a quarter.
+last, is in *Monitor* in nearly half. (Re-run 11 December 2026 after the whole-team rubric
+change; before it Upstock was first in 0.9302 of draws and Kea Aerospace in *Monitor* in 0.2810.)
 
 ## Verification
 

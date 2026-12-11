@@ -60,10 +60,10 @@ def test_anchors_run_from_the_worst_venture_to_the_best() -> None:
     project = JsonProjectRepository().load(EXAMPLES / "nz_venture_screening" / "project.json")
     found = {a.criterion_id: a for a in aids.anchors(project, project.analysis)}
     team = found["team_completeness"]
-    assert (team.worst.name, team.worst.level) == ("Wych", "One key role named")
-    assert (team.best.name, team.best.level) == ("Wellumio", "Next-stage leads named")
+    assert (team.worst.name, team.worst.level) == ("Wych", "One function covered")
+    assert (team.best.name, team.best.level) == ("Wellumio", "Plus next-stage leads")
     assert team.swing == (
-        "From Wych's level (One key role named) to Wellumio's (Next-stage leads named) on "
+        "From Wych's level (One function covered) to Wellumio's (Plus next-stage leads) on "
         "Team completeness"
     )
     for a in found.values():

@@ -54,7 +54,7 @@ describe("the screening summary table", () => {
       "−0.0010 of total weight on Strategic partnerships and channels → moves to Prioritise for diligence", "22",
     ]);
     expect(cells("Hnry")[3]).toBe("Fails: Stage at most Series A");
-    expect(cells("Upstock")[5]).toBe("+0.4140 of total weight on Market → swaps with Wych");
+    expect(cells("Upstock")[5]).toBe("+0.4442 of total weight on Market → swaps with Wych");
     fireEvent.click(screen.getByRole("button", { name: "About: Preference values under this profile; not probabilities or predictions." }));
     expect(screen.getByText(/not a probability or a prediction/)).toBeInTheDocument();
     expect(screen.getByRole("columnheader", { name: "Closest change" })).toHaveAttribute("title", summary.fragility_definition);
@@ -95,7 +95,7 @@ describe("the screening summary table", () => {
       "Commercial stage 0.101; Customer validation 0.091",
       "Moves to Prioritise for diligence if Strategic partnerships and channels loses 0.1 pts of weight", "22",
     ]);
-    expect(cells("Upstock")[5]).toBe("Swaps with Wych if Market gains 41.4 pts of weight");
+    expect(cells("Upstock")[5]).toBe("Swaps with Wych if Market gains 44.4 pts of weight");
     const hectre = summary.rows.find((r) => r.name === "Hectre");
     if (!hectre?.margin) throw new Error("fixture margin");
     expect(screen.getByText("0.001")).toHaveAttribute("title", String(hectre.margin));

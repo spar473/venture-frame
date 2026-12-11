@@ -152,9 +152,9 @@ def test_case_2_reads_as_the_design_note_says() -> None:
     middle = ["wellumio", "hectre", "wych", "captivate", "scentian_bio", "hnry"]
     assert technical.groups == [["upstock"], middle, ["kea_aerospace"]]
     assert [(r.rank_low, r.rank_high) for r in technical.rows] == [
-        (1, 1), (2, 6), (2, 4), (2, 4), (4, 7), (3, 6), (5, 7), (8, 8),
+        (1, 1), (2, 6), (2, 4), (2, 4), (5, 7), (3, 6), (5, 7), (8, 8),
     ]  # fmt: skip
-    assert technical.rows[0].rank1_share == 0.9302
+    assert technical.rows[0].rank1_share == 0.972
     assert technical.basis == (
         "Varied: 87 stated measurement ranges; the swing ratings at the top level within stated "
         "intervals, in place of this profile's. Fixed: other weights (this profile's), value "

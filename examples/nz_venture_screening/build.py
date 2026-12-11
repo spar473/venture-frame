@@ -377,15 +377,19 @@ LEAVES: list[Leaf] = [
         "Team completeness",
         "team",
         (
-            "One key role named",
-            "Two key roles named",
-            "All three, one part-time",
+            "One function covered",
+            "Two functions covered",
+            "All three, one thin",
             "All three full-time",
-            "Next-stage leads named",
+            "Plus next-stage leads",
         ),
-        "Technical, commercial and domain/regulatory leads, each a named person: 1 one; 2 two; "
-        "3 all three, one part-time or advisory; 4 all three full-time; 5 plus named leads for "
-        "the next stage's main function.",
+        "Whether the team as a whole covers three functions: build (technical), sell (commercial) "
+        "and domain (industry or regulatory). One person can cover two; a function is covered by a "
+        "stated title or by background plus a description of what the person does. 1 one "
+        "function; 2 two; 3 all three, one thin (it rests on an advisor, collaborator or "
+        "part-timer, or two people stretch across all three); 4 all three, held by at least three "
+        "full-time people; 5 plus named hires beyond the founders for the next stage's main "
+        "function.",
     ),
     Leaf(
         "track_record",
@@ -887,7 +891,7 @@ CELLS: dict[str, dict[str, Cell]] = {
             "judgement",
         ),
         "team_completeness": (
-            "All three, one part-time",
+            "All three, one thin",
             "ceda_cap",
             "Team",
             "CEO (Salisbury), founder and CTO (Telfer) and a process engineer named; full-time "
@@ -1013,7 +1017,7 @@ CELLS: dict[str, dict[str, Cell]] = {
             "observed",
         ),
         "team_completeness": (
-            "Next-stage leads named",
+            "Plus next-stage leads",
             "wellumio_journey",
             "2023-2024",
             "Technical co-founders, a commercialisation lead, a general manager and a VP Product "
@@ -1135,10 +1139,11 @@ CELLS: dict[str, dict[str, Cell]] = {
             "observed",
         ),
         "team_completeness": (
-            "Two key roles named",
+            "All three, one thin",
             "uoa_sce",
             "Body",
-            "CEO and lead scientist named; no domain or regulatory lead named.",
+            "CEO sells; the lead scientist builds and holds the domain (nearly two decades at "
+            "Plant and Food Research). Two people stretch across all three functions.",
             "judgement",
         ),
         "track_record": (
@@ -1381,7 +1386,7 @@ CELLS: dict[str, dict[str, Cell]] = {
             "judgement",
         ),
         "team_completeness": (
-            "One key role named",
+            "One function covered",
             "wych_io",
             "Whole page",
             "Only the founder is named in a leadership role.",
@@ -1502,10 +1507,11 @@ CELLS: dict[str, dict[str, Cell]] = {
             "observed",
         ),
         "team_completeness": (
-            "All three, one part-time",
+            "All three full-time",
             "upstock_about",
             "Team",
-            "CEO and co-founder from Xero, a supplier-founder and a sales team named.",
+            "CEO and co-founder from Xero build, a supplier-founder holds the domain and a named "
+            "sales team sells; full-time status is not stated.",
             "judgement",
         ),
         "track_record": (
@@ -1626,10 +1632,11 @@ CELLS: dict[str, dict[str, Cell]] = {
             "observed",
         ),
         "team_completeness": (
-            "Two key roles named",
+            "All three, one thin",
             "wiki_kea",
             "Infobox",
-            "Two co-founders named; roles beyond CEO not stated.",
+            "Two co-founders: the CEO, a former Rocket Lab director, sells and holds the aerospace "
+            "domain, and the co-founder builds; roles beyond CEO are not stated.",
             "judgement",
         ),
         "track_record": (
@@ -1748,7 +1755,7 @@ CELLS: dict[str, dict[str, Cell]] = {
             "judgement",
         ),
         "team_completeness": (
-            "Two key roles named",
+            "Two functions covered",
             "hnry_news",
             "Body",
             "CEO and Head of UK named; other leads not named on the pages read.",

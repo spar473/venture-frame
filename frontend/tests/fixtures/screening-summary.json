@@ -41,7 +41,7 @@
     "Largest contributions and closest changes are MAVT's reading under the selected profile and scenario, whatever method is being viewed.",
     "Open-question counts use the same inputs as the Open Questions tab, including the evidence dossier when one is supplied."
   ],
-  "project_fingerprint": "4de10336353f1c969ce5a43187682504be152f2120e59b8affdb94a8373e627d",
+  "project_fingerprint": "35ce96a5e74ec03486e6da3827b4b7fff599afefac5d5626980060b85d326447",
   "project_open_questions": 0,
   "reason": "",
   "rows": [
@@ -68,13 +68,13 @@
         "criterion_name": "Market",
         "direction": "raise",
         "kind": "rank",
-        "local_weight": 0.6639818197695746,
+        "local_weight": 0.6942020603663506,
         "other_alternative_id": "wych",
         "status": "change",
         "tied_with": [],
-        "weight_change": 0.4139818197695746
+        "weight_change": 0.44420206036635057
       },
-      "margin": 0.10278405966947401,
+      "margin": 0.12433578380740506,
       "name": "Upstock",
       "nearest_boundary_class_id": "prioritise_for_diligence",
       "open_questions": 6,
@@ -84,7 +84,7 @@
         "status": "pass",
         "unknown": []
       },
-      "value": 0.702784059669474
+      "value": 0.724335783807405
     },
     {
       "alternative_id": "hectre",
@@ -109,11 +109,11 @@
         "criterion_name": "Strategic partnerships and channels",
         "direction": "lower",
         "kind": "class",
-        "local_weight": 0.1580716810235791,
+        "local_weight": 0.15807168102357913,
         "other_alternative_id": null,
         "status": "change",
         "tied_with": [],
-        "weight_change": 0.001005825486583142
+        "weight_change": 0.0010058254865831333
       },
       "margin": 0.0009381256952168959,
       "name": "Hectre",
@@ -150,11 +150,11 @@
         "criterion_name": "Strategic partnerships and channels",
         "direction": "raise",
         "kind": "rank",
-        "local_weight": 0.22197216167657027,
+        "local_weight": 0.22197216167657,
         "other_alternative_id": "hectre",
         "status": "change",
         "tied_with": [],
-        "weight_change": 0.0189630747174766
+        "weight_change": 0.018963074717476512
       },
       "margin": 0.017591595158641837,
       "name": "Wych",
@@ -191,11 +191,11 @@
         "criterion_name": "Strategic partnerships and channels",
         "direction": "raise",
         "kind": "rank",
-        "local_weight": 0.25367314640788596,
+        "local_weight": 0.25367314640788624,
         "other_alternative_id": "wellumio",
         "status": "change",
         "tied_with": [],
-        "weight_change": 0.028869632446012754
+        "weight_change": 0.028869632446012837
       },
       "margin": 0.05241914627363742,
       "name": "Hnry",
@@ -234,16 +234,16 @@
         "criterion_name": "Strategic partnerships and channels",
         "direction": "raise",
         "kind": "rank",
-        "local_weight": 0.25367314640788596,
+        "local_weight": 0.25367314640788624,
         "other_alternative_id": "hnry",
         "status": "change",
         "tied_with": [],
-        "weight_change": 0.028869632446012754
+        "weight_change": 0.028869632446012837
       },
       "margin": 0.08461989015572857,
       "name": "Wellumio",
       "nearest_boundary_class_id": "prioritise_for_diligence",
-      "open_questions": 4,
+      "open_questions": 3,
       "rank": 5,
       "requirements": {
         "failed": [],
@@ -251,47 +251,6 @@
         "unknown": []
       },
       "value": 0.5153801098442714
-    },
-    {
-      "alternative_id": "captivate",
-      "class_id": "monitor",
-      "class_name": "Monitor",
-      "drivers": [
-        {
-          "contribution": 0.05274697580645161,
-          "criterion_id": "market_size",
-          "name": "Addressable market size"
-        },
-        {
-          "contribution": 0.05172413793103448,
-          "criterion_id": "founder_problem_fit",
-          "name": "Founder-problem expertise"
-        }
-      ],
-      "fragility": {
-        "base_local_weight": 0.22580645161290322,
-        "class_after_id": null,
-        "criterion_id": "milestone_delivery",
-        "criterion_name": "Milestone delivery",
-        "direction": "lower",
-        "kind": "rank",
-        "local_weight": 0.1717184042329319,
-        "other_alternative_id": "scentian_bio",
-        "status": "change",
-        "tied_with": [],
-        "weight_change": 0.01690251480624104
-      },
-      "margin": 0.06003875834260286,
-      "name": "Captivate Technology",
-      "nearest_boundary_class_id": "monitor",
-      "open_questions": 2,
-      "rank": 6,
-      "requirements": {
-        "failed": [],
-        "status": "pass",
-        "unknown": []
-      },
-      "value": 0.4600387583426029
     },
     {
       "alternative_id": "scentian_bio",
@@ -314,25 +273,66 @@
         "class_after_id": null,
         "criterion_id": "milestone_delivery",
         "criterion_name": "Milestone delivery",
-        "direction": "lower",
+        "direction": "raise",
         "kind": "rank",
-        "local_weight": 0.1717184042329319,
+        "local_weight": 0.30592157291885874,
         "other_alternative_id": "captivate",
         "status": "change",
         "tied_with": [],
-        "weight_change": 0.01690251480624104
+        "weight_change": 0.025035975408111102
       },
-      "margin": 0.05135274378939558,
+      "margin": 0.07290446792732663,
       "name": "Scentian Bio",
       "nearest_boundary_class_id": "monitor",
-      "open_questions": 4,
+      "open_questions": 2,
+      "rank": 6,
+      "requirements": {
+        "failed": [],
+        "status": "pass",
+        "unknown": []
+      },
+      "value": 0.47290446792732665
+    },
+    {
+      "alternative_id": "captivate",
+      "class_id": "monitor",
+      "class_name": "Monitor",
+      "drivers": [
+        {
+          "contribution": 0.05274697580645161,
+          "criterion_id": "market_size",
+          "name": "Addressable market size"
+        },
+        {
+          "contribution": 0.05172413793103448,
+          "criterion_id": "founder_problem_fit",
+          "name": "Founder-problem expertise"
+        }
+      ],
+      "fragility": {
+        "base_local_weight": 0.22580645161290322,
+        "class_after_id": null,
+        "criterion_id": "milestone_delivery",
+        "criterion_name": "Milestone delivery",
+        "direction": "raise",
+        "kind": "rank",
+        "local_weight": 0.30592157291885874,
+        "other_alternative_id": "scentian_bio",
+        "status": "change",
+        "tied_with": [],
+        "weight_change": 0.025035975408111102
+      },
+      "margin": 0.06003875834260286,
+      "name": "Captivate Technology",
+      "nearest_boundary_class_id": "monitor",
+      "open_questions": 2,
       "rank": 7,
       "requirements": {
         "failed": [],
         "status": "pass",
         "unknown": []
       },
-      "value": 0.4513527437893956
+      "value": 0.4600387583426029
     },
     {
       "alternative_id": "kea_aerospace",
@@ -345,35 +345,35 @@
           "name": "Prior venture or operating track record"
         },
         {
-          "contribution": 0.035282258064516125,
-          "criterion_id": "milestone_delivery",
-          "name": "Milestone delivery"
+          "contribution": 0.04310344827586207,
+          "criterion_id": "team_completeness",
+          "name": "Team completeness"
         }
       ],
       "fragility": {
-        "base_local_weight": 0.2413793103448276,
+        "base_local_weight": 0.3225806451612903,
         "class_after_id": "monitor",
-        "criterion_id": "track_record",
-        "criterion_name": "Prior venture or operating track record",
-        "direction": "raise",
+        "criterion_id": "commercial_stage",
+        "criterion_name": "Commercial stage",
+        "direction": "lower",
         "kind": "class",
-        "local_weight": 0.7294266128944263,
+        "local_weight": 0.06939944383394014,
         "other_alternative_id": null,
         "status": "change",
         "tied_with": [],
-        "weight_change": 0.12201182563739968
+        "weight_change": 0.07911912541479693
       },
-      "margin": 0.05545992074527256,
+      "margin": 0.03390819660734151,
       "name": "Kea Aerospace",
       "nearest_boundary_class_id": "monitor",
-      "open_questions": 4,
+      "open_questions": 6,
       "rank": 8,
       "requirements": {
         "failed": [],
         "status": "pass",
         "unknown": []
       },
-      "value": 0.34454007925472746
+      "value": 0.3660918033926585
     }
   ],
   "scenario_id": null,

@@ -67,8 +67,8 @@
         },
         {
           "id": "vertus_energy__team_completeness",
-          "text": "Step 2: Howard is COO and Perez and Gonzales provide domain/technical expertise; a separately named commercial lead is not established. The former step-3 draft inferred a part-time role without support.",
-          "source": "vertus_startupdaily",
+          "text": "Step 4: four founders with stated roles: CTO Danilo Perez (a decade of methane microbial research, so build and domain), Chief Engineer Freddy Gonzalez, CCO Santiago de los Reyes (sell) and COO Benjamin Howard. Re-rated 11 December 2026 under the whole-team rubric; the earlier step 2 missed the CCO named here.",
+          "source": "vertus_uoa",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -255,11 +255,11 @@
         },
         {
           "criterion_id": "team_completeness",
-          "label": "Two key roles named",
+          "label": "All three full-time",
           "claim_ids": [
             "vertus_energy__team_completeness"
           ],
-          "note": "Step 2: Howard is COO and Perez and Gonzales provide domain/technical expertise; a separately named commercial lead is not established. The former step-3 draft inferred a part-time role without support."
+          "note": "Step 4: four founders with stated roles: CTO Danilo Perez (a decade of methane microbial research, so build and domain), Chief Engineer Freddy Gonzalez, CCO Santiago de los Reyes (sell) and COO Benjamin Howard. Re-rated 11 December 2026 under the whole-team rubric; the earlier step 2 missed the CCO named here."
         },
         {
           "criterion_id": "problem_severity",
@@ -428,8 +428,8 @@
         },
         {
           "id": "croptide__team_completeness",
-          "text": "Step 2: technical co-founders and commercial director Nick Fitzpatrick are named; no separate domain/regulatory lead is established.",
-          "source": "croptide_freshplaza",
+          "text": "Step 4: engineers Hamish Penny and Finn Brown build; commercial director Nick Fitzpatrick sells and brings the horticulture domain (ten years setting up T&G Global's overseas offices, then Apeel Sciences); a software engineer is hired. Re-rated 11 December 2026 under the whole-team rubric.",
+          "source": "croptide_nzherald",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -439,8 +439,8 @@
         },
         {
           "id": "croptide__track_record",
-          "text": "Step 2: Penny previously founded an electric-weeding venture in 2019; Fitzpatrick spent ten years establishing T&G offices. A qualifying senior role at scale is not explicitly established.",
-          "source": "croptide_freshplaza",
+          "text": "Step 3: commercial director Nick Fitzpatrick spent ten years setting up overseas offices for T&G Global, an NZX-listed grower and exporter far above 100 staff, then joined Apeel Sciences, a venture-funded company; Penny co-founded an electric-weeding venture in 2019. Re-rated 11 December 2026.",
+          "source": "croptide_nzherald",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -451,17 +451,6 @@
         {
           "id": "croptide__problem_severity",
           "text": "Step 2: David Allen, Pernod Ricard's Viticulture Transformation Manager (a pilot customer), confirms the need, although he is quoted in a report of the company's raise.",
-          "source": "croptide_freshplaza",
-          "origin": {
-            "kind": "tool",
-            "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
-            "tool_id": "claude-code",
-            "tool_version": null
-          }
-        },
-        {
-          "id": "croptide__defensibility",
-          "text": "Step 2: a more precise stem-tissue sensing approach is claimed; no filed patent or exclusive licence is named.",
           "source": "croptide_freshplaza",
           "origin": {
             "kind": "tool",
@@ -616,19 +605,19 @@
         },
         {
           "criterion_id": "team_completeness",
-          "label": "Two key roles named",
+          "label": "All three full-time",
           "claim_ids": [
             "croptide__team_completeness"
           ],
-          "note": "Step 2: technical co-founders and commercial director Nick Fitzpatrick are named; no separate domain/regulatory lead is established."
+          "note": "Step 4: engineers Hamish Penny and Finn Brown build; commercial director Nick Fitzpatrick sells and brings the horticulture domain (ten years setting up T&G Global's overseas offices, then Apeel Sciences); a software engineer is hired. Re-rated 11 December 2026 under the whole-team rubric."
         },
         {
           "criterion_id": "track_record",
-          "label": "Prior venture or 5+ years operating",
+          "label": "Senior role at scale or funded venture",
           "claim_ids": [
             "croptide__track_record"
           ],
-          "note": "Step 2: Penny previously founded an electric-weeding venture in 2019; Fitzpatrick spent ten years establishing T&G offices. A qualifying senior role at scale is not explicitly established."
+          "note": "Step 3: commercial director Nick Fitzpatrick spent ten years setting up overseas offices for T&G Global, an NZX-listed grower and exporter far above 100 staff, then joined Apeel Sciences, a venture-funded company; Penny co-founded an electric-weeding venture in 2019. Re-rated 11 December 2026."
         },
         {
           "criterion_id": "problem_severity",
@@ -637,14 +626,6 @@
             "croptide__problem_severity"
           ],
           "note": "Step 2: David Allen, Pernod Ricard's Viticulture Transformation Manager (a pilot customer), confirms the need, although he is quoted in a report of the company's raise."
-        },
-        {
-          "criterion_id": "defensibility",
-          "label": "Claimed, no protectable asset",
-          "claim_ids": [
-            "croptide__defensibility"
-          ],
-          "note": "Step 2: a more precise stem-tissue sensing approach is claimed; no filed patent or exclusive licence is named."
         },
         {
           "criterion_id": "readiness",
@@ -789,8 +770,8 @@
         },
         {
           "id": "rosterlab__team_completeness",
-          "text": "Step 1: Cleland is identified with the technical work; co-founders Ge and Feng are named without commercial or domain-lead roles.",
-          "source": "rosterlab_prn",
+          "text": "Step 4 (judgement): three co-founders cover all three functions. Isaac Cleland is listed under Engineering and his PhD on automated healthcare rostering is the product (build and domain); Daniel Ge is listed under Business (sell); Sunny Feng is a co-founder whose product and design role is stated only in later sources. Strict reading: step 3. No clinical or nursing lead is named. Re-rated 11 December 2026 under the whole-team rubric.",
+          "source": "rosterlab_blues",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -822,8 +803,8 @@
         },
         {
           "id": "rosterlab__readiness",
-          "text": "Prototype (draft): existing research technology underlies software still funded for application development and initial product launch.",
-          "source": "rosterlab_prn",
+          "text": "Pilot-ready: 'many nursing wards in New Zealand are currently trialling their programme' (November 2021). Re-rated 11 December 2026; the earlier Prototype read the round release's 'initial product launch' too strictly.",
+          "source": "rosterlab_blues",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -833,8 +814,8 @@
         },
         {
           "id": "rosterlab__customer_validation",
-          "text": "Step 1: rostering capabilities are company claims; no independently verifiable customer or trial is named.",
-          "source": "rosterlab_site",
+          "text": "Unpaid trial: nursing wards are trialling the software (November 2021), on the university's word; no ward is named and no payment is stated. Re-rated 11 December 2026.",
+          "source": "rosterlab_blues",
           "origin": {
             "kind": "tool",
             "proposed_by": "Claude Code draft, extended and checked by Codex (draft; author review pending)",
@@ -977,11 +958,11 @@
         },
         {
           "criterion_id": "team_completeness",
-          "label": "One key role named",
+          "label": "All three full-time",
           "claim_ids": [
             "rosterlab__team_completeness"
           ],
-          "note": "Step 1: Cleland is identified with the technical work; co-founders Ge and Feng are named without commercial or domain-lead roles."
+          "note": "Step 4 (judgement): three co-founders cover all three functions. Isaac Cleland is listed under Engineering and his PhD on automated healthcare rostering is the product (build and domain); Daniel Ge is listed under Business (sell); Sunny Feng is a co-founder whose product and design role is stated only in later sources. Strict reading: step 3. No clinical or nursing lead is named. Re-rated 11 December 2026 under the whole-team rubric."
         },
         {
           "criterion_id": "problem_severity",
@@ -1001,19 +982,19 @@
         },
         {
           "criterion_id": "readiness",
-          "label": "Prototype",
+          "label": "Pilot-ready",
           "claim_ids": [
             "rosterlab__readiness"
           ],
-          "note": "Prototype (draft): existing research technology underlies software still funded for application development and initial product launch."
+          "note": "Pilot-ready: 'many nursing wards in New Zealand are currently trialling their programme' (November 2021). Re-rated 11 December 2026; the earlier Prototype read the round release's 'initial product launch' too strictly."
         },
         {
           "criterion_id": "customer_validation",
-          "label": "Company claim only",
+          "label": "Unpaid trial",
           "claim_ids": [
             "rosterlab__customer_validation"
           ],
-          "note": "Step 1: rostering capabilities are company claims; no independently verifiable customer or trial is named."
+          "note": "Unpaid trial: nursing wards are trialling the software (November 2021), on the university's word; no ward is named and no payment is stated. Re-rated 11 December 2026."
         },
         {
           "criterion_id": "commercial_stage",
@@ -1143,7 +1124,7 @@
         },
         {
           "id": "argo_navis__team_completeness",
-          "text": "Step 2: CEO Avinash Rao and CTO Malcolm Snowdon are named; a separate domain/regulatory lead is not established.",
+          "text": "Step 3: CTO Malcolm Snowdon builds, CEO Avinash Rao (former Rocket Lab Director of Mission Delivery, the customer-facing role) sells, and both hold doctorates in rocket guidance and control (domain). Two people stretch across all three functions and no hire is named. Re-rated 11 December 2026 under the whole-team rubric.",
           "source": "argo_site",
           "origin": {
             "kind": "tool",
@@ -1323,11 +1304,11 @@
         },
         {
           "criterion_id": "team_completeness",
-          "label": "Two key roles named",
+          "label": "All three, one thin",
           "claim_ids": [
             "argo_navis__team_completeness"
           ],
-          "note": "Step 2: CEO Avinash Rao and CTO Malcolm Snowdon are named; a separate domain/regulatory lead is not established."
+          "note": "Step 3: CTO Malcolm Snowdon builds, CEO Avinash Rao (former Rocket Lab Director of Mission Delivery, the customer-facing role) sells, and both hold doctorates in rocket guidance and control (domain). Two people stretch across all three functions and no hire is named. Re-rated 11 December 2026 under the whole-team rubric."
         },
         {
           "criterion_id": "track_record",
@@ -1522,7 +1503,7 @@
         },
         {
           "id": "helico__team_completeness",
-          "text": "Step 3: Vensky leads commercial work, Wang technical bioinformatics, and Marcel advises on manufacturing and CMC/regulatory work. This is the August 2022 team, not proof of appointments at the announcement.",
+          "text": "Step 3: Vensky leads commercial work, Wang technical bioinformatics, and Marcel advises on manufacturing and CMC/regulatory work, so that function is thin. This is the August 2022 team, not proof of appointments at the announcement.",
           "source": "helico_about",
           "origin": {
             "kind": "tool",
@@ -1704,11 +1685,11 @@
         },
         {
           "criterion_id": "team_completeness",
-          "label": "All three, one part-time",
+          "label": "All three, one thin",
           "claim_ids": [
             "helico__team_completeness"
           ],
-          "note": "Step 3: Vensky leads commercial work, Wang technical bioinformatics, and Marcel advises on manufacturing and CMC/regulatory work. This is the August 2022 team, not proof of appointments at the announcement."
+          "note": "Step 3: Vensky leads commercial work, Wang technical bioinformatics, and Marcel advises on manufacturing and CMC/regulatory work, so that function is thin. This is the August 2022 team, not proof of appointments at the announcement."
         },
         {
           "criterion_id": "track_record",
@@ -1841,6 +1822,14 @@
       "description": "Judgement: Absence rule (owner decision, 14 Nov 2026; the venture study's convention): Funds progress current pilots and development; no dated future milestone is stated. Read from saved page on 13 November 2026 (a Scoop copy); source replaced with this page, read on 2 December 2026. Draft; author review pending.",
       "classification": "self_reported"
     },
+    "croptide_nzherald": {
+      "name": "NZ Herald, The Country (Andrea Fox)",
+      "reference": "https://www.nzherald.co.nz/the-country/news/water-saving-agritech-startup-snags-big-horticulture-names-for-trials-eyes-thirsty-global-markets/OZBA2A5PBU7ZJVUODWFYGGPPWQ",
+      "location": "Relevant article body or archived company page",
+      "date": "2021-12-14",
+      "description": "Judgement: Step 3: commercial director Nick Fitzpatrick spent ten years setting up overseas offices for T&G Global, an NZX-listed grower and exporter far above 100 staff, then joined Apeel Sciences, a venture-funded company; Penny co-founded an electric-weeding venture in 2019. Re-rated 11 December 2026. Read on 11 December 2026. Draft; author review pending.",
+      "classification": "self_reported"
+    },
     "croptide_mm_page": {
       "name": "MarketsandMarkets, smart irrigation release (Wayback capture)",
       "reference": "https://web.archive.org/web/20211201/https://www.marketsandmarkets.com/PressReleases/smart-irrigation.asp",
@@ -1878,6 +1867,14 @@
       "location": "Relevant article body or archived company page",
       "date": "2022-01-24",
       "description": "Judgement: Sector judgement (owner decision, 14 Nov 2026; the venture study's convention): Rostering software; no product approval regime is identified. Read from saved page on 13 November 2026. Draft; author review pending.",
+      "classification": "self_reported"
+    },
+    "rosterlab_blues": {
+      "name": "University of Auckland news (2021 Blues Awards)",
+      "reference": "https://www.auckland.ac.nz/en/news/2021/11/01/2021-innovation-blues-award-winners.html",
+      "location": "Relevant article body or archived company page",
+      "date": "2021-11-01",
+      "description": "Judgement: Unpaid trial: nursing wards are trialling the software (November 2021), on the university's word; no ward is named and no payment is stated. Re-rated 11 December 2026. Read on 11 December 2026. Draft; author review pending.",
       "classification": "self_reported"
     },
     "rosterlab_gvr_page": {

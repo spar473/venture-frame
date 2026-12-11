@@ -80,7 +80,7 @@ Rubric levels (1 = worst for the fund). An asterisk marks a **judgement** claim;
 | Criterion | Captivate Technology | Wellumio | Scentian Bio | Hectre | Wych | Upstock | Kea Aerospace | Hnry |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Founder-problem expertise | 4* | 4 | 4 | 3 | 3* | 3 | 3 | 2* |
-| Team completeness | 3* | 5* | 2* | 4 | 1* | 3* | 2* | 2* |
+| Team completeness | 3* | 5* | 3* | 4 | 1* | 4* | 3* | 2* |
 | Prior venture or operating track record | 3* | 3* | 4 | 4 | 2* | 5 | 4 | 1* |
 | Advisors, board and key hires | 3* | 3* | 3* | 1* | 1* | 4 | 1* | 3* |
 | Problem severity and willingness to pay | 2* | 3* | 2* | 1* | 2* | 1* | 2* | 2* |
@@ -94,7 +94,10 @@ Rubric levels (1 = worst for the fund). An asterisk marks a **judgement** claim;
 | Strategic partnerships and channels | 3 | 3 | 3 | 1* | 4 | 4 | 3 | 1* |
 | Milestone delivery | 3* | 4* | 2* | 4* | 4* | 4* | 3* | 4* |
 
-71 of the 112 scored rubric cells (14 rubric criteria × 8 companies) are judgements. Many low ratings mean "no public evidence on the
+71 of the 112 scored rubric cells (14 rubric criteria × 8 companies) are judgements. Team
+completeness uses the whole-team rubric adopted on 11 December 2026: it asks whether the team
+covers build, sell and domain, and one person may cover two. That moved Scentian Bio and Kea
+Aerospace from 2 to 3 and Upstock from 3 to 4. Many low ratings mean "no public evidence on the
 pages read" (for example no named board): that is a statement about the public record, recorded as
 a judgement, and Open Questions lists it as something to ask.
 

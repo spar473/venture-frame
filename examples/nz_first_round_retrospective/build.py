@@ -76,6 +76,21 @@ SOURCES = {
         "2021-12-15",
         "self_reported",
     ),
+    "croptide_nzherald": (
+        "NZ Herald, The Country (Andrea Fox)",
+        (
+            "https://www.nzherald.co.nz/the-country/news/water-saving-agritech-startup-snags-big-"
+            "horticulture-names-for-trials-eyes-thirsty-global-markets/OZBA2A5PBU7ZJVUODWFYGGPPWQ"
+        ),
+        "2021-12-14",
+        "self_reported",
+    ),
+    "croptide_patent": (
+        "European patent application EP4453561A2 (Croptide Ltd), via Google Patents",
+        "https://patents.google.com/patent/EP4453561A2/en",
+        "2024-10-30",
+        "independent",
+    ),
     "rosterlab_prn": (
         "PR Newswire (Quidnet Ventures release)",
         (
@@ -91,6 +106,12 @@ SOURCES = {
         "https://www.finsmes.com/?p=214803",
         "2021-12-20",
         "independent",
+    ),
+    "rosterlab_blues": (
+        "University of Auckland news (2021 Blues Awards)",
+        "https://www.auckland.ac.nz/en/news/2021/11/01/2021-innovation-blues-award-winners.html",
+        "2021-11-01",
+        "self_reported",
     ),
     "rosterlab_site": (
         "RosterLab website (Wayback capture)",
@@ -284,12 +305,13 @@ CELLS: dict[str, dict[str, tuple[str | float, str, str]]] = {
             ),
         ),
         "team_completeness": (
-            "Two key roles named",
-            "vertus_startupdaily",
+            "All three full-time",
+            "vertus_uoa",
             (
-                "Step 2: Howard is COO and Perez and Gonzales provide domain/technical ex"
-                "pertise; a separately named commercial lead is not established. The form"
-                "er step-3 draft inferred a part-time role without support."
+                "Step 4: four founders with stated roles: CTO Danilo Perez (a decade of methane "
+                "microbial research, so build and domain), Chief Engineer Freddy Gonzalez, CCO "
+                "Santiago de los Reyes (sell) and COO Benjamin Howard. Re-rated 11 December 2026 "
+                "under the whole-team rubric; the earlier step 2 missed the CCO named here."
             ),
         ),
         "problem_severity": (
@@ -378,20 +400,23 @@ CELLS: dict[str, dict[str, tuple[str | float, str, str]]] = {
             ),
         ),
         "team_completeness": (
-            "Two key roles named",
-            "croptide_freshplaza",
+            "All three full-time",
+            "croptide_nzherald",
             (
-                "Step 2: technical co-founders and commercial director Nick Fitzpatrick a"
-                "re named; no separate domain/regulatory lead is established."
+                "Step 4: engineers Hamish Penny and Finn Brown build; commercial director Nick "
+                "Fitzpatrick sells and brings the horticulture domain (ten years setting up T&G "
+                "Global's overseas offices, then Apeel Sciences); a software engineer is hired. "
+                "Re-rated 11 December 2026 under the whole-team rubric."
             ),
         ),
         "track_record": (
-            "Prior venture or 5+ years operating",
-            "croptide_freshplaza",
+            "Senior role at scale or funded venture",
+            "croptide_nzherald",
             (
-                "Step 2: Penny previously founded an electric-weeding venture in 2019; Fi"
-                "tzpatrick spent ten years establishing T&G offices. A qualifying senior "
-                "role at scale is not explicitly established."
+                "Step 3: commercial director Nick Fitzpatrick spent ten years setting up overseas "
+                "offices for T&G Global, an NZX-listed grower and exporter far above 100 staff, "
+                "then joined Apeel Sciences, a venture-funded company; Penny co-founded an "
+                "electric-weeding venture in 2019. Re-rated 11 December 2026."
             ),
         ),
         "problem_severity": (
@@ -404,11 +429,14 @@ CELLS: dict[str, dict[str, tuple[str | float, str, str]]] = {
             ),
         ),
         "defensibility": (
-            "Claimed, no protectable asset",
-            "croptide_freshplaza",
+            "Filed patent or proprietary data",
+            "croptide_patent",
             (
-                "Step 2: a more precise stem-tissue sensing approach is claimed; no filed"
-                " patent or exclusive licence is named."
+                "Window exception (owner decision, 11 Dec 2026): step 3: Croptide Ltd's sensor "
+                "patent application claims priority from 20 December 2021, six days after the "
+                "round (inventors Bloomer, Brown and Penny). The filing falls in the window but "
+                "was published later, so a screener at the time would have had only the company's "
+                "word that a patent was pending."
             ),
         ),
         "readiness": (
@@ -449,11 +477,15 @@ CELLS: dict[str, dict[str, tuple[str | float, str, str]]] = {
             ),
         ),
         "team_completeness": (
-            "One key role named",
-            "rosterlab_prn",
+            "All three full-time",
+            "rosterlab_blues",
             (
-                "Step 1: Cleland is identified with the technical work; co-founders Ge an"
-                "d Feng are named without commercial or domain-lead roles."
+                "Step 4 (judgement): three co-founders cover all three functions. Isaac Cleland "
+                "is listed under Engineering and his PhD on automated healthcare rostering is the "
+                "product (build and domain); Daniel Ge is listed under Business (sell); Sunny Feng "
+                "is a co-founder whose product and design role is stated only in later sources. "
+                "Strict reading: step 3. No clinical or nursing lead is named. Re-rated 11 "
+                "December 2026 under the whole-team rubric."
             ),
         ),
         "problem_severity": (
@@ -473,19 +505,21 @@ CELLS: dict[str, dict[str, tuple[str | float, str, str]]] = {
             ),
         ),
         "readiness": (
-            "Prototype",
-            "rosterlab_prn",
+            "Pilot-ready",
+            "rosterlab_blues",
             (
-                "Prototype (draft): existing research technology underlies software still"
-                " funded for application development and initial product launch."
+                "Pilot-ready: 'many nursing wards in New Zealand are currently trialling their "
+                "programme' (November 2021). Re-rated 11 December 2026; the earlier Prototype "
+                "read the round release's 'initial product launch' too strictly."
             ),
         ),
         "customer_validation": (
-            "Company claim only",
-            "rosterlab_site",
+            "Unpaid trial",
+            "rosterlab_blues",
             (
-                "Step 1: rostering capabilities are company claims; no independently veri"
-                "fiable customer or trial is named."
+                "Unpaid trial: nursing wards are trialling the software (November 2021), on the "
+                "university's word; no ward is named and no payment is stated. Re-rated 11 "
+                "December 2026."
             ),
         ),
         "commercial_stage": (
@@ -517,11 +551,14 @@ CELLS: dict[str, dict[str, tuple[str | float, str, str]]] = {
             ),
         ),
         "team_completeness": (
-            "Two key roles named",
+            "All three, one thin",
             "argo_site",
             (
-                "Step 2: CEO Avinash Rao and CTO Malcolm Snowdon are named; a separate do"
-                "main/regulatory lead is not established."
+                "Step 3: CTO Malcolm Snowdon builds, CEO Avinash Rao (former Rocket Lab Director "
+                "of Mission Delivery, the customer-facing role) sells, and both hold doctorates "
+                "in rocket guidance and control (domain). Two people stretch across all three "
+                "functions and no hire is named. Re-rated 11 December 2026 under the whole-team "
+                "rubric."
             ),
         ),
         "track_record": (
@@ -583,12 +620,13 @@ CELLS: dict[str, dict[str, tuple[str | float, str, str]]] = {
             ),
         ),
         "team_completeness": (
-            "All three, one part-time",
+            "All three, one thin",
             "helico_about",
             (
                 "Step 3: Vensky leads commercial work, Wang technical bioinformatics, and"
-                " Marcel advises on manufacturing and CMC/regulatory work. This is the Au"
-                "gust 2022 team, not proof of appointments at the announcement."
+                " Marcel advises on manufacturing and CMC/regulatory work, so that function is"
+                " thin. This is the August 2022 team, not proof of appointments at the"
+                " announcement."
             ),
         ),
         "track_record": (
@@ -622,7 +660,12 @@ CELLS: dict[str, dict[str, tuple[str | float, str, str]]] = {
 ABSENCE = "Absence rule (owner decision, 14 Nov 2026; the venture study's convention): "
 SECTOR = "Sector judgement (owner decision, 14 Nov 2026; the venture study's convention): "
 EXCEPTION = "Window exception (owner decision, 14 Nov 2026): "
-WINDOW_EXCEPTIONS = {("argo_navis", "stage"): "argo_satnews"}
+WINDOW_EXCEPTIONS = {
+    ("argo_navis", "stage"): "argo_satnews",
+    # Owner decision in chat, 11 December 2026: a patent application filed in window but
+    # published later. It is left out of the reference set, which keeps only in-snapshot sources.
+    ("croptide", "defensibility"): "croptide_patent",
+}
 GAP_RULE_SOURCES = {
     "argo_satnews": (
         "SatNews",
@@ -1099,7 +1142,7 @@ OUTCOMES = {
 
 def check_date(alt: str, key: str, leaf: str | None = None) -> None:
     if leaf is not None and WINDOW_EXCEPTIONS.get((alt, leaf)) == key:
-        return  # the owner's single stated exception, for that one cell only
+        return  # an owner's stated exception, for that one cell only
     when = date.fromisoformat(SOURCES[key][2])
     if when > ENDS[alt] or (when < STARTS[alt] and key not in OWN_SITES.get(alt, set())):
         raise ValueError(f"{alt}/{key}: rating source outside the permitted window")
@@ -1133,6 +1176,9 @@ def market_description(alt: str) -> str:
 
 # Sources that replaced Scoop copies (personal use only); published inside each window.
 READ_ON = {
+    "croptide_nzherald": "Read on 11 December 2026.",
+    "croptide_patent": "Read on 11 December 2026.",
+    "rosterlab_blues": "Read on 11 December 2026.",
     "vertus_startupdaily": (
         "Read from saved page on 13 November 2026 (a Scoop copy); source replaced with this page, "
         "read on 2 December 2026."
@@ -1251,7 +1297,7 @@ def build_reference_set(project: Project) -> dict[str, Any]:
         claims, ratings = [], []
         for leaf, (value, key, note) in CELLS[alt].items():
             if (alt, leaf) in WINDOW_EXCEPTIONS:
-                continue  # dated after the snapshot; a mandate cell that is never compared
+                continue  # dated after the snapshot, so not part of the snapshot's information
             check_date(alt, key)
             claim_id = f"{alt}__{leaf}"
             sources[key] = source(alt, key, note).model_dump(mode="json")
@@ -1344,7 +1390,8 @@ def readme(project: Project) -> str:
             raise ValueError(f"{alt}: every cell needs a rating under the owner's rule")
         counts = {basis: 0 for basis in PREFIX}
         for leaf in leaves:
-            counts[BASIS.get((alt, leaf), "observed")] += 1
+            later = "exception" if (alt, leaf) in WINDOW_EXCEPTIONS else "observed"
+            counts[BASIS.get((alt, leaf), later)] += 1
         coverage.append(
             f"| {name} | {counts['observed']} | {counts['absence']} | {counts['sector']} "
             f"| {counts['exception']} | {len(leaves)} |"
@@ -1435,7 +1482,21 @@ intensity names funded players from an in-window publisher page. Every such clai
 in `evidence.json`. **This rule penalises a thin public record.** Companies that later closed
 tend to leave fewer public traces, so the rule biases against them. Argo Navis Aerospace's stage
 uses one stated window exception: a 2023 report of its 2020 pre-seed round, for that mandate cell
-only. Observed counts include the market cells and every rating drafted before 14 November.
+only. On 11 December 2026 the owner allowed a second: Croptide's defensibility rests on a patent
+application with a priority date six days after its round, published in 2024. Neither exception
+enters the reference set. Observed counts include the market cells and every other rating.
+
+## Re-rating, 11 December 2026
+
+The owner asked for team completeness to credit the team as a whole, for both this case and the
+venture study, and for more research where companies looked almost identical. The shared rubric
+now asks whether the team covers build, sell and domain (one person may cover two), and eight
+cells changed: team completeness for Vertus Energy (CCO named in University of Auckland news),
+Croptide, RosterLab (a judgement; strict reading one step lower) and Argo Navis; Croptide's track
+record and defensibility; RosterLab's readiness and customer validation (nursing wards trialling,
+November 2021). New sources: NZ Herald (14 December 2021), University of Auckland news (1 November
+2021) and Croptide's patent application. LinkedIn could not be read. These are still drafts made
+with hindsight: the three companies that later raised larger rounds now rank first to third.
 
 ## Results beside what happened next
 

@@ -212,21 +212,21 @@
         "upper": null,
         "anchor_mode": "fixed",
         "labels": [
-          "One key role named",
-          "Two key roles named",
-          "All three, one part-time",
+          "One function covered",
+          "Two functions covered",
+          "All three, one thin",
           "All three full-time",
-          "Next-stage leads named"
+          "Plus next-stage leads"
         ]
       },
       "value_function": {
         "kind": "qualitative",
         "mapping": {
-          "One key role named": 0.0,
-          "Two key roles named": 0.25,
-          "All three, one part-time": 0.5,
+          "One function covered": 0.0,
+          "Two functions covered": 0.25,
+          "All three, one thin": 0.5,
           "All three full-time": 0.75,
-          "Next-stage leads named": 1.0
+          "Plus next-stage leads": 1.0
         }
       }
     },
@@ -682,7 +682,7 @@
     {
       "alternative_id": "vertus_energy",
       "criterion_id": "team_completeness",
-      "value": "Two key roles named"
+      "value": "All three full-time"
     },
     {
       "alternative_id": "vertus_energy",
@@ -777,12 +777,12 @@
     {
       "alternative_id": "croptide",
       "criterion_id": "team_completeness",
-      "value": "Two key roles named"
+      "value": "All three full-time"
     },
     {
       "alternative_id": "croptide",
       "criterion_id": "track_record",
-      "value": "Prior venture or 5+ years operating"
+      "value": "Senior role at scale or funded venture"
     },
     {
       "alternative_id": "croptide",
@@ -792,7 +792,7 @@
     {
       "alternative_id": "croptide",
       "criterion_id": "defensibility",
-      "value": "Claimed, no protectable asset"
+      "value": "Filed patent or proprietary data"
     },
     {
       "alternative_id": "croptide",
@@ -872,7 +872,7 @@
     {
       "alternative_id": "rosterlab",
       "criterion_id": "team_completeness",
-      "value": "One key role named"
+      "value": "All three full-time"
     },
     {
       "alternative_id": "rosterlab",
@@ -887,12 +887,12 @@
     {
       "alternative_id": "rosterlab",
       "criterion_id": "readiness",
-      "value": "Prototype"
+      "value": "Pilot-ready"
     },
     {
       "alternative_id": "rosterlab",
       "criterion_id": "customer_validation",
-      "value": "Company claim only"
+      "value": "Unpaid trial"
     },
     {
       "alternative_id": "rosterlab",
@@ -962,7 +962,7 @@
     {
       "alternative_id": "argo_navis",
       "criterion_id": "team_completeness",
-      "value": "Two key roles named"
+      "value": "All three, one thin"
     },
     {
       "alternative_id": "argo_navis",
@@ -1072,7 +1072,7 @@
     {
       "alternative_id": "helico",
       "criterion_id": "team_completeness",
-      "value": "All three, one part-time"
+      "value": "All three, one thin"
     },
     {
       "alternative_id": "helico",

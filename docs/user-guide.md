@@ -275,7 +275,7 @@ margin, mandate status, the two largest contributions, the closest change and th
   why. A range is not a probability of success. Details: [robustness bands](design/robustness-bands.md).
 - **Decision confidence.** Under the summary, a table gives each company's share of the same
   draws in which it is first, in the top three and in each class, with the exact 95 % interval in
-  brackets. Read "Upstock is first in 93% of draws" as how settled the reading is under the
+  brackets. Read "Upstock is first in 97% of draws" as how settled the reading is under the
   uncertainty the project states, not as a chance of success. Details:
   [decision confidence](design/robustness-bands.md#decision-confidence).
 

@@ -20,7 +20,13 @@ happened next?
   published or captured from 12 months before the anchor to 180 days after it, plus earlier
   captures of the company's own website. One later source, SatNews on 13 March 2023, reports a
   2020 pre-seed round and is used only for Argo Navis's mandate stage at its 20 March 2021
-  snapshot. This owner-approved exception is never a reference-case rating.
+  snapshot. A second, approved on 11 December 2026, is Croptide's patent application: filed six
+  days after its round, published in 2024, used only for its defensibility. Neither exception is
+  ever a reference-case rating.
+- **Re-rated 11 December 2026.** Team completeness now uses the whole-team rubric shared with
+  case 2 (does the team cover build, sell and domain?), and new in-window sources (NZ Herald,
+  University of Auckland news, the patent filing) changed eight cells. RosterLab's team rating is a
+  judgement; the strict reading is one step lower.
 - **Outcomes are shown, never used.** No outcome enters the project, the evidence or the ratings.
 - **Draft ratings, made with hindsight.** AI coding assistants drafted and checked the ratings
   while knowing each outcome. Every rating is marked *draft; author review pending*, and source
@@ -37,18 +43,22 @@ happened next?
 
 | Company | Technical/IP-led | Commercial/traction-led | What happened next (as of) |
 | --- | --- | --- | --- |
-| Vertus Energy | 1 (0.3565) | 1 (0.2816) | Larger follow-on round raised (2024-06-27) |
-| Croptide | 2 (0.2895) | 2 (0.2289) | Larger follow-on round raised (2023-12-13) |
-| Argo Navis Aerospace | 3 (0.2871) | 3 (0.2273) | Liquidator appointed (2023-12-05) |
-| RosterLab | 4 (0.2328) | 4 (0.1652) | Larger follow-on round raised (2024-11-27) |
+| Vertus Energy | 1 (0.3969) | 1 (0.3247) | Larger follow-on round raised (2024-06-27) |
+| Croptide | 2 (0.3731) | 2 (0.2976) | Larger follow-on round raised (2023-12-13) |
+| RosterLab | 3 (0.3432) | 3 (0.2762) | Larger follow-on round raised (2024-11-27) |
+| Argo Navis Aerospace | 4 (0.3073) | 4 (0.2489) | Liquidator appointed (2023-12-05) |
 | Helico | 5 (0.1921) | 5 (0.1518) | Liquidator appointed (2025-12-19) |
 
 Every company falls in *Not now*. The classes were set for a fund's current pipeline, and these are
-first-round snapshots with thin public records. Several ranks are fragile: Croptide and Argo Navis
-swap places for a weight change of 0.004. The full study links every outcome to its public source.
+first-round snapshots with thin public records. Neighbours now sit 2.4 to 11.5 points apart under
+the Technical/IP-led weighting (before the re-rating, Croptide and Argo Navis were 0.2 points
+apart). The order matches what happened next, but the ratings were drafted knowing the outcomes, so
+this is not evidence that the screen predicts. The full study links every outcome to its public
+source.
 
 ## Limits
 
 - Five selected companies, not a representative sample.
 - Market segments are broad for three companies; two have only one publisher's estimate.
-- Argo Navis's stage uses one stated exception to the source window.
+- Two cells use stated exceptions to the source window: Argo Navis's stage and Croptide's
+  defensibility.

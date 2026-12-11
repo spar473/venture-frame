@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project_fingerprint": "4de10336353f1c969ce5a43187682504be152f2120e59b8affdb94a8373e627d",
+  "project_fingerprint": "35ce96a5e74ec03486e6da3827b4b7fff599afefac5d5626980060b85d326447",
   "claims": [
     {
       "id": "captivate__hq_country",
@@ -130,7 +130,7 @@
       "id": "captivate__team_completeness",
       "alternative_id": "captivate",
       "criterion_id": "team_completeness",
-      "value": "All three, one part-time",
+      "value": "All three, one thin",
       "unit": null,
       "source": {
         "name": "CEDA (Manawatū) success stories",
@@ -719,7 +719,7 @@
       "id": "wellumio__team_completeness",
       "alternative_id": "wellumio",
       "criterion_id": "team_completeness",
-      "value": "Next-stage leads named",
+      "value": "Plus next-stage leads",
       "unit": null,
       "source": {
         "name": "Wellumio: Our Journey",
@@ -1308,14 +1308,14 @@
       "id": "scentian_bio__team_completeness",
       "alternative_id": "scentian_bio",
       "criterion_id": "team_completeness",
-      "value": "Two key roles named",
+      "value": "All three, one thin",
       "unit": null,
       "source": {
         "name": "University of Auckland news",
         "reference": "https://www.auckland.ac.nz/en/news/2025/12/08/scentian-bio-reimagining-smell-as-sensors.html",
         "location": "Body",
         "date": "2025-12-08",
-        "description": "Judgement: CEO and lead scientist named; no domain or regulatory lead named. Published 2025-12-08. Retrieved 4 November 2026.",
+        "description": "Judgement: CEO sells; the lead scientist builds and holds the domain (nearly two decades at Plant and Food Research). Two people stretch across all three functions. Published 2025-12-08. Retrieved 4 November 2026.",
         "classification": "independent"
       },
       "origin": {
@@ -2486,7 +2486,7 @@
       "id": "wych__team_completeness",
       "alternative_id": "wych",
       "criterion_id": "team_completeness",
-      "value": "One key role named",
+      "value": "One function covered",
       "unit": null,
       "source": {
         "name": "Wych website",
@@ -3075,14 +3075,14 @@
       "id": "upstock__team_completeness",
       "alternative_id": "upstock",
       "criterion_id": "team_completeness",
-      "value": "All three, one part-time",
+      "value": "All three full-time",
       "unit": null,
       "source": {
         "name": "Upstock: About",
         "reference": "https://www.upstock.app/about",
         "location": "Team",
         "date": "2026-11-04",
-        "description": "Judgement: CEO and co-founder from Xero, a supplier-founder and a sales team named. Undated page. Retrieved 4 November 2026.",
+        "description": "Judgement: CEO and co-founder from Xero build, a supplier-founder holds the domain and a named sales team sells; full-time status is not stated. Undated page. Retrieved 4 November 2026.",
         "classification": "self_reported"
       },
       "origin": {
@@ -3664,14 +3664,14 @@
       "id": "kea_aerospace__team_completeness",
       "alternative_id": "kea_aerospace",
       "criterion_id": "team_completeness",
-      "value": "Two key roles named",
+      "value": "All three, one thin",
       "unit": null,
       "source": {
         "name": "Wikipedia: Kea Aerospace",
         "reference": "https://en.wikipedia.org/wiki/Kea_Aerospace",
         "location": "Infobox",
         "date": "2026-11-04",
-        "description": "Judgement: Two co-founders named; roles beyond CEO not stated. Undated page. Retrieved 4 November 2026.",
+        "description": "Judgement: Two co-founders: the CEO, a former Rocket Lab director, sells and holds the aerospace domain, and the co-founder builds; roles beyond CEO are not stated. Undated page. Retrieved 4 November 2026.",
         "classification": "independent"
       },
       "origin": {
@@ -4253,7 +4253,7 @@
       "id": "hnry__team_completeness",
       "alternative_id": "hnry",
       "criterion_id": "team_completeness",
-      "value": "Two key roles named",
+      "value": "Two functions covered",
       "unit": null,
       "source": {
         "name": "Hnry news",

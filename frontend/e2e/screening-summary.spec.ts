@@ -45,7 +45,7 @@ test("screening summary: above the fold, mandate beside rank, profile-aware and 
   await page.getByLabel("Weight profile", { exact: true }).selectOption("commercial_traction");
   await expect(row(table, "Hectre")).toContainText("Monitor (0.0009)");
   await expect(table.getByRole("rowheader")).toHaveText([
-    "Upstock", "Hectre", "Wych", "Hnry", "Wellumio", "Captivate Technology", "Scentian Bio", "Kea Aerospace",
+    "Upstock", "Hectre", "Wych", "Hnry", "Wellumio", "Scentian Bio", "Captivate Technology", "Kea Aerospace",
   ]);
 
   // The presentation view reads the same summary.
