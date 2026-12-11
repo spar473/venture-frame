@@ -1881,7 +1881,9 @@ SHOWCASE_VIEW_FRONTEND = [
              'const preference: EditorView = saved === "analyst" ? "analyst" : "builder";',
              'const preference: EditorView = saved === "builder" ? "builder" : "analyst";'),
     Mutation("VIEW Analyst hides the incomplete-model warning", "frontend/src/components/EditorScreen.tsx",
-             'view === "analyst" && validation.issues.some(issue => issue.severity === "error")', "false"),
+             'view === "analyst" && blockingErrorsOf(validation).length > 0', "false"),
+    Mutation("VIEW Analyst hides the unknown-ratings banner", "frontend/src/components/EditorScreen.tsx",
+             'view === "analyst" && blockingErrorsOf(validation).length === 0', "false"),
     Mutation("VIEW changing view remounts the evidence owner", "frontend/src/components/EditorScreen.tsx",
              "<EvidenceWorkspacePanel project={project}", "<EvidenceWorkspacePanel key={view} project={project}"),
 ]  # fmt: skip
