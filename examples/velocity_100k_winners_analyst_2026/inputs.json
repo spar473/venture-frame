@@ -1,5 +1,5 @@
 {
-  "snapshot_on": "2026-12-04",
+  "snapshot_on": "2026-12-11",
   "groups": [
     {
       "id": "team",
@@ -9,11 +9,11 @@
           "id": "expertise",
           "name": "Domain and delivery expertise",
           "levels": [
-            "Relevant exposure",
-            "Relevant training or adjacent experience",
-            "Direct target-domain experience",
-            "Senior comparable domain delivery",
-            "Repeated comparable commercial delivery"
+            "Relevant exposure only",
+            "Relevant study or adjacent experience",
+            "Direct domain research or experience, or a product shipped to outside users",
+            "Senior domain expert with an industry delivery record",
+            "Founder who has built and scaled a comparable venture"
           ],
           "swing": 3
         },
@@ -21,11 +21,11 @@
           "id": "coverage",
           "name": "Team coverage",
           "levels": [
-            "One core function evidenced",
-            "Complementary functions; key gaps remain",
-            "Named technical, domain and commercial leads",
-            "Next-stage operating roles covered",
-            "Cross-functional delivery demonstrated"
+            "One founder, one function",
+            "Several people, key function missing",
+            "Named technical and commercial leads",
+            "Technical, commercial and domain or clinical leads",
+            "Full team including prior venture operators"
           ],
           "swing": 2
         }
@@ -39,11 +39,11 @@
           "id": "need",
           "name": "Problem significance",
           "levels": [
-            "Limited or infrequent consequence established",
-            "Recurring use case described; material burden unmeasured",
-            "Material workflow or user burden corroborated",
-            "Large persistent burden; important alternatives inadequate",
-            "Severe structural unmet need with inadequate alternatives"
+            "Problem asserted only",
+            "Recurring use case described by the team",
+            "Burden corroborated by an independent source or a named buyer",
+            "Burden quantified for the target buyer",
+            "Severe, quantified burden with alternatives shown inadequate"
           ],
           "swing": 1
         },
@@ -51,11 +51,11 @@
           "id": "advantage",
           "name": "Comparative solution advantage",
           "levels": [
-            "Benchmark shows no material advantage",
-            "Specific distinguishing proposition described",
-            "Relevant comparative technical benefit demonstrated",
-            "Benefit validated in target customer workflow",
-            "Durable advantage with scalable economic benefit"
+            "No clear difference from alternatives",
+            "Specific proposition described",
+            "Comparative benefit shown in tests",
+            "Benefit shown independently or in the target setting",
+            "Validated, defensible advantage (IP, data or results)"
           ],
           "swing": 1
         }
@@ -69,11 +69,11 @@
           "id": "buyer",
           "name": "Buyer and route to market",
           "levels": [
-            "User segment only",
-            "Payer role and channel hypothesis specified",
-            "Named buyer engages in development or evaluation",
-            "Budget authority and procurement route confirmed",
-            "Repeatable buyer acquisition evidenced"
+            "Payer unclear",
+            "Payer hypothesis named",
+            "Named buyer-side party engaged",
+            "LOI, paid pilot or procurement route",
+            "Paying customers"
           ],
           "swing": 2
         },
@@ -81,11 +81,11 @@
           "id": "economics",
           "name": "Scalable unit economics",
           "levels": [
-            "Measured negative contribution without a credible improvement route",
-            "Costed route to positive contribution",
-            "Positive pilot contribution after delivery costs",
-            "Repeatable positive contribution at several customers",
-            "Scalable margins with demonstrated acquisition payback"
+            "Model unclear or costs likely above price",
+            "Revenue model stated",
+            "Unit price and cost assumptions published",
+            "Pilot revenue against delivery cost",
+            "Positive contribution at several customers"
           ],
           "swing": 2
         },
@@ -93,11 +93,11 @@
           "id": "opportunity",
           "name": "Reachable opportunity",
           "levels": [
-            "Evidence of a small limited beachhead",
-            "Buyer population and revenue unit quantified",
-            "Reachable opportunity triangulated against alternatives",
-            "Expansion from the beachhead corroborated",
-            "Large reachable market with demonstrated access"
+            "Niche or unclear beachhead",
+            "Beachhead named",
+            "Buyer count and revenue unit quantified",
+            "Triangulated, with an expansion path",
+            "Expansion beyond the beachhead evidenced"
           ],
           "swing": 1
         }
@@ -111,11 +111,11 @@
           "id": "maturity",
           "name": "Technical execution maturity",
           "levels": [
-            "Concept described",
-            "Prototype development reported",
-            "Component or lab qualification demonstrated",
-            "Outside users tested the product in its intended setting",
-            "Repeated operational delivery evidenced"
+            "Concept",
+            "Prototype in development",
+            "Working prototype tested in lab, ground or retrospective study",
+            "Outside users trialled it in the intended setting",
+            "Repeated live use (hundreds of users or operational deployments)"
           ],
           "swing": 2
         },
@@ -123,11 +123,11 @@
           "id": "validation",
           "name": "External customer commitment",
           "levels": [
-            "Documented user discovery",
-            "Named active co-development or evaluation relationship",
-            "Outside users participated in product trials",
-            "Paid or contracted customer deployment",
-            "Repeat paid uptake or renewals evidenced"
+            "No outside engagement shown",
+            "User discovery documented",
+            "Named co-development or evaluation partner",
+            "Outside users in trials, or an LOI",
+            "Paid pilot or contract"
           ],
           "swing": 3
         }
@@ -326,6 +326,22 @@
       "published_on": "2025-08-20",
       "observed_on": "2026-12-04",
       "classification": "self_reported"
+    },
+    {
+      "id": "R18",
+      "title": "Microsoft: Everyday innovators, Ralph Highnam (Volpara Health)",
+      "url": "https://news.microsoft.com/en-au/features/everyday-innovators-ralph-highnam/",
+      "published_on": null,
+      "observed_on": "2026-12-11",
+      "classification": "independent"
+    },
+    {
+      "id": "R19",
+      "title": "ABI 12 LABOURS: automated clinical workflows for breast cancer",
+      "url": "https://www.auckland.ac.nz/en/abi/our-research/research-groups-themes/12-labours-project/projects/automated-clinical-workflows-for-breast-cancer-diagnosis-and-tre.html",
+      "published_on": null,
+      "observed_on": "2026-12-11",
+      "classification": "self_reported"
     }
   ],
   "ventures": [
@@ -356,7 +372,7 @@
       "name": "NextPlay (Pollsport)",
       "screening": {
         "thesis": "Creator/event distribution could support sponsor-funded activations or host software fees. Neither the pricing model nor renewal economics is verified.",
-        "evidence": "The university confirms the rename. KiwiNet reports MVP development and streamer trials; the live profile also gives unverified user/growth claims and says monetisation is being developed.",
+        "evidence": "The university confirms the rename. KiwiNet reports almost 4,000 users, live streamer trials and sponsor-backed prizes; monetisation is still being built. These are unaudited self-reports.",
         "risk": "Event spikes, reward dependence and established engagement platforms may limit retention and sponsor renewals. The live profile is not audited analytics.",
         "action": "Advance event-cohort and monetisation diligence. Readiness is supported by reported use; recurring commercial demand remains unknown.",
         "request": "Unique and repeat users across independent events, engagement without large prizes, sponsor cash collected, paid renewals and contribution after prizes, support and data costs."
@@ -389,7 +405,7 @@
       "name": "Automated Breast MRI Reporting",
       "screening": {
         "thesis": "A radiology provider may pay for more efficient longitudinal reporting if the digital-twin workflow improves on existing tools after correction and integration costs.",
-        "evidence": "The university names the team and describes the intended workflow. Philips already offers automated/structured MRI reporting; the specific proposed advantage has no reviewed reader-study result.",
+        "evidence": "The university names the team, which includes Volpara Health co-founder Ralph Highnam. The ABI breast workflow project (a continuity lead) names a hospital clinical collaborator and ongoing retrospective studies. Philips already offers automated MRI reporting features.",
         "risk": "Incumbent functionality, correction burden, consequential errors or integration cost could eliminate the advantage. Related research funding is not assigned to this venture.",
         "action": "Competitive benchmark and reader study before strengthening the venture thesis; a broad AI market growth band does not establish attractiveness.",
         "request": "Comparison with existing reporting tools, total time including corrections, substantive errors, registration failures, budget-owning pilot partner, data/IP rights and regulatory intended use."
@@ -404,7 +420,7 @@
       "sources": [
         "R01"
       ],
-      "rationale": "Named clinical-science and machine-learning researchers give direct target-domain expertise; delivery and sales capacity are not established."
+      "rationale": "Senior lecturers in medical and health sciences (MBIE Smart Ideas-funded concept) and a doctoral researcher give direct domain research. No industry delivery record is shown."
     },
     {
       "venture": "ivf-decision-support-tool",
@@ -413,97 +429,7 @@
       "sources": [
         "R01"
       ],
-      "rationale": "Named clinical-science and machine-learning researchers give direct target-domain expertise; delivery and sales capacity are not established."
-    },
-    {
-      "venture": "deployable-space-optics",
-      "criterion": "expertise",
-      "rung": 4,
-      "sources": [
-        "R06"
-      ],
-      "rationale": "The current company biography reports senior spacecraft structures and mechanisms delivery, with technical founders and advisory capacity. Commercial sales coverage remains unverified."
-    },
-    {
-      "venture": "deployable-space-optics",
-      "criterion": "coverage",
-      "rung": 2,
-      "sources": [
-        "R06"
-      ],
-      "rationale": "The current company biography reports senior spacecraft structures and mechanisms delivery, with technical founders and advisory capacity. Commercial sales coverage remains unverified."
-    },
-    {
-      "venture": "pollsport",
-      "criterion": "expertise",
-      "rung": 2,
-      "sources": [
-        "R01"
-      ],
-      "rationale": "Named engineering, science and business students cover complementary functions. Academic disciplines do not establish prior comparable commercial delivery."
-    },
-    {
-      "venture": "pollsport",
-      "criterion": "coverage",
-      "rung": 2,
-      "sources": [
-        "R01"
-      ],
-      "rationale": "Named engineering, science and business students cover complementary functions. Academic disciplines do not establish prior comparable commercial delivery."
-    },
-    {
-      "venture": "scentsation",
-      "criterion": "expertise",
-      "rung": 3,
-      "sources": [
-        "R12"
-      ],
-      "rationale": "The founder is a supermarket duty manager with direct retail context. Only one core founder/function is evidenced."
-    },
-    {
-      "venture": "scentsation",
-      "criterion": "coverage",
-      "rung": 1,
-      "sources": [
-        "R12"
-      ],
-      "rationale": "The founder is a supermarket duty manager with direct retail context. Only one core founder/function is evidenced."
-    },
-    {
-      "venture": "tango",
-      "criterion": "expertise",
-      "rung": 3,
-      "sources": [
-        "R14"
-      ],
-      "rationale": "ABI research and named behavioural/clinical advisers establish domain and complementary functions; full-time operating coverage is not established."
-    },
-    {
-      "venture": "tango",
-      "criterion": "coverage",
-      "rung": 2,
-      "sources": [
-        "R14"
-      ],
-      "rationale": "ABI research and named behavioural/clinical advisers establish domain and complementary functions; full-time operating coverage is not established."
-    },
-    {
-      "venture": "automated-breast-mri-reporting",
-      "criterion": "expertise",
-      "rung": 3,
-      "sources": [
-        "R12"
-      ],
-      "rationale": "Named clinical and engineering researchers establish direct domain and complementary expertise; a commercial delivery organisation is not established."
-    },
-    {
-      "venture": "automated-breast-mri-reporting",
-      "criterion": "coverage",
-      "rung": 2,
-      "sources": [
-        "R12"
-      ],
-      "rationale": "Named clinical and engineering researchers establish direct domain and complementary expertise; a commercial delivery organisation is not established."
+      "rationale": "Clinical-science and machine-learning researchers are named; no commercial lead is named."
     },
     {
       "venture": "ivf-decision-support-tool",
@@ -512,52 +438,7 @@
       "sources": [
         "R03"
       ],
-      "rationale": "The competitor trial measures a material manual assessment workflow and time reduction, supporting the existence of an efficiency problem. It does not validate this venture or quantify its obtainable savings."
-    },
-    {
-      "venture": "deployable-space-optics",
-      "criterion": "need",
-      "rung": 3,
-      "sources": [
-        "R05"
-      ],
-      "rationale": "The technical abstract sets out launch-volume, stray-light and vibration constraints and the trade-offs in existing architectures; this supports a material engineering problem, not proven buyer willingness to pay."
-    },
-    {
-      "venture": "pollsport",
-      "criterion": "need",
-      "rung": 2,
-      "sources": [
-        "R10"
-      ],
-      "rationale": "Reported external use supports a recurring live-sports engagement use case. No quantified budget-holder pain or inadequacy of current alternatives is established."
-    },
-    {
-      "venture": "scentsation",
-      "criterion": "need",
-      "rung": 2,
-      "sources": [
-        "R12"
-      ],
-      "rationale": "The founder describes a recurring retail merchandising use case. Measured economic burden and inadequacy of alternatives are unestablished."
-    },
-    {
-      "venture": "tango",
-      "criterion": "need",
-      "rung": 2,
-      "sources": [
-        "R14"
-      ],
-      "rationale": "The team describes recurring disruption for couples. No target-population burden measurement is supplied; the rating does not borrow OSA prevalence for a consumer wearable."
-    },
-    {
-      "venture": "automated-breast-mri-reporting",
-      "criterion": "need",
-      "rung": 2,
-      "sources": [
-        "R12"
-      ],
-      "rationale": "A reporting-efficiency use case is described, but the target workflow burden and incremental value over current software are not independently quantified."
+      "rationale": "An independent embryo-selection trial measures a material manual assessment burden. It does not validate this venture or quantify its savings."
     },
     {
       "venture": "ivf-decision-support-tool",
@@ -566,43 +447,7 @@
       "sources": [
         "R01"
       ],
-      "rationale": "Combining imaging and cycle inputs supplies a specific proposition. Superiority over incumbent embryo evaluation is not demonstrated."
-    },
-    {
-      "venture": "deployable-space-optics",
-      "criterion": "advantage",
-      "rung": 3,
-      "sources": [
-        "R05"
-      ],
-      "rationale": "The abstract reports comparative vibration attenuation and qualification in the described architecture. This is author-reported technical benefit, not independent customer acceptance or economic advantage."
-    },
-    {
-      "venture": "scentsation",
-      "criterion": "advantage",
-      "rung": 2,
-      "sources": [
-        "R12"
-      ],
-      "rationale": "A local product-display scent zone is a specific proposition; causal sales lift and durable protection are not established."
-    },
-    {
-      "venture": "tango",
-      "criterion": "advantage",
-      "rung": 2,
-      "sources": [
-        "R14"
-      ],
-      "rationale": "Partner-triggered feedback is a specific design proposition. No comparative multi-night benefit is reported."
-    },
-    {
-      "venture": "automated-breast-mri-reporting",
-      "criterion": "advantage",
-      "rung": 2,
-      "sources": [
-        "R12"
-      ],
-      "rationale": "Digital-twin measurement and prior-scan comparison are a specific proposition. The Philips comparator prevents treating generic reporting automation as established novelty."
+      "rationale": "Combining imaging and cycle inputs is a specific proposition. No comparison with existing embryo-ranking tools is published."
     },
     {
       "venture": "ivf-decision-support-tool",
@@ -611,52 +456,7 @@
       "sources": [
         "R01"
       ],
-      "rationale": "Analyst assessment of the buyer pathway, not a confirmed sale: Clinic workflow savings, consistency and reporting may support a first sale even without superior pregnancy outcomes. Clinic licensing and per-cycle fees are hypotheses, not observed pricing. Named co-development/evaluation context exists, but budget authority and signed purchasing terms are unverified."
-    },
-    {
-      "venture": "deployable-space-optics",
-      "criterion": "buyer",
-      "rung": 3,
-      "sources": [
-        "R05"
-      ],
-      "rationale": "Analyst assessment of the buyer pathway, not a confirmed sale: Compact, reliable optical baffles may win repeat component design-ins. Reachable revenue depends on eligible missions and unit/service economics, not total space-sector spending. Named co-development/evaluation context exists, but budget authority and signed purchasing terms are unverified."
-    },
-    {
-      "venture": "pollsport",
-      "criterion": "buyer",
-      "rung": 2,
-      "sources": [
-        "R10"
-      ],
-      "rationale": "Analyst assessment of the buyer pathway, not a confirmed sale: Creator/event distribution could support sponsor-funded activations or host software fees. Neither the pricing model nor renewal economics is verified. The dossier names a payer-role/channel hypothesis; commitment and procurement are unverified."
-    },
-    {
-      "venture": "scentsation",
-      "criterion": "buyer",
-      "rung": 2,
-      "sources": [
-        "R12"
-      ],
-      "rationale": "Analyst assessment of the buyer pathway, not a confirmed sale: A retailer or brand might pay for targeted scent if it creates attributable incremental category profit after service costs. The payer and fee remain hypotheses. The dossier names a payer-role/channel hypothesis; commitment and procurement are unverified."
-    },
-    {
-      "venture": "tango",
-      "criterion": "buyer",
-      "rung": 2,
-      "sources": [
-        "R14"
-      ],
-      "rationale": "Analyst assessment of the buyer pathway, not a confirmed sale: Partner-triggered snoring feedback could differentiate a couples wearable if two users adhere and both sleep better. Direct consumer and referral channels are unverified alternatives. The dossier names a payer-role/channel hypothesis; commitment and procurement are unverified."
-    },
-    {
-      "venture": "automated-breast-mri-reporting",
-      "criterion": "buyer",
-      "rung": 2,
-      "sources": [
-        "R12"
-      ],
-      "rationale": "Analyst assessment of the buyer pathway, not a confirmed sale: A radiology provider may pay for more efficient longitudinal reporting if the digital-twin workflow improves on existing tools after correction and integration costs. The dossier names a payer-role/channel hypothesis; commitment and procurement are unverified."
+      "rationale": "Developed with Fertility Associates, a clinic group of the buyer type. Budget authority and purchasing terms are not shown; a collaborator is not automatically a payer."
     },
     {
       "venture": "ivf-decision-support-tool",
@@ -665,7 +465,61 @@
       "sources": [
         "IVF-STAGE"
       ],
-      "rationale": "Use the dated component evaluation from the original ledger as additional support; this is component/lab maturity, not product clinical validation."
+      "rationale": "A peer-reviewed component model reports lab accuracy. This is component maturity, not clinical product validation."
+    },
+    {
+      "venture": "ivf-decision-support-tool",
+      "criterion": "validation",
+      "rung": 3,
+      "sources": [
+        "R01"
+      ],
+      "rationale": "Fertility Associates is a named development partner. No paid pilot is shown."
+    },
+    {
+      "venture": "deployable-space-optics",
+      "criterion": "expertise",
+      "rung": 4,
+      "sources": [
+        "R06"
+      ],
+      "rationale": "Team lead Professor Aglietti reports industry delivery on the ISS Columbus module and ESA work and led university space centres. No prior scaled venture is shown."
+    },
+    {
+      "venture": "deployable-space-optics",
+      "criterion": "coverage",
+      "rung": 2,
+      "sources": [
+        "R06"
+      ],
+      "rationale": "Technical founders and a technical adviser are named; the company page names no commercial lead."
+    },
+    {
+      "venture": "deployable-space-optics",
+      "criterion": "need",
+      "rung": 3,
+      "sources": [
+        "R05"
+      ],
+      "rationale": "The abstract describes baffles developed for Vyoma's space-domain-awareness constellations, with a Vyoma officer as co-author: a named buyer-side party corroborates the engineering need."
+    },
+    {
+      "venture": "deployable-space-optics",
+      "criterion": "advantage",
+      "rung": 3,
+      "sources": [
+        "R05"
+      ],
+      "rationale": "Qualification tests report broadband vibration attenuation against the described architecture. Author-reported, not independently confirmed."
+    },
+    {
+      "venture": "deployable-space-optics",
+      "criterion": "buyer",
+      "rung": 3,
+      "sources": [
+        "R05"
+      ],
+      "rationale": "Vyoma is a named buyer-side party in development. The company page names no customers, contracts or procurement route."
     },
     {
       "venture": "deployable-space-optics",
@@ -674,16 +528,128 @@
       "sources": [
         "R04"
       ],
-      "rationale": "Reported qualification and flight assemblies establish component/lab maturity; exact accepted on-orbit supplier hardware remains unverified."
+      "rationale": "Ground qualification tests and flight assemblies are reported. Flight or on-orbit acceptance is not confirmed in public sources."
+    },
+    {
+      "venture": "deployable-space-optics",
+      "criterion": "validation",
+      "rung": 3,
+      "sources": [
+        "R05"
+      ],
+      "rationale": "A second generation of baffles was developed for Vyoma, with buyer-side authorship. Signed procurement terms are not disclosed."
+    },
+    {
+      "venture": "pollsport",
+      "criterion": "expertise",
+      "rung": 3,
+      "sources": [
+        "R10",
+        "R01"
+      ],
+      "rationale": "Undergraduate founders have shipped a product to outside users (almost 4,000) and came from an external case competition. No prior scaled venture."
+    },
+    {
+      "venture": "pollsport",
+      "criterion": "coverage",
+      "rung": 3,
+      "sources": [
+        "R01",
+        "R10"
+      ],
+      "rationale": "Engineering, science and business founders; the co-founder leading growth and monetisation covers the commercial role."
+    },
+    {
+      "venture": "pollsport",
+      "criterion": "need",
+      "rung": 2,
+      "sources": [
+        "R10"
+      ],
+      "rationale": "A recurring live-sports engagement use case with reported users. Sponsor or host burden is not corroborated by an independent source."
+    },
+    {
+      "venture": "pollsport",
+      "criterion": "advantage",
+      "rung": 2,
+      "sources": [
+        "R10",
+        "R11"
+      ],
+      "rationale": "Free-to-play, sponsor-backed live prediction with leaderboards is a specific proposition beside existing score-predictor products. No comparative result is published."
+    },
+    {
+      "venture": "pollsport",
+      "criterion": "buyer",
+      "rung": 2,
+      "sources": [
+        "R10"
+      ],
+      "rationale": "Sponsors back the prizes, but none is named; the payer model is a hypothesis while monetisation is being built."
     },
     {
       "venture": "pollsport",
       "criterion": "maturity",
+      "rung": 5,
+      "sources": [
+        "R10"
+      ],
+      "rationale": "The live profile reports almost 4,000 users and repeated live use across World Cup games. Self-reported, not audited analytics."
+    },
+    {
+      "venture": "pollsport",
+      "criterion": "validation",
       "rung": 4,
       "sources": [
         "R10"
       ],
-      "rationale": "The live profile reports outside streamers trialling the product in its intended setting. This is self-reported, observed on the snapshot date; no historical archive date is assigned."
+      "rationale": "Outside streamers ran live trials with real engagement data. No paid contract is shown."
+    },
+    {
+      "venture": "scentsation",
+      "criterion": "expertise",
+      "rung": 3,
+      "sources": [
+        "R12"
+      ],
+      "rationale": "The founder is a supermarket duty manager with direct retail floor experience."
+    },
+    {
+      "venture": "scentsation",
+      "criterion": "coverage",
+      "rung": 1,
+      "sources": [
+        "R12"
+      ],
+      "rationale": "One founder and one function are named."
+    },
+    {
+      "venture": "scentsation",
+      "criterion": "need",
+      "rung": 2,
+      "sources": [
+        "R12"
+      ],
+      "rationale": "The founder describes a recurring merchandising use case; the research cited is not identified."
+    },
+    {
+      "venture": "scentsation",
+      "criterion": "advantage",
+      "rung": 2,
+      "sources": [
+        "R12",
+        "R13"
+      ],
+      "rationale": "A local product-display scent zone is specific; ScentAir's store-wide service is the incumbent alternative. No sales-lift result is published."
+    },
+    {
+      "venture": "scentsation",
+      "criterion": "buyer",
+      "rung": 2,
+      "sources": [
+        "R12"
+      ],
+      "rationale": "A retailer or brand as payer is a hypothesis."
     },
     {
       "venture": "scentsation",
@@ -692,7 +658,62 @@
       "sources": [
         "R12"
       ],
-      "rationale": "A concept is described; no reviewed source establishes a built and tested product. This rates the documented maturity only."
+      "rationale": "A concept is described; no public source reports a built product. This rates what is documented."
+    },
+    {
+      "venture": "scentsation",
+      "criterion": "validation",
+      "rung": 1,
+      "sources": [
+        "R12"
+      ],
+      "rationale": "Judgement on public sources: no outside engagement, discovery or trial is reported. Public silence does not prove none happened."
+    },
+    {
+      "venture": "tango",
+      "criterion": "expertise",
+      "rung": 3,
+      "sources": [
+        "R14"
+      ],
+      "rationale": "The founder is a doctoral candidate in bioengineering research, with senior advisers in science and health. No industry delivery record."
+    },
+    {
+      "venture": "tango",
+      "criterion": "coverage",
+      "rung": 2,
+      "sources": [
+        "R14"
+      ],
+      "rationale": "Researchers and advisers are named; no commercial lead or full-time operators."
+    },
+    {
+      "venture": "tango",
+      "criterion": "need",
+      "rung": 2,
+      "sources": [
+        "R14"
+      ],
+      "rationale": "The team describes recurring sleep disruption for couples; no burden measurement is supplied."
+    },
+    {
+      "venture": "tango",
+      "criterion": "advantage",
+      "rung": 2,
+      "sources": [
+        "R14",
+        "R15"
+      ],
+      "rationale": "Partner-triggered feedback is a specific design proposition beside single-user positional devices. No multi-night comparison."
+    },
+    {
+      "venture": "tango",
+      "criterion": "buyer",
+      "rung": 2,
+      "sources": [
+        "R14"
+      ],
+      "rationale": "Direct-to-consumer or referral payers are hypotheses."
     },
     {
       "venture": "tango",
@@ -701,125 +722,156 @@
       "sources": [
         "R14"
       ],
-      "rationale": "The source explicitly reports ongoing prototype iteration. This new rubric distinguishes prototype development from demonstrated performance."
+      "rationale": "A prototype exists and is being iterated for wearability, cost and accuracy."
+    },
+    {
+      "venture": "tango",
+      "criterion": "validation",
+      "rung": 1,
+      "sources": [
+        "R14"
+      ],
+      "rationale": "Judgement on public sources: no outside users, trials or discovery are reported. Public silence does not prove none happened."
+    },
+    {
+      "venture": "automated-breast-mri-reporting",
+      "criterion": "expertise",
+      "rung": 5,
+      "sources": [
+        "R12",
+        "R18"
+      ],
+      "rationale": "The team includes Ralph Highnam, co-founder of Volpara Health, whose breast-screening software is reported in use across 39 countries: comparable venture built and scaled."
+    },
+    {
+      "venture": "automated-breast-mri-reporting",
+      "criterion": "coverage",
+      "rung": 4,
+      "sources": [
+        "R14",
+        "R18"
+      ],
+      "rationale": "ABI engineering researchers, a clinical radiology collaborator and a founder with commercial scale-up experience are named."
+    },
+    {
+      "venture": "automated-breast-mri-reporting",
+      "criterion": "need",
+      "rung": 2,
+      "sources": [
+        "R12"
+      ],
+      "rationale": "The team describes faster reporting for high-risk women; the reporting burden is not independently quantified here."
+    },
+    {
+      "venture": "automated-breast-mri-reporting",
+      "criterion": "advantage",
+      "rung": 2,
+      "sources": [
+        "R12",
+        "R16"
+      ],
+      "rationale": "Digital-twin measurement and prior-scan comparison are specific; Philips already offers automated breast MRI reporting features. The team's 'no product automates this' is its own claim."
+    },
+    {
+      "venture": "automated-breast-mri-reporting",
+      "criterion": "buyer",
+      "rung": 3,
+      "sources": [
+        "R19"
+      ],
+      "rationale": "Continuity lead: the ABI breast workflow project names Anthony Doyle at Auckland City Hospital as clinical collaborator, a buyer-side party. Its link to the venture entity is not confirmed."
     },
     {
       "venture": "automated-breast-mri-reporting",
       "criterion": "maturity",
-      "rung": 1,
+      "rung": 3,
       "sources": [
-        "R12"
+        "R19"
       ],
-      "rationale": "The proposed workflow is described, but related research is not treated as a demonstration of this product."
+      "rationale": "Continuity lead: the ABI workflow has a co-designed radiologist tool in ongoing retrospective clinical studies; external validation on 230 patients is planned."
     },
     {
-      "venture": "ivf-decision-support-tool",
-      "criterion": "validation",
-      "rung": 2,
-      "sources": [
-        "R01"
-      ],
-      "rationale": "Fertility Associates is named as a development collaborator. This meets co-development, not a paid pilot or a validated clinical endpoint."
-    },
-    {
-      "venture": "deployable-space-optics",
-      "criterion": "validation",
-      "rung": 2,
-      "sources": [
-        "R05"
-      ],
-      "rationale": "The abstract describes work for Vyoma and includes buyer-side authorship. It supports an active development relationship, not disclosed signed procurement terms."
-    },
-    {
-      "venture": "pollsport",
+      "venture": "automated-breast-mri-reporting",
       "criterion": "validation",
       "rung": 3,
       "sources": [
-        "R10"
+        "R19"
       ],
-      "rationale": "The observed live profile reports external streamer trials. Trial participation is separate from technical maturity and does not establish repeat paid uptake."
+      "rationale": "Continuity lead: the co-designed tool is developed with a named hospital clinical collaborator. No pilot contract is shown."
     }
   ],
   "open": [
     {
       "venture": "automated-breast-mri-reporting",
       "criterion": "economics",
-      "reason": "No reviewed price, full delivery cost or repeat contribution data; an attractive business model is a hypothesis, not measured economics."
+      "reason": "No published price, delivery cost or contribution data; any business model is a hypothesis, not measured economics.",
+      "judgement_rung": 2
     },
     {
       "venture": "automated-breast-mri-reporting",
       "criterion": "opportunity",
-      "reason": "No compatible buyer count and defensible revenue unit for the initial reachable market; broad sector forecasts are context only."
-    },
-    {
-      "venture": "automated-breast-mri-reporting",
-      "criterion": "validation",
-      "reason": "No reviewed source establishes the discovery, co-development or product-trial anchor; public silence does not prove no customer activity."
+      "reason": "No published buyer count and revenue unit for the initial reachable market; broad sector forecasts are context only.",
+      "judgement_rung": 2
     },
     {
       "venture": "deployable-space-optics",
       "criterion": "economics",
-      "reason": "No reviewed price, full delivery cost or repeat contribution data; an attractive business model is a hypothesis, not measured economics."
+      "reason": "No published price, delivery cost or contribution data; any business model is a hypothesis, not measured economics.",
+      "judgement_rung": 2
     },
     {
       "venture": "deployable-space-optics",
       "criterion": "opportunity",
-      "reason": "No compatible buyer count and defensible revenue unit for the initial reachable market; broad sector forecasts are context only."
+      "reason": "No published buyer count and revenue unit for the initial reachable market; broad sector forecasts are context only.",
+      "judgement_rung": 2
     },
     {
       "venture": "ivf-decision-support-tool",
       "criterion": "economics",
-      "reason": "No reviewed price, full delivery cost or repeat contribution data; an attractive business model is a hypothesis, not measured economics."
+      "reason": "No published price, delivery cost or contribution data; any business model is a hypothesis, not measured economics.",
+      "judgement_rung": 2
     },
     {
       "venture": "ivf-decision-support-tool",
       "criterion": "opportunity",
-      "reason": "No compatible buyer count and defensible revenue unit for the initial reachable market; broad sector forecasts are context only."
-    },
-    {
-      "venture": "pollsport",
-      "criterion": "advantage",
-      "reason": "Existing prediction/engagement alternatives are identified, but no supported feature/performance distinction for NextPlay was established."
+      "reason": "No published buyer count and revenue unit for the initial reachable market; broad sector forecasts are context only.",
+      "judgement_rung": 2
     },
     {
       "venture": "pollsport",
       "criterion": "economics",
-      "reason": "No reviewed price, full delivery cost or repeat contribution data; an attractive business model is a hypothesis, not measured economics."
+      "reason": "No published price, delivery cost or contribution data; any business model is a hypothesis, not measured economics.",
+      "judgement_rung": 2
     },
     {
       "venture": "pollsport",
       "criterion": "opportunity",
-      "reason": "No compatible buyer count and defensible revenue unit for the initial reachable market; broad sector forecasts are context only."
+      "reason": "No published buyer count and revenue unit for the initial reachable market; broad sector forecasts are context only.",
+      "judgement_rung": 2
     },
     {
       "venture": "scentsation",
       "criterion": "economics",
-      "reason": "No reviewed price, full delivery cost or repeat contribution data; an attractive business model is a hypothesis, not measured economics."
+      "reason": "No published price, delivery cost or contribution data; any business model is a hypothesis, not measured economics.",
+      "judgement_rung": 1
     },
     {
       "venture": "scentsation",
       "criterion": "opportunity",
-      "reason": "No compatible buyer count and defensible revenue unit for the initial reachable market; broad sector forecasts are context only."
-    },
-    {
-      "venture": "scentsation",
-      "criterion": "validation",
-      "reason": "No reviewed source establishes the discovery, co-development or product-trial anchor; public silence does not prove no customer activity."
+      "reason": "No published buyer count and revenue unit for the initial reachable market; broad sector forecasts are context only.",
+      "judgement_rung": 2
     },
     {
       "venture": "tango",
       "criterion": "economics",
-      "reason": "No reviewed price, full delivery cost or repeat contribution data; an attractive business model is a hypothesis, not measured economics."
+      "reason": "No published price, delivery cost or contribution data; any business model is a hypothesis, not measured economics.",
+      "judgement_rung": 2
     },
     {
       "venture": "tango",
       "criterion": "opportunity",
-      "reason": "No compatible buyer count and defensible revenue unit for the initial reachable market; broad sector forecasts are context only."
-    },
-    {
-      "venture": "tango",
-      "criterion": "validation",
-      "reason": "No reviewed source establishes the discovery, co-development or product-trial anchor; public silence does not prove no customer activity."
+      "reason": "No published buyer count and revenue unit for the initial reachable market; broad sector forecasts are context only.",
+      "judgement_rung": 2
     }
   ]
 }

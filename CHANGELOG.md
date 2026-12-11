@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+### Velocity rubric v2: rungs set for pre-seed evidence
+
+- The current Velocity analyst assessment uses rubric v2 (11 December 2026). Its rungs describe
+  evidence a pre-seed venture can show (for example "a product shipped to outside users", "named
+  co-development partner", "paid pilot or contract"), so rungs 1 to 5 all occur. The old rungs
+  were Series A evidence and bunched every venture at rungs 1 to 3.
+- Ratings were reviewed with the owner and re-sourced: 42 sourced draft judgements and 12
+  explained unknowns (economics and reachable opportunity for all six). Two new sources: the
+  Breast MRI team's Volpara co-founder and the ABI breast-workflow project (a continuity lead).
+- Each unknown carries a disclosed judgement rung. The example README adds a labelled
+  judgement reading beside the evidence-only ranges; the ranges are unchanged in kind.
+- Results now certifies two tiers under Generalist. Engine, schema and MAVT maths are unchanged;
+  the award-day and first December snapshots stay fixed.
+
 ### Venture screening with unknown evidence
 
 - A current Velocity analyst assessment keeps six ventures and nine criteria, 38 sourced draft
