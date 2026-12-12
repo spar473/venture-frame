@@ -3,10 +3,12 @@
 import hashlib
 import json
 from collections import Counter, defaultdict
+from collections.abc import Iterable
+from typing import Literal
 
 from mcda_studio.domain.common import DomainModel, Issue, Severity
 from mcda_studio.domain.errors import ModelStructureError, StaleRevisionError, ValidationFailed
-from mcda_studio.domain.evidence import EvidenceDossier
+from mcda_studio.domain.evidence import Claim, EvidenceDossier
 from mcda_studio.domain.measurements import Measurement
 from mcda_studio.domain.project import Project
 from mcda_studio.domain.scales import ScaleType
@@ -191,3 +193,51 @@ def compile_copy(project: Project, dossier: EvidenceDossier, review_digest: str)
             result, change.alternative_id, change.criterion_id, change.after
         )
     return result
+
+
+#: A dossier marks a rating that rests on judgement by starting its source description with this.
+JUDGEMENT_PREFIX = "Judgement"
+
+#: How far a rating's evidence has been checked, derived from stored claims only (no stored tag).
+EvidenceTag = Literal["verified", "self_reported", "judgement", "unreviewed", "unknown"]
+
+#: Weakest first: a cell with several live claims takes the weakest tag among them.
+_TAG_ORDER: tuple[EvidenceTag, ...] = ("unreviewed", "judgement", "self_reported", "verified")
+
+
+def claim_tag(claim: Claim) -> EvidenceTag | None:
+    """Tag one claim; a rejected claim has none.
+
+    Judgement: the source description starts with the judgement prefix, whoever reviewed it.
+    Verified: an independent source, accepted or corrected by a person. Self-reported: a
+    self-reported source, accepted or corrected by a person. Anything else is unreviewed.
+    """
+    review = claim.review.status if claim.review else None
+    if review == "rejected":
+        return None
+    if claim.source.description.startswith(JUDGEMENT_PREFIX):
+        return "judgement"
+    if review in ("accepted", "corrected"):
+        if claim.source.classification == "independent":
+            return "verified"
+        if claim.source.classification == "self_reported":
+            return "self_reported"
+    return "unreviewed"
+
+
+def cell_tag(
+    measurement: Measurement | None, claims: Iterable[Claim], preferred: str | None = None
+) -> EvidenceTag:
+    """Tag one rating cell. Missing is unknown, never a low or a judged value.
+
+    ``preferred`` names the claim whose value the cell holds, when one does; otherwise the
+    weakest tag among the cell's live claims is used. A rated cell with no live claim is
+    unreviewed.
+    """
+    if measurement is None:
+        return "unknown"
+    tags = {c.id: tag for c in claims if (tag := claim_tag(c)) is not None}
+    if preferred in tags:
+        return tags[preferred]
+    live = list(tags.values())
+    return min(live, key=_TAG_ORDER.index) if live else "unreviewed"

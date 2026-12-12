@@ -4882,6 +4882,10 @@ export interface components {
         };
         /** EvidenceInspection */
         EvidenceInspection: {
+            /** Claim Tags */
+            claim_tags: {
+                [key: string]: "verified" | "self_reported" | "judgement" | "unreviewed" | "unknown";
+            };
             dossier: components["schemas"]["EvidenceDossier-Output"];
             preview: components["schemas"]["EvidencePreview-Output"];
             /** Support */
@@ -6232,6 +6236,11 @@ export interface components {
              * @enum {string}
              */
             status: "supported" | "unsupported" | "unverified" | "missing";
+            /**
+             * Tag
+             * @enum {string}
+             */
+            tag: "verified" | "self_reported" | "judgement" | "unreviewed" | "unknown";
         };
         /**
          * MeasurementTrace
@@ -8511,6 +8520,13 @@ export interface components {
         Rating: {
             /** Claim Ids */
             claim_ids: string[];
+            /**
+             * Claim Tags
+             * @default {}
+             */
+            claim_tags: {
+                [key: string]: "verified" | "self_reported" | "judgement" | "unreviewed" | "unknown";
+            };
             /** Criterion Id */
             criterion_id: string;
             /** Measurement */
@@ -8519,6 +8535,8 @@ export interface components {
             name: string;
             /** Rubric Text */
             rubric_text: string;
+            /** Tag */
+            tag: ("verified" | "self_reported" | "judgement" | "unreviewed" | "unknown") | null;
         };
         /** Rebind */
         "Rebind-Input": {

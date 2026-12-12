@@ -1,0 +1,124 @@
+"""Evidence tags are derived from stored claims; missing stays unknown, never low or judged."""
+
+import json
+from collections import Counter
+from datetime import UTC, date, datetime
+from pathlib import Path
+
+import pytest
+
+from mcda_studio.domain.evidence import Claim, EvidenceDossier, Origin, Review, Source
+from mcda_studio.services import screening_details_service
+from mcda_studio.services.evidence_service import cell_tag, claim_tag
+from mcda_studio.services.evidence_workspace_service import inspect
+from mcda_studio.storage.json_repository import JsonProjectRepository
+
+ROOT = Path(__file__).parents[2]
+
+
+def claim(
+    claim_id="c",
+    description="Observed: a figure",
+    classification="independent",
+    review=None,
+    kind="human",
+):
+    return Claim(
+        id=claim_id,
+        alternative_id="a",
+        criterion_id="x",
+        value=1.0,
+        unit=None,
+        source=Source(
+            name="Source",
+            reference="https://example.invalid",
+            date=date(2026, 11, 1),
+            description=description,
+            classification=classification,
+        ),
+        origin=Origin(kind=kind, proposed_by="someone", tool_id="t" if kind == "tool" else None),
+        review=None
+        if review is None
+        else Review(
+            status=review,
+            reviewer="Reviewer",
+            reviewed_at=datetime(2026, 11, 2, tzinfo=UTC),
+            corrected_value=2.0 if review == "corrected" else None,
+        ),
+    )
+
+
+@pytest.mark.parametrize(
+    ("kwargs", "expected"),
+    [
+        ({"review": "accepted"}, "verified"),
+        ({"review": "corrected"}, "verified"),
+        ({"classification": "self_reported", "review": "accepted"}, "self_reported"),
+        ({"classification": "unknown", "review": "accepted"}, "unreviewed"),
+        ({}, "unreviewed"),
+        ({"kind": "tool"}, "unreviewed"),
+        ({"description": "Judgement: rubric level", "review": "accepted"}, "judgement"),
+        ({"description": "Judgement: rubric level", "kind": "tool"}, "judgement"),
+        ({"review": "rejected"}, None),
+        ({"description": "Judgement: rubric level", "review": "rejected"}, None),
+    ],
+)
+def test_claim_tag(kwargs, expected):
+    assert claim_tag(claim(**kwargs)) == expected
+
+
+def test_cell_tag_missing_is_unknown_even_with_claims():
+    assert cell_tag(None, [claim(review="accepted")]) == "unknown"
+
+
+def test_cell_tag_rated_without_live_claim_is_unreviewed():
+    assert cell_tag(3.0, []) == "unreviewed"
+    assert cell_tag(3.0, [claim(review="rejected")]) == "unreviewed"
+
+
+def test_cell_tag_prefers_the_matching_claim_otherwise_the_weakest():
+    strong = claim("s", review="accepted")
+    weak = claim("w", classification="self_reported", review="accepted")
+    assert cell_tag(3.0, [strong, weak]) == "self_reported"
+    assert cell_tag(3.0, [strong, weak], preferred="s") == "verified"
+    assert cell_tag(3.0, [strong, claim("r", review="rejected")], preferred="r") == "verified"
+
+
+def test_case2_claim_tags_match_the_shipped_dossier():
+    dossier = EvidenceDossier.model_validate(
+        json.loads((ROOT / "examples/nz_venture_screening/evidence.json").read_text("utf-8"))
+    )
+    counts = Counter(claim_tag(c) for c in dossier.claims)
+    assert counts == {"judgement": 83, "verified": 40, "self_reported": 30, "unreviewed": 1}
+
+
+def test_inspection_and_details_carry_engine_tags_without_changing_inputs():
+    folder = ROOT / "examples/nz_venture_screening"
+    project = JsonProjectRepository().load(folder / "project.json")
+    raw = (folder / "evidence.json").read_text("utf-8")
+    dossier = EvidenceDossier.model_validate_json(raw)
+    before = project.fingerprint()
+    result = inspect(project, dossier)
+    assert result.claim_tags == {c.id: t for c in dossier.claims if (t := claim_tag(c)) is not None}
+    assert {s.tag for s in result.support} <= {
+        "verified",
+        "self_reported",
+        "judgement",
+        "unreviewed",
+        "unknown",
+    }
+    for cell in result.support:
+        assert (cell.tag == "unknown") == (cell.measurement is None)
+    details = screening_details_service.screening_details(
+        project, project.analysis, dossier=dossier, alternative_id=project.alternatives[0].id
+    )
+    ratings = details.alternative.ratings
+    assert ratings and all(r.tag is not None for r in ratings)
+    assert all(set(r.claim_tags) <= set(r.claim_ids) for r in ratings)
+    no_dossier = screening_details_service.screening_details(
+        project, project.analysis, alternative_id=project.alternatives[0].id
+    )
+    assert all(r.tag is None and r.claim_tags == {} for r in no_dossier.alternative.ratings)
+    assert project.fingerprint() == before and dossier.model_dump_json() == (
+        EvidenceDossier.model_validate_json(raw).model_dump_json()
+    )

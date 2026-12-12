@@ -28,8 +28,8 @@ function details(id = "a", ctx = context, value = .7): ScreeningDetails {
           local_weight: .1234567890123456, weight_change: .3765432109876544, other_alternative_id: "b", class_after_id: null, tied_with: [] } },
       header_facts: [], requirements: null, questions: [],
       contributions: [{ criterion_id: "cost", name: "Cost", contribution: .4 }, { criterion_id: "quality", name: "Quality", contribution: .3 }],
-      ratings: [{ criterion_id: "cost", name: "Cost", measurement: 8, rubric_text: project.criteria.find(c => c.id === "cost")?.description ?? "", claim_ids: ["quote"] },
-        { criterion_id: "quality", name: "Quality", measurement: 6, rubric_text: "", claim_ids: [] }],
+      ratings: [{ criterion_id: "cost", name: "Cost", measurement: 8, rubric_text: project.criteria.find(c => c.id === "cost")?.description ?? "", claim_ids: ["quote"], tag: "judgement", claim_tags: { quote: "judgement" } },
+        { criterion_id: "quality", name: "Quality", measurement: 6, rubric_text: "", claim_ids: [], tag: "unreviewed", claim_tags: {} }],
     } };
 }
 const tick = async () => act(async () => { await vi.advanceTimersByTimeAsync(125); });

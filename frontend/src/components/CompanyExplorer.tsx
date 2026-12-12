@@ -6,6 +6,7 @@ import { CompanyExplorationContext, ratingExplanation, type CompanyExploration }
 import { Caveat, InfoDisclosure } from "./InfoDisclosure";
 import { Modal } from "./ui";
 import { RatingHint } from "./RatingHint";
+import { EvidenceTagBadge } from "./EvidenceTagBadge";
 import { MessageText } from "./IssueText";
 import { displayCompact, displayNumber } from "./results/numberDisplay";
 import { closestChangePlain, type ChangeNames } from "./results/closestChange";
@@ -119,13 +120,12 @@ function DetailSections({ result, project, context, dossier, studyEvidence, onSe
     </section>
     <section aria-label="Company ratings and sources"><h3>Ratings and sources</h3>
       {!boundDossier && <p>No verified evidence dossier is loaded. {studyEvidence && <button type="button" onClick={studyEvidence.load}>Load the study's evidence</button>}</p>}
-      {detail.ratings.map(rating => <details key={rating.criterion_id}><summary>{rating.name} · {displayCompact(rating.measurement ?? "Not stated")}</summary>
+      {detail.ratings.map(rating => <details key={rating.criterion_id}><summary>{rating.name} · {displayCompact(rating.measurement ?? "Not stated")}<EvidenceTagBadge tag={rating.tag}/></summary>
         <p>{rating.rubric_text || "No rubric text stated."}</p>
         {rating.claim_ids.length ? <ul>{rating.claim_ids.map(id => {
           const claim = boundDossier?.claims.find(c => c.id === id);
           if (!claim) return null;
-          const kind = /^(Observed|Judgement|Proxy)\s*:/i.exec(claim.source.description)?.[1] ?? "Unclassified";
-          return <li key={id}><p><strong>{kind}</strong> · {claim.review?.status ?? "unreviewed"}</p>
+          return <li key={id}><p><EvidenceTagBadge tag={rating.claim_tags[id]}/> · {claim.review?.status ?? "unreviewed"}</p>
             <p>{/^https?:\/\//i.test(claim.source.reference) ? <a href={claim.source.reference} target="_blank" rel="noreferrer">{claim.source.name}</a> : claim.source.name} · {claim.source.date}</p>
             <p>{claim.source.description}</p><InfoDisclosure label={`Claim details for ${claim.source.name}`}><code>{claim.id}</code> · {claim.source.reference} {claim.source.location} · {claim.source.classification}<br/>
               Proposed by {claim.origin.proposed_by} ({claim.origin.kind}) {claim.origin.tool_id} {claim.origin.tool_version}

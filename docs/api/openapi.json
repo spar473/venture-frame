@@ -8624,6 +8624,20 @@
       "EvidenceInspection": {
         "additionalProperties": false,
         "properties": {
+          "claim_tags": {
+            "additionalProperties": {
+              "enum": [
+                "verified",
+                "self_reported",
+                "judgement",
+                "unreviewed",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            "title": "Claim Tags",
+            "type": "object"
+          },
           "dossier": {
             "$ref": "#/components/schemas/EvidenceDossier-Output"
           },
@@ -8655,6 +8669,7 @@
           "preview",
           "support",
           "support_available",
+          "claim_tags",
           "workspace_exportable"
         ],
         "title": "EvidenceInspection",
@@ -12425,6 +12440,17 @@
             ],
             "title": "Status",
             "type": "string"
+          },
+          "tag": {
+            "enum": [
+              "verified",
+              "self_reported",
+              "judgement",
+              "unreviewed",
+              "unknown"
+            ],
+            "title": "Tag",
+            "type": "string"
           }
         },
         "required": [
@@ -12433,7 +12459,8 @@
           "measurement",
           "status",
           "claim_ids",
-          "accepted_claim_ids"
+          "accepted_claim_ids",
+          "tag"
         ],
         "title": "MeasurementSupport",
         "type": "object"
@@ -19656,6 +19683,23 @@
             "title": "Claim Ids",
             "type": "array"
           },
+          "claim_tags": {
+            "default": {},
+            "patternProperties": {
+              "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,63}$": {
+                "enum": [
+                  "verified",
+                  "self_reported",
+                  "judgement",
+                  "unreviewed",
+                  "unknown"
+                ],
+                "type": "string"
+              }
+            },
+            "title": "Claim Tags",
+            "type": "object"
+          },
           "criterion_id": {
             "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,63}$",
             "title": "Criterion Id",
@@ -19682,6 +19726,24 @@
           "rubric_text": {
             "title": "Rubric Text",
             "type": "string"
+          },
+          "tag": {
+            "anyOf": [
+              {
+                "enum": [
+                  "verified",
+                  "self_reported",
+                  "judgement",
+                  "unreviewed",
+                  "unknown"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tag"
           }
         },
         "required": [
@@ -19689,7 +19751,9 @@
           "name",
           "measurement",
           "rubric_text",
-          "claim_ids"
+          "claim_ids",
+          "tag",
+          "claim_tags"
         ],
         "title": "Rating",
         "type": "object"

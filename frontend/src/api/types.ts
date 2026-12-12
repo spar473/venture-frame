@@ -208,3 +208,4 @@ export type ProxyInputs = S["ProxyInputs-Output"];
 export type ProxyInspection = S["ProxyInspection"];
 export type ProxyPairRequest = S["ProxyPairRequest-Input"];
 export type ProxyComparisonBundle = S["ProxyComparisonBundle"];
+export type EvidenceTag = S["MeasurementSupport"]["tag"];

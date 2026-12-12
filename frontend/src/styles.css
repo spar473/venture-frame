@@ -154,6 +154,9 @@ td.cell-unknown { background: var(--accent-soft); }
 .badge.bad { background: var(--danger-soft); color: var(--danger); }
 .badge.warn { background: var(--warn-soft); color: var(--warn); }
 .badge.unknown { background: var(--accent-soft); color: var(--accent); }
+.badge.option { background: var(--option-soft); color: var(--option); }
+.badge.verified { background: var(--ok-soft); color: var(--ok); }
+.badge.evidence-tag { margin-left: 6px; font-weight: 600; }
 .banner { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; margin: 8px 16px; border-radius: var(--radius); border: 1px solid; }
 .dashboard .banner { margin: 8px 0; }
 .banner.error { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }

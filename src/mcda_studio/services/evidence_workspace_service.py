@@ -20,6 +20,8 @@ class MeasurementSupport(DomainModel):
     status: Literal["supported", "unsupported", "unverified", "missing"]
     claim_ids: list[str]
     accepted_claim_ids: list[str]
+    #: How far the cell's evidence has been checked; missing is unknown.
+    tag: evidence.EvidenceTag
 
 
 class EvidenceInspection(DomainModel):
@@ -28,6 +30,8 @@ class EvidenceInspection(DomainModel):
     preview: evidence.EvidencePreview
     support: list[MeasurementSupport]
     support_available: bool
+    #: Each live claim's tag, by claim id; a rejected claim is left out.
+    claim_tags: dict[str, evidence.EvidenceTag]
     workspace_exportable: bool
 
 
@@ -99,6 +103,11 @@ def inspect(project: Project, document: EvidenceDossier | EvidenceWorkspace) -> 
                         status=status,
                         claim_ids=claims,
                         accepted_claim_ids=matching,
+                        tag=evidence.cell_tag(
+                            raw.get(cell),
+                            [c for c in dossier.claims if c.id in claims],
+                            matching[0] if matching else None,
+                        ),
                     )
                 )
     return EvidenceInspection(
@@ -107,6 +116,9 @@ def inspect(project: Project, document: EvidenceDossier | EvidenceWorkspace) -> 
         preview=report,
         support=support,
         support_available=available,
+        claim_tags={
+            c.id: tag for c in dossier.claims if (tag := evidence.claim_tag(c)) is not None
+        },
         workspace_exportable=workspace.source_project.fingerprint() == dossier.project_fingerprint,
     )
 

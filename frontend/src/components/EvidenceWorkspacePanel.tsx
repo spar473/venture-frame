@@ -11,6 +11,7 @@ import { ArtifactBindingStatus } from "./ArtifactBindingStatus";
 import { EvidenceCompilationPanel, MeasurementChanges } from "./EvidenceCompilationPanel";
 import { saveDownload } from "./results/downloads";
 import { InfoDisclosure } from "./InfoDisclosure";
+import { EvidenceTagBadge } from "./EvidenceTagBadge";
 import { displayNumber } from "./results/numberDisplay";
 import { IssueText } from "./IssueText";
 
@@ -177,7 +178,7 @@ export function EvidenceWorkspacePanel({ project, fingerprint, active, onDossier
       <h3>Measurement support in the current project</h3>
       <p>Unsupported: no claim recorded here. Unverified: claims exist, but no accepted value matches the measurement. Missing: no measurement entered. These labels do not determine numerical validity. Supported means an accepted matching claim, not proof of accuracy.</p>
       {!result.support_available ? <p>Support assessment unavailable until dossier issues are resolved.</p> : <ul aria-label="Measurement support">{result.support.map(cell => <li key={`${cell.alternative_id}-${cell.criterion_id}`}>
-        {project.alternatives.find(a => a.id === cell.alternative_id)?.name} / {project.criteria.find(c => c.id === cell.criterion_id)?.name}: {typeof cell.measurement === "number" ? displayNumber(cell.measurement) : cell.measurement ?? "no measurement"} · {cell.status}{cell.accepted_claim_ids.length > 0 && <InfoDisclosure label="Support details">Accepted claims: {cell.accepted_claim_ids.join(", ")}</InfoDisclosure>}.
+        {project.alternatives.find(a => a.id === cell.alternative_id)?.name} / {project.criteria.find(c => c.id === cell.criterion_id)?.name}: {typeof cell.measurement === "number" ? displayNumber(cell.measurement) : cell.measurement ?? "no measurement"} · {cell.status}<EvidenceTagBadge tag={cell.tag}/>{cell.accepted_claim_ids.length > 0 && <InfoDisclosure label="Support details">Accepted claims: {cell.accepted_claim_ids.join(", ")}</InfoDisclosure>}.
       </li>)}</ul>}
       {recorded && <section aria-label="Recorded evidence compilation">
         <h3>Recorded compilation</h3>
