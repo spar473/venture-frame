@@ -27,6 +27,7 @@ from mcda_studio.domain.scales import AnchorMode, ScaleType
 from mcda_studio.domain.validation import ValidationReport
 from mcda_studio.domain.weight_samples import WeightSamples
 from mcda_studio.methods.base import Capability
+from mcda_studio.services.brief_service import BriefWording
 from mcda_studio.services.decision_record_service import (
     MAX_ARTIFACTS,
     DecisionRecordV2,
@@ -224,6 +225,19 @@ class ScreeningReportRequest(EvaluateDraftRequest):
         Annotated[list[Annotated[str, Field(min_length=1, max_length=300)]], Field(max_length=20)]
         | None
     ) = None
+
+
+class AlternativeBriefRequest(EvaluateDraftRequest):
+    alternative_id: Id
+    dossier: EvidenceDossier | None = None
+    #: A decision record (version 1 or 2); verified before it is shown.
+    decision: dict[str, Any] | None = None
+    #: The same record as the file's own text. A browser's JSON parser turns -0.0 into 0, which
+    #: changes a sealed record's digest, so a file read in the browser is sent unparsed.
+    decision_text: Annotated[str, Field(max_length=50_000_000)] | None = None
+    profile_ids: Annotated[list[Id], Field(max_length=50)] | None = None
+    generated_on: date | None = None
+    wording: BriefWording | None = None
 
 
 class ScreeningSummaryOptions(AnalysisOptions):

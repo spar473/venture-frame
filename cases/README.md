@@ -9,6 +9,7 @@ briefs. The award-day and first December reports in the table remain historical 
 
 | # | Case | Brief | Screening report |
 | --- | --- | --- | --- |
+| — | **Investment memos:** one page per company for case 2 and the Velocity analyst assessment | [All memos](memos/README.md) | [Upstock](https://spar473.github.io/venture-frame/cases/memos/case-2/upstock.html) · [file](memos/case-2/upstock.html) |
 | 1 | **Venture screening: four NZ deep-tech startups:** the original deep-tech study, the September 2026 study this project reproduces | [Brief](1-original-deep-tech-study/README.md) | [Open](https://spar473.github.io/venture-frame/cases/1-original-deep-tech-study/screening-report.html) · [file](1-original-deep-tech-study/screening-report.html) |
 | 2 | **Venture screening: eight NZ startups:** two partner weightings, a fund mandate | [Brief](2-venture-screening/README.md) | [Open](https://spar473.github.io/venture-frame/cases/2-venture-screening/screening-report.html) · [file](2-venture-screening/screening-report.html) |
 | 3 | **Venture screening: five NZ first rounds:** a first-round retrospective of five companies, beside what happened next | [Brief](3-first-round-retrospective/README.md) | [Open](https://spar473.github.io/venture-frame/cases/3-first-round-retrospective/screening-report.html) · [file](3-first-round-retrospective/screening-report.html) |

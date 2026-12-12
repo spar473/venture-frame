@@ -1066,6 +1066,117 @@
         "title": "AlternativeAcceptability",
         "type": "object"
       },
+      "AlternativeBriefRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "alternative_id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,63}$",
+            "title": "Alternative Id",
+            "type": "string"
+          },
+          "configuration": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnalysisConfiguration-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "decision": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision"
+          },
+          "decision_text": {
+            "anyOf": [
+              {
+                "maxLength": 50000000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Text"
+          },
+          "dossier": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvidenceDossier-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "generated_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generated On"
+          },
+          "profile_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,63}$",
+                  "type": "string"
+                },
+                "maxItems": 50,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile Ids"
+          },
+          "project": {
+            "$ref": "#/components/schemas/Project-Input"
+          },
+          "weight_samples": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WeightSamples"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "wording": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BriefWording"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "project",
+          "alternative_id"
+        ],
+        "title": "AlternativeBriefRequest",
+        "type": "object"
+      },
       "AlternativeClassChanges": {
         "additionalProperties": false,
         "properties": {
@@ -3026,6 +3137,35 @@
           "rule"
         ],
         "title": "BreakEven",
+        "type": "object"
+      },
+      "BriefWording": {
+        "additionalProperties": false,
+        "description": "A product's words for the brief. The defaults are domain-neutral.",
+        "properties": {
+          "framing": {
+            "default": "",
+            "maxLength": 300,
+            "title": "Framing",
+            "type": "string"
+          },
+          "not_assessed": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Not Assessed",
+            "type": "array"
+          },
+          "title": {
+            "default": "Alternative brief",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "title": "BriefWording",
         "type": "object"
       },
       "Calculation": {
@@ -28097,6 +28237,48 @@
           }
         },
         "summary": "Preview Ahp Matrix",
+        "tags": [
+          "analysis"
+        ]
+      }
+    },
+    "/api/alternative-brief": {
+      "post": {
+        "description": "One self-contained HTML page about one alternative of the draft project: its reading\nunder each profile, ratings with evidence and weight reasons, risks, open questions and\nevidence quality. A recommendation appears only from a supplied decision record, which\nis verified first. Read-only: nothing is saved.",
+        "operationId": "alternative_brief_draft_api_alternative_brief_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlternativeBriefRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "One self-contained HTML brief about one alternative."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Alternative Brief Draft",
         "tags": [
           "analysis"
         ]

@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 from collections.abc import AsyncIterator
 from contextlib import ExitStack, asynccontextmanager
 from pathlib import Path
@@ -63,6 +64,7 @@ from mcda_studio.methods.base import available_methods, get_method
 from mcda_studio.methods.smaa import samples as weight_samples
 from mcda_studio.runtime import asset_directory, build_identity, package_version
 from mcda_studio.services import analysis_service as svc
+from mcda_studio.services import brief_service as brief
 from mcda_studio.services import calculation_workspace_service as calculations
 from mcda_studio.services import comparison_service as comparisons
 from mcda_studio.services import decision_impact_service as decision_impact
@@ -651,6 +653,55 @@ def _router(examples_dir: Path | None, frontend: Path | None) -> APIRouter:
             media_type="text/html; charset=utf-8",
             headers={
                 "Content-Disposition": 'attachment; filename="screening-report.html"',
+                "Cache-Control": "no-store",
+                "X-Project-Fingerprint": req.project.fingerprint(),
+            },
+        )
+
+    @r.post(
+        "/alternative-brief",
+        response_class=Response,
+        responses={
+            200: {
+                "content": {"text/html": {"schema": {"type": "string"}}},
+                "description": "One self-contained HTML brief about one alternative.",
+            }
+        },
+        tags=["analysis"],
+    )
+    def alternative_brief_draft(req: sc.AlternativeBriefRequest) -> Response:
+        """One self-contained HTML page about one alternative of the draft project: its reading
+        under each profile, ratings with evidence and weight reasons, risks, open questions and
+        evidence quality. A recommendation appears only from a supplied decision record, which
+        is verified first. Read-only: nothing is saved."""
+        if req.decision is not None and req.decision_text is not None:
+            raise ApiError(
+                422, "INVALID_DECISION_RECORD", "give decision or decision_text, not both"
+            )
+        raw = req.decision
+        if req.decision_text is not None:
+            try:
+                raw = json.loads(req.decision_text)
+            except ValueError as exc:
+                raise ApiError(422, "INVALID_DECISION_RECORD", "decision_text is not JSON") from exc
+            if not isinstance(raw, dict):
+                raise ApiError(422, "INVALID_DECISION_RECORD", "decision_text is not a record")
+        html = brief.alternative_brief(
+            req.project,
+            req.alternative_id,
+            req.configuration,
+            req.dossier,
+            _decision_record(raw, "decision"),
+            req.profile_ids,
+            req.generated_on,
+            req.wording,
+        )
+        slug = re.sub(r"[^a-z0-9]+", "-", req.alternative_id.lower()).strip("-") or "alternative"
+        return Response(
+            content=html,
+            media_type="text/html; charset=utf-8",
+            headers={
+                "Content-Disposition": f'attachment; filename="brief-{slug}.html"',
                 "Cache-Control": "no-store",
                 "X-Project-Fingerprint": req.project.fingerprint(),
             },

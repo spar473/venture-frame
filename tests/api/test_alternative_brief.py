@@ -1,0 +1,189 @@
+"""The alternative brief (the investment memo with Venture Frame's wording): the committed
+showcase memos are current, every number is the screening summary's own, a recommendation appears
+only from a verified decision record, and the route and command return the service's bytes."""
+
+import json
+from datetime import date
+from html import escape
+from pathlib import Path
+
+import pytest
+from conftest import EXAMPLES, dump, repo
+from fastapi.testclient import TestClient
+from typer.testing import CliRunner
+
+from mcda_studio.cli import app as cli_app
+from mcda_studio.domain.errors import McdaError
+from mcda_studio.domain.evidence import EvidenceDossier
+from mcda_studio.domain.preferences import AnalysisConfiguration
+from mcda_studio.services.brief_service import BriefWording, alternative_brief
+from mcda_studio.services.decision_record_service import DecisionRecordV2
+from mcda_studio.services.screening_summary_service import screening_summary
+
+ROOT = EXAMPLES.parent
+STUDY = EXAMPLES / "nz_venture_screening"
+VELOCITY = EXAMPLES / "velocity_100k_winners_analyst_2026"
+MEMOS = ROOT / "cases" / "memos"
+WORDING = BriefWording.model_validate_json((MEMOS / "wording.json").read_bytes())
+ON = date(2026, 12, 13)
+
+
+def dossier(folder: Path) -> EvidenceDossier:
+    return EvidenceDossier.model_validate_json((folder / "evidence.json").read_bytes())
+
+
+def record() -> DecisionRecordV2:
+    return DecisionRecordV2.model_validate_json((STUDY / "decision.json").read_bytes())
+
+
+@pytest.mark.parametrize(
+    ("folder", "case", "alternative", "with_record"),
+    [
+        (STUDY, "case-2", "upstock", True),
+        (VELOCITY, "velocity", "ivf-decision-support-tool", False),
+    ],
+)
+def test_the_committed_showcase_memos_are_current(
+    folder: Path, case: str, alternative: str, with_record: bool
+) -> None:
+    project = repo.load(folder / "project.json")
+    html = alternative_brief(
+        project,
+        alternative,
+        None,
+        dossier(folder),
+        record() if with_record else None,
+        None,
+        ON,
+        WORDING,
+    )
+    committed = (MEMOS / case / f"{alternative}.html").read_text(encoding="utf-8")
+    assert html == committed, "stale memo: run scripts/build_memos.py"
+
+
+def test_every_snapshot_number_is_the_screening_summarys_own() -> None:
+    project = repo.load(STUDY / "project.json")
+    html = (MEMOS / "case-2" / "upstock.html").read_text(encoding="utf-8")
+    for profile in project.weight_profiles:
+        summary = screening_summary(
+            project, AnalysisConfiguration(method="mavt_sorting", weight_profile_id=profile.id)
+        )
+        row = next(r for r in summary.rows if r.alternative_id == "upstock")
+        cells = (
+            f"<td>{profile.name}</td><td>{row.rank} of {len(summary.rows)}</td>"
+            f'<td class="num">{row.value:.3f}</td><td>{row.class_name}</td>'
+        )
+        assert cells in html
+
+
+def test_a_recommendation_appears_only_from_a_recorded_decision() -> None:
+    project = repo.load(STUDY / "project.json")
+    bare = alternative_brief(project, "upstock", None, dossier(STUDY))
+    assert "No decision recorded." in bare and "Recorded decision" not in bare
+    other = alternative_brief(project, "hnry", None, dossier(STUDY), record())
+    assert "Another alternative was selected: Upstock." in other
+    chosen = (MEMOS / "case-2" / "upstock.html").read_text(encoding="utf-8")
+    assert "Selected: Upstock." in chosen and escape(record().decision.rationale) in chosen
+    velocity = (MEMOS / "velocity" / "tango.html").read_text(encoding="utf-8")
+    assert "No decision recorded." in velocity
+
+
+def test_an_altered_decision_record_is_refused_not_shown() -> None:
+    project = repo.load(STUDY / "project.json")
+    raw = json.loads((STUDY / "decision.json").read_bytes())
+    raw["decision"]["rationale"] = "Changed after recording."
+    changed = DecisionRecordV2.model_validate(raw)
+    with pytest.raises(McdaError, match="DECISION_RECORD_CHANGED"):
+        alternative_brief(project, "upstock", None, dossier(STUDY), changed)
+
+
+def test_the_engine_defaults_are_neutral_and_unknown_ids_are_refused() -> None:
+    project = repo.load(STUDY / "project.json")
+    html = alternative_brief(project, "wych")
+    assert "<h1>Alternative brief: Wych</h1>" in html
+    assert "Investment memo" not in html and "Not assessed" not in html
+    assert "No evidence dossier was supplied." in html
+    assert "<script" not in html and "http" not in html.split("<style>")[1].split("</style>")[0]
+    with pytest.raises(McdaError, match="Unknown alternative"):
+        alternative_brief(project, "nobody")
+    with pytest.raises(McdaError, match="weight profile"):
+        alternative_brief(project, "wych", profile_ids=["nobody"])
+
+
+def test_ranged_ratings_show_the_attainable_range_and_unknowns() -> None:
+    html = (MEMOS / "velocity" / "ivf-decision-support-tool.html").read_text(encoding="utf-8")
+    assert "no single order" in html and "Unknown ratings:" in html
+    assert '<span class="tag unknown">Unknown</span>' in html
+    assert "Rated 3 against 2 for coverage" in html  # the owner's weight reason
+    for topic in WORDING.not_assessed:
+        assert f"<li>{topic}</li>" in html
+
+
+def test_the_route_returns_the_services_brief(client: TestClient) -> None:
+    project = repo.load(STUDY / "project.json")
+    expected = alternative_brief(
+        project, "upstock", None, dossier(STUDY), record(), None, ON, WORDING
+    )
+    response = client.post(
+        "/api/alternative-brief",
+        json={
+            "project": dump(project),
+            "alternative_id": "upstock",
+            "dossier": dossier(STUDY).model_dump(mode="json"),
+            "decision": json.loads((STUDY / "decision.json").read_bytes()),
+            "generated_on": "2026-12-13",
+            "wording": WORDING.model_dump(mode="json"),
+        },
+    )
+    assert response.status_code == 200, response.text
+    assert response.text == expected
+    assert 'filename="brief-upstock.html"' in response.headers["content-disposition"]
+    assert response.headers["x-project-fingerprint"] == project.fingerprint()
+    # The browser sends the file's own text: -0.0 must reach the digest check unchanged.
+    text = (STUDY / "decision.json").read_text(encoding="utf-8")
+    assert '"promethee_contribution": -0.0' in text
+    as_text = client.post(
+        "/api/alternative-brief",
+        json={
+            "project": dump(project),
+            "alternative_id": "upstock",
+            "dossier": dossier(STUDY).model_dump(mode="json"),
+            "decision_text": text,
+            "generated_on": "2026-12-13",
+            "wording": WORDING.model_dump(mode="json"),
+        },
+    )
+    assert as_text.status_code == 200, as_text.text
+    assert as_text.text == expected
+    for body in (
+        {"decision_text": "not json"},
+        {"decision_text": "[]"},
+        {"decision_text": text, "decision": json.loads(text)},
+    ):
+        refused = client.post(
+            "/api/alternative-brief",
+            json={"project": dump(project), "alternative_id": "upstock", **body},
+        )
+        assert refused.status_code == 422
+        assert refused.json()["error"]["code"] == "INVALID_DECISION_RECORD"
+    bad = client.post(
+        "/api/alternative-brief",
+        json={"project": dump(project), "alternative_id": "upstock", "decision": {"x": 1}},
+    )
+    assert bad.status_code == 422 and bad.json()["error"]["code"] == "INVALID_DECISION_RECORD"
+
+
+def test_the_command_writes_the_same_bytes(tmp_path: Path) -> None:
+    out = tmp_path / "memo.html"
+    result = CliRunner().invoke(
+        cli_app,
+        [
+            "report", "brief", str(STUDY / "project.json"), "--alternative", "upstock",
+            "--evidence", str(STUDY / "evidence.json"), "--decision", str(STUDY / "decision.json"),
+            "--generated-on", "2026-12-13", "--wording", str(MEMOS / "wording.json"),
+            "--out", str(out),
+        ],
+    )  # fmt: skip
+    assert result.exit_code == 0, result.output
+    expected = (MEMOS / "case-2" / "upstock.html").read_text(encoding="utf-8")
+    assert out.read_text(encoding="utf-8") == expected

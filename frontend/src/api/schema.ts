@@ -25,6 +25,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/alternative-brief": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Alternative Brief Draft
+         * @description One self-contained HTML page about one alternative of the draft project: its reading
+         *     under each profile, ratings with evidence and weight reasons, risks, open questions and
+         *     evidence quality. A recommendation appears only from a supplied decision record, which
+         *     is verified first. Read-only: nothing is saved.
+         */
+        post: operations["alternative_brief_draft_api_alternative_brief_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/analysis/export": {
         parameters: {
             query?: never;
@@ -2271,6 +2294,26 @@ export interface components {
             sole_first: components["schemas"]["AcceptabilityEstimate"];
             tied_first: components["schemas"]["AcceptabilityEstimate"];
         };
+        /** AlternativeBriefRequest */
+        AlternativeBriefRequest: {
+            /** Alternative Id */
+            alternative_id: string;
+            configuration?: components["schemas"]["AnalysisConfiguration-Input"] | null;
+            /** Decision */
+            decision?: {
+                [key: string]: unknown;
+            } | null;
+            /** Decision Text */
+            decision_text?: string | null;
+            dossier?: components["schemas"]["EvidenceDossier-Input"] | null;
+            /** Generated On */
+            generated_on?: string | null;
+            /** Profile Ids */
+            profile_ids?: string[] | null;
+            project: components["schemas"]["Project-Input"];
+            weight_samples?: components["schemas"]["WeightSamples"] | null;
+            wording?: components["schemas"]["BriefWording"] | null;
+        };
         /** AlternativeClassChanges */
         AlternativeClassChanges: {
             /** Alternative Id */
@@ -3004,6 +3047,24 @@ export interface components {
             scenario_id: string | null;
             /** Weight Profile Id */
             weight_profile_id: string;
+        };
+        /**
+         * BriefWording
+         * @description A product's words for the brief. The defaults are domain-neutral.
+         */
+        BriefWording: {
+            /**
+             * Framing
+             * @default
+             */
+            framing: string;
+            /** Not Assessed */
+            not_assessed?: string[];
+            /**
+             * Title
+             * @default Alternative brief
+             */
+            title: string;
         };
         /** Calculation */
         Calculation: {
@@ -11523,6 +11584,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AhpMatrixPreview"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    alternative_brief_draft_api_alternative_brief_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AlternativeBriefRequest"];
+            };
+        };
+        responses: {
+            /** @description One self-contained HTML brief about one alternative. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/html": string;
                 };
             };
             /** @description Validation Error */
