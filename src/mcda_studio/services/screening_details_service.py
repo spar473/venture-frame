@@ -4,7 +4,7 @@ from typing import Literal
 
 from mcda_studio.domain.common import DomainModel, Id
 from mcda_studio.domain.errors import ModelStructureError
-from mcda_studio.domain.evidence import EvidenceDossier
+from mcda_studio.domain.evidence import Claim, EvidenceDossier
 from mcda_studio.domain.feasibility import AlternativeFeasibility
 from mcda_studio.domain.measurements import Measurement
 from mcda_studio.domain.preferences import AnalysisConfiguration
@@ -44,6 +44,10 @@ class Rating(DomainModel):
     measurement: Measurement | None
     rubric_text: str
     claim_ids: list[Id]
+    #: Derived from the verified dossier's claims; None when no usable dossier is loaded.
+    tag: evidence_service.EvidenceTag | None = None
+    #: Each listed claim's tag; a rejected claim is left out.
+    claim_tags: dict[Id, evidence_service.EvidenceTag] = {}
 
 
 class AlternativeScreeningDetail(DomainModel):
@@ -134,6 +138,14 @@ def screening_details(
         else None
     )
     claims = verified.claims if verified else []
+
+    def cell_claims(criterion_id: Id) -> list[Claim]:
+        return [
+            c
+            for c in claims
+            if c.alternative_id == alternative_id and c.criterion_id == criterion_id
+        ]
+
     raw = project.performance_index()
     facts = list(dict.fromkeys(r.criterion_id for r in project.requirements or []))
     response.alternative = AlternativeScreeningDetail(
@@ -160,11 +172,17 @@ def screening_details(
                     if isinstance(raw.get((alternative_id, n)), str)
                     else tree.node(n).description
                 ),
-                claim_ids=[
-                    c.id
-                    for c in claims
-                    if c.alternative_id == alternative_id and c.criterion_id == n
-                ],
+                claim_ids=[c.id for c in cell_claims(n)],
+                tag=(
+                    evidence_service.cell_tag(raw.get((alternative_id, n)), cell_claims(n))
+                    if verified
+                    else None
+                ),
+                claim_tags={
+                    c.id: tag
+                    for c in cell_claims(n)
+                    if (tag := evidence_service.claim_tag(c)) is not None
+                },
             )
             for n in scored
         ],

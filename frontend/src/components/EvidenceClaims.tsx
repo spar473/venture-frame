@@ -3,6 +3,7 @@ import type { EvidenceInspection, Project } from "../api/types";
 import { InfoDisclosure } from "./InfoDisclosure";
 import { displayNumber } from "./results/numberDisplay";
 import { CompanyName } from "./companyExploration";
+import { EvidenceTagBadge } from "./EvidenceTagBadge";
 
 export function EvidenceClaims({ result, project, stale, onReview, onMeasurement }: {
   result: EvidenceInspection; project: Project; stale: boolean;
@@ -11,7 +12,7 @@ export function EvidenceClaims({ result, project, stale, onReview, onMeasurement
   const [filter, setFilter] = useState("All");
   const disputed = (c: EvidenceInspection["dossier"]["claims"][number]) => result.preview.conflicting_cells.some(cell => cell.alternative_id === c.alternative_id && cell.criterion_id === c.criterion_id);
   const outdated = (id: string) => result.preview.outdated_claims.includes(id);
-  const judgement = (c: EvidenceInspection["dossier"]["claims"][number]) => /^Judgement\s*:/i.test(c.source.description);
+  const judgement = (c: EvidenceInspection["dossier"]["claims"][number]) => result.claim_tags[c.id] === "judgement";
   const shown = result.dossier.claims.filter(c => filter === "All" || (filter === "Disputed" ? disputed(c) : filter === "Outdated" ? outdated(c.id) : judgement(c)));
   const companies = [...new Set(result.dossier.claims.map(c => c.alternative_id))];
   const number = (value: string | number | null | undefined) => typeof value === "number" ? displayNumber(value) : value;
@@ -28,7 +29,7 @@ export function EvidenceClaims({ result, project, stale, onReview, onMeasurement
         {[...new Set(claims.map(c => c.criterion_id))].map(criterion => <section key={criterion}>
           <h4>{project.criteria.find(c => c.id === criterion)?.name ?? criterion}</h4>
           <ul>{claims.filter(c => c.criterion_id === criterion).map((c, k) => <li key={`${c.id}-${k}`} data-claim-id={c.id}>
-            <p><strong>{c.review?.status ?? "unreviewed"}</strong>{disputed(c) && " · Disputed"}{outdated(c.id) && " · Outdated"}{judgement(c) && " · Judgement"}</p>
+            <p><strong>{c.review?.status ?? "unreviewed"}</strong>{disputed(c) && " · Disputed"}{outdated(c.id) && " · Outdated"} · <EvidenceTagBadge tag={result.claim_tags[c.id]}/></p>
             <p>Proposed {number(c.value)} {c.unit}.</p>
             {c.review?.status === "corrected" && <p>Accepted correction: {number(c.review.corrected_value)} {c.unit}. Original proposal retained.</p>}
             {c.uncertainty_lower != null && <p>Stated range: {number(c.uncertainty_lower)} to {number(c.uncertainty_upper)}; this is not a probability distribution.</p>}

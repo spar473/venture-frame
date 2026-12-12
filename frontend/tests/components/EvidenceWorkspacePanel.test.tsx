@@ -17,7 +17,8 @@ const dossier: EvidenceInspection["dossier"] = { schema_version: 1, project_fing
 }] };
 const result: EvidenceInspection = { dossier, workspace: { workspace_version: 1, source_project: project, original_dossier: dossier, reviews: [], digest: "workspace" },
   preview: { project_fingerprint: "fp", evidence_digest: "dossier", review_digest: "preview", changes: [], issues: [], missing_measurements: [], unreviewed_claims: ["quote"], outdated_claims: ["quote"], conflicting_cells: [] },
-  support_available: true, workspace_exportable: true, support: [{ alternative_id: "a", criterion_id: "cost", measurement: 42, status: "unverified", claim_ids: ["quote"], accepted_claim_ids: [] }] };
+  support_available: true, workspace_exportable: true, support: [{ alternative_id: "a", criterion_id: "cost", measurement: 42, status: "unverified", claim_ids: ["quote"], accepted_claim_ids: [], tag: "unreviewed" }],
+  claim_tags: { quote: "unreviewed" } };
 const props = () => ({ project, fingerprint: "fp", active: true, onDossier: vi.fn(), onDirty: vi.fn(), onMeasurement: vi.fn() });
 async function tick() { await act(async () => { await vi.advanceTimersByTimeAsync(125); }); }
 async function choose(text = "{}") {

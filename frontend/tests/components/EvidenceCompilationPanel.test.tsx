@@ -17,7 +17,7 @@ const dossier: EvidenceInspection["dossier"] = { schema_version: 1, project_fing
   review, uncertainty_lower: null, uncertainty_upper: null, outdated: false,
 }] };
 const workspace: EvidenceInspection["workspace"] = { workspace_version: 1, source_project: project, original_dossier: dossier, reviews: [], digest: "history" };
-const inspection: EvidenceInspection = { dossier, workspace, support_available: true, workspace_exportable: true, support: [],
+const inspection: EvidenceInspection = { dossier, workspace, support_available: true, workspace_exportable: true, support: [], claim_tags: {},
   preview: { project_fingerprint: "fp", evidence_digest: "dossier", review_digest: "preview", changes: [{ alternative_id: "a", criterion_id: "cost", claim_id: "quote", before: 8, after: 7 }],
     issues: [], missing_measurements: [{ alternative_id: "b", criterion_id: "quality" }], unreviewed_claims: [], outdated_claims: [], conflicting_cells: [] } };
 const compiled = { ...project, performances: [] };

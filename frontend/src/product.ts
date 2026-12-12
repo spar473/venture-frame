@@ -32,3 +32,12 @@ export const HISTORICAL_EXAMPLES: readonly string[] = [
 
 /** Decimal places for values, margins and contributions in the Analyst view only. */
 export const ANALYST_DECIMALS = 3;
+
+/** Wording for the engine's evidence tags. The tag itself is derived in Python. */
+export const EVIDENCE_TAG_TEXT: Readonly<Record<"verified" | "self_reported" | "judgement" | "unreviewed" | "unknown", { label: string; help: string; tone: string }>> = {
+  verified: { label: "Verified", help: "An independent source, reviewed by a person.", tone: "verified" },
+  self_reported: { label: "Self-reported", help: "The company's own claim, reviewed by a person.", tone: "warn" },
+  judgement: { label: "Judgement", help: "A rater's judgement; no source settles it.", tone: "option" },
+  unreviewed: { label: "Unreviewed", help: "Not yet reviewed by a person, or no claim is attached.", tone: "bad" },
+  unknown: { label: "Unknown", help: "No rating yet: an open question, not a low score.", tone: "unknown" },
+};

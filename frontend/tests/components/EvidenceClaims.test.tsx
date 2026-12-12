@@ -16,6 +16,7 @@ const result: EvidenceInspection = {
   preview: { project_fingerprint: "fp", evidence_digest: "evidence", review_digest: "review", changes: [], issues: [], missing_measurements: [],
     unreviewed_claims: ["second"], outdated_claims: ["first"], conflicting_cells: [{ alternative_id: "a", criterion_id: "cost" }] },
   support_available: true, workspace_exportable: true, support: [],
+  claim_tags: { first: "judgement", second: "unreviewed" },
 };
 it("keeps overlapping backend tags distinct from review status, with sources and dates and IDs in Details", () => {
   const review = vi.fn(), before = structuredClone(result);
@@ -25,6 +26,8 @@ it("keeps overlapping backend tags distinct from review status, with sources and
   expect(rendered.container.querySelectorAll("li[data-claim-id]")).toHaveLength(2);
   const row = rendered.container.querySelector('[data-claim-id="first"]') as HTMLElement;
   expect(row).toHaveTextContent("accepted · Disputed · Outdated · Judgement");
+  expect(within(row).getByTitle("A rater's judgement; no source settles it.")).toHaveTextContent("Judgement");
+  expect(rendered.container.querySelector('[data-claim-id="second"]')).toHaveTextContent("Unreviewed");
   expect(within(row).getByRole("link", { name: "Source first" })).toHaveAttribute("href", "https://example.org/source");
   expect(row).toHaveTextContent("2026-10-31"); expect(within(row).queryByText("first", { exact: true })).toBeNull();
   fireEvent.click(within(row).getByRole("button", { name: "Claim details for Source first" }));
