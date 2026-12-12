@@ -116,7 +116,7 @@ from mcda_studio.storage.json_repository import JsonProjectRepository, save_mode
 from mcda_studio.storage.library_lock import managed_write
 
 app = typer.Typer(
-    help="MCDA Studio - generic multi-criteria decision analysis.", no_args_is_help=True
+    help="mcda - the mcda_studio engine: generic multi-criteria decision analysis.", no_args_is_help=True
 )
 alt_app = typer.Typer(help="Add or remove alternatives.", no_args_is_help=True)
 crit_app = typer.Typer(
@@ -2548,7 +2548,7 @@ def serve(
             err_console.print("[yellow]note:[/yellow] GUI assets missing; serving API only.")
         url_host = f"[{host}]" if ":" in host else host
         console.print(
-            f"MCDA Studio at http://{url_host}:{port} (projects: {application.state.store.root})"
+            f"Serving at http://{url_host}:{port} (projects: {application.state.store.root})"
         )
         run_server(application, host, port, open_browser)
     except (OSError, ValueError, McdaError) as exc:

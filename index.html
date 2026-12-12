@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venture Frame: decision support for early-stage venture screening</title>
+<meta name="description" content="Venture Frame helps an investment team decide which startups deserve the next due-diligence slots, with every rating tied to dated evidence and every call shown with how close it is.">
+<style>
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --surface-2: #f8f9fb; --border: #e1e4e9;
+  --text: #171b21; --muted: #5c6672; --accent: #2f5fc4; --accent-soft: #e8eefb;
+  --ok: #1d6b3a; --ok-soft: #e4f3e9; --warn: #8a5a00; --warn-soft: #fdf3dc;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181c; --surface: #1d2126; --surface-2: #232830; --border: #343b44;
+    --text: #e6e8eb; --muted: #9aa4af; --accent: #7ea2f0; --accent-soft: #1d2a45;
+    --ok: #7fd49a; --ok-soft: #173424; --warn: #f0c36b; --warn-soft: #3a2f14;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--font); }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: 6px; }
+code, pre { font-family: var(--mono); font-size: 0.88em; }
+pre { background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; overflow-x: auto; line-height: 1.5; }
+
+nav.top { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(6px); border-bottom: 1px solid var(--border); }
+nav.top .in { max-width: 1040px; margin: 0 auto; padding: 10px 24px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+nav.top .brand { font-weight: 650; color: var(--text); text-decoration: none; margin-right: auto; }
+nav.top a.l { color: var(--muted); text-decoration: none; font-size: 14px; }
+nav.top a.l:hover { color: var(--accent); }
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+header.hero { padding: 72px 0 48px; }
+.eyebrow { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.12; margin: 0 0 18px; letter-spacing: -0.02em; }
+.lead { font-size: 20px; color: var(--muted); max-width: 720px; margin: 0 0 28px; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 15px; border: 1px solid var(--border); color: var(--text); background: var(--surface); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) { .btn.primary { color: #0c1116; } }
+
+section { padding: 56px 0; border-top: 1px solid var(--border); }
+.layer { font-size: 13px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 6px; }
+h2 { font-size: 28px; line-height: 1.2; margin: 0 0 16px; letter-spacing: -0.01em; }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+p { margin: 0 0 14px; max-width: 760px; }
+.muted { color: var(--muted); }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 24px 0; padding: 0; list-style: none; counter-reset: s; }
+.steps li { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px; counter-increment: s; }
+.steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 14px; margin-bottom: 10px; }
+.steps b { display: block; margin-bottom: 4px; }
+.steps span { color: var(--muted); font-size: 15px; }
+
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 16px; margin: 20px 0; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; }
+.card h3 { margin: 0 0 6px; font-size: 17px; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+.scope { background: var(--warn-soft); border-left: 3px solid var(--warn); padding: 12px 16px; border-radius: 0 6px 6px 0; font-size: 15px; max-width: 820px; }
+.limits { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; font-size: 15px; max-width: 820px; }
+figure { margin: 24px 0; }
+figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; max-width: 760px; }
+
+table { border-collapse: collapse; width: 100%; font-size: 15px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: var(--surface-2); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+td.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: 14px; white-space: nowrap; }
+.tablewrap { overflow-x: auto; margin: 18px 0; }
+
+.stack { display: grid; gap: 10px; margin: 20px 0; max-width: 820px; }
+.tier { display: grid; grid-template-columns: 180px 1fr; gap: 16px; align-items: start; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; }
+.tier b { font-family: var(--mono); font-size: 14px; }
+.tier span { color: var(--muted); font-size: 15px; }
+@media (max-width: 640px) { .tier { grid-template-columns: 1fr; gap: 4px; } }
+.rule { font-weight: 600; background: var(--ok-soft); color: var(--ok); display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 15px; margin-bottom: 8px; }
+.links { font-size: 15px; }
+.links a { margin-right: 14px; white-space: nowrap; }
+footer { padding: 40px 0 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Sections">
+  <div class="in">
+    <a class="brand" href="#top">Venture Frame</a>
+    <a class="l" href="#how">How it works</a>
+    <a class="l" href="#showcase">Showcase</a>
+    <a class="l" href="#cases">Cases</a>
+    <a class="l" href="#method">Method</a>
+    <a class="l" href="#architecture">Architecture</a>
+    <a class="l" href="https://github.com/spar473/venture-frame">GitHub</a>
+  </div>
+</nav>
+
+<main id="top">
+<div class="wrap">
+
+<header class="hero">
+  <p class="eyebrow">Decision support for early-stage venture screening</p>
+  <h1>Which startups deserve the next due-diligence slots, and how sure can you be?</h1>
+  <p class="lead">Venture Frame ranks a pipeline against written criteria, ties every rating to dated
+  evidence, and shows how close every call is. Unknowns stay unknown and become diligence questions.</p>
+  <div class="cta">
+    <a class="btn primary" href="cases/2-venture-screening/screening-report.html">Open the Case 2 report</a>
+    <a class="btn" href="#how">See how it works</a>
+    <a class="btn" href="https://github.com/spar473/venture-frame">Source on GitHub</a>
+  </div>
+</header>
+
+<!-- Layer 1: 30 seconds -->
+<section id="how">
+  <p class="layer">For everyone · 30 seconds</p>
+  <h2>A ranking you can explain</h2>
+  <p>A fund sees more startups than it can investigate. Partners usually rank them by feel, and the
+  reasons are lost. Venture Frame makes the ranking explicit.</p>
+  <ol class="steps">
+    <li><b>Write down what matters</b><span>Criteria such as team, product readiness and customer
+      validation, each with a written scale and each partner's weights.</span></li>
+    <li><b>Rate against evidence</b><span>Each rating cites a dated source and says whether it is
+      independent, self-reported or a judgement call.</span></li>
+    <li><b>Read the result honestly</b><span>Who leads, how often they would still lead if weights or
+      ratings shifted a little, and which calls are too close to make.</span></li>
+    <li><b>Turn gaps into questions</b><span>Anything unknown stays unknown and becomes a diligence
+      question, never a low score.</span></li>
+  </ol>
+  <p class="scope">Venture Frame screens and prioritises. Decision confidence is the share of draws,
+  under the stated uncertainty, in which a company finishes first, reaches a top rank or falls in a
+  screening class. It is not an investment recommendation, a chance of success or a forecast of
+  returns.</p>
+</section>
+
+<!-- Layer 2: what is different -->
+<section id="different">
+  <p class="layer">For partners · 2 minutes</p>
+  <h2>What makes it different</h2>
+  <div class="grid2">
+    <div class="card"><h3>Missing is not zero</h3><p>An unrated cell is an open question, never a low
+      score. Where ratings are missing, the screen shows the range a company could reach, not a made-up
+      point.</p></div>
+    <div class="card"><h3>Ranges before order</h3><p>Every rank comes with a rank range and a share of
+      draws, for example <i>first in 97% of draws</i>. Companies that cannot be separated are labelled
+      <i>too close to separate</i>.</p></div>
+    <div class="card"><h3>Every rating is sourced</h3><p>Claims carry a source, date, review status and
+      source class, so a reviewer sees what rests on independent evidence and what rests on
+      judgement.</p></div>
+    <div class="card"><h3>The app never calls a model</h3><p>All maths runs in a tested Python engine.
+      AI may draft ratings offline, but a draft is only a proposal until a person accepts, corrects or
+      rejects it.</p></div>
+  </div>
+</section>
+
+<!-- Layer 3: showcase -->
+<section id="showcase">
+  <p class="layer">For analysts · the showcase</p>
+  <h2>Case 2: eight New Zealand startups, seed to Series A</h2>
+  <p>Which of eight real NZ startups should a hypothetical generalist seed to Series A fund put into
+  due diligence next? Public information was read on 4 November 2026 and rated against the
+  sixteen-criterion <b>seed to Series A framework</b>, plus a mandate check (head office, stage,
+  sector).</p>
+  <figure>
+    <img src="docs/images/readme/case2-summary.jpg" alt="Case 2 screening summary: eight NZ startups, Upstock first in 97% of draws, rank ranges, classes and mandate checks side by side" loading="lazy">
+    <figcaption><b>The screening summary.</b> Upstock leads under both partner weightings and is the
+    only company in <i>Prioritise for diligence</i> (0.662 under the Technical/IP-led weighting).
+    Wellumio, Hectre, Wych, Captivate and Scentian are <i>too close to separate</i>. Hnry fails the
+    stage mandate and keeps its place, with the failure shown beside it rather than netted off.</figcaption>
+  </figure>
+  <div class="grid2">
+    <figure>
+      <img src="docs/images/readme/case2-confidence.jpg" alt="Decision confidence for Case 2: share of draws first, top-three and in-class for each company" loading="lazy">
+      <figcaption><b>Decision confidence.</b> Upstock is first in 97% of draws. Each share carries an
+      interval for sampling error.</figcaption>
+    </figure>
+    <figure>
+      <img src="docs/images/readme/case2-open-questions.jpg" alt="Open Questions for Case 2, the judgements per company that could change its class or first place" loading="lazy">
+      <figcaption><b>Gaps become questions.</b> Per company, the judgements and evidence that could
+      change the call, such as the weight at which first place or a class would flip.</figcaption>
+    </figure>
+  </div>
+  <p>Partners disagree, and the screen says so: under the Commercial/traction-led weighting, Hectre
+  rises to second and sits 0.0009 below the <i>Prioritise</i> boundary.</p>
+  <p class="limits"><b>Honest limits of this case:</b> one person rated every cell, 71 of the 128
+  scored ratings rest on judgement alone (the report shows which), and the results were not checked
+  against what later happened to these companies.</p>
+
+  <h3 id="velocity">Pre-seed with unknowns: Velocity $100k Challenge winners</h3>
+  <p>Case 5 screens all six 2025–2026 Velocity $100k Challenge winners for a hypothetical generalist
+  pre-seed/seed fund, using the nine-criterion <b>pre-seed framework</b>. At pre-seed most evidence
+  does not exist yet: there are 42 draft ratings and 12 explicit unknowns. Instead of forcing a
+  ranking, Results shows each venture's attainable score range.</p>
+  <figure>
+    <img src="docs/images/readme/current-results.jpg" alt="Velocity analyst Results: attainable score ranges, covered weight, unknown criteria and the ventures each is certified above" loading="lazy">
+  </figure>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Venture</th><th style="text-align:right">Generalist range</th></tr></thead>
+    <tbody>
+      <tr><td>Automated Breast MRI Reporting</td><td class="num">0.4500–0.6000</td></tr>
+      <tr><td>Deployable Space Optics</td><td class="num">0.4375–0.5875</td></tr>
+      <tr><td>NextPlay (Pollsport)</td><td class="num">0.3950–0.5450</td></tr>
+      <tr><td>IVF Decision Support Tool</td><td class="num">0.3625–0.5125</td></tr>
+      <tr><td>Tango</td><td class="num">0.2200–0.3700</td></tr>
+      <tr><td>Scentsation</td><td class="num">0.1750–0.3250</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Two tiers hold for every possible completion of the unknowns: Breast MRI, Space Optics and
+  NextPlay sit above Tango and Scentsation, and IVF sits above Scentsation. Inside the top tier no
+  order is certified, and the screen does not pretend otherwise.</p>
+  <p class="limits"><b>Honest limits of this case:</b> the 42 ratings are AI-assisted drafts, checked
+  with the owner on 11 December 2026 but not yet reviewed claim by claim. The author has a disclosed
+  link to the programme (see <a href="#limits">scope and limitations</a>).</p>
+</section>
+
+<!-- Cases -->
+<section id="cases">
+  <p class="layer">The evidence · five cases</p>
+  <h2>Case studies</h2>
+  <p>Each report is the app's screen as one self-contained HTML file, generated by the engine.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Case</th><th>What it shows</th><th>Report</th></tr></thead>
+    <tbody>
+      <tr><td><b>2 · Eight NZ startups</b><br><span class="muted">seed to Series A</span></td>
+        <td>Public information as of 4 November 2026. The showcase.</td>
+        <td><a href="cases/2-venture-screening/screening-report.html">Open</a> · <a href="https://github.com/spar473/venture-frame/blob/main/cases/2-venture-screening/README.md">brief</a></td></tr>
+      <tr><td><b>5 · Velocity $100k winners, 2025–2026</b><br><span class="muted">pre-seed</span></td>
+        <td>Current analyst assessment with ranges for unknowns, plus historical snapshots.</td>
+        <td><a href="cases/5-velocity-100k-winners/analyst-2026/screening-report.html">Open</a> · <a href="https://github.com/spar473/venture-frame/blob/main/cases/5-velocity-100k-winners/README.md">brief and sources</a> · <a href="https://github.com/spar473/venture-frame/blob/main/docs/velocity-walkthrough.md">history</a></td></tr>
+      <tr><td><b>3 · Five NZ first rounds, looking back</b></td>
+        <td>Sources from 12 months before to 180 days after each anchor date, with two approved
+        exceptions; AI-assisted ratings beside later outcomes. It does not test predictive validity.</td>
+        <td><a href="cases/3-first-round-retrospective/screening-report.html">Open</a> · <a href="https://github.com/spar473/venture-frame/blob/main/cases/3-first-round-retrospective/README.md">brief</a></td></tr>
+      <tr><td><b>1 · Four NZ deep-tech startups</b></td>
+        <td>The author's September 2026 DECERNS study reproduced; its numbers anchor the engine's
+        regression tests.</td>
+        <td><a href="cases/1-original-deep-tech-study/screening-report.html">Open</a> · <a href="https://github.com/spar473/venture-frame/blob/main/cases/1-original-deep-tech-study/README.md">brief</a></td></tr>
+      <tr><td><b>4 · Model suggestions, reviewed by a person</b></td>
+        <td>Invented data: how a model's draft becomes a proposal a person accepts, corrects or rejects.</td>
+        <td><a href="https://github.com/spar473/venture-frame/blob/main/cases/4-model-proposals-reviewed/README.md">Brief</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The venture cases use two screening frameworks, chosen by stage: a nine-criterion
+  <b>pre-seed</b> set (Case 5) and a sixteen-criterion <b>seed to Series A</b> set with a mandate check
+  (Cases 2 and 3). Both share four branches: team, problem and solution, market, traction.
+  <a href="https://github.com/spar473/venture-frame/blob/main/docs/design/screening-frameworks.md">Screening frameworks</a>
+  explains why, with a crosswalk.</p>
+  <p class="muted">Cases 1–3 and 5 use public information about real ventures. The ventures were not
+  contacted and are not affiliated with this project. Nothing here is investment advice or a
+  statement about any company beyond what its cited source says.</p>
+</section>
+
+<!-- Layer 4: method -->
+<section id="method">
+  <p class="layer">For analysts · the method</p>
+  <h2>Methodology</h2>
+  <p>A screen is a criteria tree, a value scale with a written rubric for each criterion, and each
+  partner's swing weights. The engine applies multi-attribute value theory (MAVT) with value-based
+  sorting into screening classes, one-way sensitivity and exact crossovers, SMAA-2 for decision
+  confidence under uncertain weights and ratings, and PROMETHEE II and AHP as cross-checks.</p>
+  <p>Each method is reported on its own terms and no consensus score is formed. Values in [0, 1]
+  express preference under stated weights; they are not probabilities, forecasts or expected
+  returns. Shares of draws come with Clopper–Pearson intervals.</p>
+  <p class="links">
+    <a href="https://github.com/spar473/venture-frame/blob/main/docs/mathematics/specification.md">Mathematical specification</a>
+    <a href="https://github.com/spar473/venture-frame/blob/main/docs/mathematics/method-limitations.md">Method limitations</a>
+    <a href="https://github.com/spar473/venture-frame/blob/main/docs/design/robustness-bands.md">Robustness bands</a>
+    <a href="https://github.com/spar473/venture-frame/blob/main/docs/design/structured-judgement.md">Structured judgement</a>
+    <a href="https://github.com/spar473/venture-frame/blob/main/docs/design/evidence-workspace.md">Evidence workspace</a>
+  </p>
+</section>
+
+<!-- Layer 5: architecture -->
+<section id="architecture">
+  <p class="layer">For engineers and CTOs · the build</p>
+  <h2>Architecture</h2>
+  <p class="rule">One rule: Python is the only source of maths.</p>
+  <div class="stack">
+    <div class="tier"><b>React + TypeScript UI</b><span>Displays only. It never computes a value, rank,
+      class or group; it renders what the engine returns. Looking never changes the project.</span></div>
+    <div class="tier"><b>FastAPI (thin)</b><span>Immutable edit operations, previews and completed
+      analysis records. Every result carries a SHA-256 fingerprint of the exact project evaluated, so
+      any number is traceable.</span></div>
+    <div class="tier"><b>services → methods → domain</b><span>The <code>mcda_studio</code> engine
+      (Python 3.12, Pydantic) is domain-neutral: venture content lives only in examples, product
+      configuration and wording. Dependencies point down only.</span></div>
+    <div class="tier"><b>storage</b><span>Stores judgements, not results: projects hold ratings,
+      rubrics and weights. Results are recomputed, and every example is generated by its own
+      <code>build.py</code>. Storage never calculates; methods never touch files.</span></div>
+  </div>
+  <h3>Testing and CI</h3>
+  <p>Python unit, property, integration and regression tests (reference fixtures pin the Case 1
+  numbers and the Case 2 golden report byte for byte), Vitest component tests, Playwright browser
+  tests with screenshot baselines, a mutation-testing harness with checked anchors, and a
+  byte-identity check that engine outputs match across Linux, macOS and native Windows. CI runs all of
+  it on every pull request. On the 11 December 2026 merge to <code>main</code>, 2,847 Python tests
+  passed and 21 were skipped (native-Windows-only), and the slow statistical shards, frontend checks,
+  browser tests and byte identity were all green.</p>
+  <p class="links">
+    <a href="https://github.com/spar473/venture-frame/blob/main/docs/architecture/overview.md">Architecture overview</a>
+    <a href="https://github.com/spar473/venture-frame/blob/main/docs/architecture/project-schema.md">Project schema</a>
+    <a href="https://github.com/spar473/venture-frame/blob/main/docs/development/testing.md">Testing</a>
+    <a href="https://github.com/spar473/venture-frame/actions/workflows/ci.yml">CI runs</a>
+  </p>
+
+  <h3 id="start">Run it locally</h3>
+  <p>Python 3.12 and Node.js 20.19 or later, on macOS, Linux or Windows. The server listens on the
+  local machine only and has no authentication.</p>
+<pre>git clone https://github.com/spar473/venture-frame.git
+cd venture-frame
+python3.12 -m venv .venv
+.venv/bin/python -m pip install --require-hashes -r requirements/build-py312.txt -r requirements/dev-py312.txt
+.venv/bin/python -m pip install --no-deps --no-build-isolation -e '.[dev]'
+npm --prefix frontend ci
+npm --prefix frontend run build
+.venv/bin/mcda serve --open</pre>
+  <p>The app opens at <code>http://127.0.0.1:8765</code>. Choose <b>Venture screening</b> on the start
+  page for Case 2, or <b>Pre-seed screening: Velocity winners</b> for Case 5. Windows commands and the
+  command-line tour are in the
+  <a href="https://github.com/spar473/venture-frame#getting-started">README</a>.</p>
+</section>
+
+<!-- Limits -->
+<section id="limits">
+  <p class="layer">For everyone · read before relying on it</p>
+  <h2>Scope and limitations</h2>
+  <ul>
+    <li><b>AI-assisted inputs.</b> Case 5's 42 ratings and Case 3's ratings were drafted with AI
+      assistance and await claim-by-claim human review. Model output enters only as a proposal.</li>
+    <li><b>Judgement-only ratings.</b> In Case 2, 71 of 128 scored ratings rest on judgement alone.</li>
+    <li><b>Scores express preferences.</b> Values, classes and shares of draws depend on the stated
+      rubric, weights and uncertainty. They do not estimate investment success or returns.</li>
+    <li><b>Research prototype.</b> Built and tested by one author. No external user study has been run,
+      and five first-round cases and a winners-only cohort cannot establish predictive validity.</li>
+    <li><b>Disclosure.</b> The author was CEO of the 2026 Velocity Student Leadership Committee, which
+      presented the 2026 Velocity $100k Challenge with the University of Auckland's Centre for
+      Innovation and Entrepreneurship. Case 5 uses public sources only and no information from running
+      the programme.</li>
+    <li><b>Origin.</b> The project grew out of the author's September 2026 DECERNS study (Case 1). It is
+      not affiliated with, endorsed by or derived from DECERNS.</li>
+  </ul>
+  <p class="links"><a href="https://github.com/spar473/venture-frame/blob/main/docs/development/known-limitations.md">Known limitations</a>
+  <a href="https://github.com/spar473/venture-frame/blob/main/ACKNOWLEDGEMENTS.md">Acknowledgements</a></p>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Venture Frame is built on the domain-neutral <code>mcda_studio</code> engine (command line
+    <code>mcda</code>). Released under the
+    <a href="https://github.com/spar473/venture-frame/blob/main/LICENSE">MIT licence</a>; third-party
+    names and software keep their own terms. Nothing here is investment advice.
+  </div>
+</footer>
+
+</body>
+</html>

@@ -142,7 +142,7 @@ class JsonProjectRepository:
         if version > SCHEMA_VERSION:
             raise ProjectLoadError(
                 f"project schema version {version} is newer than this program supports "
-                f"({SCHEMA_VERSION}); upgrade MCDA Studio"
+                f"({SCHEMA_VERSION}); upgrade mcda_studio"
             )
         if version < 1:
             raise ProjectLoadError(f"invalid schema version {version}")

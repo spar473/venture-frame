@@ -4,6 +4,8 @@
 decide which companies deserve the next due-diligence slots, with every rating tied to dated
 evidence and every call shown with how close it is.
 
+**Website:** <https://spar473.github.io/venture-frame/>, the same story in layers, from one line to the architecture.
+
 [![CI](https://github.com/spar473/venture-frame/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/spar473/venture-frame/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)
