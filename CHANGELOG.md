@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+### Weight reasons and conviction recorded
+
+- Every weight in the Velocity analyst example and in Case 2 now carries a one-line reason, and
+  each profile states the owner's conviction (12 December 2026): Velocity generalist high,
+  technical low, commercial medium; Case 2 Technical/IP-led and Commercial/traction-led both
+  medium. They are stored in each profile's elicitation record, read from a `weight_reasons.json`
+  beside each builder, and shown in Judgement. Case 3 shares Case 2's profiles, so it carries the
+  same record.
+- No swing rating, value, rank or class changes. Fingerprints change, and the Case 2 and Case 3
+  project files move from schema version 6 to 7 because they now hold an elicitation record. The
+  Case 2 golden report changes in its fingerprint only. Conviction feeds only the optional
+  weight-uncertainty proposals and previews, never the stored results.
+- Tests that used Case 2 as a sample with nothing recorded now clear the record first; each also
+  checks that the study's record is present.
+
 ### Range chart, one current Velocity example, plainer wording
 
 - Results draws the engine's attainable score ranges as a chart on the full 0–1 value scale, above

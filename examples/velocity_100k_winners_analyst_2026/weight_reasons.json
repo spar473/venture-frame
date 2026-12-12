@@ -1,0 +1,89 @@
+{
+  "_about": "Owner-reviewed reasons and conviction for each weight profile (12 December 2026). 'top' holds the reasons for the top-level branches; every other key is a branch id holding its children's reasons. Reasons are judgements, not results.",
+  "profiles": {
+    "generalist": {
+      "conviction": "high",
+      "reasons": {
+        "top": {
+          "team": "At pre-seed the team is most of what can be judged; it carries a quarter of the weight.",
+          "problem_solution": "Largest branch: a real problem with a clearly better solution is the core pre-seed bet.",
+          "market": "Buyer, economics and reachable opportunity matter, but most are unknown this early, so a quarter.",
+          "traction": "Smallest branch: little traction is expected before seed, so it informs rather than decides."
+        },
+        "team": {
+          "expertise": "Rated 3 against 2 for coverage: depth in the domain and in delivery predicts execution more than breadth at this stage.",
+          "coverage": "Rated 2: gaps can be hired after seed, so coverage counts less than depth."
+        },
+        "problem_solution": {
+          "need": "Equal to advantage: a significant problem and a better solution are both required.",
+          "advantage": "Equal to need: without a clear edge over alternatives the problem is not theirs to win."
+        },
+        "market": {
+          "buyer": "Rated 2: a named buyer and route to market is the first commercial question at pre-seed.",
+          "economics": "Rated 2: scalable unit economics decide whether the venture can be fund-sized.",
+          "opportunity": "Rated 1: reachable opportunity is hard to evidence early and overlaps with buyer."
+        },
+        "traction": {
+          "maturity": "Rated 2: technical progress shows the team can build.",
+          "validation": "Rated 3: an external customer committing is stronger evidence than internal progress."
+        }
+      }
+    },
+    "technical": {
+      "conviction": "low",
+      "reasons": {
+        "top": {
+          "team": "Raised to 30: delivery-heavy ventures live or die on the people building them.",
+          "problem_solution": "Raised to 35: this scenario asks who has the strongest technical answer.",
+          "market": "Cut to 15: market evidence is thin at pre-seed and this scenario discounts it.",
+          "traction": "Kept at 20: technical milestones still count as traction."
+        },
+        "team": {
+          "expertise": "Rated 3 against 2 for coverage: depth in the domain and in delivery predicts execution more than breadth at this stage.",
+          "coverage": "Rated 2: gaps can be hired after seed, so coverage counts less than depth."
+        },
+        "problem_solution": {
+          "need": "Equal to advantage: a significant problem and a better solution are both required.",
+          "advantage": "Equal to need: without a clear edge over alternatives the problem is not theirs to win."
+        },
+        "market": {
+          "buyer": "Rated 2: a named buyer and route to market is the first commercial question at pre-seed.",
+          "economics": "Rated 2: scalable unit economics decide whether the venture can be fund-sized.",
+          "opportunity": "Rated 1: reachable opportunity is hard to evidence early and overlaps with buyer."
+        },
+        "traction": {
+          "maturity": "Rated 2: technical progress shows the team can build.",
+          "validation": "Rated 3: an external customer committing is stronger evidence than internal progress."
+        }
+      }
+    },
+    "commercial": {
+      "conviction": "medium",
+      "reasons": {
+        "top": {
+          "team": "Cut to 20: this scenario tests what happens if evidence of demand counts more than people.",
+          "problem_solution": "Cut to 25 so commercial evidence can lead.",
+          "market": "Raised to 30, the largest branch: buyer, economics and reachable opportunity lead.",
+          "traction": "Raised to 25: external customer commitment is the clearest commercial signal."
+        },
+        "team": {
+          "expertise": "Rated 3 against 2 for coverage: depth in the domain and in delivery predicts execution more than breadth at this stage.",
+          "coverage": "Rated 2: gaps can be hired after seed, so coverage counts less than depth."
+        },
+        "problem_solution": {
+          "need": "Equal to advantage: a significant problem and a better solution are both required.",
+          "advantage": "Equal to need: without a clear edge over alternatives the problem is not theirs to win."
+        },
+        "market": {
+          "buyer": "Rated 2: a named buyer and route to market is the first commercial question at pre-seed.",
+          "economics": "Rated 2: scalable unit economics decide whether the venture can be fund-sized.",
+          "opportunity": "Rated 1: reachable opportunity is hard to evidence early and overlaps with buyer."
+        },
+        "traction": {
+          "maturity": "Rated 2: technical progress shows the team can build.",
+          "validation": "Rated 3: an external customer committing is stronger evidence than internal progress."
+        }
+      }
+    }
+  }
+}

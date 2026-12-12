@@ -27,6 +27,19 @@ SMAA = AnalysisConfiguration(method="smaa2", weight_profile_id="technical_ip")
 TOP = ["team", "problem_solution", "market", "traction"]
 
 
+def bare_study_text() -> str:
+    """The study with its owner's elicitation records cleared: a version-6 project, as the
+    study was before its reasons were recorded (12 December 2026)."""
+    project = repo.load(STUDY)
+    for profile in project.weight_profiles:
+        project = ps.set_elicitation(project, profile.id, None)
+    return to_json_text(project)
+
+
+def bare_study():  # type: ignore[no-untyped-def]
+    return repo.from_dict(json.loads(bare_study_text()))
+
+
 def record() -> Elicitation:
     return Elicitation(
         elicited_by="Study author",
@@ -61,9 +74,10 @@ def issues(project, configuration=SMAA):  # type: ignore[no-untyped-def]
 def test_schema_version_is_7_and_unused_fields_change_nothing(tmp_path: Path) -> None:
     # Structured judgement arrived in version 7; version 8 (samples weight source) came later.
     assert STRUCTURED_JUDGEMENT_VERSION == 7 and SCHEMA_VERSION >= 7
-    project = repo.load(STUDY)
+    assert repo.load(STUDY).required_schema_version() == 7  # the study records reasons
+    project = bare_study()
     assert project.schema_version == project.required_schema_version() == 6
-    assert repo.save(project, tmp_path / "p.json").read_bytes() == STUDY.read_bytes()
+    assert repo.save(project, tmp_path / "p.json").read_text(encoding="utf-8") == bare_study_text()
     assert "elicitation" not in to_json_text(project)
     assert project.smaa is not None
     for group in project.smaa.model_dump(mode="json")["groups"]:
@@ -71,7 +85,7 @@ def test_schema_version_is_7_and_unused_fields_change_nothing(tmp_path: Path) ->
 
 
 def test_an_elicitation_record_makes_version_7_and_round_trips(tmp_path: Path) -> None:
-    project = ps.set_elicitation(repo.load(STUDY), "technical_ip", record())
+    project = ps.set_elicitation(bare_study(), "technical_ip", record())
     assert project.required_schema_version() == 7
     path = repo.save(project, tmp_path / "p.json")
     raw = json.loads(path.read_text(encoding="utf-8"))
@@ -80,7 +94,7 @@ def test_an_elicitation_record_makes_version_7_and_round_trips(tmp_path: Path) -
     assert saved["elicited_on"] == "2026-11-25" and saved["conviction"] == "medium"
     assert repo.load(path) == project
     cleared = ps.set_elicitation(project, "technical_ip", None)
-    assert to_json_text(cleared) == STUDY.read_text(encoding="utf-8")
+    assert to_json_text(cleared) == bare_study_text()
 
 
 def test_a_ranking_group_or_held_children_make_version_7() -> None:
@@ -101,7 +115,8 @@ def test_a_ranking_group_or_held_children_make_version_7() -> None:
     ],
 )
 def test_a_version_6_file_cannot_hold_version_7_fields(where: str, value: dict) -> None:  # type: ignore[type-arg]
-    raw = json.loads(STUDY.read_text(encoding="utf-8"))
+    raw = json.loads(bare_study_text())
+    assert raw["schema_version"] == 6
     if where == "profile":
         raw["weight_profiles"][0]["elicitation"] = value
     else:
@@ -111,7 +126,7 @@ def test_a_version_6_file_cannot_hold_version_7_fields(where: str, value: dict) 
 
 
 def test_the_set_elicitation_operation_records_and_clears() -> None:
-    project = repo.load(STUDY)
+    project = bare_study()
     edited = ops.apply_operation(
         project, ops.SetElicitation(profile_id="commercial_traction", elicitation=record())
     )

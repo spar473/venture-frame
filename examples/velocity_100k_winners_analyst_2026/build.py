@@ -7,7 +7,7 @@ from pathlib import Path
 
 from mcda_studio.domain.criteria import QualitativeValueFunction
 from mcda_studio.domain.evidence import Claim, EvidenceDossier, Origin, Source
-from mcda_studio.domain.preferences import Elicitation, WeightProfile
+from mcda_studio.domain.preferences import Elicitation, GroupElicitation, WeightProfile
 from mcda_studio.domain.project import Project
 from mcda_studio.domain.scales import Scale, ScaleType
 from mcda_studio.methods.mavt.weighting import compute_weights
@@ -17,6 +17,8 @@ from mcda_studio.services.screening_summary_service import screening_summary
 from mcda_studio.storage.json_repository import to_json_text
 
 HERE = Path(__file__).resolve().parent
+#: Owner-reviewed weight reasons and conviction (12 December 2026).
+REASONS = HERE / "weight_reasons.json"
 OUT = HERE.parents[1] / "cases/5-velocity-100k-winners/analyst-2026"
 TITLE = "Venture screening: Velocity winners (analyst assessment)"
 SCOPE = (
@@ -33,6 +35,7 @@ SCOPE = (
 
 def build():
     inputs = json.loads((HERE / "inputs.json").read_text(encoding="utf-8"))
+    reasons = json.loads(REASONS.read_text(encoding="utf-8"))["profiles"]
     cutoff = date.fromisoformat(inputs["snapshot_on"])
     project = Project(
         id=HERE.name,
@@ -72,10 +75,19 @@ def build():
                     elicitation=Elicitation(
                         elicited_by="Illustrative analyst proposal",
                         elicited_on=cutoff,
+                        conviction=reasons[key]["conviction"],
                         note=(
                             "Owner selected the generalist mandate. Exact swing weights are "
-                            "disclosed analyst scenarios; no partner elicitation is claimed."
+                            "disclosed analyst scenarios; no partner elicitation is claimed. "
+                            "Owner reviewed the reasons and set the conviction on 12 December "
+                            "2026."
                         ),
+                        groups=[
+                            GroupElicitation(
+                                parent_id=None if parent == "top" else parent, reasons=texts
+                            )
+                            for parent, texts in reasons[key]["reasons"].items()
+                        ],
                     ),
                 )
                 for key, profile in inputs["profiles"].items()

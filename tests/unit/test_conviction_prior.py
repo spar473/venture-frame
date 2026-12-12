@@ -18,6 +18,7 @@ from scipy import stats
 from mcda_studio.domain import weight_samples as ws
 from mcda_studio.domain.errors import McdaError
 from mcda_studio.services import conviction_prior_service as cps
+from mcda_studio.services import project_service as ps
 from mcda_studio.storage.json_repository import JsonProjectRepository
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -103,8 +104,11 @@ def test_a_stated_kappa_applies_to_every_varying_group(project: Any) -> None:
     assert samples.prior.conviction is None and samples.prior.half_width is None
     with pytest.raises(McdaError, match="not both"):
         cps.conviction_prior(project, None, conviction="low", kappa=5.0, draws=5)
+    # Case 2 records the owner's medium conviction (12 December 2026); without it, none is used.
+    assert cps.conviction_prior(project, "technical_ip", draws=5).prior.conviction == "medium"
+    bare = ps.set_elicitation(project, "technical_ip", None)
     with pytest.raises(McdaError, match="no conviction"):
-        cps.conviction_prior(project, "technical_ip", draws=5)
+        cps.conviction_prior(bare, "technical_ip", draws=5)
     with pytest.raises(McdaError, match="draws must be"):
         cps.conviction_prior(project, "technical_ip", conviction="low", draws=0)
 

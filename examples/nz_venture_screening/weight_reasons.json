@@ -1,0 +1,75 @@
+{
+  "_about": "Owner-reviewed reasons and conviction for each weight profile (12 December 2026). 'top' holds the reasons for the top-level branches; every other key is a branch id holding its children's reasons. Reasons are judgements, not results.",
+  "profiles": {
+    "technical_ip": {
+      "conviction": "medium",
+      "reasons": {
+        "top": {
+          "team": "90: founders' fit and depth matter almost as much as the technology for an IP-led partner.",
+          "problem_solution": "100, the top branch: defensible, ready technology is what this partner backs.",
+          "market": "60: market size matters, but an IP-led partner accepts earlier market evidence.",
+          "traction": "50, the lowest: this partner expects to invest before strong traction."
+        },
+        "team": {
+          "founder_problem_fit": "100, the top team criterion: founders who know the problem deeply.",
+          "team_completeness": "70: build, sell and domain covered matters, but gaps can be filled.",
+          "track_record": "50: prior ventures help but are rare in NZ deep tech.",
+          "board_advisors": "40: advisors support but do not substitute for the founders."
+        },
+        "problem_solution": {
+          "problem_severity": "60: a real pain is needed, but this partner leads with the solution.",
+          "defensibility": "100, the top criterion: protectable IP is the core of an IP-led thesis.",
+          "readiness": "80: technology close to market reduces the biggest risk.",
+          "regulatory_burden": "50: certification adds time and cost but is often a moat later."
+        },
+        "market": {
+          "market_size": "100: the market must be big enough for venture returns.",
+          "market_growth": "60: growth helps but size matters more.",
+          "competitive_intensity": "70: few funded competitors protects the IP lead.",
+          "route_to_market": "50: global routes can be built after investment."
+        },
+        "traction": {
+          "customer_validation": "100: any paying or committed customer is the strongest traction signal.",
+          "commercial_stage": "50: revenue stage matters less to an IP-led partner.",
+          "partnerships": "80: strategic partners validate the technology.",
+          "milestone_delivery": "60: delivering on plan shows the team can execute."
+        }
+      }
+    },
+    "commercial_traction": {
+      "conviction": "medium",
+      "reasons": {
+        "top": {
+          "team": "80: a team that can sell and scale is the second test.",
+          "problem_solution": "60: the product must work, but technology alone does not make the case.",
+          "market": "80: a large, reachable market is needed for a fund-returning outcome.",
+          "traction": "100, the top branch: this partner backs evidence that customers already pay."
+        },
+        "team": {
+          "founder_problem_fit": "80: fit matters, slightly less than team completeness here.",
+          "team_completeness": "100, the top team criterion: a commercial team must already sell.",
+          "track_record": "70: founders who have scaled before reduce risk.",
+          "board_advisors": "40: helpful, not decisive."
+        },
+        "problem_solution": {
+          "problem_severity": "100, the top criterion: customers must feel the pain enough to pay.",
+          "defensibility": "70: defensibility matters but traction can be its own moat.",
+          "readiness": "80: the product must be ready to sell.",
+          "regulatory_burden": "60: a heavy burden slows revenue."
+        },
+        "market": {
+          "market_size": "100: size sets the ceiling.",
+          "market_growth": "70: a growing market makes traction easier.",
+          "competitive_intensity": "60: competition matters less if the company is already winning.",
+          "route_to_market": "80: a proven route abroad is key for NZ companies."
+        },
+        "traction": {
+          "customer_validation": "90: paying customers are core evidence.",
+          "commercial_stage": "100, the top criterion: revenue stage is what this partner backs.",
+          "partnerships": "50: channels help but revenue matters more.",
+          "milestone_delivery": "70: on-plan delivery shows the plan is credible."
+        }
+      }
+    }
+  }
+}
