@@ -116,7 +116,8 @@ from mcda_studio.storage.json_repository import JsonProjectRepository, save_mode
 from mcda_studio.storage.library_lock import managed_write
 
 app = typer.Typer(
-    help="mcda - the mcda_studio engine: generic multi-criteria decision analysis.", no_args_is_help=True
+    help="mcda - the mcda_studio engine: generic multi-criteria decision analysis.",
+    no_args_is_help=True,
 )
 alt_app = typer.Typer(help="Add or remove alternatives.", no_args_is_help=True)
 crit_app = typer.Typer(
