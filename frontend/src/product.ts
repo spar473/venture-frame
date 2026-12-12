@@ -41,3 +41,16 @@ export const EVIDENCE_TAG_TEXT: Readonly<Record<"verified" | "self_reported" | "
   unreviewed: { label: "Unreviewed", help: "Not yet reviewed by a person, or no claim is attached.", tone: "bad" },
   unknown: { label: "Unknown", help: "No rating yet: an open question, not a low score.", tone: "unknown" },
 };
+
+/** Venture Frame's words for the engine's alternative brief: the investment memo. Kept equal to
+ * cases/memos/wording.json, which builds the committed showcase memos (a test checks). */
+export const MEMO_WORDING: Readonly<{ title: string; framing: string; not_assessed: string[] }> = {
+  title: "Investment memo",
+  framing: "A screening memo written before any term sheet, from public information. It is not investment advice.",
+  not_assessed: [
+    "Financials, burn, runway and use of funds",
+    "Round size, valuation, cap table and terms",
+    "Outcome scenarios, exit paths and return potential",
+    "Portfolio fit, check size and reserves",
+  ],
+};

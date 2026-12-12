@@ -272,6 +272,20 @@ export const api = {
     if (!filename) throw new ApiError(0, "EXPORT_FILENAME", "The server did not identify the download file.");
     return { blob: await response.blob(), filename };
   },
+  // Read-only: one self-contained HTML brief about one alternative. Python writes every number,
+  // and verifies a supplied decision record before showing it.
+  exportAlternativeBrief: async (body: { project: Project; configuration: AnalysisConfiguration; alternative_id: string; dossier?: unknown; decision?: unknown; decision_text?: string; wording?: { title: string; framing: string; not_assessed: string[] } }, expectedFingerprint: string, signal?: AbortSignal) => {
+    const response = await fetch("/api/alternative-brief", { method: "POST", signal,
+      headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!response.ok) throw await parseError(response);
+    if (response.headers.get("X-Project-Fingerprint") !== expectedFingerprint)
+      throw new ApiError(0, "EXPORT_CONTEXT", "Download does not match the displayed revision.");
+    if (!(response.headers.get("Content-Type") ?? "").startsWith("text/html"))
+      throw new ApiError(0, "EXPORT_FORMAT", "The server returned an unexpected download format.");
+    const filename = /filename="([^"/\\]+)"/.exec(response.headers.get("Content-Disposition") ?? "")?.[1];
+    if (!filename) throw new ApiError(0, "EXPORT_FILENAME", "The server did not identify the download file.");
+    return { blob: await response.blob(), filename };
+  },
   // Read-only: every method's own reading of the project, side by side.
   compareMethods: (project: Project, configuration: AnalysisConfiguration, signal?: AbortSignal) =>
     request<MethodComparison>("POST", "/api/methods/compare", { body: { project, configuration }, signal }),

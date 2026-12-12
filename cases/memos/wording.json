@@ -1,0 +1,10 @@
+{
+  "title": "Investment memo",
+  "framing": "A screening memo written before any term sheet, from public information. It is not investment advice.",
+  "not_assessed": [
+    "Financials, burn, runway and use of funds",
+    "Round size, valuation, cap table and terms",
+    "Outcome scenarios, exit paths and return potential",
+    "Portfolio fit, check size and reserves"
+  ]
+}

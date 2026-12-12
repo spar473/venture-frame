@@ -1201,6 +1201,86 @@ def report_screening(
     console.print(f"wrote [bold]{escape(str(out))}[/bold]")
 
 
+@report_app.command("brief")
+def report_brief(
+    file: FileArg,
+    alternative: Annotated[str, typer.Option("--alternative", help="The alternative's ID.")],
+    evidence_file: Annotated[
+        Path | None, typer.Option("--evidence", help="Optional evidence dossier JSON.")
+    ] = None,
+    decision_file: Annotated[
+        Path | None,
+        typer.Option(
+            "--decision",
+            help="Optional decision record JSON; verified, then shown as the recorded decision.",
+        ),
+    ] = None,
+    profile: Annotated[
+        list[str] | None,
+        typer.Option("--profile", help="A weight profile ID; repeat for several (default: all)."),
+    ] = None,
+    scenario: Annotated[str | None, typer.Option(help="A scenario ID (default: the base).")] = None,
+    generated_on: Annotated[
+        str | None,
+        typer.Option("--generated-on", help="YYYY-MM-DD. The brief has no date unless given."),
+    ] = None,
+    wording_file: Annotated[
+        Path | None,
+        typer.Option(
+            "--wording",
+            help="Optional JSON with a product's wording: title, framing, not_assessed.",
+        ),
+    ] = None,
+    out: Annotated[
+        Path | None, typer.Option("--out", "-o", help="A new file (default: standard output).")
+    ] = None,
+) -> None:
+    """Write one self-contained HTML brief about one alternative. A recommendation appears only
+    from a supplied, verified decision record."""
+    from datetime import date
+
+    from pydantic import TypeAdapter, ValidationError
+
+    from mcda_studio.services import brief_service
+    from mcda_studio.services.decision_record_service import DecisionRecordV2
+
+    project = _guard(lambda: repo.load(file))
+    dossier = _load_dossier(evidence_file) if evidence_file else None
+    try:
+        stamp = date.fromisoformat(generated_on) if generated_on else None
+    except ValueError:
+        _fail("--generated-on must be a date like 2026-11-07")
+    record = None
+    if decision_file is not None:
+        adapter: TypeAdapter[DecisionRecord | DecisionRecordV2] = TypeAdapter(
+            DecisionRecord | DecisionRecordV2
+        )
+        try:
+            record = adapter.validate_json(decision_file.read_bytes())
+        except (OSError, ValidationError) as exc:
+            _fail(f"Cannot read {decision_file} as a decision record: {exc}")
+    wording = None
+    if wording_file is not None:
+        try:
+            wording = brief_service.BriefWording.model_validate_json(wording_file.read_bytes())
+        except (OSError, ValidationError) as exc:
+            _fail(f"Cannot read {wording_file} as brief wording: {exc}")
+    configuration = _configuration(project, None, scenario_id=scenario)
+    html = _guard(
+        lambda: brief_service.alternative_brief(
+            project, alternative, configuration, dossier, record, profile or None, stamp, wording
+        )
+    )
+    if out is None:
+        typer.echo(html, nl=False)
+        return
+    try:
+        _new_file(out, html)
+    except (OSError, McdaError) as exc:
+        _fail(f"Cannot write {out}: {exc}")
+    console.print(f"wrote [bold]{escape(str(out))}[/bold]")
+
+
 @app.command()
 def new(
     title: Annotated[str, typer.Argument(help="Project title.")],

@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+### Investment memo: one printable page per company
+
+- New engine report **alternative brief** (`mcda report brief FILE --alternative ID`, `POST
+  /api/alternative-brief`): one self-contained HTML page about one alternative. It shows the
+  reading under each weight profile (rank, value or attainable range, class, rank range, first-place
+  share, mandate), the recorded decision, the largest contributions, every scored rating with its
+  evidence tag, sources and weight reason, the closest change, unknown and judgement-only ratings,
+  open questions and evidence quality. Every number comes from existing services; nothing is
+  computed for the page.
+- A recommendation appears only from a decision record the caller supplies, which is verified
+  first (an altered record is refused). Without one the page says "No decision recorded".
+- The engine's wording is neutral. Venture Frame supplies its own (`cases/memos/wording.json`,
+  `MEMO_WORDING` in `product.ts`): the title "Investment memo", a framing line, and four topics
+  printed as **Not assessed** (financials, terms, exit scenarios, portfolio fit).
+- Analyst view → Results gains **Memo for** a company and **Download investment memo**, with an
+  optional decision record file. The file is sent as its own text, because a browser's JSON parser
+  turns -0.0 into 0 and would break the record's seal.
+- Showcase memos for all eight case 2 companies and the six Velocity ventures in `cases/memos/`,
+  rebuilt by `scripts/build_memos.py`; two are pinned by tests.
+
 ### Weight reasons and conviction recorded
 
 - Every weight in the Velocity analyst example and in Case 2 now carries a one-line reason, and

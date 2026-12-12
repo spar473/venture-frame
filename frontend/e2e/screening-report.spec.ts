@@ -55,3 +55,25 @@ test("the Analyst view downloads one self-contained report, is blocked during a 
   expect(writes).toEqual([]);
   await expect(saveState(page)).toHaveText("All changes saved"); await expect(page.getByRole("button", { name: "Undo", exact: true })).toBeDisabled();
 });
+
+test("the Analyst view downloads one company's investment memo; a recommendation appears only from a decision record", async ({ page, request }) => {
+  test.setTimeout(120_000); await gallery(page);
+  const before = await snapshot(request);
+  const memo = async () => {
+    const pending = page.waitForEvent("download"); await page.getByRole("button", { name: "Download investment memo", exact: true }).click();
+    const download = await pending, path = await download.path(); if (!path) throw Error("Download missing");
+    return { name: download.suggestedFilename(), text: readFileSync(path, "utf8") };
+  };
+  await page.getByRole("combobox", { name: "Memo for", exact: true }).selectOption({ label: "Upstock" });
+  const bare = await memo();
+  expect(bare.name).toBe("brief-upstock.html");
+  for (const text of ["<h1>Investment memo: Upstock</h1>", "No decision recorded.", "Assessment by area", "Not assessed", "Round size, valuation, cap table and terms"]) expect(bare.text).toContain(text);
+  expect(bare.text).not.toMatch(/<script|<link|<img|\bsrc=|@import|url\(/i);
+  await page.getByLabel(/Decision record/).setInputFiles(new URL("../../examples/nz_venture_screening/decision.json", import.meta.url).pathname);
+  await expect(page.getByText("Uses decision.json; it is verified before it is shown.", { exact: true })).toBeVisible();
+  const decided = await memo();
+  expect(decided.text).toContain("Selected: Upstock.");
+  expect(decided.text).not.toContain("No decision recorded.");
+  const after = await snapshot(request);
+  expect(after.body).toEqual(before.body); expect(after.file.equals(before.file)).toBe(true);
+});

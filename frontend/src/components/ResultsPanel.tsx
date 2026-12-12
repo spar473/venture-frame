@@ -22,6 +22,7 @@ import { ScreeningSummaryView, type QuestionSource } from "./results/ScreeningSu
 import type { BandsRequest } from "./results/RobustnessBands";
 import { useScreeningRobustness } from "../state/useScreeningRobustness";
 import type { StudyEvidenceOffer } from "./CompanyExplorer";
+import { MemoButton } from "./results/MemoButton";
 import { ScreeningReportButton } from "./results/ScreeningReportButton";
 import { saveDownload } from "./results/downloads";
 import { panelsFor } from "./results/panels";
@@ -137,6 +138,7 @@ export function ResultsPanel({ project, context, validation, onSelectCriterion, 
     </section> : <ScreeningSummarySection project={project} request={screening} collapsed={method !== "mavt" && method !== "mavt_sorting"}
       questions={{ dossier: Boolean(workspaceDossier), offer: studyEvidence ?? null }} bands={bands}/>}
     {supported && <ScreeningReportButton project={project} context={context} dossier={workspaceDossier ?? null} trial={{ active: trial.active, generation: trial.generation }}/>}
+    {supported && <MemoButton project={project} context={context} dossier={workspaceDossier ?? null} trial={{ active: trial.active, generation: trial.generation }}/>}
     {record && result && has("overall") && <><h3 tabIndex={-1} ref={element => { sections.current.overall = element; }}>Overall values and competition ranks</h3>
       {trial.active ? trialRecord && <RankingChart record={trialRecord} view={view} order={trialRecord.result.ranking.map(row => row.alternative_id)} selectedAlternative={null} selectedCriterion={null} onAlternative={() => undefined} onCriterion={() => undefined}/>
         : <RankingChart record={record} view={view} order={order} selectedAlternative={validAlternative} selectedCriterion={selectedCriterion} onAlternative={setAlternative} onCriterion={criterion}/>}
