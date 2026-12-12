@@ -289,7 +289,7 @@ def test_a_local_header_name_that_differs_from_the_directory_is_refused(tmp_path
 @pytest.mark.parametrize(
     ("edit", "message"),
     [
-        (lambda m: m.update(format="something-else"), "not an MCDA Studio"),
+        (lambda m: m.update(format="something-else"), "not an mcda_studio"),
         (lambda m: m.update(format_version=2), "newer than this program"),
         (lambda m: m.update(entries="none"), "no entries list"),
         (lambda m: m["entries"].append(dict(m["entries"][0])), "listed twice"),
