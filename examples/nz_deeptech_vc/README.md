@@ -30,6 +30,11 @@ prioritise for further due diligence? The alternatives are Hyades, Forever Harve
 and Outlier Space. They are judged against four objectives (Team, Problem & Solution, Market,
 Traction) and eight leaf criteria.
 
+> **December 2026 evidence review.** Four ratings rest on claims that name no customer or person
+> (Outlier Space's Customer Validation and Team Coverage, Forever Harvest's and Hyades' Customer
+> Validation). The numbers are unchanged; the notes and what they mean for the order are in the
+> [Case 1 brief](../../cases/1-original-deep-tech-study/README.md#december-2026-evidence-review-notes-only).
+
 ## Files
 
 | File | What it is |
