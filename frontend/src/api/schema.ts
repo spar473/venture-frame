@@ -460,6 +460,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/examples/{name}/evidence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Example Evidence
+         * @description The example's shipped evidence dossier, read only; nothing is stored or changed.
+         */
+        get: operations["example_evidence_api_examples__name__evidence_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/examples/{name}/import": {
         parameters: {
             query?: never;
@@ -4977,6 +4997,25 @@ export interface components {
              */
             kind: "exact_discrete_support";
         };
+        /**
+         * ExampleEvidence
+         * @description The evidence dossier shipped with a bundled example, served as-is for the client to inspect.
+         *
+         *     ``project_fingerprint`` is the fingerprint of the example's own project, so the client offers
+         *     the dossier only for an unchanged copy of that project. Nothing is computed from the dossier.
+         */
+        ExampleEvidence: {
+            /** Dossier */
+            dossier: {
+                [key: string]: unknown;
+            };
+            /** Name */
+            name: string;
+            /** Project Fingerprint */
+            project_fingerprint: string;
+            /** Title */
+            title: string;
+        };
         /** ExampleInfo */
         ExampleInfo: {
             /** Alternatives */
@@ -4985,6 +5024,11 @@ export interface components {
             criteria: number;
             /** Description */
             description: string;
+            /**
+             * Has Evidence
+             * @default false
+             */
+            has_evidence: boolean;
             /** Name */
             name: string;
             /** Project Id */
@@ -12184,6 +12228,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ExampleInfo"][];
+                };
+            };
+        };
+    };
+    example_evidence_api_examples__name__evidence_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExampleEvidence"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

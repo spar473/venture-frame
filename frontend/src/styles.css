@@ -754,3 +754,15 @@ table.grid.projects td:first-child .project-link, table.grid.projects td:first-c
 .elicitation-proposals { list-style: none; padding: 0; display: grid; gap: 10px; }
 .elicitation-proposals li { border: 1px solid var(--border, #d9dee3); border-radius: 6px; padding: 10px 12px; }
 .elicitation-ahp summary { cursor: pointer; margin-top: 6px; }
+
+/* Attainable-range chart: engine bounds drawn on the 0–1 value scale. */
+.range-chart { margin: 8px 0 16px; max-width: 760px; }
+.range-chart svg { width: 100%; height: auto; display: block; }
+.range-chart .range-grid { stroke: var(--border); stroke-width: 1; }
+.range-chart .range-tick { fill: var(--muted); font-size: 11px; }
+.range-chart .range-name { fill: var(--text); font-size: 12px; }
+.range-chart .range-bar { stroke: var(--accent); stroke-width: 8; stroke-linecap: butt; opacity: 0.55; }
+.range-chart .range-end { stroke: var(--accent); stroke-width: 2; }
+.range-chart figcaption { margin-top: 4px; }
+.example-history { margin-top: 12px; }
+.example-history summary { cursor: pointer; font-weight: 600; }

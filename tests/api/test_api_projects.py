@@ -464,6 +464,29 @@ def test_example_import_matches_the_example_file_and_unknown_names_are_404(
         assert client.post(f"/api/examples/{bad}/import").status_code == 404
 
 
+def test_example_evidence_is_served_as_shipped_with_the_example_fingerprint(
+    client: TestClient, store_dir: Path
+) -> None:
+    listed = {e["name"]: e for e in client.get("/api/examples").json()}
+    name = "velocity_100k_winners_analyst_2026"
+    assert listed[name]["has_evidence"] is True
+    project_file = EXAMPLES / name / "project.json"
+    evidence_file = EXAMPLES / name / "evidence.json"
+    body = client.get(f"/api/examples/{name}/evidence").json()
+    assert body["dossier"] == json.loads(evidence_file.read_text(encoding="utf-8"))
+    assert body["project_fingerprint"] == repo.load(project_file).fingerprint()
+    # an unchanged import has that fingerprint, so the client can offer the dossier for it
+    assert (
+        client.post(f"/api/examples/{name}/import").json()["fingerprint"]
+        == body["project_fingerprint"]
+    )
+    without = next(n for n, e in listed.items() if not e["has_evidence"])
+    assert client.get(f"/api/examples/{without}/evidence").status_code == 404
+    for bad in ("nope", "..", "%2e%2e"):
+        assert client.get(f"/api/examples/{bad}/evidence").status_code == 404
+    assert list(store_dir.glob("*.json")) == [store_dir / f"{repo.load(project_file).id}.json"]
+
+
 # ---- service boundary ----------------------------------------------------------------------
 def test_requests_for_other_hosts_are_refused(client: TestClient) -> None:
     resp = client.get("/api/health", headers={"Host": "evil.example.com"})

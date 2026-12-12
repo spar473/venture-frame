@@ -13,6 +13,7 @@ import type {
   AnySensitivityProbe, AnySensitivityResult,
   AnalysisConfiguration,
   CreateProjectRequest,
+  ExampleEvidence,
   ExampleInfo,
   Health,
   Meta,
@@ -198,6 +199,7 @@ export const api = {
   meta: () => request<Meta>("GET", "/api/meta"),
   templates: () => request<TemplateInfo[]>("GET", "/api/templates"),
   examples: () => request<ExampleInfo[]>("GET", "/api/examples"),
+  exampleEvidence: (name: string) => request<ExampleEvidence>("GET", `/api/examples/${enc(name)}/evidence`),
   listProjects: () => request<ProjectList>("GET", "/api/projects"),
   listTrash: () => request<TrashEntry[]>("GET", "/api/trash"),
   restoreProject: (entry: string, asCopy = false) =>

@@ -1,4 +1,4 @@
-import type { Project, ScreeningSummary, ScreeningSummaryRow } from "../../api/types";
+import type { BoundsRow, Project, ScreeningSummary, ScreeningSummaryRow } from "../../api/types";
 import { useIsAnalystView } from "../../state/editorViewContext";
 import { CompanyName, companyRow, ratingExplanation, useCompanyExploration } from "../companyExploration";
 import type { StudyEvidenceOffer } from "../CompanyExplorer";
@@ -46,7 +46,7 @@ export function ScreeningSummaryView({ summary, project, hideOpenQuestions = fal
   const exploration = useCompanyExploration();
   const analyst = useIsAnalystView();
   if (summary.status === "unavailable") return <>
-    <p role="status" aria-label="Screening summary unavailable">{summary.reason}</p>
+    <p role="status" aria-label="Screening summary unavailable">{summary.bounds?.status === "available" ? unknownLead(summary) : summary.reason}</p>
     {summary.bounds && <IncompleteScreening summary={summary} project={project}/>}
   </>;
   const names: ChangeNames = {
@@ -102,6 +102,7 @@ function IncompleteScreening({ summary, project }: { summary: ScreeningSummary; 
   return <section aria-label="Screening with unknown ratings">
     <h4>Screening with unknown ratings</h4>
     <p>{bounds.basis}</p>
+    <RangeChart rows={bounds.rows}/>
     <div className="table-scroll" tabIndex={0}><table className="grid" aria-label="Attainable score ranges">
       <thead><tr><th>Alternative</th><th>Attainable score range</th><th>Entered ratings</th><th>Covered weight</th><th>Unknown criteria</th><th>Guaranteed above</th></tr></thead>
       <tbody>{bounds.rows.map(row => <tr key={row.alternative_id}>
@@ -113,6 +114,41 @@ function IncompleteScreening({ summary, project }: { summary: ScreeningSummary; 
     </table></div>
     <AnalystAssessments project={project}/>
   </section>;
+}
+
+/** The lead when the only gaps are unknown ratings: say why there is no order, not that something broke. */
+function unknownLead(summary: ScreeningSummary): string {
+  const unknown = summary.issue_codes.filter(code => code === "MISSING_MEASUREMENT").length;
+  return `No single order yet: ${unknown === 1 ? "one rating is" : `${String(unknown)} ratings are`} unknown, so each alternative is shown as the range of scores it can reach.`;
+}
+
+const CHART = { width: 640, label: 220, row: 26, top: 22, ticks: [0, 0.25, 0.5, 0.75, 1] };
+
+/** The engine's attainable ranges drawn on the full 0–1 value scale, in the engine's row order.
+ * Drawing only: no midpoint, order or overlap is computed here. */
+function RangeChart({ rows }: { rows: BoundsRow[] }) {
+  const plot = CHART.width - CHART.label - 16;
+  const x = (value: number) => CHART.label + value * plot;
+  const height = CHART.top + rows.length * CHART.row + 8;
+  return <figure className="range-chart">
+    <svg viewBox={`0 0 ${String(CHART.width)} ${String(height)}`} role="img"
+      aria-label={`Attainable score ranges on the 0 to 1 value scale: ${rows.map(row => `${row.name} ${row.lower.toFixed(3)} to ${row.upper.toFixed(3)}`).join("; ")}`}>
+      {CHART.ticks.map(tick => <g key={tick}>
+        <line className="range-grid" x1={x(tick)} x2={x(tick)} y1={CHART.top - 6} y2={height - 6}/>
+        <text className="range-tick" x={x(tick)} y={12} textAnchor="middle">{tick.toFixed(2)}</text>
+      </g>)}
+      {rows.map((row, index) => {
+        const y = CHART.top + index * CHART.row + CHART.row / 2;
+        return <g key={row.alternative_id}>
+          <text className="range-name" x={CHART.label - 10} y={y + 4} textAnchor="end">{row.name}</text>
+          <line className="range-bar" x1={x(row.lower)} x2={x(row.upper)} y1={y} y2={y}/>
+          <line className="range-end" x1={x(row.lower)} x2={x(row.lower)} y1={y - 6} y2={y + 6}/>
+          <line className="range-end" x1={x(row.upper)} x2={x(row.upper)} y1={y - 6} y2={y + 6}/>
+        </g>;
+      })}
+    </svg>
+    <figcaption className="muted small">Each bar runs from the lowest to the highest score the alternative can reach as its unknown ratings vary. Overlapping bars are not separated; do not rank by bar centres.</figcaption>
+  </figure>;
 }
 
 function AnalystAssessments({ project }: { project: Project }) {

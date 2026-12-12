@@ -149,6 +149,37 @@ it("explains what to load when the project is not a starter's worked example", a
   expect(screen.getByText(/Load an evidence dossier: a JSON file of sourced claims/)).toBeInTheDocument();
 });
 
+function bundledExample(fingerprint: string, projectId = project.id) {
+  vi.spyOn(api, "starterTemplates").mockResolvedValue([]);
+  vi.spyOn(api, "examples").mockResolvedValue([{ name: "velocity_example", project_id: projectId, title: "Velocity", description: "", alternatives: 6, criteria: 13, has_evidence: true }]);
+  return vi.spyOn(api, "exampleEvidence").mockResolvedValue({ name: "velocity_example", title: "Velocity analyst assessment", project_fingerprint: fingerprint, dossier });
+}
+
+it("offers a bundled example's shipped evidence for an unchanged copy of that example", async () => {
+  const fetched = bundledExample("fp");
+  const inspect = vi.spyOn(api, "inspectEvidence").mockResolvedValue(result);
+  render(<EvidenceWorkspacePanel {...props()}/>);
+  await act(async () => { await vi.advanceTimersByTimeAsync(1); });
+  expect(fetched).toHaveBeenCalledWith("velocity_example");
+  expect(screen.getByText(/The sourced claims shipped with Velocity analyst assessment/)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Open the study's evidence" }));
+  await tick();
+  expect(inspect).toHaveBeenCalledWith(project, dossier, expect.any(AbortSignal));
+});
+
+it("does not offer an example's evidence for an edited copy or another project", async () => {
+  bundledExample("an earlier revision");
+  const view = render(<EvidenceWorkspacePanel {...props()}/>);
+  await act(async () => { await vi.advanceTimersByTimeAsync(1); });
+  expect(screen.queryByRole("button", { name: "Open the study's evidence" })).not.toBeInTheDocument();
+  view.unmount(); vi.restoreAllMocks();
+  const fetched = bundledExample("fp", "another-project");
+  render(<EvidenceWorkspacePanel {...props()}/>);
+  await act(async () => { await vi.advanceTimersByTimeAsync(1); });
+  expect(fetched).not.toHaveBeenCalled();
+  expect(screen.queryByRole("button", { name: "Open the study's evidence" })).not.toBeInTheDocument();
+});
+
 it("keeps an unconfirmed review and loaded workspace when its screen is temporarily replaced", async () => {
   vi.spyOn(api, "inspectEvidence").mockResolvedValue(result);
   const candidate = { ...result, workspace: { ...result.workspace, digest: "candidate" } };

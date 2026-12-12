@@ -70,6 +70,8 @@ async function addExample(page, name) {
   await page.goto(URL);
   await settle(page);
   await page.getByRole("button", { name: "Examples…" }).click();
+  const history = page.locator("details.example-history");
+  if (await history.count() && !(await history.getAttribute("open") !== null)) await history.locator("summary").click();
   await page.getByRole("button", { name }).click();
   await page.waitForURL(/#\/p\//);
   await settle(page);

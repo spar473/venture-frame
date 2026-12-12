@@ -592,6 +592,9 @@ version it needed before. Details: [feasibility check](design/feasibility-check.
 ## 18. Evidence and calculated measurements
 
 For local source review, open **Evidence** and load a dossier for this exact project revision.
+When the project is an unchanged copy of a starter's worked example or of a bundled example that
+ships a dossier (Case 2, the Velocity analyst assessment), **Open the study's evidence** loads it in
+one click.
 Inspect sources, proposals and current measurement support, select a claim, name the reviewer
 and preview an acceptance, correction or rejection before confirming it. Export the review
 workspace to retain the original project/dossier and appended history. Accepting a claim does

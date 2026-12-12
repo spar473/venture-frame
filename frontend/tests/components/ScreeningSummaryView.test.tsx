@@ -24,7 +24,7 @@ const cells = (name: string) => {
 
 describe("the screening summary table", () => {
   it("shows bounds and analyst text without inventing a rank or interpreting an unknown as zero", () => {
-    const partial: ScreeningSummary = { ...summary, status: "unavailable", rows: [], reason: "Ranking unavailable: 1 measurement(s) are missing.",
+    const partial: ScreeningSummary = { ...summary, status: "unavailable", rows: [], reason: "Ranking unavailable: 1 measurement(s) are missing.", issue_codes: ["MISSING_MEASUREMENT"],
       bounds: { status: "available", reason: "", basis: "Unknowns keep their weight; these ranges are not probabilities.", weight_profile_id: "commercial_traction", scenario_id: null,
         rows: [{ alternative_id: "hectre", name: "Hectre", lower: 0.2, upper: 0.7, covered_weight: 0.5, rated_cells: 1, total_cells: 2, missing_criteria: ["missing-economics"], above: [] }] } };
     const withBrief = structuredClone(project);
@@ -40,6 +40,10 @@ describe("the screening summary table", () => {
     expect(screen.getByText("<script>is plain text</script>")).toBeInTheDocument();
     expect(screen.getByText(/Ask for unit economics/)).toBeInTheDocument();
     expect(document.querySelector("script")).toBeNull();
+    // The lead explains the missing order instead of reporting a failure; the chart draws the engine's bounds.
+    expect(screen.getByRole("status")).toHaveTextContent("No single order yet: one rating is unknown, so each alternative is shown as the range of scores it can reach.");
+    expect(screen.queryByText(/Ranking unavailable/)).not.toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Attainable score ranges on the 0 to 1 value scale: Hectre 0.200 to 0.700" })).toBeInTheDocument();
   });
 
   it("lays out the engine's rows in its order with every column", () => {
