@@ -1779,7 +1779,7 @@
       "weight_profile_id": null
     }
   ],
-  "schema_version": 6,
+  "schema_version": 7,
   "smaa": {
     "cells": [
       {
@@ -3161,6 +3161,59 @@
   "title": "Venture screening: NZ startups for due diligence (public information)",
   "weight_profiles": [
     {
+      "elicitation": {
+        "conviction": "medium",
+        "elicited_by": "Study author (owner)",
+        "elicited_on": "2026-12-12",
+        "groups": [
+          {
+            "parent_id": null,
+            "reasons": {
+              "market": "60: market size matters, but an IP-led partner accepts earlier market evidence.",
+              "problem_solution": "100, the top branch: defensible, ready technology is what this partner backs.",
+              "team": "90: founders' fit and depth matter almost as much as the technology for an IP-led partner.",
+              "traction": "50, the lowest: this partner expects to invest before strong traction."
+            }
+          },
+          {
+            "parent_id": "team",
+            "reasons": {
+              "board_advisors": "40: advisors support but do not substitute for the founders.",
+              "founder_problem_fit": "100, the top team criterion: founders who know the problem deeply.",
+              "team_completeness": "70: build, sell and domain covered matters, but gaps can be filled.",
+              "track_record": "50: prior ventures help but are rare in NZ deep tech."
+            }
+          },
+          {
+            "parent_id": "problem_solution",
+            "reasons": {
+              "defensibility": "100, the top criterion: protectable IP is the core of an IP-led thesis.",
+              "problem_severity": "60: a real pain is needed, but this partner leads with the solution.",
+              "readiness": "80: technology close to market reduces the biggest risk.",
+              "regulatory_burden": "50: certification adds time and cost but is often a moat later."
+            }
+          },
+          {
+            "parent_id": "market",
+            "reasons": {
+              "competitive_intensity": "70: few funded competitors protects the IP lead.",
+              "market_growth": "60: growth helps but size matters more.",
+              "market_size": "100: the market must be big enough for venture returns.",
+              "route_to_market": "50: global routes can be built after investment."
+            }
+          },
+          {
+            "parent_id": "traction",
+            "reasons": {
+              "commercial_stage": "50: revenue stage matters less to an IP-led partner.",
+              "customer_validation": "100: any paying or committed customer is the strongest traction signal.",
+              "milestone_delivery": "60: delivering on plan shows the team can execute.",
+              "partnerships": "80: strategic partners validate the technology."
+            }
+          }
+        ],
+        "note": "Swing ratings are the owner's 4 November 2026 judgements; reasons and conviction were recorded on 12 December 2026. The mandate screen has no reasons."
+      },
       "id": "technical_ip",
       "judgements": {
         "board_advisors": 40.0,
@@ -3192,6 +3245,59 @@
       "name": "Technical/IP-led"
     },
     {
+      "elicitation": {
+        "conviction": "medium",
+        "elicited_by": "Study author (owner)",
+        "elicited_on": "2026-12-12",
+        "groups": [
+          {
+            "parent_id": null,
+            "reasons": {
+              "market": "80: a large, reachable market is needed for a fund-returning outcome.",
+              "problem_solution": "60: the product must work, but technology alone does not make the case.",
+              "team": "80: a team that can sell and scale is the second test.",
+              "traction": "100, the top branch: this partner backs evidence that customers already pay."
+            }
+          },
+          {
+            "parent_id": "team",
+            "reasons": {
+              "board_advisors": "40: helpful, not decisive.",
+              "founder_problem_fit": "80: fit matters, slightly less than team completeness here.",
+              "team_completeness": "100, the top team criterion: a commercial team must already sell.",
+              "track_record": "70: founders who have scaled before reduce risk."
+            }
+          },
+          {
+            "parent_id": "problem_solution",
+            "reasons": {
+              "defensibility": "70: defensibility matters but traction can be its own moat.",
+              "problem_severity": "100, the top criterion: customers must feel the pain enough to pay.",
+              "readiness": "80: the product must be ready to sell.",
+              "regulatory_burden": "60: a heavy burden slows revenue."
+            }
+          },
+          {
+            "parent_id": "market",
+            "reasons": {
+              "competitive_intensity": "60: competition matters less if the company is already winning.",
+              "market_growth": "70: a growing market makes traction easier.",
+              "market_size": "100: size sets the ceiling.",
+              "route_to_market": "80: a proven route abroad is key for NZ companies."
+            }
+          },
+          {
+            "parent_id": "traction",
+            "reasons": {
+              "commercial_stage": "100, the top criterion: revenue stage is what this partner backs.",
+              "customer_validation": "90: paying customers are core evidence.",
+              "milestone_delivery": "70: on-plan delivery shows the plan is credible.",
+              "partnerships": "50: channels help but revenue matters more."
+            }
+          }
+        ],
+        "note": "Swing ratings are the owner's 4 November 2026 judgements; reasons and conviction were recorded on 12 December 2026. The mandate screen has no reasons."
+      },
       "id": "commercial_traction",
       "judgements": {
         "board_advisors": 40.0,

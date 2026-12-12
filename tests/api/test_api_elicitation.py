@@ -111,4 +111,6 @@ def test_the_cli_states_a_ranking_group_with_a_held_child_and_prints_the_check(
     assert "(preference run; 1000 draws" in out
     assert "give exactly one of" in run(*args, "--unknown", code=1)
     printed = json.loads(run("elicitation-check", str(path), "--profile", "technical_ip"))
-    assert printed["profile_id"] == "technical_ip" and printed["recorded"] is False
+    # The study records the owner's reasons and medium conviction (12 December 2026).
+    assert printed["profile_id"] == "technical_ip" and printed["recorded"] is True
+    assert printed["conviction"] == "medium" and printed["status"] == "consistent"

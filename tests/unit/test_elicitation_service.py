@@ -148,7 +148,8 @@ def test_ranking_proposal_uses_the_stated_order_and_runs() -> None:
 
 
 def test_no_record_still_checks_ratings_and_proposes_nothing() -> None:
-    check = es.elicitation_check(study(), TECH)
+    assert es.elicitation_check(study(), TECH).recorded  # the owner's reasons (12 Dec 2026)
+    check = es.elicitation_check(ps.set_elicitation(study(), TECH, None), TECH)
     assert not check.recorded and check.proposals == [] and check.status == "consistent"
     assert top(check).order == [] and top(check).order_agrees is None
 

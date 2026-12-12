@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "digest": "ff47d9bd09045f8aed6916b4437712c620cd139c87696a4fa8a7c4412fe7544d",
+  "digest": "ec79d4f7a070d7fffa31cee9c857b213771ee4a9ab51b1feb97ca1366e98ef05",
   "previous_digest": null,
   "predecessor": null,
   "decision": {
@@ -78,7 +78,7 @@
     ]
   },
   "project": {
-    "schema_version": 6,
+    "schema_version": 7,
     "id": "nz_venture_screening_study",
     "title": "Venture screening: NZ startups for due diligence (public information)",
     "description": "Which early-stage New Zealand startups should a hypothetical generalist seed/Series A fund prioritise for its next due-diligence slots? Eight real companies, public information as of 4 November 2026, rated by the study author against written rubrics. A screening and prioritisation model: not investment advice, not a prediction of success; the companies were not contacted and are not affiliated.",
@@ -1544,6 +1544,59 @@
           "commercial_stage": 50.0,
           "partnerships": 80.0,
           "milestone_delivery": 60.0
+        },
+        "elicitation": {
+          "elicited_by": "Study author (owner)",
+          "elicited_on": "2026-12-12",
+          "conviction": "medium",
+          "note": "Swing ratings are the owner's 4 November 2026 judgements; reasons and conviction were recorded on 12 December 2026. The mandate screen has no reasons.",
+          "groups": [
+            {
+              "parent_id": null,
+              "reasons": {
+                "team": "90: founders' fit and depth matter almost as much as the technology for an IP-led partner.",
+                "problem_solution": "100, the top branch: defensible, ready technology is what this partner backs.",
+                "market": "60: market size matters, but an IP-led partner accepts earlier market evidence.",
+                "traction": "50, the lowest: this partner expects to invest before strong traction."
+              }
+            },
+            {
+              "parent_id": "team",
+              "reasons": {
+                "founder_problem_fit": "100, the top team criterion: founders who know the problem deeply.",
+                "team_completeness": "70: build, sell and domain covered matters, but gaps can be filled.",
+                "track_record": "50: prior ventures help but are rare in NZ deep tech.",
+                "board_advisors": "40: advisors support but do not substitute for the founders."
+              }
+            },
+            {
+              "parent_id": "problem_solution",
+              "reasons": {
+                "problem_severity": "60: a real pain is needed, but this partner leads with the solution.",
+                "defensibility": "100, the top criterion: protectable IP is the core of an IP-led thesis.",
+                "readiness": "80: technology close to market reduces the biggest risk.",
+                "regulatory_burden": "50: certification adds time and cost but is often a moat later."
+              }
+            },
+            {
+              "parent_id": "market",
+              "reasons": {
+                "market_size": "100: the market must be big enough for venture returns.",
+                "market_growth": "60: growth helps but size matters more.",
+                "competitive_intensity": "70: few funded competitors protects the IP lead.",
+                "route_to_market": "50: global routes can be built after investment."
+              }
+            },
+            {
+              "parent_id": "traction",
+              "reasons": {
+                "customer_validation": "100: any paying or committed customer is the strongest traction signal.",
+                "commercial_stage": "50: revenue stage matters less to an IP-led partner.",
+                "partnerships": "80: strategic partners validate the technology.",
+                "milestone_delivery": "60: delivering on plan shows the team can execute."
+              }
+            }
+          ]
         }
       },
       {
@@ -1575,6 +1628,59 @@
           "commercial_stage": 100.0,
           "partnerships": 50.0,
           "milestone_delivery": 70.0
+        },
+        "elicitation": {
+          "elicited_by": "Study author (owner)",
+          "elicited_on": "2026-12-12",
+          "conviction": "medium",
+          "note": "Swing ratings are the owner's 4 November 2026 judgements; reasons and conviction were recorded on 12 December 2026. The mandate screen has no reasons.",
+          "groups": [
+            {
+              "parent_id": null,
+              "reasons": {
+                "team": "80: a team that can sell and scale is the second test.",
+                "problem_solution": "60: the product must work, but technology alone does not make the case.",
+                "market": "80: a large, reachable market is needed for a fund-returning outcome.",
+                "traction": "100, the top branch: this partner backs evidence that customers already pay."
+              }
+            },
+            {
+              "parent_id": "team",
+              "reasons": {
+                "founder_problem_fit": "80: fit matters, slightly less than team completeness here.",
+                "team_completeness": "100, the top team criterion: a commercial team must already sell.",
+                "track_record": "70: founders who have scaled before reduce risk.",
+                "board_advisors": "40: helpful, not decisive."
+              }
+            },
+            {
+              "parent_id": "problem_solution",
+              "reasons": {
+                "problem_severity": "100, the top criterion: customers must feel the pain enough to pay.",
+                "defensibility": "70: defensibility matters but traction can be its own moat.",
+                "readiness": "80: the product must be ready to sell.",
+                "regulatory_burden": "60: a heavy burden slows revenue."
+              }
+            },
+            {
+              "parent_id": "market",
+              "reasons": {
+                "market_size": "100: size sets the ceiling.",
+                "market_growth": "70: a growing market makes traction easier.",
+                "competitive_intensity": "60: competition matters less if the company is already winning.",
+                "route_to_market": "80: a proven route abroad is key for NZ companies."
+              }
+            },
+            {
+              "parent_id": "traction",
+              "reasons": {
+                "customer_validation": "90: paying customers are core evidence.",
+                "commercial_stage": "100, the top criterion: revenue stage is what this partner backs.",
+                "partnerships": "50: channels help but revenue matters more.",
+                "milestone_delivery": "70: on-plan delivery shows the plan is credible."
+              }
+            }
+          ]
         }
       }
     ],
@@ -3303,7 +3409,7 @@
       }
     ]
   },
-  "project_fingerprint": "35ce96a5e74ec03486e6da3827b4b7fff599afefac5d5626980060b85d326447",
+  "project_fingerprint": "eaaa958d39f71d7ed66aa6dc6419a00a8dbc712d561d3744c67ec38d2be3110c",
   "analyses": [
     {
       "configuration": {
@@ -3315,7 +3421,7 @@
       "status": "completed",
       "record": {
         "record_version": "2",
-        "record_digest": "71c5ca99ee8c85a7c3e06f1395bce3462477b7bdef9e60450559719cac66a0a4",
+        "record_digest": "45cb236947e2f68a18c3f9dd936130dfd821f2875e54a3867ffb9e788e915468",
         "method": "mavt_sorting",
         "method_label": "Value-based sorting (MAVT)",
         "calculation_path": "mavt_sorting.math_fsum.v1",
@@ -4204,9 +4310,9 @@
         },
         "result": {
           "method": "mavt_sorting",
-          "schema_version": 6,
+          "schema_version": 7,
           "project_id": "nz_venture_screening_study",
-          "project_fingerprint": "35ce96a5e74ec03486e6da3827b4b7fff599afefac5d5626980060b85d326447",
+          "project_fingerprint": "eaaa958d39f71d7ed66aa6dc6419a00a8dbc712d561d3744c67ec38d2be3110c",
           "configuration": {
             "method": "mavt_sorting",
             "weight_profile_id": "technical_ip",
@@ -5065,7 +5171,7 @@
       "status": "completed",
       "record": {
         "record_version": "2",
-        "record_digest": "04016b54925c19f5a80715fb13e7bafea9e1840fe0db86f7cb0cad2168a08204",
+        "record_digest": "f8e10daf4795971581826cd1e883dc0d68b2936140f292a1ce72f352b012a1da",
         "method": "mavt_sorting",
         "method_label": "Value-based sorting (MAVT)",
         "calculation_path": "mavt_sorting.math_fsum.v1",
@@ -5954,9 +6060,9 @@
         },
         "result": {
           "method": "mavt_sorting",
-          "schema_version": 6,
+          "schema_version": 7,
           "project_id": "nz_venture_screening_study",
-          "project_fingerprint": "35ce96a5e74ec03486e6da3827b4b7fff599afefac5d5626980060b85d326447",
+          "project_fingerprint": "eaaa958d39f71d7ed66aa6dc6419a00a8dbc712d561d3744c67ec38d2be3110c",
           "configuration": {
             "method": "mavt_sorting",
             "weight_profile_id": "commercial_traction",
@@ -6815,7 +6921,7 @@
       "status": "completed",
       "record": {
         "record_version": "1",
-        "record_digest": "77b606f63011a56fffd85bb8626837766794bfbcdd888c0bad5254db5e0dfdf2",
+        "record_digest": "4fd49c2df8cb0539b84630a4e56e8333a6d3408ac44f034993b98f102a9057fe",
         "project_title": "Venture screening: NZ startups for due diligence (public information)",
         "scenario_name": "Linear market size (same fixed range)",
         "resolved_profile_name": "Technical/IP-led",
@@ -7671,9 +7777,9 @@
         },
         "result": {
           "method": "mavt",
-          "schema_version": 6,
+          "schema_version": 7,
           "project_id": "nz_venture_screening_study",
-          "project_fingerprint": "35ce96a5e74ec03486e6da3827b4b7fff599afefac5d5626980060b85d326447",
+          "project_fingerprint": "eaaa958d39f71d7ed66aa6dc6419a00a8dbc712d561d3744c67ec38d2be3110c",
           "configuration": {
             "method": "mavt",
             "weight_profile_id": "technical_ip",
@@ -8402,7 +8508,7 @@
           "dominance": []
         },
         "comparison": {
-          "project_fingerprint": "35ce96a5e74ec03486e6da3827b4b7fff599afefac5d5626980060b85d326447",
+          "project_fingerprint": "eaaa958d39f71d7ed66aa6dc6419a00a8dbc712d561d3744c67ec38d2be3110c",
           "configuration": {
             "method": "mavt",
             "weight_profile_id": "technical_ip",
@@ -8608,7 +8714,7 @@
       "status": "completed",
       "record": {
         "record_version": "2",
-        "record_digest": "692825c617ae61859a129b34d7d34cfdb3cec316b774b1fbd61a89acc98a78d1",
+        "record_digest": "828e31a2c61abff5685f01c8b19f7207bab2d2b083ddb716826d6e1f7059d9ff",
         "method": "smaa2",
         "method_label": "SMAA-2 (sampled acceptability)",
         "calculation_path": "smaa2.pcg64.v1",
@@ -8639,9 +8745,9 @@
         },
         "result": {
           "method": "smaa2",
-          "schema_version": 6,
+          "schema_version": 7,
           "project_id": "nz_venture_screening_study",
-          "project_fingerprint": "35ce96a5e74ec03486e6da3827b4b7fff599afefac5d5626980060b85d326447",
+          "project_fingerprint": "eaaa958d39f71d7ed66aa6dc6419a00a8dbc712d561d3744c67ec38d2be3110c",
           "configuration": {
             "method": "smaa2",
             "weight_profile_id": "technical_ip",
@@ -10851,7 +10957,7 @@
       "status": "completed",
       "record": {
         "record_version": "2",
-        "record_digest": "cc60ed7b083da4dd93ef3f1ebf3b4b6de80913d329a32e09b193dfbfb2d2313e",
+        "record_digest": "ceb6e585b618e0309f2ed6836b7f85c78fa803b672a1e42efb4170243900e536",
         "method": "smaa2",
         "method_label": "SMAA-2 (sampled acceptability)",
         "calculation_path": "smaa2.pcg64.v1",
@@ -10882,9 +10988,9 @@
         },
         "result": {
           "method": "smaa2",
-          "schema_version": 6,
+          "schema_version": 7,
           "project_id": "nz_venture_screening_study",
-          "project_fingerprint": "35ce96a5e74ec03486e6da3827b4b7fff599afefac5d5626980060b85d326447",
+          "project_fingerprint": "eaaa958d39f71d7ed66aa6dc6419a00a8dbc712d561d3744c67ec38d2be3110c",
           "configuration": {
             "method": "smaa2",
             "weight_profile_id": "technical_ip",
@@ -13090,7 +13196,7 @@
       "status": "completed",
       "record": {
         "record_version": "2",
-        "record_digest": "541f6d538f83f249df2e142e6d23c9846005ff698fa6d8cee50649ad0515af47",
+        "record_digest": "7735ff388e36815673f938080c1bab581cfe494879a472fde036a1359dd5ca37",
         "method": "promethee2",
         "method_label": "PROMETHEE II (outranking flows)",
         "calculation_path": "promethee2.v1",
@@ -13117,9 +13223,9 @@
         },
         "result": {
           "method": "promethee2",
-          "schema_version": 6,
+          "schema_version": 7,
           "project_id": "nz_venture_screening_study",
-          "project_fingerprint": "35ce96a5e74ec03486e6da3827b4b7fff599afefac5d5626980060b85d326447",
+          "project_fingerprint": "eaaa958d39f71d7ed66aa6dc6419a00a8dbc712d561d3744c67ec38d2be3110c",
           "configuration": {
             "method": "promethee2",
             "weight_profile_id": "technical_ip",
@@ -14677,7 +14783,7 @@
     "result": {
       "label": "feasibility: each requirement is tested on its own measurement; no score offsets a failure",
       "project_id": "nz_venture_screening_study",
-      "project_fingerprint": "35ce96a5e74ec03486e6da3827b4b7fff599afefac5d5626980060b85d326447",
+      "project_fingerprint": "eaaa958d39f71d7ed66aa6dc6419a00a8dbc712d561d3744c67ec38d2be3110c",
       "requirements": [
         {
           "kind": "labels",

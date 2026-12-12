@@ -38,7 +38,13 @@ from mcda_studio.domain.outranking import (
     UsualFunction,
     VShapeFunction,
 )
-from mcda_studio.domain.preferences import AnalysisConfiguration, Scenario, WeightProfile
+from mcda_studio.domain.preferences import (
+    AnalysisConfiguration,
+    Elicitation,
+    GroupElicitation,
+    Scenario,
+    WeightProfile,
+)
 from mcda_studio.domain.project import Project
 from mcda_studio.domain.requirements import LabelsRequirement
 from mcda_studio.domain.scales import Scale, ScaleType
@@ -2046,6 +2052,27 @@ def _requirements() -> list[LabelsRequirement]:
     ]
 
 
+#: Owner-reviewed reasons and conviction per profile (12 December 2026); reasons only, no maths.
+WEIGHT_REASONS = json.loads((HERE / "weight_reasons.json").read_text(encoding="utf-8"))
+
+
+def _elicitation(profile_id: str) -> Elicitation:
+    entry = WEIGHT_REASONS["profiles"][profile_id]
+    return Elicitation(
+        elicited_by="Study author (owner)",
+        elicited_on=date(2026, 12, 12),
+        conviction=entry["conviction"],
+        note=(
+            "Swing ratings are the owner's 4 November 2026 judgements; reasons and conviction "
+            "were recorded on 12 December 2026. The mandate screen has no reasons."
+        ),
+        groups=[
+            GroupElicitation(parent_id=None if key == "top" else key, reasons=reasons)
+            for key, reasons in entry["reasons"].items()
+        ],
+    )
+
+
 def build_project() -> Project:
     p = ps.new_project(
         "Venture screening: NZ startups for due diligence (public information)",
@@ -2077,6 +2104,8 @@ def build_project() -> Project:
     for i, (profile_id, _) in enumerate(PROFILES):
         for node, ratings in SWINGS.items():
             p = ps.set_judgement(p, node, float(ratings[i]), profile_id)
+    for profile_id, _ in PROFILES:
+        p = ps.set_elicitation(p, profile_id, _elicitation(profile_id))
     p = ps.add_scenario(
         p,
         Scenario(
