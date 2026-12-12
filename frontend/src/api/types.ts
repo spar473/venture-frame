@@ -33,6 +33,7 @@ export type ProjectList = S["ProjectList"];
 export type CreateProjectRequest = S["CreateProjectRequest"];
 export type Meta = S["Meta"];
 export type ExampleInfo = S["ExampleInfo"];
+export type ExampleEvidence = S["ExampleEvidence"];
 export type TemplateInfo = S["TemplateInfo"];
 export type AnalysisConfiguration = S["AnalysisConfiguration-Output"];
 export type MavtResult = S["MavtResult"];

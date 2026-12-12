@@ -7,7 +7,7 @@ import { viewIntent } from "../../src/state/viewMode";
 
 const velocity: ExampleInfo = {
   name: "velocity_100k_winners_analyst_2026", project_id: "velocity", title: "Venture screening: Velocity winners (analyst assessment)",
-  description: "", alternatives: 6, criteria: 13,
+  description: "", alternatives: 6, criteria: 13, has_evidence: true,
 };
 const other: ExampleInfo = { ...velocity, name: "supplier_selection", project_id: "supplier", title: "Supplier selection" };
 

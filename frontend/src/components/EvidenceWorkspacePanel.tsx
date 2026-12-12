@@ -62,6 +62,7 @@ export function EvidenceWorkspacePanel({ project, fingerprint, active, onDossier
   const claim = result?.dossier.claims.find(c => c.id === claimId);
   // A starter whose worked example is exactly this project and that ships a dossier: offer it in
   // one action. Matching is by fingerprint and artifact kind only, never by template name.
+  const projectId = project.id;
   const [found, setFound] = useState<{ fingerprint: string; title: string; dossier: unknown } | null>(null);
   const bundled = found?.fingerprint === fingerprint ? found : null;
   useEffect(() => {
@@ -78,9 +79,18 @@ export function EvidenceWorkspacePanel({ project, fingerprint, active, onDossier
           return;
         }
       }
+      // A bundled example that ships a dossier, offered only for an unchanged copy of that example.
+      for (const example of await api.examples()) {
+        if (!example.has_evidence || example.project_id !== projectId) continue;
+        const shipped = await api.exampleEvidence(example.name);
+        if (shipped.project_fingerprint === fingerprint) {
+          if (live.current) setFound({ fingerprint, title: shipped.title, dossier: shipped.dossier });
+          return;
+        }
+      }
     })().catch(() => undefined); // no offer; the file picker remains
     return () => { live.current = false; };
-  }, [fingerprint]);
+  }, [fingerprint, projectId]);
   const loadStudy = useCallback(() => {
     if (!bundled || document !== null || dirty) return;
     ++sequence.current; setError(null); setClaimId(""); setCandidate(null);

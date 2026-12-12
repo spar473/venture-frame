@@ -11,6 +11,10 @@
   unknown, so each alternative is shown as the range of scores it can reach." instead of
   "Ranking unavailable: N measurement(s) are missing.". The engine's own text and the committed
   reports are unchanged.
+- A bundled example that ships an `evidence.json` now offers it in Evidence (**Open the study's
+  evidence**) for an unchanged copy of the example, as the Case 2 starter already did. New read-only
+  endpoint `GET /api/examples/{name}/evidence`; `ExampleInfo` gains `has_evidence`. The dossier is
+  served as shipped; nothing is stored.
 - Examples… folds the four earlier Velocity builds under "Historical snapshots", so the current
   analyst assessment is the one Velocity example a visitor sees first. All stay addable.
 

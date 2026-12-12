@@ -1,5 +1,6 @@
 """FastAPI application factory. Thin by design: routing, error mapping and serialisation only."""
 
+import json
 import os
 from collections.abc import AsyncIterator
 from contextlib import ExitStack, asynccontextmanager
@@ -250,9 +251,27 @@ def _router(examples_dir: Path | None, frontend: Path | None) -> APIRouter:
                     description=p.description,
                     alternatives=len(p.alternatives),
                     criteria=len(p.criteria),
+                    has_evidence=(path.parent / "evidence.json").is_file(),
                 )
             )
         return out
+
+    @r.get("/examples/{name}/evidence", response_model=sc.ExampleEvidence, tags=["service"])
+    def example_evidence(name: str) -> sc.ExampleEvidence:
+        """The example's shipped evidence dossier, read only; nothing is stored or changed."""
+        path = example_dirs().get(name)
+        if path is None:
+            raise ApiError(404, "EXAMPLE_NOT_FOUND", f"no bundled example named {name!r}")
+        evidence = path.parent / "evidence.json"
+        if not evidence.is_file():
+            raise ApiError(404, "EXAMPLE_EVIDENCE_NOT_FOUND", f"example {name!r} ships no evidence")
+        project = repo.load(path)
+        return sc.ExampleEvidence(
+            name=name,
+            title=project.title,
+            project_fingerprint=project.fingerprint(),
+            dossier=json.loads(evidence.read_text(encoding="utf-8")),
+        )
 
     @r.get("/trash", response_model=list[sc.TrashEntry], tags=["projects"])
     def list_trash(store: Store) -> list[sc.TrashEntry]:

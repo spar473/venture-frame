@@ -59,4 +59,9 @@ test("the Velocity start card opens Analyst Results with unknown ratings shown a
   await problems.getByRole("button", { name: /^Show \d+ notes?$/ }).click();
   await expect(problems.getByRole("button", { name: /Scentsation · Scalable unit economics$/ })).toBeVisible();
   await expect(problems.getByText("'scentsation'", { exact: false })).toHaveCount(0); // names, not ids
+  // The example's own dossier is offered in one action; no file picker needed.
+  await page.getByRole("tab", { name: "Evidence", exact: true }).click();
+  await page.getByRole("button", { name: "Open the study's evidence" }).click();
+  await expect(page.getByText("Venture screening: Velocity winners (analyst assessment)", { exact: false }).first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Open the study's evidence" })).toHaveCount(0);
 });

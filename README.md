@@ -221,8 +221,8 @@ npm --prefix frontend run build
 The application opens at <http://127.0.0.1:8765>. For the tour, select **Venture screening**
 on the start page to open Case 2, then follow the [six-minute walkthrough](docs/vc-demo-walkthrough.md).
 For the pre-seed case, choose **Pre-seed screening: Velocity winners** on the start page; it opens
-in Analyst view on Results. Load its [evidence dossier](examples/velocity_100k_winners_analyst_2026/evidence.json)
-in **Evidence**.
+in Analyst view on Results. In **Evidence**, **Open the study's evidence** loads its
+[evidence dossier](examples/velocity_100k_winners_analyst_2026/evidence.json) in one click.
 
 The server listens on the local machine only and has no authentication. The
 [user guide](docs/user-guide.md) covers every screen.

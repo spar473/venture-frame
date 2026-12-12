@@ -143,6 +143,20 @@ class ExampleInfo(DomainModel):
     description: str
     alternatives: int
     criteria: int
+    has_evidence: bool = False  # an evidence.json dossier ships beside the example's project.json
+
+
+class ExampleEvidence(DomainModel):
+    """The evidence dossier shipped with a bundled example, served as-is for the client to inspect.
+
+    ``project_fingerprint`` is the fingerprint of the example's own project, so the client offers
+    the dossier only for an unchanged copy of that project. Nothing is computed from the dossier.
+    """
+
+    name: str
+    title: str
+    project_fingerprint: str
+    dossier: dict[str, Any]
 
 
 OnConflict = Literal["error", "new_id"]

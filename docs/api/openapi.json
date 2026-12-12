@@ -8960,6 +8960,37 @@
         "title": "ExactRange",
         "type": "object"
       },
+      "ExampleEvidence": {
+        "additionalProperties": false,
+        "description": "The evidence dossier shipped with a bundled example, served as-is for the client to inspect.\n\n``project_fingerprint`` is the fingerprint of the example's own project, so the client offers\nthe dossier only for an unchanged copy of that project. Nothing is computed from the dossier.",
+        "properties": {
+          "dossier": {
+            "additionalProperties": true,
+            "title": "Dossier",
+            "type": "object"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "project_fingerprint": {
+            "title": "Project Fingerprint",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "title",
+          "project_fingerprint",
+          "dossier"
+        ],
+        "title": "ExampleEvidence",
+        "type": "object"
+      },
       "ExampleInfo": {
         "additionalProperties": false,
         "properties": {
@@ -8974,6 +9005,11 @@
           "description": {
             "title": "Description",
             "type": "string"
+          },
+          "has_evidence": {
+            "default": false,
+            "title": "Has Evidence",
+            "type": "boolean"
           },
           "name": {
             "title": "Name",
@@ -8995,7 +9031,8 @@
           "title",
           "description",
           "alternatives",
-          "criteria"
+          "criteria",
+          "has_evidence"
         ],
         "title": "ExampleInfo",
         "type": "object"
@@ -28962,6 +28999,49 @@
           }
         },
         "summary": "List Examples",
+        "tags": [
+          "service"
+        ]
+      }
+    },
+    "/api/examples/{name}/evidence": {
+      "get": {
+        "description": "The example's shipped evidence dossier, read only; nothing is stored or changed.",
+        "operationId": "example_evidence_api_examples__name__evidence_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExampleEvidence"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Example Evidence",
         "tags": [
           "service"
         ]
