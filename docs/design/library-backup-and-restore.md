@@ -17,7 +17,7 @@ work.
 **Goals:**
 
 - One file holds a whole library: active projects, deleted entries in `.trash/` and a manifest.
-- Anyone can check that file, without MCDA Studio writing anything.
+- Anyone can check that file, without Venture Frame writing anything.
 - A restore produces a fresh library whose projects match the backup's bytes and fingerprints, or
   else fails with nothing half-published.
 - A hostile or damaged archive can never write outside the target, overwrite a file or exhaust
@@ -264,7 +264,7 @@ The archive and the source library are never modified by `verify` or `restore`.
 - The **manual drill** in the recovery note becomes: back up, verify, restore to a new directory,
   serve it, restore one deleted project, then compare fingerprints. The `copytree` script stays
   documented as the fallback for libraries this tool refuses.
-- **Rollback:** before upgrading MCDA Studio, take a backup with the old version. An older
+- **Rollback:** before upgrading Venture Frame, take a backup with the old version. An older
   application refuses newer schemas, and a backup made earlier keeps the old bytes intact. The
   manifest records the application and schema versions to make that visible.
 

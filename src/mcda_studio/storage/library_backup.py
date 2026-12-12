@@ -387,14 +387,14 @@ class _Budget:
 
 def _check_manifest(raw: Any, members: dict[str, zipfile.ZipInfo]) -> list[dict[str, Any]]:
     if not isinstance(raw, dict) or raw.get("format") != FORMAT:
-        raise BackupError(f"{MANIFEST} is not an MCDA Studio library backup manifest")
+        raise BackupError(f"{MANIFEST} is not an mcda_studio library backup manifest")
     version = raw.get("format_version")
     if type(version) is not int or version < 1:
         raise BackupError(f"{MANIFEST} has no valid format_version")
     if version > FORMAT_VERSION:
         raise BackupError(
             f"backup format {version} is newer than this program supports ({FORMAT_VERSION}); "
-            "upgrade MCDA Studio"
+            "upgrade mcda_studio"
         )
     entries = raw.get("entries")
     if not isinstance(entries, list):

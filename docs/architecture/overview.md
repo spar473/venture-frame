@@ -1,6 +1,6 @@
 # Architecture overview
 
-MCDA Studio has three parts:
+Venture Frame has three parts:
 
 - a Python package, `mcda_studio`, which does all the mathematics;
 - a thin FastAPI layer;

@@ -341,7 +341,7 @@ boundary its overall MAVT value reaches. The bundled **Supplier qualification** 
 - **Use fixed anchors.** With local anchors, adding or removing an alternative can move others
   between classes; Results warns about this.
 
-A project with classes is saved as schema version 2, which older versions of MCDA Studio cannot
+A project with classes is saved as schema version 2, which older versions of Venture Frame cannot
 open. **Remove all classes** returns it to version 1. Details:
 [value-based sorting](design/value-based-sorting.md).
 

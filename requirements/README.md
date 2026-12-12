@@ -53,4 +53,4 @@ To make smoke installs offline, download the locked wheels on the target platfor
 A Mac wheelhouse is not a Linux or Windows wheelhouse. Consumer pipx resolution uses those verified wheel
 files; the direct/rebuilt-wheel venv checks preinstall the runtime lock then install the local
 wheel with `--no-deps`. The plain-wheel check starts with a fresh environment and resolves only
-base dependencies. No part of this requires PyPI publication of MCDA Studio.
+base dependencies. No part of this requires PyPI publication of Venture Frame.

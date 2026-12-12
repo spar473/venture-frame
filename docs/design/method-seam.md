@@ -158,7 +158,7 @@ installations useful:
   fingerprints. They are never written as `null`.
 - **A file is written with the lowest schema version that can represent it.** An MAVT-only project
   is still written as schema version 1, so its bytes and fingerprint do not change, and an older
-  MCDA Studio still opens it. A project that uses class boundaries is written as version 2, which an
+  Venture Frame still opens it. A project that uses class boundaries is written as version 2, which an
   older installation refuses with its existing "newer than this program" message.
 - **Loading** accepts every version up to the current one, as today.
 

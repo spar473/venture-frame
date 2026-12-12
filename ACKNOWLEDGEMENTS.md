@@ -1,6 +1,6 @@
 # Acknowledgements, credits and licence scope
 
-MCDA Studio is an independent project by Sooyoung Park. This file credits everything the project
+Venture Frame is an independent project by Sooyoung Park. This file credits everything the project
 relies on, and says exactly what the [MIT licence](LICENSE) does and does not cover. If you hold
 rights in anything here and think it should be credited differently or removed, please open an
 issue on the repository. It will be dealt with promptly.
@@ -32,7 +32,7 @@ software package (<https://decerns.com>), described in:
 > multi-criteria decision analysis. *International Journal of Computational Intelligence Systems,
 > 8*(3), 467. <https://doi.org/10.1080/18756891.2015.1023586>
 
-- **No DECERNS material in the software.** MCDA Studio contains no DECERNS source code, binaries,
+- **No DECERNS material in the software.** Venture Frame contains no DECERNS source code, binaries,
   assets, text or file formats. It was written independently from published MCDA mathematics and
   the report's printed results.
 - **Canvas layout.** The Model canvas's general arrangement (goal on the left, objectives and
@@ -42,7 +42,7 @@ software package (<https://decerns.com>), described in:
   no DECERNS assets.
 - **No DECERNS inspection.** No DECERNS installation was ever inspected or reverse-engineered for
   this project.
-- **No affiliation.** MCDA Studio is not affiliated with, endorsed by or compatible with DECERNS.
+- **No affiliation.** Venture Frame is not affiliated with, endorsed by or compatible with DECERNS.
   Matching the report's numbers is not a compatibility claim. "DECERNS" is used only to describe
   the workflow that inspired the project.
 
@@ -52,7 +52,7 @@ software package (<https://decerns.com>), described in:
 It was used as an optional, external research tool.
 
 - **Not part of the application.** It is not bundled, imported or needed to build, test or run
-  MCDA Studio.
+  Venture Frame.
 - **Not included here:** the research notes and REA smoke test are not part of this
   public repository.
 - **What it was run on:** only small test applications written for this project. It was never used
@@ -88,7 +88,7 @@ methods include:
 
 ## Open-source software
 
-MCDA Studio is built on the following direct dependencies, each under its own licence. Transitive
+Venture Frame is built on the following direct dependencies, each under its own licence. Transitive
 dependencies have their own licences, recorded in `frontend/package-lock.json` and in each installed
 Python package.
 

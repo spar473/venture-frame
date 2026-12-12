@@ -17,7 +17,7 @@
 > at the time, not that none exists. The companies did not take part and have not reviewed these
 > ratings.
 
-This is the study MCDA Studio was first built to reproduce: *Prioritising New Zealand Deep-Tech
+This is the study Venture Frame was first built to reproduce: *Prioritising New Zealand Deep-Tech
 Startups for Venture Capital Due Diligence* (September 2026). The original analysis was carried out
 in DECERNS. The report is not distributed with the project; its citation and a summary are in
 [`docs/reference/original-study/`](../../docs/reference/original-study/).

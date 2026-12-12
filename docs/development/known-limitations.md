@@ -1,6 +1,6 @@
 # Known limitations and roadmap
 
-MCDA Studio is a complete, tested **local additive MAVT** application within the operating envelope
+Venture Frame is a complete, tested **local additive MAVT** application within the operating envelope
 below. This page lists what it does not do yet, ordered by priority, and the proposed next steps.
 Mathematical limits of the method itself are in
 [method limitations](../mathematics/method-limitations.md).
@@ -53,7 +53,7 @@ Mathematical limits of the method itself are in
 | Method | AHP has no sensitivity, scenarios or weight profiles | AHP reads only its own judgements; the profile and scenario selectors do not change its priorities |
 | Compatibility | A project with AHP judgements is schema version 5 | Older versions refuse it; removing the judgements returns it to the version it needed before |
 | Method | The method comparison compares leading alternatives and classes only | No rank correlation, consensus or aggregated score; one profile and scenario at a time; each method runs with its saved parameters only when it is the saved method, otherwise its defaults. It runs every method, so its cost is their sum (about 1.6 s on the 50 × 40 performance fixture) ([design](../design/method-comparison.md)) |
-| Compatibility | A project with classes is schema version 2 | Older MCDA Studio versions refuse it with their "newer than this program" message; removing the classes returns it to version 1. MAVT-only projects are unchanged |
+| Compatibility | A project with classes is schema version 2 | Older Venture Frame versions refuse it with their "newer than this program" message; removing the classes returns it to version 1. MAVT-only projects are unchanged |
 | Data | The venture screening study is a 4 November 2026 snapshot; selected sources were replaced or clarified on 2 December 2026, using publications before the snapshot | 71 of 112 rubric ratings are the author's judgements; most sources are company-published; 33 claims are older than a year. Market sizes are the median of disagreeing publisher estimates. Not validated against outcomes and not investment advice ([study](../../examples/nz_venture_screening/README.md)) |
 | Method | The screening summary's closest change varies one weight at a time | It is the smallest one-way change of a criterion's global weight that moves a rank or class, not robustness over every combination; zero-weight criteria are not varied; above 50 criterion nodes the column is skipped. The summary is not exported ([design](../design/screening-summary.md)) |
 | Data | Starter provenance uses the generic invented-input line except for the real-company study | The real-company study names real companies and public facts as of 4 November 2026; its mandate, profiles and ratings are illustrative and need human review. Lineage verifies content and resets, not factual accuracy or reviewer identity |

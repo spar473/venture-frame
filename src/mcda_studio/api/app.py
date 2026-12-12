@@ -1178,7 +1178,7 @@ def create_app(
 
     app = FastAPI(
         lifespan=lifespan,
-        title="MCDA Studio API",
+        title="mcda_studio API",
         version=package_version(),
         summary="Create, edit, store, validate and evaluate multi-criteria decision models.",
         description=(

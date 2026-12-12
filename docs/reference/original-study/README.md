@@ -19,7 +19,7 @@ to run. The study is encoded as data in
 
 ## Contents, and how each part is used
 
-| Section | Content | Used in MCDA Studio as |
+| Section | Content | Used in Venture Frame as |
 | --- | --- | --- |
 | a | Decision problem: screening for further due diligence, not an investment decision | Project description |
 | b | Mind map of initial considerations (team, problem/solution, market, traction) | Background only |

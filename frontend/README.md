@@ -1,4 +1,4 @@
-# MCDA Studio frontend
+# Venture Frame frontend
 
 This is a React 19 + TypeScript (strict) + Vite app. It talks only to the local FastAPI server
 under `/api`, and it contains **no decision mathematics**:

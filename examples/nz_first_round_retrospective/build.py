@@ -1533,7 +1533,7 @@ Raw pages stay in
 
 ## Open it and reproduce
 
-Import `project.json` in MCDA Studio; open `evidence.json` in Evidence and
+Import `project.json` in Venture Frame; open `evidence.json` in Evidence and
 `reference-cases.json` in Reference cases. Choose either copied partner profile. The reference
 set contains the same five companies, so tick **Leave out this alternative's own case**
 (`--exclude-same-id`) to compare each company with the other four; without it a company's
