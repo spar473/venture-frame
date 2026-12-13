@@ -33,18 +33,19 @@ export const HISTORICAL_EXAMPLES: readonly string[] = [
 /** Decimal places for values, margins and contributions in the Analyst view only. */
 export const ANALYST_DECIMALS = 3;
 
-/** Wording for the engine's evidence tags. The tag itself is derived in Python. */
-export const EVIDENCE_TAG_TEXT: Readonly<Record<"verified" | "self_reported" | "judgement" | "unreviewed" | "unknown", { label: string; help: string; tone: string }>> = {
-  verified: { label: "Verified", help: "An independent source, reviewed by a person.", tone: "verified" },
-  self_reported: { label: "Self-reported", help: "The company's own claim, reviewed by a person.", tone: "warn" },
-  judgement: { label: "Judgement", help: "A rater's judgement; no source settles it.", tone: "option" },
-  unreviewed: { label: "Unreviewed", help: "Not yet reviewed by a person, or no claim is attached.", tone: "bad" },
+/** Wording for the engine's evidence tags. The tag itself is derived in Python. "Independent
+ * source" names the kind of source a person reviewed, not an independent fact-check. */
+export const EVIDENCE_TAG_TEXT: Readonly<Record<"independent" | "self_reported" | "judgement" | "unreviewed" | "unknown", { label: string; help: string; tone: string }>> = {
+  independent: { label: "Independent source", help: "From a source independent of the company; a person reviewed the claim. Not an independent fact-check.", tone: "verified" },
+  self_reported: { label: "Company-reported", help: "The company's own claim; a person reviewed it.", tone: "warn" },
+  judgement: { label: "Judgement", help: "A reviewed rating that rests on the rater's judgement; no source settles it.", tone: "option" },
+  unreviewed: { label: "Unreviewed draft", help: "No person has accepted or corrected this claim yet, or no claim is attached.", tone: "bad" },
   unknown: { label: "Unknown", help: "No rating yet: an open question, not a low score.", tone: "unknown" },
 };
 
 /** Venture Frame's words for the engine's alternative brief: the investment memo. Kept equal to
  * cases/memos/wording.json, which builds the committed showcase memos (a test checks). */
-export const MEMO_WORDING: Readonly<{ title: string; framing: string; not_assessed: string[] }> = {
+export const MEMO_WORDING: Readonly<{ title: string; framing: string; not_assessed: string[]; tag_labels: Record<string, string> }> = {
   title: "Investment memo",
   framing: "A screening memo written before any term sheet, from public information. It is not investment advice.",
   not_assessed: [
@@ -53,4 +54,5 @@ export const MEMO_WORDING: Readonly<{ title: string; framing: string; not_assess
     "Outcome scenarios, exit paths and return potential",
     "Portfolio fit, check size and reserves",
   ],
+  tag_labels: { self_reported: "Company-reported" },
 };

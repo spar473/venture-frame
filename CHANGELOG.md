@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+### Evidence tags say what was reviewed, not more
+
+- A claim no person has accepted or corrected is now always **Unreviewed draft**, even when its
+  source description starts with "Judgement". Before, all 50 Velocity claims (drafted with a
+  model, not yet reviewed) and all 95 Case 3 claims showed **Judgement**, which hid that they are
+  drafts. Case 2 now shows 82 Judgement, 40 Independent source, 30 Company-reported and 2
+  Unreviewed draft claims.
+- **Verified** is renamed **Independent source** (engine tag `independent`): it names the kind of
+  source a person reviewed, not an independent fact-check. In Case 2 that person is the study
+  author. **Self-reported** reads **Company-reported** in the app and the memos.
+- The memo lists ratings not yet reviewed by a person beside those resting on judgement, and a
+  product can name tags in its own words (`BriefWording.tag_labels`).
+- The user guide explains each tag.
+
 ### Decision records open in the app with their seal intact
 
 - Opening a decision record file in **Decision** sent the browser's parsed copy, and a browser's

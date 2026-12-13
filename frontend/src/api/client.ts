@@ -279,7 +279,7 @@ export const api = {
   },
   // Read-only: one self-contained HTML brief about one alternative. Python writes every number,
   // and verifies a supplied decision record before showing it.
-  exportAlternativeBrief: async (body: { project: Project; configuration: AnalysisConfiguration; alternative_id: string; dossier?: unknown; decision?: unknown; decision_text?: string; wording?: { title: string; framing: string; not_assessed: string[] } }, expectedFingerprint: string, signal?: AbortSignal) => {
+  exportAlternativeBrief: async (body: { project: Project; configuration: AnalysisConfiguration; alternative_id: string; dossier?: unknown; decision?: unknown; decision_text?: string; wording?: { title: string; framing: string; not_assessed: string[]; tag_labels?: Record<string, string> } }, expectedFingerprint: string, signal?: AbortSignal) => {
     const response = await fetch("/api/alternative-brief", { method: "POST", signal,
       headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     if (!response.ok) throw await parseError(response);

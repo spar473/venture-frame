@@ -3157,6 +3157,15 @@
             "title": "Not Assessed",
             "type": "array"
           },
+          "tag_labels": {
+            "additionalProperties": {
+              "maxLength": 40,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Tag Labels",
+            "type": "object"
+          },
           "title": {
             "default": "Alternative brief",
             "maxLength": 80,
@@ -8810,7 +8819,7 @@
           "claim_tags": {
             "additionalProperties": {
               "enum": [
-                "verified",
+                "independent",
                 "self_reported",
                 "judgement",
                 "unreviewed",
@@ -12626,7 +12635,7 @@
           },
           "tag": {
             "enum": [
-              "verified",
+              "independent",
               "self_reported",
               "judgement",
               "unreviewed",
@@ -19871,7 +19880,7 @@
             "patternProperties": {
               "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,63}$": {
                 "enum": [
-                  "verified",
+                  "independent",
                   "self_reported",
                   "judgement",
                   "unreviewed",
@@ -19914,7 +19923,7 @@
             "anyOf": [
               {
                 "enum": [
-                  "verified",
+                  "independent",
                   "self_reported",
                   "judgement",
                   "unreviewed",

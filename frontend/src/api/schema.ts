@@ -3062,6 +3062,10 @@ export interface components {
             framing: string;
             /** Not Assessed */
             not_assessed?: string[];
+            /** Tag Labels */
+            tag_labels?: {
+                [key: string]: string;
+            };
             /**
              * Title
              * @default Alternative brief
@@ -4958,7 +4962,7 @@ export interface components {
         EvidenceInspection: {
             /** Claim Tags */
             claim_tags: {
-                [key: string]: "verified" | "self_reported" | "judgement" | "unreviewed" | "unknown";
+                [key: string]: "independent" | "self_reported" | "judgement" | "unreviewed" | "unknown";
             };
             dossier: components["schemas"]["EvidenceDossier-Output"];
             preview: components["schemas"]["EvidencePreview-Output"];
@@ -6314,7 +6318,7 @@ export interface components {
              * Tag
              * @enum {string}
              */
-            tag: "verified" | "self_reported" | "judgement" | "unreviewed" | "unknown";
+            tag: "independent" | "self_reported" | "judgement" | "unreviewed" | "unknown";
         };
         /**
          * MeasurementTrace
@@ -8599,7 +8603,7 @@ export interface components {
              * @default {}
              */
             claim_tags: {
-                [key: string]: "verified" | "self_reported" | "judgement" | "unreviewed" | "unknown";
+                [key: string]: "independent" | "self_reported" | "judgement" | "unreviewed" | "unknown";
             };
             /** Criterion Id */
             criterion_id: string;
@@ -8610,7 +8614,7 @@ export interface components {
             /** Rubric Text */
             rubric_text: string;
             /** Tag */
-            tag: ("verified" | "self_reported" | "judgement" | "unreviewed" | "unknown") | null;
+            tag: ("independent" | "self_reported" | "judgement" | "unreviewed" | "unknown") | null;
         };
         /** Rebind */
         "Rebind-Input": {

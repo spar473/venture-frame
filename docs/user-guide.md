@@ -607,6 +607,19 @@ the imported copy ([details](design/separate-copy-provenance.md)). The CLI compi
 available. Open Questions uses the reviewed workspace dossier. Support labels concern provenance, not factual or numerical validity;
 independence does not establish correctness. See the [evidence demonstration](../examples/evidence_demo/README.md).
 
+**Evidence tags.** Every rating in the company detail, the claims list and the memo carries one
+tag, derived in Python from the stored claims:
+
+| Tag | Meaning |
+| --- | --- |
+| Unreviewed draft | No person has accepted or corrected the claim yet, whoever proposed it (a model, a script or the rater). This comes first: a draft never shows as anything else. |
+| Judgement | A reviewed rating that rests on the rater's judgement; its source description starts with "Judgement". |
+| Independent source | A reviewed claim from a source independent of the company. It names the kind of source, not an independent fact-check: the claim's review says who reviewed it. |
+| Company-reported | A reviewed claim from the company's own material. |
+| Unknown | No rating: an open question, never a low score. |
+
+A cell with several live claims takes the weakest tag among them. A rejected claim has no tag.
+
 To record a decision, open **Decision**. State the owner, date, outcome (select an alternative
 or defer), alternatives considered, rationale, unresolved assumptions and review triggers, and
 choose up to six analyses (method, profile and scenario). Add any evidence compilation or
