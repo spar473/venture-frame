@@ -333,3 +333,76 @@ def test_each_claim_records_its_kind_and_judgements_drive_the_stated_uncertainty
             assert claim.source.description.startswith(f"{kind.capitalize()}:")
             scored = build.LEAF[leaf].parent != "mandate"
             assert ((alt, leaf) in varied) == (kind == "judgement" and scored), (alt, leaf)
+
+
+# ---- the claims-shaken sibling -------------------------------------------------------------
+SHAKEN = ROOT / "examples" / "nz_venture_screening_claims_shaken"
+
+
+def test_the_claims_shaken_sibling_matches_the_build_script() -> None:
+    build = _build_module()
+    shaken = build.build_project(shake_company_claims=True)
+    assert to_json_text(shaken) == (SHAKEN / "project.json").read_text(encoding="utf-8")
+    dossier = build.build_dossier(shaken)
+    assert (
+        build._canonical(dossier.model_dump(mode="json")) == (SHAKEN / "evidence.json").read_bytes()
+    )
+
+
+def test_the_sibling_differs_only_in_naming_and_the_company_claim_cells() -> None:
+    """Every field but id, title, description and SMAA-2 cells is the pinned study's; the extra
+    cells are exactly the scored rubric cells read from company-reported or outdated sources."""
+    build = _build_module()
+    pinned = json.loads(FILE.read_text(encoding="utf-8"))
+    shaken = json.loads((SHAKEN / "project.json").read_text(encoding="utf-8"))
+    for key in set(pinned) | set(shaken):
+        if key not in {"id", "title", "description", "smaa"}:
+            assert pinned[key] == shaken[key], key
+    assert shaken["smaa"]["groups"] == pinned["smaa"]["groups"]
+    base = {(c["alternative_id"], c["criterion_id"]): c for c in pinned["smaa"]["cells"]}
+    extra = {(c["alternative_id"], c["criterion_id"]): c for c in shaken["smaa"]["cells"]}
+    assert all(extra[k] == v for k, v in base.items())
+    added = set(extra) - set(base)
+    assert added == set(build.company_claim_cells()) and len(added) == 25
+    dossier = EvidenceDossier.model_validate_json(
+        (EXAMPLE / "evidence.json").read_text(encoding="utf-8")
+    )
+    claims = {(c.alternative_id, c.criterion_id): c for c in dossier.claims if c.review}
+    for alt, leaf in added:
+        claim = claims[(alt, leaf)]
+        assert not claim.source.description.startswith("Judgement:")
+        assert claim.source.classification == "self_reported" or claim.outdated
+        labels = build.LEAF[leaf].labels
+        i = labels.index(claim.value)
+        dist = extra[(alt, leaf)]["distribution"]
+        assert dist["labels"] == list(labels[max(i - 1, 0) : i + 2])
+
+
+def test_the_claims_shaken_reading_is_less_settled_but_upstock_still_leads() -> None:
+    from mcda_studio.services.screening_robustness_service import screening_robustness
+
+    shaken = JsonProjectRepository().load(SHAKEN / "project.json")
+    expected = {"technical_ip": (0.7861, 0.8501), "commercial_traction": (0.8615, 0.911)}
+    for profile, (first, prioritise) in expected.items():
+        result = screening_robustness(shaken, AnalysisConfiguration(weight_profile_id=profile))
+        row = next(r for r in result.rows if r.alternative_id == "upstock")
+        share = next(c for c in row.classes if c.class_id == "prioritise_for_diligence")
+        assert (row.first.share, share.share) == (first, prioritise), profile
+        assert max(result.rows, key=lambda r: r.first.share).alternative_id == "upstock"
+        assert "upstock" in result.groups[0] and len(result.groups[0]) > 1
+
+
+@pytest.mark.parametrize("run", ["performance", "combined"])
+def test_the_sibling_agrees_with_an_independent_sampler(run: str) -> None:
+    raw = oracle.load(SHAKEN / "project.json")
+    draws = 10_000
+    independent = smaa_sampling_oracle.rank_acceptability(raw, run, draws, seed=7)
+    cfg = AnalysisConfiguration(method="smaa2", parameters={"uncertainty": run, "seed": 2026})
+    result = svc.evaluate_project(JsonProjectRepository().load(SHAKEN / "project.json"), cfg)
+    assert isinstance(result, SmaaResult)
+    for row in result.acceptability:
+        mine = independent[row.alternative_id][0]
+        engine = row.ranks[0].frequency
+        pooled = (mine + engine) / 2
+        bound = 4 * math.sqrt(max(pooled * (1 - pooled), 1e-4) * 2 / draws) + 0.002
+        assert abs(mine - engine) <= bound, (row.alternative_id, mine, engine, bound)

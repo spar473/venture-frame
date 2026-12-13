@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### Case 2 gets a second reading: what if company claims are one level off
+
+- Case 2's headline, Upstock first in 97% of draws, lets only judgement ratings move and holds
+  company-reported and outdated claims fixed. A sibling example,
+  `examples/nz_venture_screening_claims_shaken`, also lets those 25 ratings move one level by the
+  study's own rule. Upstock is still first in 78.6% of draws under Technical/IP-led and 86.2%
+  under Commercial/traction-led (in Prioritise for diligence in 85.0% and 91.1%), but its rank
+  range now overlaps the middle group.
+- The pinned Case 2 project, dossier, decision record and report are unchanged. The sibling is
+  built by the same `build.py` and differs only in its id, title, description and SMAA-2 cells;
+  regression tests check that, the figures above, and agreement with the independent sampler.
+- The README and landing page quote both readings.
+
 ### Velocity reads as unknown, not broken
 
 - Results lists alternatives with unknown ratings by the lowest score each can still reach,
