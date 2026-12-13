@@ -66,6 +66,13 @@ place, with the failure shown beside it rather than netted off.
 table shows, for each company, the share of draws in which it is first, in the top three and in
 each screening class, each with an interval for the sampling error.
 
+That 97% lets only the judgement ratings move and holds the company's own claims fixed. A second
+reading, [`nz_venture_screening_claims_shaken`](examples/nz_venture_screening_claims_shaken/README.md),
+also lets the 25 ratings that rest on company-reported or outdated sources move one level. There
+Upstock is still first in 79% of draws (86% under Commercial/traction-led) and in *Prioritise for
+diligence* in 85% (91%), but its rank range now reaches the middle group, so it no longer stands
+apart. The first diligence task is to refresh that evidence.
+
 ![Decision confidence for Case 2: share of draws first, top-three and in-class for each company](docs/images/readme/case2-confidence.jpg)
 
 **3 · Why a company scores what it scores.** Clicking a company opens its detail: mandate checks,

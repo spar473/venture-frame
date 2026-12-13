@@ -62,6 +62,8 @@ from mcda_studio.storage.json_repository import JsonProjectRepository
 
 HERE = Path(__file__).parent
 STARTER = HERE.parent / "starter_templates" / "venture_screening_study"
+#: The claims-shaken sibling: the same study with company claims allowed to be one level off.
+SHAKEN = HERE.parent / "nz_venture_screening_claims_shaken"
 
 #: Every fact is read on this date; a source published more than 12 months earlier is outdated.
 AS_OF = date(2026, 11, 4)
@@ -1931,7 +1933,36 @@ def measurements(alt: str) -> dict[str, float | str]:
     return values
 
 
-def _smaa() -> SmaaModel:
+def _one_level_off(leaf: Leaf, value: str) -> dict[str, float]:
+    """The study's rule for an uncertain rubric cell: half on the rating, a quarter either side."""
+    i, last = leaf.labels.index(value), len(leaf.labels) - 1
+    if i == 0:
+        return {leaf.labels[0]: 0.5, leaf.labels[1]: 0.5}
+    if i == last:
+        return {leaf.labels[last - 1]: 0.5, leaf.labels[last]: 0.5}
+    return {leaf.labels[i - 1]: 0.25, leaf.labels[i]: 0.5, leaf.labels[i + 1]: 0.25}
+
+
+def company_claim_cells() -> list[tuple[str, str]]:
+    """Scored rubric cells read from a company-reported or outdated source, not from judgement.
+
+    The pinned study varies only judgement cells. The claims-shaken sibling also varies these,
+    with the same one-level rule, so its reading does not hold company claims fixed.
+    """
+    out: list[tuple[str, str]] = []
+    for alt, _ in COMPANIES:
+        for leaf_id, (_, key, location, note, kind) in CELLS[alt].items():
+            leaf = LEAF[leaf_id]
+            if kind == "judgement" or leaf.parent == "mandate" or not leaf.labels:
+                continue
+            source = _source(key, location, note, kind)
+            if source.classification == "self_reported" or _outdated(source):
+                out.append((alt, leaf_id))
+    return out
+
+
+def _smaa(shake_company_claims: bool = False) -> SmaaModel:
+    shaken = set(company_claim_cells()) if shake_company_claims else set()
     cells: list[CellUncertainty] = []
     for alt, _ in COMPANIES:
         _, s_lo, s_hi, _, g_lo, g_hi = market_cells(alt)
@@ -1951,15 +1982,10 @@ def _smaa() -> SmaaModel:
         )
         for leaf_id, (value, _, _, _, kind) in CELLS[alt].items():
             leaf = LEAF[leaf_id]
-            if kind != "judgement" or leaf.parent == "mandate":
+            judged = kind == "judgement" and leaf.parent != "mandate"
+            if not judged and (alt, leaf_id) not in shaken:
                 continue
-            i, last = leaf.labels.index(value), len(leaf.labels) - 1
-            if i == 0:
-                outcome = {leaf.labels[0]: 0.5, leaf.labels[1]: 0.5}
-            elif i == last:
-                outcome = {leaf.labels[last - 1]: 0.5, leaf.labels[last]: 0.5}
-            else:
-                outcome = {leaf.labels[i - 1]: 0.25, leaf.labels[i]: 0.5, leaf.labels[i + 1]: 0.25}
+            outcome = _one_level_off(leaf, value)
             cells.append(
                 CellUncertainty(
                     alternative_id=alt,
@@ -2073,7 +2099,7 @@ def _elicitation(profile_id: str) -> Elicitation:
     )
 
 
-def build_project() -> Project:
+def build_project(shake_company_claims: bool = False) -> Project:
     p = ps.new_project(
         "Venture screening: NZ startups for due diligence (public information)",
         description=(
@@ -2124,8 +2150,25 @@ def build_project() -> Project:
         ),
     )
     p = ps.set_requirements(p, _requirements())
-    p = ps.set_smaa_model(p, _smaa())
-    return ps.set_promethee_model(p, _promethee())
+    p = ps.set_smaa_model(p, _smaa(shake_company_claims))
+    p = ps.set_promethee_model(p, _promethee())
+    return _as_claims_shaken(p) if shake_company_claims else p
+
+
+def _as_claims_shaken(p: Project) -> Project:
+    """The sibling differs from the pinned study only in its id, title, description and SMAA-2."""
+    return p.model_copy(
+        update={
+            "id": "nz_venture_screening_claims_shaken",
+            "title": p.title + ", if company claims can be one level off",
+            "description": (
+                f"{p.description} This reading also lets the {len(company_claim_cells())} rubric "
+                "ratings that rest on company-reported or outdated sources move one level, by the "
+                "same rule the study applies to judgement ratings. The pinned study holds those "
+                "claims fixed. Everything else is identical."
+            ),
+        }
+    )
 
 
 # ----------------------------------------------------------------------------------------------
@@ -2409,6 +2452,12 @@ def main() -> None:
     (HERE / "decision.json").write_bytes(_canonical(record.model_dump(mode="json")))  # type: ignore[attr-defined]
     (HERE / "rubrics.json").write_bytes(_canonical(build_rubrics()))
     write_starter((HERE / "project.json").read_bytes(), (HERE / "evidence.json").read_bytes())
+    shaken = build_project(shake_company_claims=True)
+    SHAKEN.mkdir(exist_ok=True)
+    JsonProjectRepository().save(shaken, SHAKEN / "project.json")
+    shaken_dossier = build_dossier(shaken)
+    (SHAKEN / "evidence.json").write_bytes(_canonical(shaken_dossier.model_dump(mode="json")))
+    print(f"wrote the claims-shaken sibling in {SHAKEN}")
     print(
         "wrote project.json, evidence.json, decision.json and rubrics.json "
         f"in {HERE} and the starter in {STARTER}"
