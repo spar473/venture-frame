@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### README and landing page corrections
+
+- Case 2's close group has six companies, not five: Hnry overlaps in rank with Wellumio, Hectre,
+  Wych, Captivate and Scentian, as the app already showed.
+- Byte identity is checked across Linux and native Windows; macOS is not tested in CI. The test
+  count is dated 13 December 2026 (2,872 passed, 21 skipped) and points to the latest CI run.
+- "A draft is only a proposal until a person accepts it" now says what is stored: drafts are
+  labelled *Unreviewed draft*, and the Velocity and Case 3 ratings are drafts today.
+- The Velocity disclosure link has a readable name; prerequisites say CI uses Node 26.
+
 ### Evidence tags say what was reviewed, not more
 
 - A claim no person has accepted or corrected is now always **Unreviewed draft**, even when its
