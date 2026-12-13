@@ -95,3 +95,21 @@ for (const [name, example, chosenId] of [["vc", "nz_deeptech_vc", "hyades"], ["s
     await expect(page.getByRole("button", { name: "Undo", exact: true })).toBeDisabled();
   });
 }
+
+test("the shipped Case 2 decision record opens and verifies in the app", async ({ page, request }) => {
+  // The record holds -0.0 values; a browser's JSON.parse would turn them into 0 and break the seal.
+  const recordPath = resolve(REPO, "examples/nz_venture_screening/decision.json");
+  expect(readFileSync(recordPath, "utf8")).toContain("-0.0");
+  const raw = readJson(resolve(REPO, "examples/nz_venture_screening/project.json")) as Project;
+  expect([201, 409]).toContain((await request.post("/api/projects/import", { data: raw })).status());
+  const before = await storedFile(request, raw.id);
+  await page.goto(`/#/p/${raw.id}`);
+  await openTab(page, "Decision");
+  const panel = page.getByRole("region", { name: "Decision records", exact: true });
+  await panel.getByLabel("Decision record file").setInputFiles(recordPath);
+  const opened = panel.getByLabel("Opened decision record");
+  await expect(opened).toContainText("Verified in Python: the digest matches");
+  await expect(opened).toContainText("records exactly the current project");
+  await expect(panel.getByRole("alert")).toHaveCount(0);
+  expect((await storedFile(request, raw.id)).equals(before)).toBe(true);
+});

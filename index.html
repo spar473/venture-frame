@@ -125,7 +125,7 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--border); color: var(-
     <li><b>Write down what matters</b><span>Criteria such as team, product readiness and customer
       validation, each with a written scale and each partner's weights.</span></li>
     <li><b>Rate against evidence</b><span>Each rating cites a dated source and says whether it is
-      independent, self-reported or a judgement call.</span></li>
+      independent, company-reported or a judgement call, or is still an unreviewed draft.</span></li>
     <li><b>Read the result honestly</b><span>Who leads, how often they would still lead if weights or
       ratings shifted a little, and which calls are too close to make.</span></li>
     <li><b>Turn gaps into questions</b><span>Anything unknown stays unknown and becomes a diligence
@@ -152,8 +152,8 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--border); color: var(-
       source class, so a reviewer sees what rests on independent evidence and what rests on
       judgement.</p></div>
     <div class="card"><h3>The app never calls a model</h3><p>All maths runs in a tested Python engine.
-      AI may draft ratings offline, but a draft is only a proposal until a person accepts, corrects or
-      rejects it.</p></div>
+      AI may draft ratings offline; a draft is labelled <i>Unreviewed draft</i> until a person accepts,
+      corrects or rejects it. The Velocity and Case 3 ratings are such drafts today.</p></div>
   </div>
 </section>
 
@@ -169,8 +169,8 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--border); color: var(-
     <img src="docs/images/readme/case2-summary.jpg" alt="Case 2 screening summary: eight NZ startups, Upstock first in 97% of draws, rank ranges, classes and mandate checks side by side" loading="lazy">
     <figcaption><b>The screening summary.</b> Upstock leads under both partner weightings and is the
     only company in <i>Prioritise for diligence</i> (0.662 under the Technical/IP-led weighting).
-    Wellumio, Hectre, Wych, Captivate and Scentian are <i>too close to separate</i>. Hnry fails the
-    stage mandate and keeps its place, with the failure shown beside it rather than netted off.</figcaption>
+    Wellumio, Hectre, Wych, Captivate, Scentian and Hnry overlap in rank and are <i>too close to
+    separate</i>. Hnry also fails the stage mandate and keeps its place, with the failure shown beside it rather than netted off.</figcaption>
   </figure>
   <div class="grid2">
     <figure>
@@ -300,10 +300,10 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--border); color: var(-
   <p>Python unit, property, integration and regression tests (reference fixtures pin the Case 1
   numbers and the Case 2 golden report byte for byte), Vitest component tests, Playwright browser
   tests with screenshot baselines, a mutation-testing harness with checked anchors, and a
-  byte-identity check that engine outputs match across Linux, macOS and native Windows. CI runs all of
-  it on every pull request. On the 11 December 2026 merge to <code>main</code>, 2,847 Python tests
-  passed and 21 were skipped (native-Windows-only), and the slow statistical shards, frontend checks,
-  browser tests and byte identity were all green.</p>
+  byte-identity check that engine outputs match across Linux and native Windows. CI runs all of it
+  on every pull request, on Linux and native Windows (macOS is not tested in CI). On 13 December
+  2026, 2,872 Python tests passed and 21 were skipped (native-Windows-only); the CI runs link below
+  shows the current state.</p>
   <p class="links">
     <a href="https://github.com/spar473/venture-frame/blob/main/docs/architecture/overview.md">Architecture overview</a>
     <a href="https://github.com/spar473/venture-frame/blob/main/docs/architecture/project-schema.md">Project schema</a>
@@ -312,7 +312,7 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--border); color: var(-
   </p>
 
   <h3 id="start">Run it locally</h3>
-  <p>Python 3.12 and Node.js 20.19 or later, on macOS, Linux or Windows. The server listens on the
+  <p>Python 3.12 and Node.js 20.19 or later (CI uses Node 26), on macOS, Linux or Windows. The server listens on the
   local machine only and has no authentication.</p>
 <pre>git clone https://github.com/spar473/venture-frame.git
 cd venture-frame

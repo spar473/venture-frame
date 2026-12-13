@@ -20,6 +20,8 @@ const record = {
     { alternative_id: "b", criterion_id: "cost", value: 6, origin: "entered", artifact_digest: null, reference_id: null, inputs: [], original_value: null }],
   notices: [{ severity: "warning", code: "DECISION_ANALYSIS_UNAVAILABLE", message: "[SMAA_MISSING] no inputs", path: "analyses[0]" }],
 } as unknown as DecisionRecordV2;
+/** Python's response as text; -0.0 is what a browser parser would lose. */
+const built = (r: DecisionRecordV2) => ({ record: r, text: JSON.stringify(r).replace("\"rationale\"", "\"zero\":-0.0,\"rationale\"") });
 const props = () => ({ project, fingerprint: "fp", active: true, methods: [{ name: "mavt", label: "MAVT", capabilities: [], export_tables: [] }], onDirty: vi.fn() });
 async function tick() { await act(async () => { await vi.advanceTimersByTimeAsync(125); }); }
 function file(name: string, value: unknown) {
@@ -41,7 +43,7 @@ async function preview() {
 }
 
 it("requires the stated decision before Python builds a record, then exports it explicitly", async () => {
-  const spy = vi.spyOn(api, "previewDecision").mockResolvedValue(record);
+  const spy = vi.spyOn(api, "previewDecision").mockResolvedValue(built(record));
   const save = vi.spyOn(downloads, "saveDownload").mockImplementation(() => undefined);
   const p = props(); render(<DecisionRecordPanel {...p}/>);
   expect(screen.getByRole("button", { name: "Preview decision record" })).toBeDisabled();
@@ -60,6 +62,9 @@ it("requires the stated decision before Python builds a record, then exports it 
   expect(p.onDirty).toHaveBeenLastCalledWith(true);
   fireEvent.click(screen.getByRole("button", { name: "Export decision record" }));
   expect(save.mock.calls[0]?.[1]).toBe(`decision-record-${"d".repeat(12)}.json`);
+  // The export is Python's own text, so -0.0 survives and the seal still verifies.
+  const blob = save.mock.calls[0]?.[0] as Blob;
+  expect(await blob.text()).toContain("\"zero\":-0.0");
   expect(p.onDirty).toHaveBeenLastCalledWith(false);
 });
 
@@ -84,7 +89,7 @@ it("keeps the draft but renders no controls while another tab is open", () => {
 });
 
 it("drops a preview once the decision details change", async () => {
-  vi.spyOn(api, "previewDecision").mockResolvedValue(record);
+  vi.spyOn(api, "previewDecision").mockResolvedValue(built(record));
   const p = props(); render(<DecisionRecordPanel {...p}/>);
   fill(); await preview();
   expect(screen.getByLabelText("Previewed record")).toBeInTheDocument();
@@ -94,17 +99,17 @@ it("drops a preview once the decision details change", async () => {
 });
 
 it("ignores a delayed preview after the project revision changes", async () => {
-  let done!: (value: DecisionRecordV2) => void;
+  let done!: (value: { record: DecisionRecordV2; text: string }) => void;
   vi.spyOn(api, "previewDecision").mockImplementation(() => new Promise(resolve => { done = resolve; }));
   const p = props(); const view = render(<DecisionRecordPanel {...p}/>);
   fill(); await preview();
   view.rerender(<DecisionRecordPanel {...p} fingerprint="changed"/>);
-  await act(async () => { done(record); await Promise.resolve(); });
+  await act(async () => { done(built(record)); await Promise.resolve(); });
   expect(screen.queryByLabelText("Previewed record")).not.toBeInTheDocument();
 });
 
 it("refuses a record built for another project revision", async () => {
-  vi.spyOn(api, "previewDecision").mockResolvedValue({ ...record, project_fingerprint: "other" });
+  vi.spyOn(api, "previewDecision").mockResolvedValue(built({ ...record, project_fingerprint: "other" }));
   render(<DecisionRecordPanel {...props()}/>);
   fill(); await preview();
   expect(screen.getByRole("alert")).toHaveTextContent("does not match the current project");
@@ -112,7 +117,7 @@ it("refuses a record built for another project revision", async () => {
 });
 
 it("pairs bundles with their receipts by exact fingerprint and blocks unrelated files", async () => {
-  const spy = vi.spyOn(api, "previewDecision").mockResolvedValue(record);
+  const spy = vi.spyOn(api, "previewDecision").mockResolvedValue(built(record));
   render(<DecisionRecordPanel {...props()}/>);
   fill();
   const bundle = { compilation_version: 1, compiled_fingerprint: "compiled", digest: "b" };
@@ -130,17 +135,30 @@ it("pairs bundles with their receipts by exact fingerprint and blocks unrelated 
 it("opens a record historically and revises it as a new linked record", async () => {
   const inspection: DecisionRecordInspection = { record, current_project_matches: false, predecessor_verified: null };
   const open = vi.spyOn(api, "inspectDecision").mockResolvedValue(inspection);
-  const spy = vi.spyOn(api, "previewDecision").mockResolvedValue({ ...record, previous_digest: record.digest });
+  const spy = vi.spyOn(api, "previewDecision").mockResolvedValue(built({ ...record, previous_digest: record.digest }));
   render(<DecisionRecordPanel {...props()}/>);
   await choose("Decision record file", file("record.json", record));
   await tick();
-  expect(open).toHaveBeenCalledWith(project, record, null, expect.any(AbortSignal));
+  expect(open).toHaveBeenCalledWith(project, JSON.stringify(record), null, expect.any(AbortSignal));
   expect(screen.getByLabelText("Opened decision record")).toHaveTextContent("shown historically");
   fireEvent.click(screen.getByRole("button", { name: "Revise this record" }));
   expect(screen.getByLabelText("Rationale")).toHaveValue("Because");
   expect(screen.getByText(/Revising record.json/)).toBeInTheDocument();
   fireEvent.change(screen.getByLabelText("Unresolved assumptions (one per line)"), { target: { value: "Changed" } });
   await preview();
-  expect(spy.mock.calls[0]?.[3]).toEqual(record);
+  expect(spy.mock.calls[0]?.[3]).toBe(JSON.stringify(record));
   expect(screen.getByLabelText("Previewed record")).toBeInTheDocument();
+});
+
+it("sends an opened record file as its own text, so -0.0 reaches Python unchanged", async () => {
+  const inspection: DecisionRecordInspection = { record, current_project_matches: true, predecessor_verified: null };
+  const open = vi.spyOn(api, "inspectDecision").mockResolvedValue(inspection);
+  render(<DecisionRecordPanel {...props()}/>);
+  const text = JSON.stringify(record).replace("\"rationale\"", "\"zero\":-0.0,\"rationale\"");
+  const f = new File([text], "sealed.json");
+  Object.defineProperty(f, "text", { value: () => Promise.resolve(text) });
+  await choose("Decision record file", f);
+  await tick();
+  expect(open.mock.calls[0]?.[1]).toBe(text);
+  expect(screen.getByLabelText("Opened decision record")).toHaveTextContent("records exactly the current project");
 });

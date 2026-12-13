@@ -26,7 +26,7 @@ it("keeps overlapping backend tags distinct from review status, with sources and
   expect(rendered.container.querySelectorAll("li[data-claim-id]")).toHaveLength(2);
   const row = rendered.container.querySelector('[data-claim-id="first"]') as HTMLElement;
   expect(row).toHaveTextContent("accepted · Disputed · Outdated · Judgement");
-  expect(within(row).getByTitle("A rater's judgement; no source settles it.")).toHaveTextContent("Judgement");
+  expect(within(row).getByTitle("A reviewed rating that rests on the rater's judgement; no source settles it.")).toHaveTextContent("Judgement");
   expect(rendered.container.querySelector('[data-claim-id="second"]')).toHaveTextContent("Unreviewed");
   expect(within(row).getByRole("link", { name: "Source first" })).toHaveAttribute("href", "https://example.org/source");
   expect(row).toHaveTextContent("2026-10-31"); expect(within(row).queryByText("first", { exact: true })).toBeNull();

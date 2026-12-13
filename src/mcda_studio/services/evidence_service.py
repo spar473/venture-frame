@@ -199,29 +199,34 @@ def compile_copy(project: Project, dossier: EvidenceDossier, review_digest: str)
 JUDGEMENT_PREFIX = "Judgement"
 
 #: How far a rating's evidence has been checked, derived from stored claims only (no stored tag).
-EvidenceTag = Literal["verified", "self_reported", "judgement", "unreviewed", "unknown"]
+#: ``independent`` names the source's kind, not a fact-check: a person accepted or corrected a
+#: claim from an independent source. Whoever that person was is in the claim's review.
+EvidenceTag = Literal["independent", "self_reported", "judgement", "unreviewed", "unknown"]
 
 #: Weakest first: a cell with several live claims takes the weakest tag among them.
-_TAG_ORDER: tuple[EvidenceTag, ...] = ("unreviewed", "judgement", "self_reported", "verified")
+_TAG_ORDER: tuple[EvidenceTag, ...] = ("unreviewed", "judgement", "self_reported", "independent")
 
 
 def claim_tag(claim: Claim) -> EvidenceTag | None:
     """Tag one claim; a rejected claim has none.
 
-    Judgement: the source description starts with the judgement prefix, whoever reviewed it.
-    Verified: an independent source, accepted or corrected by a person. Self-reported: a
-    self-reported source, accepted or corrected by a person. Anything else is unreviewed.
+    Review comes first: a claim no person has accepted or corrected is unreviewed, whatever its
+    source or description says, so a model's or a rater's draft never passes for checked work.
+    A reviewed claim is a judgement when its source description starts with the judgement
+    prefix, otherwise it takes its source's class: independent or self-reported. A reviewed
+    claim whose source class is unknown stays unreviewed: nothing says what kind of evidence it is.
     """
     review = claim.review.status if claim.review else None
     if review == "rejected":
         return None
+    if review not in ("accepted", "corrected"):
+        return "unreviewed"
     if claim.source.description.startswith(JUDGEMENT_PREFIX):
         return "judgement"
-    if review in ("accepted", "corrected"):
-        if claim.source.classification == "independent":
-            return "verified"
-        if claim.source.classification == "self_reported":
-            return "self_reported"
+    if claim.source.classification == "independent":
+        return "independent"
+    if claim.source.classification == "self_reported":
+        return "self_reported"
     return "unreviewed"
 
 

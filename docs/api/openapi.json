@@ -3157,6 +3157,15 @@
             "title": "Not Assessed",
             "type": "array"
           },
+          "tag_labels": {
+            "additionalProperties": {
+              "maxLength": 40,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Tag Labels",
+            "type": "object"
+          },
           "title": {
             "default": "Alternative brief",
             "maxLength": 80,
@@ -6636,6 +6645,7 @@
       },
       "DecisionInspectRequest": {
         "additionalProperties": false,
+        "description": "The record is given as ``record`` or as ``record_text`` (exactly one); the predecessor as\n``predecessor`` or ``predecessor_text`` (at most one).",
         "properties": {
           "predecessor": {
             "anyOf": [
@@ -6649,25 +6659,55 @@
             ],
             "title": "Predecessor"
           },
+          "predecessor_text": {
+            "anyOf": [
+              {
+                "maxLength": 50000000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Predecessor Text"
+          },
           "project": {
             "$ref": "#/components/schemas/Project-Input"
           },
           "record": {
-            "additionalProperties": true,
-            "title": "Record",
-            "type": "object"
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Record"
+          },
+          "record_text": {
+            "anyOf": [
+              {
+                "maxLength": 50000000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Record Text"
           }
         },
         "required": [
-          "project",
-          "record"
+          "project"
         ],
         "title": "DecisionInspectRequest",
         "type": "object"
       },
       "DecisionPreviewRequest": {
         "additionalProperties": false,
-        "description": "``predecessor`` is a version-1 or version-2 record, validated by the endpoint. Records\nembed complete analysis records, which are response models only in this contract.",
+        "description": "``predecessor`` is a version-1 or version-2 record, validated by the endpoint, given as an\nobject or as ``predecessor_text`` (not both). Records embed complete analysis records, which\nare response models only in this contract.",
         "properties": {
           "artifacts": {
             "items": {
@@ -6691,6 +6731,18 @@
               }
             ],
             "title": "Predecessor"
+          },
+          "predecessor_text": {
+            "anyOf": [
+              {
+                "maxLength": 50000000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Predecessor Text"
           },
           "project": {
             "$ref": "#/components/schemas/Project-Input"
@@ -8767,7 +8819,7 @@
           "claim_tags": {
             "additionalProperties": {
               "enum": [
-                "verified",
+                "independent",
                 "self_reported",
                 "judgement",
                 "unreviewed",
@@ -12583,7 +12635,7 @@
           },
           "tag": {
             "enum": [
-              "verified",
+              "independent",
               "self_reported",
               "judgement",
               "unreviewed",
@@ -19828,7 +19880,7 @@
             "patternProperties": {
               "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,63}$": {
                 "enum": [
-                  "verified",
+                  "independent",
                   "self_reported",
                   "judgement",
                   "unreviewed",
@@ -19871,7 +19923,7 @@
             "anyOf": [
               {
                 "enum": [
-                  "verified",
+                  "independent",
                   "self_reported",
                   "judgement",
                   "unreviewed",
@@ -21957,6 +22009,15 @@
             "title": "Basis",
             "type": "string"
           },
+          "listing_order": {
+            "default": [],
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,63}$",
+              "type": "string"
+            },
+            "title": "Listing Order",
+            "type": "array"
+          },
           "reason": {
             "default": "",
             "title": "Reason",
@@ -22009,7 +22070,8 @@
           "basis",
           "weight_profile_id",
           "scenario_id",
-          "rows"
+          "rows",
+          "listing_order"
         ],
         "title": "ScreeningBounds",
         "type": "object"
@@ -27219,6 +27281,11 @@
             "title": "Ok",
             "type": "boolean"
           },
+          "unknown": {
+            "default": 0,
+            "title": "Unknown",
+            "type": "integer"
+          },
           "warnings": {
             "title": "Warnings",
             "type": "integer"
@@ -27227,7 +27294,8 @@
         "required": [
           "ok",
           "errors",
-          "warnings"
+          "warnings",
+          "unknown"
         ],
         "title": "ValidationSummary",
         "type": "object"
@@ -28697,7 +28765,7 @@
     },
     "/api/decisions/inspect": {
       "post": {
-        "description": "Verify a version-1 or version-2 record and read it against the current project.",
+        "description": "Verify a version-1 or version-2 record and read it against the current project. Send a\nfile read in a browser as ``record_text`` (and ``predecessor_text``): parsing it in the\nbrowser turns -0.0 into 0 and breaks the seal.",
         "operationId": "inspect_decision_api_decisions_inspect_post",
         "requestBody": {
           "content": {

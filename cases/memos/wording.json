@@ -6,5 +6,8 @@
     "Round size, valuation, cap table and terms",
     "Outcome scenarios, exit paths and return potential",
     "Portfolio fit, check size and reserves"
-  ]
+  ],
+  "tag_labels": {
+    "self_reported": "Company-reported"
+  }
 }

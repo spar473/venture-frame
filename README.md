@@ -25,7 +25,8 @@ reasons are lost. Venture Frame makes the ranking explicit:
 1. **Write down what matters**: criteria such as team, product readiness and customer validation,
    each with a written scale ("Unpaid trial", "Paying customers", ...) and each partner's weights.
 2. **Rate every company against evidence**: each rating cites a dated source and says whether it
-   is independent, self-reported or a judgement call.
+   rests on an independent source, the company's own claim or a judgement call, or is still an
+   unreviewed draft.
 3. **Read the result honestly**: the screen shows which company leads, how often it would still
    lead if the weights or ratings were a little different, and which calls are too close to make.
 4. **Turn gaps into questions**: anything unknown stays unknown and becomes a diligence question.
@@ -44,7 +45,8 @@ reasons are lost. Venture Frame makes the ranking explicit:
 - **Every rating is sourced.** Claims carry a source, date, review status and source class, so a
   reviewer can see what rests on independent evidence and what rests on judgement.
 - **The app never calls a model.** All maths runs in a tested Python engine. AI may draft
-  ratings offline, but a draft is only a proposal until a person accepts, corrects or rejects it.
+  ratings offline; a draft is labelled *Unreviewed draft* until a person accepts, corrects or
+  rejects it. The Velocity and Case 3 ratings are such drafts today.
 
 ## The showcase: Case 2, eight NZ startups
 
@@ -55,10 +57,10 @@ information was read on 4 November 2026 and rated against the sixteen-criterion
 choose **Venture screening** on the start page.
 
 **1 · The screening summary.** Upstock leads under both partner weightings and is the only
-company in *Prioritise for diligence* (0.662 under the Technical/IP-led weighting). The middle five
-are close: Wellumio, Hectre, Wych, Captivate and Scentian are labelled *too close to separate*.
-Hnry fails the stage mandate (Series C against a seed/Series A fund) and keeps its place, with the
-failure shown beside it rather than netted off.
+company in *Prioritise for diligence* (0.662 under the Technical/IP-led weighting). The next six
+overlap in rank: Wellumio, Hectre, Wych, Captivate, Scentian and Hnry are labelled *too close to
+separate*. Hnry also fails the stage mandate (Series C against a seed/Series A fund) and keeps its
+place, with the failure shown beside it rather than netted off.
 
 **2 · Decision confidence.** Under the stated uncertainty, Upstock is first in 97% of draws. The
 table shows, for each company, the share of draws in which it is first, in the top three and in
@@ -181,10 +183,11 @@ React + TypeScript UI ──HTTP──► FastAPI (thin) ──► services ─�
 - **Testing**: Python unit, property, integration and regression tests (reference fixtures pin the
   Case 1 numbers and the Case 2 golden report byte for byte), Vitest component tests, Playwright
   browser tests with screenshot baselines, a mutation-testing harness with checked anchors, and a
-  byte-identity check that engine outputs match across Linux, macOS and native Windows.
-- **CI** runs all of it on every pull request. On the last merge to `main` (11 December 2026):
-  2,847 Python tests passed and 21 skipped (native-Windows-only), plus slow statistical shards,
-  frontend checks, browser tests and byte identity, all green.
+  byte-identity check that engine outputs match across Linux and native Windows.
+- **CI** runs all of it on every pull request, on Linux and native Windows (macOS is not tested
+  in CI). On 13 December 2026, 2,872 Python tests passed and 21 were skipped
+  (native-Windows-only); the [latest CI run](https://github.com/spar473/venture-frame/actions/workflows/ci.yml)
+  shows the current state.
 
 [Architecture overview](docs/architecture/overview.md) ·
 [Project schema](docs/architecture/project-schema.md) ·
@@ -192,7 +195,8 @@ React + TypeScript UI ──HTTP──► FastAPI (thin) ──► services ─�
 
 ## Getting started
 
-**Prerequisites:** Python 3.12 and Node.js 20.19 or later, on macOS, Linux or Windows.
+**Prerequisites:** Python 3.12 and Node.js 20.19 or later (CI uses Node 26), on macOS, Linux or
+Windows.
 
 macOS and Linux:
 
@@ -260,7 +264,7 @@ mcda report screening examples/nz_venture_screening/project.json \
 - **Disclosure.** The author was CEO of the 2026 Velocity Student Leadership Committee, which
   presented the 2026 Velocity $100k Challenge with the University of Auckland's Centre for
   Innovation and Entrepreneurship
-  [13](https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html).
+  ([University of Auckland news, 22 October 2026](https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html)).
   This case uses public sources only and no information from running the programme. The ventures
   were not contacted.
 - **Origin.** The project grew out of the author's September 2026 DECERNS study (Case 1). It is not

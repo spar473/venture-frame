@@ -45,6 +45,9 @@ class ScreeningBounds(DomainModel):
     weight_profile_id: Id | None = None
     scenario_id: Id | None = None
     rows: list[BoundsRow] = []
+    #: How to list the rows: highest lowest-attainable score first, then highest upper bound, then
+    #: project order. A listing order for reading, not a rank; ``rows`` keep the project's order.
+    listing_order: list[Id] = []
 
 
 def screening_bounds(project: Project, configuration: AnalysisConfiguration) -> ScreeningBounds:
@@ -90,6 +93,8 @@ def screening_bounds(project: Project, configuration: AnalysisConfiguration) -> 
     assert isinstance(lower, MavtResult) and isinstance(upper, MavtResult)
     lows = {row.alternative_id: row.value for row in lower.ranking}
     highs = {row.alternative_id: row.value for row in upper.ranking}
+    position = {a.id: i for i, a in enumerate(project.alternatives)}
+    listing = sorted(position, key=lambda i: (-lows[i], -highs[i], position[i]))
     return ScreeningBounds(
         status="available",
         weight_profile_id=lower.weight_profile_id,
@@ -114,4 +119,5 @@ def screening_bounds(project: Project, configuration: AnalysisConfiguration) -> 
             )
             for a in project.alternatives
         ],
+        listing_order=listing,
     )

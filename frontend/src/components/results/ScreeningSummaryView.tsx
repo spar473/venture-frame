@@ -99,13 +99,17 @@ function IncompleteScreening({ summary, project }: { summary: ScreeningSummary; 
   if (bounds.status !== "available") return <p>{bounds.reason}</p>;
   const criteria = Object.fromEntries(project.criteria.map(node => [node.id, node.name]));
   const names = Object.fromEntries(project.alternatives.map(a => [a.id, a.name]));
+  // The engine's listing order (highest lowest-attainable score first); nothing is sorted here.
+  const byId = new Map(bounds.rows.map(row => [row.alternative_id, row]));
+  const rows = bounds.listing_order.length ? bounds.listing_order.flatMap(id => byId.get(id) ?? []) : bounds.rows;
   return <section aria-label="Screening with unknown ratings">
     <h4>Screening with unknown ratings</h4>
     <p>{bounds.basis}</p>
-    <RangeChart rows={bounds.rows}/>
+    <RangeChart rows={rows}/>
+    <p className="muted small">Listed by the lowest score each can reach, highest first. A listing order, not a rank.</p>
     <div className="table-scroll" tabIndex={0}><table className="grid" aria-label="Attainable score ranges">
       <thead><tr><th>Alternative</th><th>Attainable score range</th><th>Entered ratings</th><th>Covered weight</th><th>Unknown criteria</th><th>Guaranteed above</th></tr></thead>
-      <tbody>{bounds.rows.map(row => <tr key={row.alternative_id}>
+      <tbody>{rows.map(row => <tr key={row.alternative_id}>
         <th scope="row">{row.name}</th><td><ValueText value={row.lower}/> to <ValueText value={row.upper}/></td>
         <td>{row.rated_cells}/{row.total_cells}</td><td>{(row.covered_weight * 100).toFixed(1)}%</td>
         <td>{row.missing_criteria.map(id => criteria[id] ?? id).join(", ") || "None"}</td>

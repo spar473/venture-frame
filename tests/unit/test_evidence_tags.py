@@ -51,14 +51,16 @@ def claim(
 @pytest.mark.parametrize(
     ("kwargs", "expected"),
     [
-        ({"review": "accepted"}, "verified"),
-        ({"review": "corrected"}, "verified"),
+        ({"review": "accepted"}, "independent"),
+        ({"review": "corrected"}, "independent"),
         ({"classification": "self_reported", "review": "accepted"}, "self_reported"),
         ({"classification": "unknown", "review": "accepted"}, "unreviewed"),
         ({}, "unreviewed"),
         ({"kind": "tool"}, "unreviewed"),
         ({"description": "Judgement: rubric level", "review": "accepted"}, "judgement"),
-        ({"description": "Judgement: rubric level", "kind": "tool"}, "judgement"),
+        ({"description": "Judgement: rubric level", "kind": "tool"}, "unreviewed"),
+        ({"description": "Judgement: rubric level"}, "unreviewed"),
+        ({"classification": "self_reported"}, "unreviewed"),
         ({"review": "rejected"}, None),
         ({"description": "Judgement: rubric level", "review": "rejected"}, None),
     ],
@@ -80,8 +82,8 @@ def test_cell_tag_prefers_the_matching_claim_otherwise_the_weakest():
     strong = claim("s", review="accepted")
     weak = claim("w", classification="self_reported", review="accepted")
     assert cell_tag(3.0, [strong, weak]) == "self_reported"
-    assert cell_tag(3.0, [strong, weak], preferred="s") == "verified"
-    assert cell_tag(3.0, [strong, claim("r", review="rejected")], preferred="r") == "verified"
+    assert cell_tag(3.0, [strong, weak], preferred="s") == "independent"
+    assert cell_tag(3.0, [strong, claim("r", review="rejected")], preferred="r") == "independent"
 
 
 def test_case2_claim_tags_match_the_shipped_dossier():
@@ -89,7 +91,7 @@ def test_case2_claim_tags_match_the_shipped_dossier():
         json.loads((ROOT / "examples/nz_venture_screening/evidence.json").read_text("utf-8"))
     )
     counts = Counter(claim_tag(c) for c in dossier.claims)
-    assert counts == {"judgement": 83, "verified": 40, "self_reported": 30, "unreviewed": 1}
+    assert counts == {"judgement": 82, "independent": 40, "self_reported": 30, "unreviewed": 2}
 
 
 def test_inspection_and_details_carry_engine_tags_without_changing_inputs():
@@ -101,7 +103,7 @@ def test_inspection_and_details_carry_engine_tags_without_changing_inputs():
     result = inspect(project, dossier)
     assert result.claim_tags == {c.id: t for c in dossier.claims if (t := claim_tag(c)) is not None}
     assert {s.tag for s in result.support} <= {
-        "verified",
+        "independent",
         "self_reported",
         "judgement",
         "unreviewed",
@@ -122,3 +124,16 @@ def test_inspection_and_details_carry_engine_tags_without_changing_inputs():
     assert project.fingerprint() == before and dossier.model_dump_json() == (
         EvidenceDossier.model_validate_json(raw).model_dump_json()
     )
+
+
+@pytest.mark.parametrize(
+    ("example", "claims"),
+    [("velocity_100k_winners_analyst_2026", 50), ("nz_first_round_retrospective", 95)],
+)
+def test_unreviewed_drafts_never_pass_for_judgement(example, claims):
+    """Model-drafted claims nobody has reviewed show as unreviewed, not as a rater's judgement."""
+    dossier = EvidenceDossier.model_validate(
+        json.loads((ROOT / f"examples/{example}/evidence.json").read_text("utf-8"))
+    )
+    assert all(c.review is None for c in dossier.claims)
+    assert Counter(claim_tag(c) for c in dossier.claims) == {"unreviewed": claims}

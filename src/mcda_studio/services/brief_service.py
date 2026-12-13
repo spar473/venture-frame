@@ -14,8 +14,9 @@ Like the screening report it has inline CSS only, prints to A4 and carries no wa
 import json
 import re
 from datetime import date
+from typing import Annotated
 
-from pydantic import Field
+from pydantic import Field, field_validator
 
 from mcda_studio import __version__
 from mcda_studio.domain.common import DomainModel
@@ -50,11 +51,12 @@ BRIEF_VERSION = 1
 QUESTIONS_SHOWN = 10
 #: Largest contributions listed as the main reasons for its reading.
 TOP_CONTRIBUTIONS = 3
+#: Neutral words for the evidence tags; a product may supply its own (``BriefWording``).
 TAG_TEXT = {
-    "verified": "Verified",
+    "independent": "Independent source",
     "self_reported": "Self-reported",
     "judgement": "Judgement",
-    "unreviewed": "Unreviewed",
+    "unreviewed": "Unreviewed draft",
     "unknown": "Unknown",
 }
 #: The analyst assessment fields a project may keep in ``alternative.metadata["screening"]``.
@@ -84,6 +86,21 @@ class BriefWording(DomainModel):
     framing: str = Field(default="", max_length=300)
     #: Topics the project records nothing about, each printed as "Not assessed".
     not_assessed: list[str] = Field(default_factory=list, max_length=12)
+    #: The product's words for some evidence tags, by tag id; the rest keep the neutral words.
+    tag_labels: dict[str, Annotated[str, Field(min_length=1, max_length=40)]] = Field(
+        default_factory=dict
+    )
+
+    @field_validator("tag_labels")
+    @classmethod
+    def _known_tags(cls, labels: dict[str, str]) -> dict[str, str]:
+        unknown = sorted(set(labels) - set(TAG_TEXT))
+        if unknown:
+            raise ValueError(f"unknown evidence tags: {', '.join(unknown)}")
+        return labels
+
+    def tag_text(self, tag: str) -> str:
+        return self.tag_labels.get(tag, TAG_TEXT[tag])
 
 
 def _measurement(project: Project, criterion_id: str, value: Measurement | None) -> str:
@@ -388,7 +405,11 @@ def alternative_brief(
                 [
                     _e(tree.node(leaf).name),
                     _e(_measurement(project, leaf, value)),
-                    f'<span class="tag {tag}">{_e(TAG_TEXT[tag])}</span>' if tag else "no dossier",
+                    (
+                        f'<span class="tag {tag}">{_e(words.tag_text(tag))}</span>'
+                        if tag
+                        else "no dossier"
+                    ),
                     _sources(cell),
                     *weight_cells,
                     why_cell,
@@ -437,19 +458,24 @@ def alternative_brief(
     ]
     if unknown:
         risks.append(f"<strong>Unknown ratings:</strong> {_e(', '.join(unknown))}")
-    judged = [
-        tree.node(n).name
-        for n in tree.leaves()
-        if (alternative_id, n) in performance
-        and usable is not None
-        and any(weights[p.id].get(n, 0) > 0 for p in profiles)
-        and evidence_service.cell_tag(
-            performance[(alternative_id, n)], [c for c in claims if c.criterion_id == n]
-        )
-        == "judgement"
-    ]
-    if judged:
+
+    def rated_with(tag: str) -> list[str]:
+        return [
+            tree.node(n).name
+            for n in tree.leaves()
+            if (alternative_id, n) in performance
+            and usable is not None
+            and any(weights[p.id].get(n, 0) > 0 for p in profiles)
+            and evidence_service.cell_tag(
+                performance[(alternative_id, n)], [c for c in claims if c.criterion_id == n]
+            )
+            == tag
+        ]
+
+    if judged := rated_with("judgement"):
         risks.append(f"<strong>Resting on judgement:</strong> {_e(', '.join(judged))}")
+    if drafts := rated_with("unreviewed"):
+        risks.append(f"<strong>Not yet reviewed by a person:</strong> {_e(', '.join(drafts))}")
     body.append(
         "<ul>" + "".join(f"<li>{r}</li>" for r in risks) + "</ul>"
         if risks
@@ -493,7 +519,7 @@ def alternative_brief(
     elif usable is None:
         body.append("<p>The evidence dossier does not match this project revision.</p>")
     else:
-        counts = ", ".join(f"{TAG_TEXT[t]} {tags[t]}" for t in TAG_TEXT if tags.get(t))
+        counts = ", ".join(f"{words.tag_text(t)} {tags[t]}" for t in TAG_TEXT if tags.get(t))
         outdated = sum(c.outdated for c in claims)
         unreviewed = sum(c.review is None for c in claims)
         dates = sorted(c.source.date for c in claims)

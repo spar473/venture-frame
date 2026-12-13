@@ -79,6 +79,8 @@ class ValidationSummary(DomainModel):
     ok: bool
     errors: int
     warnings: int
+    #: Errors that are unknown ratings (MISSING_MEASUREMENT): open questions, not faults to fix.
+    unknown: int = 0
 
 
 class ProjectSummary(DomainModel):
@@ -227,14 +229,18 @@ class ScreeningReportRequest(EvaluateDraftRequest):
     ) = None
 
 
+#: A sealed record as its file's own text. A browser's JSON parser turns -0.0 into 0, which
+#: changes the record's digest, so a file read in the browser is sent unparsed.
+RecordText = Annotated[str, Field(max_length=50_000_000)]
+
+
 class AlternativeBriefRequest(EvaluateDraftRequest):
     alternative_id: Id
     dossier: EvidenceDossier | None = None
     #: A decision record (version 1 or 2); verified before it is shown.
     decision: dict[str, Any] | None = None
-    #: The same record as the file's own text. A browser's JSON parser turns -0.0 into 0, which
-    #: changes a sealed record's digest, so a file read in the browser is sent unparsed.
-    decision_text: Annotated[str, Field(max_length=50_000_000)] | None = None
+    #: The same record as the file's own text (see ``RecordText``).
+    decision_text: RecordText | None = None
     profile_ids: Annotated[list[Id], Field(max_length=50)] | None = None
     generated_on: date | None = None
     wording: BriefWording | None = None
@@ -320,19 +326,26 @@ AnyDecisionRecord = Annotated[DecisionRecord | DecisionRecordV2, Field(discrimin
 
 
 class DecisionPreviewRequest(DomainModel):
-    """``predecessor`` is a version-1 or version-2 record, validated by the endpoint. Records
-    embed complete analysis records, which are response models only in this contract."""
+    """``predecessor`` is a version-1 or version-2 record, validated by the endpoint, given as an
+    object or as ``predecessor_text`` (not both). Records embed complete analysis records, which
+    are response models only in this contract."""
 
     project: Project
     details: DecisionDetails
     artifacts: list[SupportingArtifact] = Field(default_factory=list, max_length=MAX_ARTIFACTS)
     predecessor: dict[str, Any] | None = None
+    predecessor_text: RecordText | None = None
 
 
 class DecisionInspectRequest(DomainModel):
+    """The record is given as ``record`` or as ``record_text`` (exactly one); the predecessor as
+    ``predecessor`` or ``predecessor_text`` (at most one)."""
+
     project: Project
-    record: dict[str, Any]
+    record: dict[str, Any] | None = None
+    record_text: RecordText | None = None
     predecessor: dict[str, Any] | None = None
+    predecessor_text: RecordText | None = None
 
 
 class ArtifactBindingRequest(DomainModel):

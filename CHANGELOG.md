@@ -2,6 +2,52 @@
 
 ## Unreleased
 
+### Velocity reads as unknown, not broken
+
+- Results lists alternatives with unknown ratings by the lowest score each can still reach,
+  highest first (engine field `listing_order`, a listing order for reading, not a rank). Velocity
+  now opens with Breast MRI first and Scentsation last instead of in file order.
+- The dashboard counts unknown ratings on their own: Velocity shows a blue "12 unknown" pill, and
+  the red pill counts only problems to fix (`ValidationSummary.unknown`).
+- The CLI says when ratings are unknown, that unknown is not zero, and where to see the score
+  ranges, instead of only reporting a validation failure. The exit code is unchanged.
+
+### README and landing page corrections
+
+- Case 2's close group has six companies, not five: Hnry overlaps in rank with Wellumio, Hectre,
+  Wych, Captivate and Scentian, as the app already showed.
+- Byte identity is checked across Linux and native Windows; macOS is not tested in CI. The test
+  count is dated 13 December 2026 (2,872 passed, 21 skipped) and points to the latest CI run.
+- "A draft is only a proposal until a person accepts it" now says what is stored: drafts are
+  labelled *Unreviewed draft*, and the Velocity and Case 3 ratings are drafts today.
+- The Velocity disclosure link has a readable name; prerequisites say CI uses Node 26.
+
+### Evidence tags say what was reviewed, not more
+
+- A claim no person has accepted or corrected is now always **Unreviewed draft**, even when its
+  source description starts with "Judgement". Before, all 50 Velocity claims (drafted with a
+  model, not yet reviewed) and all 95 Case 3 claims showed **Judgement**, which hid that they are
+  drafts. Case 2 now shows 82 Judgement, 40 Independent source, 30 Company-reported and 2
+  Unreviewed draft claims.
+- **Verified** is renamed **Independent source** (engine tag `independent`): it names the kind of
+  source a person reviewed, not an independent fact-check. In Case 2 that person is the study
+  author. **Self-reported** reads **Company-reported** in the app and the memos.
+- The memo lists ratings not yet reviewed by a person beside those resting on judgement, and a
+  product can name tags in its own words (`BriefWording.tag_labels`).
+- The user guide explains each tag.
+
+### Decision records open in the app with their seal intact
+
+- Opening a decision record file in **Decision** sent the browser's parsed copy, and a browser's
+  JSON parser turns -0.0 into 0, which changes the record's digest. The shipped Case 2 record
+  (`examples/nz_venture_screening/decision.json`) failed with "decision record digest does not
+  match". Records and predecessors now travel as their files' own text: `POST
+  /api/decisions/inspect` takes `record_text` and `predecessor_text`, and `POST
+  /api/decisions/preview` takes `predecessor_text`, parsed in Python. The object fields still work.
+- **Export decision record** saves Python's own response text instead of a re-serialised copy, so
+  an exported record with -0.0 values (PROMETHEE II explanations) verifies when reopened.
+- A browser test opens the shipped Case 2 record and expects it to verify.
+
 ### Investment memo: one printable page per company
 
 - New engine report **alternative brief** (`mcda report brief FILE --alternative ID`, `POST

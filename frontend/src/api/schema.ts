@@ -232,7 +232,9 @@ export interface paths {
         put?: never;
         /**
          * Inspect Decision
-         * @description Verify a version-1 or version-2 record and read it against the current project.
+         * @description Verify a version-1 or version-2 record and read it against the current project. Send a
+         *     file read in a browser as ``record_text`` (and ``predecessor_text``): parsing it in the
+         *     browser turns -0.0 into 0 and breaks the seal.
          */
         post: operations["inspect_decision_api_decisions_inspect_post"];
         delete?: never;
@@ -3060,6 +3062,10 @@ export interface components {
             framing: string;
             /** Not Assessed */
             not_assessed?: string[];
+            /** Tag Labels */
+            tag_labels?: {
+                [key: string]: string;
+            };
             /**
              * Title
              * @default Alternative brief
@@ -4173,22 +4179,31 @@ export interface components {
             proposals?: components["schemas"]["ExternalProposals-Input"] | null;
             weight_samples?: components["schemas"]["WeightSamples"] | null;
         };
-        /** DecisionInspectRequest */
+        /**
+         * DecisionInspectRequest
+         * @description The record is given as ``record`` or as ``record_text`` (exactly one); the predecessor as
+         *     ``predecessor`` or ``predecessor_text`` (at most one).
+         */
         DecisionInspectRequest: {
             /** Predecessor */
             predecessor?: {
                 [key: string]: unknown;
             } | null;
+            /** Predecessor Text */
+            predecessor_text?: string | null;
             project: components["schemas"]["Project-Input"];
             /** Record */
-            record: {
+            record?: {
                 [key: string]: unknown;
-            };
+            } | null;
+            /** Record Text */
+            record_text?: string | null;
         };
         /**
          * DecisionPreviewRequest
-         * @description ``predecessor`` is a version-1 or version-2 record, validated by the endpoint. Records
-         *     embed complete analysis records, which are response models only in this contract.
+         * @description ``predecessor`` is a version-1 or version-2 record, validated by the endpoint, given as an
+         *     object or as ``predecessor_text`` (not both). Records embed complete analysis records, which
+         *     are response models only in this contract.
          */
         DecisionPreviewRequest: {
             /** Artifacts */
@@ -4198,6 +4213,8 @@ export interface components {
             predecessor?: {
                 [key: string]: unknown;
             } | null;
+            /** Predecessor Text */
+            predecessor_text?: string | null;
             project: components["schemas"]["Project-Input"];
         };
         /** DecisionRecord */
@@ -4945,7 +4962,7 @@ export interface components {
         EvidenceInspection: {
             /** Claim Tags */
             claim_tags: {
-                [key: string]: "verified" | "self_reported" | "judgement" | "unreviewed" | "unknown";
+                [key: string]: "independent" | "self_reported" | "judgement" | "unreviewed" | "unknown";
             };
             dossier: components["schemas"]["EvidenceDossier-Output"];
             preview: components["schemas"]["EvidencePreview-Output"];
@@ -6301,7 +6318,7 @@ export interface components {
              * Tag
              * @enum {string}
              */
-            tag: "verified" | "self_reported" | "judgement" | "unreviewed" | "unknown";
+            tag: "independent" | "self_reported" | "judgement" | "unreviewed" | "unknown";
         };
         /**
          * MeasurementTrace
@@ -8586,7 +8603,7 @@ export interface components {
              * @default {}
              */
             claim_tags: {
-                [key: string]: "verified" | "self_reported" | "judgement" | "unreviewed" | "unknown";
+                [key: string]: "independent" | "self_reported" | "judgement" | "unreviewed" | "unknown";
             };
             /** Criterion Id */
             criterion_id: string;
@@ -8597,7 +8614,7 @@ export interface components {
             /** Rubric Text */
             rubric_text: string;
             /** Tag */
-            tag: ("verified" | "self_reported" | "judgement" | "unreviewed" | "unknown") | null;
+            tag: ("independent" | "self_reported" | "judgement" | "unreviewed" | "unknown") | null;
         };
         /** Rebind */
         "Rebind-Input": {
@@ -9445,6 +9462,11 @@ export interface components {
              * @default Attainable score ranges at the selected fixed weights: each unknown qualitative rating can independently take any level on its stated scale. Entered ratings are held fixed, including unreviewed proposals. These are not confidence intervals, ranks or probabilities. Coverage is the weight attached to entered ratings, not source reliability.
              */
             basis: string;
+            /**
+             * Listing Order
+             * @default []
+             */
+            listing_order: string[];
             /**
              * Reason
              * @default
@@ -11268,6 +11290,11 @@ export interface components {
             errors: number;
             /** Ok */
             ok: boolean;
+            /**
+             * Unknown
+             * @default 0
+             */
+            unknown: number;
             /** Warnings */
             warnings: number;
         };

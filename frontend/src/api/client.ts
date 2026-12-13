@@ -76,7 +76,7 @@ async function parseError(response: Response): Promise<ApiError> {
 async function request<T>(
   method: string,
   url: string,
-  options: { body?: unknown; headers?: Record<string, string>; signal?: AbortSignal } = {},
+  options: { body?: unknown; headers?: Record<string, string>; signal?: AbortSignal; text?: boolean } = {},
 ): Promise<T> {
   const headers: Record<string, string> = { Accept: "application/json", ...options.headers };
   const init: RequestInit = { method, headers, signal: options.signal };
@@ -97,6 +97,7 @@ async function request<T>(
   }
   if (!response.ok) throw await parseError(response);
   if (response.status === 204) return undefined as T;
+  if (options.text) return (await response.text()) as T;
   return (await response.json()) as T;
 }
 
@@ -149,10 +150,14 @@ export const api = {
     request<EvidenceCompilationInspection>("POST", "/api/evidence/compilation/inspect", { body: { project, bundle }, signal }),
   bindArtifact: (project: Project, artifact: unknown, copyReceipt: ProjectCopyReceipt | null, signal?: AbortSignal) =>
     request<ArtifactBinding>("POST", "/api/provenance/binding", { body: { project, artifact, copy_receipt: copyReceipt }, signal }),
-  previewDecision: (project: Project, details: DecisionDetails, artifacts: { artifact: unknown; copy_receipt: unknown }[], predecessor: unknown, signal?: AbortSignal) =>
-    request<DecisionRecordV2>("POST", "/api/decisions/preview", { body: { project, details, artifacts, predecessor }, signal }),
-  inspectDecision: (project: Project, record: unknown, predecessor: unknown, signal?: AbortSignal) =>
-    request<DecisionRecordInspection>("POST", "/api/decisions/inspect", { body: { project, record, predecessor }, signal }),
+  // Sealed records travel as text both ways: JSON.parse turns -0.0 into 0, which changes a
+  // record's digest. A file is sent unparsed, and an exported preview is Python's own text.
+  previewDecision: async (project: Project, details: DecisionDetails, artifacts: { artifact: unknown; copy_receipt: unknown }[], predecessorText: string | null, signal?: AbortSignal) => {
+    const text = await request<string>("POST", "/api/decisions/preview", { body: { project, details, artifacts, predecessor_text: predecessorText }, signal, text: true });
+    return { record: JSON.parse(text) as DecisionRecordV2, text };
+  },
+  inspectDecision: (project: Project, recordText: string, predecessorText: string | null, signal?: AbortSignal) =>
+    request<DecisionRecordInspection>("POST", "/api/decisions/inspect", { body: { project, record_text: recordText, predecessor_text: predecessorText }, signal }),
   inspectFactorUncertainty: (project: Project, model: DerivedPreview["model"], uncertainty: unknown) =>
     request<FactorInspection>("POST", "/api/factor-uncertainty/inspect", { body: { project, model, uncertainty } }),
   runFactorUncertainty: (project: Project, model: DerivedPreview["model"], uncertainty: unknown, parameters: FactorRunParameters, decision: FactorDecision | null) =>
@@ -274,7 +279,7 @@ export const api = {
   },
   // Read-only: one self-contained HTML brief about one alternative. Python writes every number,
   // and verifies a supplied decision record before showing it.
-  exportAlternativeBrief: async (body: { project: Project; configuration: AnalysisConfiguration; alternative_id: string; dossier?: unknown; decision?: unknown; decision_text?: string; wording?: { title: string; framing: string; not_assessed: string[] } }, expectedFingerprint: string, signal?: AbortSignal) => {
+  exportAlternativeBrief: async (body: { project: Project; configuration: AnalysisConfiguration; alternative_id: string; dossier?: unknown; decision?: unknown; decision_text?: string; wording?: { title: string; framing: string; not_assessed: string[]; tag_labels?: Record<string, string> } }, expectedFingerprint: string, signal?: AbortSignal) => {
     const response = await fetch("/api/alternative-brief", { method: "POST", signal,
       headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     if (!response.ok) throw await parseError(response);
