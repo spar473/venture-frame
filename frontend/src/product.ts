@@ -43,10 +43,10 @@ export const EVIDENCE_TAG_TEXT: Readonly<Record<"independent" | "self_reported" 
   unknown: { label: "Unknown", help: "No rating yet: an open question, not a low score.", tone: "unknown" },
 };
 
-/** Venture Frame's words for the engine's alternative brief: the investment memo. Kept equal to
+/** Venture Frame's words for the engine's alternative brief: the screening memo. Kept equal to
  * cases/memos/wording.json, which builds the committed showcase memos (a test checks). */
 export const MEMO_WORDING: Readonly<{ title: string; framing: string; not_assessed: string[]; tag_labels: Record<string, string> }> = {
-  title: "Investment memo",
+  title: "Screening memo",
   framing: "A screening memo written before any term sheet, from public information. It is not investment advice.",
   not_assessed: [
     "Financials, burn, runway and use of funds",

@@ -1,4 +1,4 @@
-"""Write the showcase investment memos: one per company for Case 2 and the Velocity analyst case.
+"""Write the showcase screening memos: one per company for Case 2 and the Velocity analyst case.
 
 Each memo is the engine's alternative brief with Venture Frame's wording
 (``cases/memos/wording.json``). Case 2 passes its decision record, so its recommendation line is

@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Screening memo
+
+- The memo is now titled **Screening memo** in the app and the showcase memos, since it is written
+  before any term sheet. The download button reads "Download screening memo".
+- A memo with no recorded thesis no longer prints "Thesis: not recorded"; its section is headed
+  "Main contributions". Contributions read against the total, for example "0.092 of the 0.662
+  total".
+- The rank-range column is labelled **80% rank band**, and the note says what that means.
+
 ### Case 2 gets a second reading: what if company claims are one level off
 
 - Case 2's headline, Upstock first in 97% of draws, lets only judgement ratings move and holds

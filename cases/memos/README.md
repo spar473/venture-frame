@@ -1,4 +1,4 @@
-# Investment memos
+# Screening memos
 
 One memo per company, for [case 2](../2-venture-screening/README.md) (eight NZ startups, seed to
 Series A) and the [Velocity analyst assessment](../5-velocity-100k-winners/README.md) (six
@@ -29,7 +29,7 @@ evidence quality, and the topics the project does not assess.
 | [Kea Aerospace](case-2/kea_aerospace.html) | |
 | [Hnry](case-2/hnry.html) | |
 
-In the app: **Analyst view → Results → Memo for** a company, then **Download investment memo**,
+In the app: **Analyst view → Results → Memo for** a company, then **Download screening memo**,
 optionally with a decision record file. From the command line:
 
 ```sh

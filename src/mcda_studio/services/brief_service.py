@@ -323,7 +323,7 @@ def alternative_brief(
                     ("Rank", False),
                     ("Value", True),
                     ("Class", False),
-                    ("Rank range", False),
+                    ("80% rank band", False),
                     ("First place", False),
                     ("Mandate", False),
                 ],
@@ -332,18 +332,20 @@ def alternative_brief(
         )
         body.append(
             '<p class="muted">Each profile is a separate reading; none is combined. A value range '
-            "is the attainable range while ratings are unknown. Rank range and first place come "
-            "from the same SMAA-2 draws as the screening report.</p>"
+            "is the attainable range while ratings are unknown. The 80% rank band is the shortest "
+            "run of ranks that holds 80% of draws; it and first place come from the same SMAA-2 "
+            "draws as the screening report.</p>"
         )
     body.extend(f"<p>{_e(line)}</p>" for line in unavailable)
     body.extend(_decision_html(project, alternative_id, decision, names))
 
-    # 2. Thesis and main contributions
-    body.append("<h2>Thesis and main contributions</h2>")
-    if isinstance(analyst.get("thesis"), str):
-        body.append(f"<p><strong>Thesis:</strong> {_e(analyst['thesis'])}</p>")
+    # 2. Thesis (only when one is recorded) and main contributions
+    thesis = analyst.get("thesis")
+    if isinstance(thesis, str):
+        body.append("<h2>Thesis and main contributions</h2>")
+        body.append(f"<p><strong>Thesis:</strong> {_e(thesis)}</p>")
     else:
-        body.append("<p><strong>Thesis:</strong> not recorded.</p>")
+        body.append("<h2>Main contributions</h2>")
     for profile, summary in readings:
         if summary.status != "available":
             continue
@@ -353,7 +355,8 @@ def alternative_brief(
             body.append(
                 f"<p>Largest contributions under {_e(profile.name)}:</p><ol>"
                 + "".join(
-                    f"<li>{_e(d.name)}: {_e(f'{d.contribution:.3f}')} of its value</li>"
+                    f"<li>{_e(d.name)}: {_e(f'{d.contribution:.3f}')} of the "
+                    f"{_e(f'{row.value:.3f}')} total</li>"
                     for d in top
                 )
                 + "</ol>"

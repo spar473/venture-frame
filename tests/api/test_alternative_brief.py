@@ -1,4 +1,4 @@
-"""The alternative brief (the investment memo with Venture Frame's wording): the committed
+"""The alternative brief (the screening memo with Venture Frame's wording): the committed
 showcase memos are current, every number is the screening summary's own, a recommendation appears
 only from a verified decision record, and the route and command return the service's bytes."""
 
@@ -76,6 +76,23 @@ def test_every_snapshot_number_is_the_screening_summarys_own() -> None:
         assert cells in html
 
 
+def test_a_thesis_line_appears_only_when_one_is_recorded() -> None:
+    """No empty "Thesis: not recorded" line; contributions read against the total value."""
+    project = repo.load(STUDY / "project.json")
+    html = alternative_brief(project, "upstock", None, dossier(STUDY), None, None, ON, WORDING)
+    assert "Thesis" not in html and "<h2>Main contributions</h2>" in html
+    summary = screening_summary(project, AnalysisConfiguration(weight_profile_id="technical_ip"))
+    row = next(r for r in summary.rows if r.alternative_id == "upstock")
+    top = max(row.drivers, key=lambda d: d.contribution)
+    assert f"{escape(top.name)}: {top.contribution:.3f} of the {row.value:.3f} total" in html
+    velocity = repo.load(VELOCITY / "project.json")
+    alt = "ivf-decision-support-tool"
+    thesis = next(a for a in velocity.alternatives if a.id == alt).metadata["screening"]["thesis"]
+    shown = alternative_brief(velocity, alt, None, dossier(VELOCITY), None, None, ON, WORDING)
+    assert "<h2>Thesis and main contributions</h2>" in shown
+    assert f"<strong>Thesis:</strong> {escape(thesis)}" in shown
+
+
 def test_a_recommendation_appears_only_from_a_recorded_decision() -> None:
     project = repo.load(STUDY / "project.json")
     bare = alternative_brief(project, "upstock", None, dossier(STUDY))
@@ -101,7 +118,7 @@ def test_the_engine_defaults_are_neutral_and_unknown_ids_are_refused() -> None:
     project = repo.load(STUDY / "project.json")
     html = alternative_brief(project, "wych")
     assert "<h1>Alternative brief: Wych</h1>" in html
-    assert "Investment memo" not in html and "Not assessed" not in html
+    assert "Screening memo" not in html and "Not assessed" not in html
     assert "No evidence dossier was supplied." in html
     assert "<script" not in html and "http" not in html.split("<style>")[1].split("</style>")[0]
     with pytest.raises(McdaError, match="Unknown alternative"):
