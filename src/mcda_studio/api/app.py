@@ -674,18 +674,7 @@ def _router(examples_dir: Path | None, frontend: Path | None) -> APIRouter:
         under each profile, ratings with evidence and weight reasons, risks, open questions and
         evidence quality. A recommendation appears only from a supplied decision record, which
         is verified first. Read-only: nothing is saved."""
-        if req.decision is not None and req.decision_text is not None:
-            raise ApiError(
-                422, "INVALID_DECISION_RECORD", "give decision or decision_text, not both"
-            )
-        raw = req.decision
-        if req.decision_text is not None:
-            try:
-                raw = json.loads(req.decision_text)
-            except ValueError as exc:
-                raise ApiError(422, "INVALID_DECISION_RECORD", "decision_text is not JSON") from exc
-            if not isinstance(raw, dict):
-                raise ApiError(422, "INVALID_DECISION_RECORD", "decision_text is not a record")
+        raw = _record_input(req.decision, req.decision_text, "decision")
         html = brief.alternative_brief(
             req.project,
             req.alternative_id,
@@ -972,7 +961,8 @@ def _router(examples_dir: Path | None, frontend: Path | None) -> APIRouter:
     @r.post("/decisions/preview", response_model=decisions.DecisionRecordV2, tags=["decisions"])
     def preview_decision(req: sc.DecisionPreviewRequest) -> decisions.DecisionRecordV2:
         """Create a version-2 record in memory for review and export; nothing is stored."""
-        previous = _decision_record(req.predecessor, "predecessor")
+        raw = _record_input(req.predecessor, req.predecessor_text, "predecessor")
+        previous = _decision_record(raw, "predecessor")
         return decisions.create(req.project, req.details, req.artifacts, previous)
 
     @r.post(
@@ -981,12 +971,16 @@ def _router(examples_dir: Path | None, frontend: Path | None) -> APIRouter:
         tags=["decisions"],
     )
     def inspect_decision(req: sc.DecisionInspectRequest) -> decisions.DecisionRecordInspection:
-        """Verify a version-1 or version-2 record and read it against the current project."""
-        record = _decision_record(req.record, "record")
+        """Verify a version-1 or version-2 record and read it against the current project. Send a
+        file read in a browser as ``record_text`` (and ``predecessor_text``): parsing it in the
+        browser turns -0.0 into 0 and breaks the seal."""
+        raw = _record_input(req.record, req.record_text, "record")
+        if raw is None:
+            raise ApiError(422, "INVALID_DECISION_RECORD", "give record or record_text")
+        predecessor = _record_input(req.predecessor, req.predecessor_text, "predecessor")
+        record = _decision_record(raw, "record")
         assert record is not None
-        return decisions.inspect(
-            req.project, record, _decision_record(req.predecessor, "predecessor")
-        )
+        return decisions.inspect(req.project, record, _decision_record(predecessor, "predecessor"))
 
     @r.post("/provenance/binding", response_model=provenance.ArtifactBinding, tags=["evidence"])
     def bind_artifact(req: sc.ArtifactBindingRequest) -> provenance.ArtifactBinding:
@@ -1180,6 +1174,24 @@ def _router(examples_dir: Path | None, frontend: Path | None) -> APIRouter:
 _DECISION_RECORDS: TypeAdapter[DecisionRecord | decisions.DecisionRecordV2] = TypeAdapter(
     sc.AnyDecisionRecord
 )
+
+
+def _record_input(
+    raw: dict[str, Any] | None, text: str | None, field: str
+) -> dict[str, Any] | None:
+    """A record given as an object or as its file's text (``<field>_text``), never both. Text is
+    parsed here, in Python, so -0.0 survives and the record's digest still verifies."""
+    if raw is not None and text is not None:
+        raise ApiError(422, "INVALID_DECISION_RECORD", f"give {field} or {field}_text, not both")
+    if text is None:
+        return raw
+    try:
+        parsed = json.loads(text)
+    except ValueError as exc:
+        raise ApiError(422, "INVALID_DECISION_RECORD", f"{field}_text is not JSON") from exc
+    if not isinstance(parsed, dict):
+        raise ApiError(422, "INVALID_DECISION_RECORD", f"{field}_text is not a record")
+    return parsed
 
 
 def _decision_record(

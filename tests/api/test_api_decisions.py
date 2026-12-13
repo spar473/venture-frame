@@ -1,6 +1,7 @@
 """Decision record preview/inspect endpoints are stateless and match the service exactly."""
 
 import json
+import re
 from datetime import date
 from pathlib import Path
 
@@ -186,3 +187,56 @@ def test_nonfinite_numbers_in_version_one_records_are_refused(client):
     response = client.post("/api/decisions/inspect", json={"project": raw, "record": v1})
     assert errors(response)["code"] == "EDIT_REFUSED", response.text
     assert "DECISION_RECORD_NONFINITE" in response.json()["error"]["message"]
+
+
+def _browser_round_trip(text: str) -> str:
+    """What a browser's JSON.parse then JSON.stringify does to a file: -0.0 becomes 0."""
+    return re.sub(r"-0\.0(?=[,\]}\s])", "0", text)
+
+
+def test_the_shipped_case_2_record_verifies_when_sent_as_text(client):
+    """A record file opened in the browser is sent as its own text, so -0.0 survives the trip."""
+    folder = ROOT / "examples/nz_venture_screening"
+    project = json.loads((folder / "project.json").read_text(encoding="utf-8"))
+    text = (folder / "decision.json").read_text(encoding="utf-8")
+    assert "-0.0" in text  # the reason this route exists
+    opened = client.post("/api/decisions/inspect", json={"project": project, "record_text": text})
+    assert opened.status_code == 200, opened.text
+    assert opened.json()["current_project_matches"] is True
+    parsed_in_browser = json.loads(_browser_round_trip(text))
+    broken = client.post(
+        "/api/decisions/inspect", json={"project": project, "record": parsed_in_browser}
+    )
+    assert broken.status_code == 409
+    revised = client.post(
+        "/api/decisions/preview",
+        json={
+            "project": project,
+            "details": json.loads(text)["decision"],
+            "predecessor_text": text,
+        },
+    )
+    assert revised.status_code == 200, revised.text
+    assert revised.json()["previous_digest"] == json.loads(text)["digest"]
+
+
+@pytest.mark.parametrize(
+    ("body", "message"),
+    [
+        ({"record": {}, "record_text": "{}"}, "give record or record_text, not both"),
+        ({}, "give record or record_text"),
+        ({"record_text": "not json"}, "record_text is not JSON"),
+        ({"record_text": "[1]"}, "record_text is not a record"),
+        (
+            {"record_text": "{}", "predecessor": {}, "predecessor_text": "{}"},
+            "give predecessor or predecessor_text, not both",
+        ),
+    ],
+)
+def test_record_text_is_one_input_and_must_be_a_json_object(client, body, message):
+    project = json.loads(
+        (ROOT / "examples/supplier_qualification/project.json").read_text(encoding="utf-8")
+    )
+    response = client.post("/api/decisions/inspect", json={"project": project, **body})
+    assert response.status_code == 422
+    assert response.json()["error"]["message"] == message

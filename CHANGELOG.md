@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Decision records open in the app with their seal intact
+
+- Opening a decision record file in **Decision** sent the browser's parsed copy, and a browser's
+  JSON parser turns -0.0 into 0, which changes the record's digest. The shipped Case 2 record
+  (`examples/nz_venture_screening/decision.json`) failed with "decision record digest does not
+  match". Records and predecessors now travel as their files' own text: `POST
+  /api/decisions/inspect` takes `record_text` and `predecessor_text`, and `POST
+  /api/decisions/preview` takes `predecessor_text`, parsed in Python. The object fields still work.
+- **Export decision record** saves Python's own response text instead of a re-serialised copy, so
+  an exported record with -0.0 values (PROMETHEE II explanations) verifies when reopened.
+- A browser test opens the shipped Case 2 record and expects it to verify.
+
 ### Investment memo: one printable page per company
 
 - New engine report **alternative brief** (`mcda report brief FILE --alternative ID`, `POST

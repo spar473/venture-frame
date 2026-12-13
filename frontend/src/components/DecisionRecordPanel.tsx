@@ -6,7 +6,7 @@ import { useAnalysisRequest } from "../state/useAnalysisRequest";
 import { DecisionRecordView } from "./DecisionRecordView";
 import { saveDownload } from "./results/downloads";
 
-type Loaded = { name: string; value: unknown };
+type Loaded = { name: string; value: unknown; text?: string };
 type Context = { method: string; weight_profile_id: string | null; scenario_id: string | null };
 type AnyRecord = DecisionRecordInspection["record"];
 const MAX_ANALYSES = 6;
@@ -27,7 +27,8 @@ async function readFiles(files: FileList | null): Promise<Loaded[]> {
   const out: Loaded[] = [];
   for (const file of Array.from(files ?? [])) {
     if (file.size > 8_000_000) throw Error(`${file.name} exceeds the 8 MB limit.`);
-    try { out.push({ name: file.name, value: JSON.parse(await file.text()) as unknown }); }
+    // Keep the file's own text: a sealed record is verified from it, never from a re-serialised copy.
+    try { const text = await file.text(); out.push({ name: file.name, value: JSON.parse(text) as unknown, text }); }
     catch { throw Error(`Could not read ${file.name} as JSON.`); }
   }
   return out;
@@ -50,7 +51,7 @@ export function DecisionRecordPanel({ project, fingerprint, active, methods, onD
   const [contexts, setContexts] = useState<Context[]>(() => [{ method: project.analysis.method, weight_profile_id: project.analysis.weight_profile_id, scenario_id: project.analysis.scenario_id }]);
   const [supporting, setSupporting] = useState<Loaded[]>([]);
   const [predecessor, setPredecessor] = useState<Loaded | null>(null);
-  const [candidate, setCandidate] = useState<{ key: string; record: DecisionRecordV2 } | null>(null);
+  const [candidate, setCandidate] = useState<{ key: string; record: DecisionRecordV2; text: string } | null>(null);
   const [exportedKey, setExportedKey] = useState<string | null>(null);
   const [failure, setFailure] = useState<{ key: string; message: string } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -84,17 +85,17 @@ export function DecisionRecordPanel({ project, fingerprint, active, methods, onD
     const captured = key;
     setFailure(null); setBusy(true);
     try {
-      const result = await api.previewDecision(project, details, artifacts, predecessor?.value ?? null);
+      const { record: result, text } = await api.previewDecision(project, details, artifacts, predecessor?.text ?? null);
       if (liveKey.current !== captured) return;
       if (result.project_fingerprint !== fingerprint || result.previous_digest !== (field(predecessor?.value, "digest") ?? null)) throw Error("Decision record does not match the current project or predecessor.");
-      setCandidate({ key: captured, record: result });
+      setCandidate({ key: captured, record: result, text });
     } catch (e) { if (liveKey.current === captured) setFailure({ key: captured, message: message(e) }); }
     finally { setBusy(false); }
   };
 
   const openKey = canonical({ fingerprint, record: opened?.value ?? null, predecessor: openedPredecessor?.value ?? null });
   const load = useCallback(async (signal: AbortSignal) => {
-    const result = await api.inspectDecision(project, opened?.value, openedPredecessor?.value ?? null, signal);
+    const result = await api.inspectDecision(project, opened?.text ?? "", openedPredecessor?.text ?? null, signal);
     if (result.record.digest !== field(opened?.value, "digest")) throw Error("Opened record does not match the selected file.");
     return result;
   }, [project, opened, openedPredecessor]);
@@ -183,7 +184,7 @@ export function DecisionRecordPanel({ project, fingerprint, active, methods, onD
       <h3>Decision record preview</h3>
       <DecisionRecordView record={record} label="Previewed record"/>
       <button type="button" onClick={() => {
-        saveDownload(new Blob([JSON.stringify(record, null, 2) + "\n"], { type: "application/json" }), `decision-record-${record.digest.slice(0, 12)}.json`);
+        saveDownload(new Blob([(candidate?.text ?? JSON.stringify(record)) + "\n"], { type: "application/json" }), `decision-record-${record.digest.slice(0, 12)}.json`);
         setExportedKey(key);
       }}>Export decision record</button>
       {dirty && <p role="status">This record has not been exported. Export it to keep it; previews are not saved.</p>}
