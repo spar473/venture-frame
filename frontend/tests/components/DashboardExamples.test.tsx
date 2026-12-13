@@ -57,3 +57,16 @@ it("folds historical snapshots in Examples… and keeps them addable", async () 
   await waitFor(() => expect(open).toHaveBeenCalledWith("award-day-copy"));
   expect(viewIntent("award-day-copy").view).toBe("builder");
 });
+
+it("shows unknown ratings as an open count, not as errors to fix", async () => {
+  const summary = (id: string, errors: number, unknown: number) => ({
+    id, title: id, description: "", decision_maker: "", alternatives: 6, criteria: 13, leaves: 9, updated_at: null, fingerprint: id,
+    validation: { ok: false, errors, warnings: 0, unknown },
+  });
+  vi.mocked(api.listProjects).mockResolvedValue({ projects: [summary("only-unknown", 12, 12), summary("mixed", 3, 1)], unreadable: [] } as unknown as Awaited<ReturnType<typeof api.listProjects>>);
+  render(<Dashboard onOpen={vi.fn()} />);
+  expect(await screen.findByText("12 unknown")).toHaveClass("pill", "unknown");
+  expect(screen.queryByText("12 to fix")).toBeNull();
+  expect(screen.getByText("2 to fix")).toHaveClass("pill", "bad");
+  expect(screen.getByText("1 unknown")).toBeInTheDocument();
+});

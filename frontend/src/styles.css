@@ -149,6 +149,7 @@ td.cell-unknown { background: var(--accent-soft); }
 .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; }
 .pill.ok { background: var(--ok-soft); color: var(--ok); }
 .pill.bad { background: var(--danger-soft); color: var(--danger); }
+.pill.unknown { background: var(--accent-soft); color: var(--accent); }
 .badge { display: inline-block; min-width: 20px; text-align: center; padding: 0 6px; border-radius: 10px; font-size: 12px; font-weight: 600; }
 .badge.ok { background: var(--surface-2); color: var(--muted); }
 .badge.bad { background: var(--danger-soft); color: var(--danger); }

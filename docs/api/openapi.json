@@ -22009,6 +22009,15 @@
             "title": "Basis",
             "type": "string"
           },
+          "listing_order": {
+            "default": [],
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,63}$",
+              "type": "string"
+            },
+            "title": "Listing Order",
+            "type": "array"
+          },
           "reason": {
             "default": "",
             "title": "Reason",
@@ -22061,7 +22070,8 @@
           "basis",
           "weight_profile_id",
           "scenario_id",
-          "rows"
+          "rows",
+          "listing_order"
         ],
         "title": "ScreeningBounds",
         "type": "object"
@@ -27271,6 +27281,11 @@
             "title": "Ok",
             "type": "boolean"
           },
+          "unknown": {
+            "default": 0,
+            "title": "Unknown",
+            "type": "integer"
+          },
           "warnings": {
             "title": "Warnings",
             "type": "integer"
@@ -27279,7 +27294,8 @@
         "required": [
           "ok",
           "errors",
-          "warnings"
+          "warnings",
+          "unknown"
         ],
         "title": "ValidationSummary",
         "type": "object"

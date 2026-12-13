@@ -1,6 +1,7 @@
 """Independent enumeration of all completions, never midpoint imputation or reweighting."""
 
 import itertools
+from pathlib import Path
 
 import pytest
 
@@ -160,3 +161,21 @@ def test_unordered_categories_use_preference_extrema_not_first_and_last_labels()
     assert result.rows[0].upper == pytest.approx(0.55)
     assert result.rows[1].lower == pytest.approx(0.10)
     assert result.rows[1].upper == pytest.approx(0.70)
+
+
+def test_listing_order_reads_highest_lower_bound_first_without_reordering_rows():
+    project = fixture()
+    result = screening_bounds(project, AnalysisConfiguration())
+    assert [r.alternative_id for r in result.rows] == [a.id for a in project.alternatives]
+    lows = {r.alternative_id: (r.lower, r.upper) for r in result.rows}
+    keys = [(-lows[i][0], -lows[i][1]) for i in result.listing_order]
+    assert keys == sorted(keys) and sorted(result.listing_order) == sorted(lows)
+
+
+def test_velocity_lists_breast_mri_first_and_scentsation_last():
+    from mcda_studio.storage.json_repository import JsonProjectRepository
+
+    root = Path(__file__).parents[2] / "examples/velocity_100k_winners_analyst_2026"
+    project = JsonProjectRepository().load(root / "project.json")
+    order = screening_bounds(project, project.analysis).listing_order
+    assert order[0] == "automated-breast-mri-reporting" and order[-1] == "scentsation"

@@ -79,6 +79,8 @@ class ValidationSummary(DomainModel):
     ok: bool
     errors: int
     warnings: int
+    #: Errors that are unknown ratings (MISSING_MEASUREMENT): open questions, not faults to fix.
+    unknown: int = 0
 
 
 class ProjectSummary(DomainModel):

@@ -323,7 +323,16 @@ export function Dashboard({ onOpen }: Props) {
                       Complete{p.validation.warnings ? ` · ${String(p.validation.warnings)} warning(s)` : ""}
                     </span>
                   ) : (
-                    <span className="pill bad">{p.validation.errors} to fix</span>
+                    <>
+                      {p.validation.errors > p.validation.unknown && (
+                        <span className="pill bad">{p.validation.errors - p.validation.unknown} to fix</span>
+                      )}
+                      {p.validation.unknown > 0 && (
+                        <span className="pill unknown" title="Unknown ratings are open questions, not errors.">
+                          {p.validation.unknown} unknown
+                        </span>
+                      )}
+                    </>
                   )}
                 </td>
                 <td>{formatDateTime(p.updated_at)}</td>

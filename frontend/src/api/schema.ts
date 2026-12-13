@@ -9463,6 +9463,11 @@ export interface components {
              */
             basis: string;
             /**
+             * Listing Order
+             * @default []
+             */
+            listing_order: string[];
+            /**
              * Reason
              * @default
              */
@@ -11285,6 +11290,11 @@ export interface components {
             errors: number;
             /** Ok */
             ok: boolean;
+            /**
+             * Unknown
+             * @default 0
+             */
+            unknown: number;
             /** Warnings */
             warnings: number;
         };

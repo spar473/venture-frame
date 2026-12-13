@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Velocity reads as unknown, not broken
+
+- Results lists alternatives with unknown ratings by the lowest score each can still reach,
+  highest first (engine field `listing_order`, a listing order for reading, not a rank). Velocity
+  now opens with Breast MRI first and Scentsation last instead of in file order.
+- The dashboard counts unknown ratings on their own: Velocity shows a blue "12 unknown" pill, and
+  the red pill counts only problems to fix (`ValidationSummary.unknown`).
+- The CLI says when ratings are unknown, that unknown is not zero, and where to see the score
+  ranges, instead of only reporting a validation failure. The exit code is unchanged.
+
 ### README and landing page corrections
 
 - Case 2's close group has six companies, not five: Hnry overlaps in rank with Wellumio, Hectre,

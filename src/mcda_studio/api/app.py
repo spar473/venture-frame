@@ -143,7 +143,10 @@ def _summary(stored: StoredProject) -> sc.ProjectSummary:
         updated_at=stored.updated_at,
         fingerprint=stored.fingerprint,
         validation=sc.ValidationSummary(
-            ok=report.ok, errors=len(report.errors), warnings=len(report.warnings)
+            ok=report.ok,
+            errors=len(report.errors),
+            warnings=len(report.warnings),
+            unknown=sum(e.code == "MISSING_MEASUREMENT" for e in report.errors),
         ),
     )
 

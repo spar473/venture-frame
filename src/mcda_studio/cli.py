@@ -226,10 +226,26 @@ def _fail(message: str) -> NoReturn:
     raise typer.Exit(1)
 
 
+def _unknown_only(exc: ValidationFailed) -> str | None:
+    """The message for a project whose only errors are unknown ratings: open, not broken."""
+    errors = list(getattr(exc.report, "errors", []))
+    if not errors or any(e.code != "MISSING_MEASUREMENT" for e in errors):
+        return None
+    count = "1 rating is" if len(errors) == 1 else f"{len(errors)} ratings are"
+    return (
+        f"{count} unknown, so there is no single score (unknown is not zero). The app's Results "
+        "shows each alternative's attainable score range, and `mcda report brief FILE "
+        "--alternative ID` prints it for one alternative. `mcda validate FILE` lists the unknowns."
+    )
+
+
 def _guard[T](fn: Callable[[], T]) -> T:
     try:
         return fn()
     except ValidationFailed as exc:
+        if (open_question := _unknown_only(exc)) is not None:
+            err_console.print(f"[blue]unknown ratings:[/blue] {escape(open_question)}")
+            raise typer.Exit(1) from None
         _fail(str(exc))
     except McdaError as exc:
         _fail(str(exc))
