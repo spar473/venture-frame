@@ -1,4 +1,4 @@
-# Investment memos
+# Screening memos
 
 One memo per company, for [case 2](../2-venture-screening/README.md) (eight NZ startups, seed to
 Series A) and the [Velocity analyst assessment](../5-velocity-100k-winners/README.md) (six
@@ -17,6 +17,10 @@ evidence quality, and the topics the project does not assess.
 - **Wording:** the engine writes a domain-neutral "alternative brief"; Venture Frame's words
   (title, framing, Not assessed topics) are in [`wording.json`](wording.json) and in the app's
   product configuration, which a test keeps equal.
+- **A thesis is a person's, signed and dated.** Theses live in [`theses.json`](theses.json), outside
+  the project, so adding one never changes a project's fingerprint or its decision record. Only
+  Upstock has one today (Kevin Park, owner, 14 December 2026). A memo without one has no Thesis
+  line.
 
 | Case 2 | Velocity analyst assessment |
 | --- | --- |
@@ -29,14 +33,16 @@ evidence quality, and the topics the project does not assess.
 | [Kea Aerospace](case-2/kea_aerospace.html) | |
 | [Hnry](case-2/hnry.html) | |
 
-In the app: **Analyst view → Results → Memo for** a company, then **Download investment memo**,
+In the app: **Analyst view → Results → Memo for** a company, then **Download screening memo**,
 optionally with a decision record file. From the command line:
 
 ```sh
 .venv/bin/mcda report brief examples/nz_venture_screening/project.json --alternative upstock \
   --evidence examples/nz_venture_screening/evidence.json \
   --decision examples/nz_venture_screening/decision.json \
-  --wording cases/memos/wording.json --generated-on 2026-12-13 -o upstock.html
+  --wording cases/memos/wording.json --thesis upstock-thesis.json \
+  --generated-on 2026-12-13 -o upstock.html
 ```
 
-Rebuild every memo here with `python scripts/build_memos.py` (`--check` reports stale ones).
+`--thesis` takes one signed thesis as JSON (`text`, `author`, `recorded_on`), such as Upstock's
+entry in `theses.json`. Rebuild every memo here with `python scripts/build_memos.py` (`--check` reports stale ones).

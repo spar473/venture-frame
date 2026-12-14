@@ -29,7 +29,7 @@ it("downloads the chosen company's memo with the product wording, the dossier an
   const dossier = { schema_version: 1, project_fingerprint: "x", claims: [] };
   render(<MemoButton project={project} context={context} dossier={dossier as never} trial={{ active: false, generation: 0 }}/>);
   fireEvent.change(screen.getByLabelText("Memo for"), { target: { value: "b" } });
-  fireEvent.click(screen.getByRole("button", { name: "Download investment memo" }));
+  fireEvent.click(screen.getByRole("button", { name: "Download screening memo" }));
   await waitFor(() => expect(save).toHaveBeenCalledOnce());
   const [body, fingerprint] = request.mock.calls[0] ?? [];
   expect(fingerprint).toBe("fp");
@@ -46,7 +46,7 @@ it("sends a chosen decision record file as its own text, for Python to verify", 
   const record = new File([text], "decision.json", { type: "application/json" });
   fireEvent.change(screen.getByLabelText(/Decision record/), { target: { files: [record] } });
   expect(await screen.findByText("Uses decision.json; it is verified before it is shown.")).toBeVisible();
-  fireEvent.click(screen.getByRole("button", { name: "Download investment memo" }));
+  fireEvent.click(screen.getByRole("button", { name: "Download screening memo" }));
   await waitFor(() => expect(request).toHaveBeenCalledOnce());
   expect(request.mock.calls[0]?.[0].decision_text).toBe(text);  // unparsed: -0.0 survives
   expect(request.mock.calls[0]?.[0].alternative_id).toBe("a");
@@ -58,6 +58,6 @@ it("refuses a file that is not JSON and is disabled during a what-if trial", asy
   fireEvent.change(screen.getByLabelText(/Decision record/), { target: { files: [new File(["not json"], "x.json")] } });
   expect(await screen.findByRole("alert")).toHaveTextContent("x.json is not a JSON decision record.");
   rerender(<MemoButton project={project} context={context} trial={{ active: true, generation: 1 }}/>);
-  const button = screen.getByRole("button", { name: "Download investment memo" });
+  const button = screen.getByRole("button", { name: "Download screening memo" });
   expect(button).toBeDisabled(); fireEvent.click(button); expect(request).not.toHaveBeenCalled();
 });

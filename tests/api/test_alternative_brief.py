@@ -1,4 +1,4 @@
-"""The alternative brief (the investment memo with Venture Frame's wording): the committed
+"""The alternative brief (the screening memo with Venture Frame's wording): the committed
 showcase memos are current, every number is the screening summary's own, a recommendation appears
 only from a verified decision record, and the route and command return the service's bytes."""
 
@@ -10,13 +10,14 @@ from pathlib import Path
 import pytest
 from conftest import EXAMPLES, dump, repo
 from fastapi.testclient import TestClient
+from pydantic import TypeAdapter
 from typer.testing import CliRunner
 
 from mcda_studio.cli import app as cli_app
 from mcda_studio.domain.errors import McdaError
 from mcda_studio.domain.evidence import EvidenceDossier
 from mcda_studio.domain.preferences import AnalysisConfiguration
-from mcda_studio.services.brief_service import BriefWording, alternative_brief
+from mcda_studio.services.brief_service import BriefThesis, BriefWording, alternative_brief
 from mcda_studio.services.decision_record_service import DecisionRecordV2
 from mcda_studio.services.screening_summary_service import screening_summary
 
@@ -26,6 +27,9 @@ VELOCITY = EXAMPLES / "velocity_100k_winners_analyst_2026"
 MEMOS = ROOT / "cases" / "memos"
 WORDING = BriefWording.model_validate_json((MEMOS / "wording.json").read_bytes())
 ON = date(2026, 12, 13)
+THESES = TypeAdapter(dict[str, dict[str, BriefThesis]]).validate_json(
+    (MEMOS / "theses.json").read_bytes()
+)
 
 
 def dossier(folder: Path) -> EvidenceDossier:
@@ -56,6 +60,7 @@ def test_the_committed_showcase_memos_are_current(
         None,
         ON,
         WORDING,
+        thesis=THESES.get(case, {}).get(alternative),
     )
     committed = (MEMOS / case / f"{alternative}.html").read_text(encoding="utf-8")
     assert html == committed, "stale memo: run scripts/build_memos.py"
@@ -74,6 +79,36 @@ def test_every_snapshot_number_is_the_screening_summarys_own() -> None:
             f'<td class="num">{row.value:.3f}</td><td>{row.class_name}</td>'
         )
         assert cells in html
+
+
+def test_a_thesis_line_appears_only_when_one_is_recorded() -> None:
+    """No empty "Thesis: not recorded" line; contributions read against the total value."""
+    project = repo.load(STUDY / "project.json")
+    html = alternative_brief(project, "upstock", None, dossier(STUDY), None, None, ON, WORDING)
+    assert "Thesis" not in html and "<h2>Main contributions</h2>" in html
+    summary = screening_summary(project, AnalysisConfiguration(weight_profile_id="technical_ip"))
+    row = next(r for r in summary.rows if r.alternative_id == "upstock")
+    top = max(row.drivers, key=lambda d: d.contribution)
+    assert f"{escape(top.name)}: {top.contribution:.3f} of the {row.value:.3f} total" in html
+    velocity = repo.load(VELOCITY / "project.json")
+    alt = "ivf-decision-support-tool"
+    thesis = next(a for a in velocity.alternatives if a.id == alt).metadata["screening"]["thesis"]
+    shown = alternative_brief(velocity, alt, None, dossier(VELOCITY), None, None, ON, WORDING)
+    assert "<h2>Thesis and main contributions</h2>" in shown
+    assert f"<strong>Thesis:</strong> {escape(thesis)}" in shown
+
+
+def test_a_signed_thesis_is_shown_without_changing_the_project() -> None:
+    project = repo.load(STUDY / "project.json")
+    before = project.fingerprint()
+    thesis = THESES["case-2"]["upstock"]
+    html = alternative_brief(
+        project, "upstock", None, dossier(STUDY), record(), None, ON, WORDING, thesis=thesis
+    )
+    by = "Kevin Park (owner), 14 December 2026"
+    assert f"<strong>Thesis</strong> by {escape(by)}: {escape(thesis.text)}" in html
+    assert "Selected: Upstock." in html and project.fingerprint() == before
+    assert html.count("<strong>Thesis") == 1
 
 
 def test_a_recommendation_appears_only_from_a_recorded_decision() -> None:
@@ -101,7 +136,7 @@ def test_the_engine_defaults_are_neutral_and_unknown_ids_are_refused() -> None:
     project = repo.load(STUDY / "project.json")
     html = alternative_brief(project, "wych")
     assert "<h1>Alternative brief: Wych</h1>" in html
-    assert "Investment memo" not in html and "Not assessed" not in html
+    assert "Screening memo" not in html and "Not assessed" not in html
     assert "No evidence dossier was supplied." in html
     assert "<script" not in html and "http" not in html.split("<style>")[1].split("</style>")[0]
     with pytest.raises(McdaError, match="Unknown alternative"):
@@ -175,13 +210,15 @@ def test_the_route_returns_the_services_brief(client: TestClient) -> None:
 
 def test_the_command_writes_the_same_bytes(tmp_path: Path) -> None:
     out = tmp_path / "memo.html"
+    thesis = tmp_path / "thesis.json"
+    thesis.write_text(THESES["case-2"]["upstock"].model_dump_json(), encoding="utf-8")
     result = CliRunner().invoke(
         cli_app,
         [
             "report", "brief", str(STUDY / "project.json"), "--alternative", "upstock",
             "--evidence", str(STUDY / "evidence.json"), "--decision", str(STUDY / "decision.json"),
             "--generated-on", "2026-12-13", "--wording", str(MEMOS / "wording.json"),
-            "--out", str(out),
+            "--thesis", str(thesis), "--out", str(out),
         ],
     )  # fmt: skip
     assert result.exit_code == 0, result.output

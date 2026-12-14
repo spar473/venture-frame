@@ -6,7 +6,7 @@ import type { AnalysisContext } from "../../state/analysisContext";
 import { RESET_DOWNLOAD, useTrialDownloadGuard } from "../WeightTrialGate";
 import { saveDownload } from "./downloads";
 
-/** Downloads one company's investment memo, written by Python from the saved model. A decision
+/** Downloads one company's screening memo, written by Python from the saved model. A decision
  * record file is optional: Python verifies it and only then shows its recommendation; without one
  * the memo says no decision is recorded. Looking never changes the project, and a what-if trial
  * blocks the download like every other download. */
@@ -50,12 +50,12 @@ export function MemoButton({ project, context, dossier, trial }: {
     } finally { if (controller.current === mine) setBusy(false); }
   }
 
-  return <div className="results-controls" aria-label="Investment memo">
+  return <div className="results-controls" aria-label="Screening memo">
     <label>Memo for <select value={alternative} onChange={event => setChosen(event.target.value)} disabled={project.alternatives.length === 0}>
       {project.alternatives.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}
     </select></label>
     <label className="muted small">Decision record (optional) <input type="file" accept="application/json,.json" onChange={event => void readRecord(event.target.files?.[0])}/></label>
-    <button type="button" disabled={trial.active || guard.disabled || busy || !alternative} onClick={() => void download()}>Download investment memo</button>
+    <button type="button" disabled={trial.active || guard.disabled || busy || !alternative} onClick={() => void download()}>Download screening memo</button>
     {record && <span className="muted small">Uses {record.name}; it is verified before it is shown.</span>}
     {trial.active && <span className="muted small">{RESET_DOWNLOAD}</span>}
     {busy && <span role="status">Preparing the memo…</span>}
