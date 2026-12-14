@@ -10,6 +10,10 @@
   "Main contributions". Contributions read against the total, for example "0.092 of the 0.662
   total".
 - The rank-range column is labelled **80% rank band**, and the note says what that means.
+- A memo can show a person's signed, dated thesis kept outside the project
+  (`cases/memos/theses.json`, `alternative_brief(..., thesis=)`, `mcda report brief --thesis`),
+  so the project and its decision record are untouched. The Upstock showcase memo carries the
+  owner's thesis of 14 December 2026.
 
 ### Case 2 gets a second reading: what if company claims are one level off
 

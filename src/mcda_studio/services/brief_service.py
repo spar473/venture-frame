@@ -199,6 +199,14 @@ def _decision_html(
     return out
 
 
+class BriefThesis(DomainModel):
+    """A person's thesis for one alternative, written outside the project and signed."""
+
+    text: str = Field(min_length=1, max_length=2000)
+    author: str = Field(min_length=1, max_length=120)
+    recorded_on: date
+
+
 def alternative_brief(
     project: Project,
     alternative_id: str,
@@ -208,9 +216,13 @@ def alternative_brief(
     profile_ids: list[str] | None = None,
     generated_on: date | None = None,
     wording: BriefWording | None = None,
+    *,
+    thesis: BriefThesis | None = None,
 ) -> str:
     """The brief for one alternative of one project revision. Read-only; the same inputs give
-    the same bytes. A decision record is verified before it is shown, and refused if it fails."""
+    the same bytes. A decision record is verified before it is shown, and refused if it fails.
+    A ``thesis`` given here is shown with its author and date, in place of any thesis stored in
+    the alternative's metadata; it never changes the project or its fingerprint."""
     words = wording or BriefWording()
     names = {a.id: a.name for a in project.alternatives}
     if alternative_id not in names:
@@ -340,10 +352,14 @@ def alternative_brief(
     body.extend(_decision_html(project, alternative_id, decision, names))
 
     # 2. Thesis (only when one is recorded) and main contributions
-    thesis = analyst.get("thesis")
-    if isinstance(thesis, str):
+    stored = analyst.get("thesis")
+    if thesis is not None:
         body.append("<h2>Thesis and main contributions</h2>")
-        body.append(f"<p><strong>Thesis:</strong> {_e(thesis)}</p>")
+        by = f"{thesis.author}, {thesis.recorded_on.day} {thesis.recorded_on:%B %Y}"
+        body.append(f"<p><strong>Thesis</strong> by {_e(by)}: {_e(thesis.text)}</p>")
+    elif isinstance(stored, str):
+        body.append("<h2>Thesis and main contributions</h2>")
+        body.append(f"<p><strong>Thesis:</strong> {_e(stored)}</p>")
     else:
         body.append("<h2>Main contributions</h2>")
     for profile, summary in readings:

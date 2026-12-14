@@ -1247,6 +1247,13 @@ def report_brief(
             help="Optional JSON with a product's wording: title, framing, not_assessed.",
         ),
     ] = None,
+    thesis_file: Annotated[
+        Path | None,
+        typer.Option(
+            "--thesis",
+            help="Optional JSON with a signed thesis: text, author, recorded_on (YYYY-MM-DD).",
+        ),
+    ] = None,
     out: Annotated[
         Path | None, typer.Option("--out", "-o", help="A new file (default: standard output).")
     ] = None,
@@ -1281,10 +1288,24 @@ def report_brief(
             wording = brief_service.BriefWording.model_validate_json(wording_file.read_bytes())
         except (OSError, ValidationError) as exc:
             _fail(f"Cannot read {wording_file} as brief wording: {exc}")
+    thesis = None
+    if thesis_file is not None:
+        try:
+            thesis = brief_service.BriefThesis.model_validate_json(thesis_file.read_bytes())
+        except (OSError, ValidationError) as exc:
+            _fail(f"Cannot read {thesis_file} as a thesis: {exc}")
     configuration = _configuration(project, None, scenario_id=scenario)
     html = _guard(
         lambda: brief_service.alternative_brief(
-            project, alternative, configuration, dossier, record, profile or None, stamp, wording
+            project,
+            alternative,
+            configuration,
+            dossier,
+            record,
+            profile or None,
+            stamp,
+            wording,
+            thesis=thesis,
         )
     )
     if out is None:

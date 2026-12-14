@@ -10,13 +10,14 @@ from pathlib import Path
 import pytest
 from conftest import EXAMPLES, dump, repo
 from fastapi.testclient import TestClient
+from pydantic import TypeAdapter
 from typer.testing import CliRunner
 
 from mcda_studio.cli import app as cli_app
 from mcda_studio.domain.errors import McdaError
 from mcda_studio.domain.evidence import EvidenceDossier
 from mcda_studio.domain.preferences import AnalysisConfiguration
-from mcda_studio.services.brief_service import BriefWording, alternative_brief
+from mcda_studio.services.brief_service import BriefThesis, BriefWording, alternative_brief
 from mcda_studio.services.decision_record_service import DecisionRecordV2
 from mcda_studio.services.screening_summary_service import screening_summary
 
@@ -26,6 +27,9 @@ VELOCITY = EXAMPLES / "velocity_100k_winners_analyst_2026"
 MEMOS = ROOT / "cases" / "memos"
 WORDING = BriefWording.model_validate_json((MEMOS / "wording.json").read_bytes())
 ON = date(2026, 12, 13)
+THESES = TypeAdapter(dict[str, dict[str, BriefThesis]]).validate_json(
+    (MEMOS / "theses.json").read_bytes()
+)
 
 
 def dossier(folder: Path) -> EvidenceDossier:
@@ -56,6 +60,7 @@ def test_the_committed_showcase_memos_are_current(
         None,
         ON,
         WORDING,
+        thesis=THESES.get(case, {}).get(alternative),
     )
     committed = (MEMOS / case / f"{alternative}.html").read_text(encoding="utf-8")
     assert html == committed, "stale memo: run scripts/build_memos.py"
@@ -91,6 +96,19 @@ def test_a_thesis_line_appears_only_when_one_is_recorded() -> None:
     shown = alternative_brief(velocity, alt, None, dossier(VELOCITY), None, None, ON, WORDING)
     assert "<h2>Thesis and main contributions</h2>" in shown
     assert f"<strong>Thesis:</strong> {escape(thesis)}" in shown
+
+
+def test_a_signed_thesis_is_shown_without_changing_the_project() -> None:
+    project = repo.load(STUDY / "project.json")
+    before = project.fingerprint()
+    thesis = THESES["case-2"]["upstock"]
+    html = alternative_brief(
+        project, "upstock", None, dossier(STUDY), record(), None, ON, WORDING, thesis=thesis
+    )
+    by = "Kevin Park (owner), 14 December 2026"
+    assert f"<strong>Thesis</strong> by {escape(by)}: {escape(thesis.text)}" in html
+    assert "Selected: Upstock." in html and project.fingerprint() == before
+    assert html.count("<strong>Thesis") == 1
 
 
 def test_a_recommendation_appears_only_from_a_recorded_decision() -> None:
@@ -192,13 +210,15 @@ def test_the_route_returns_the_services_brief(client: TestClient) -> None:
 
 def test_the_command_writes_the_same_bytes(tmp_path: Path) -> None:
     out = tmp_path / "memo.html"
+    thesis = tmp_path / "thesis.json"
+    thesis.write_text(THESES["case-2"]["upstock"].model_dump_json(), encoding="utf-8")
     result = CliRunner().invoke(
         cli_app,
         [
             "report", "brief", str(STUDY / "project.json"), "--alternative", "upstock",
             "--evidence", str(STUDY / "evidence.json"), "--decision", str(STUDY / "decision.json"),
             "--generated-on", "2026-12-13", "--wording", str(MEMOS / "wording.json"),
-            "--out", str(out),
+            "--thesis", str(thesis), "--out", str(out),
         ],
     )  # fmt: skip
     assert result.exit_code == 0, result.output
