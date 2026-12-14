@@ -51,8 +51,8 @@
           "id": "advantage",
           "name": "Comparative solution advantage",
           "levels": [
-            "No clear difference from alternatives",
-            "Specific proposition described",
+            "No named gap against alternatives, or an incumbent already offers the core benefit",
+            "Specific proposition with a named gap against alternatives",
             "Comparative benefit shown in tests",
             "Benefit shown independently or in the target setting",
             "Validated, defensible advantage (IP, data or results)"
@@ -71,9 +71,9 @@
           "levels": [
             "Payer unclear",
             "Payer hypothesis named",
+            "Payer type shown paying in the venture's own channel (not named)",
             "Named buyer-side party engaged",
-            "LOI, paid pilot or procurement route",
-            "Paying customers"
+            "LOI, paid pilot, procurement route or paying customers"
           ],
           "swing": 2
         },
@@ -443,16 +443,16 @@
     {
       "venture": "ivf-decision-support-tool",
       "criterion": "advantage",
-      "rung": 2,
+      "rung": 1,
       "sources": [
         "R01"
       ],
-      "rationale": "Combining imaging and cycle inputs is a specific proposition. No comparison with existing embryo-ranking tools is published."
+      "rationale": "Combining imaging and cycle inputs is specific, but no alternative embryo-ranking tool is named and no gap against one is stated (rubric v3)."
     },
     {
       "venture": "ivf-decision-support-tool",
       "criterion": "buyer",
-      "rung": 3,
+      "rung": 4,
       "sources": [
         "R01"
       ],
@@ -515,7 +515,7 @@
     {
       "venture": "deployable-space-optics",
       "criterion": "buyer",
-      "rung": 3,
+      "rung": 4,
       "sources": [
         "R05"
       ],
@@ -581,11 +581,11 @@
     {
       "venture": "pollsport",
       "criterion": "buyer",
-      "rung": 2,
+      "rung": 3,
       "sources": [
         "R10"
       ],
-      "rationale": "Sponsors back the prizes, but none is named; the payer model is a hypothesis while monetisation is being built."
+      "rationale": "Sponsors already back the prizes on the platform, so the payer type pays in its own channel; no sponsor is named and monetisation is still being built (rubric v3)."
     },
     {
       "venture": "pollsport",
@@ -775,7 +775,7 @@
     {
       "venture": "automated-breast-mri-reporting",
       "criterion": "buyer",
-      "rung": 3,
+      "rung": 4,
       "sources": [
         "R19"
       ],

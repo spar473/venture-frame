@@ -1,0 +1,204 @@
+{
+  "reviewer": "Kevin Park (owner)",
+  "reviewed_on": "2026-12-15",
+  "scope": "Each decision applies to every claim behind that rating. The owner reviewed claim by claim against the cited sources; this is not an independent review.",
+  "rubric_v3": {
+    "adopted_on": "2026-12-15",
+    "changes": {
+      "advantage": {
+        "was": [
+          "No clear difference from alternatives",
+          "Specific proposition described"
+        ],
+        "why": "Level 2 held five of six ventures. Level 1 now also covers an incumbent already offering the core benefit, and level 2 needs a named gap against alternatives."
+      },
+      "buyer": {
+        "was": [
+          "Payer unclear",
+          "Payer hypothesis named",
+          "Named buyer-side party engaged",
+          "LOI, paid pilot or procurement route",
+          "Paying customers"
+        ],
+        "why": "A level between a payer hypothesis and a named party: the payer type already pays in the venture's own channel. LOI, pilot, procurement and paying customers merge at level 5; no venture was rated there."
+      }
+    }
+  },
+  "decisions": [
+    {
+      "id": "ivf-decision-support-tool:expertise",
+      "status": "accepted",
+      "note": "The owner first proposed level 4, then kept 3: level 4 needs an industry delivery record and the source shows none."
+    },
+    {
+      "id": "ivf-decision-support-tool:coverage",
+      "status": "accepted"
+    },
+    {
+      "id": "ivf-decision-support-tool:need",
+      "status": "accepted"
+    },
+    {
+      "id": "ivf-decision-support-tool:advantage",
+      "status": "accepted",
+      "note": "Re-rated under rubric v3, which the owner adopted on 15 December 2026."
+    },
+    {
+      "id": "ivf-decision-support-tool:buyer",
+      "status": "accepted"
+    },
+    {
+      "id": "ivf-decision-support-tool:maturity",
+      "status": "accepted"
+    },
+    {
+      "id": "ivf-decision-support-tool:validation",
+      "status": "accepted"
+    },
+    {
+      "id": "deployable-space-optics:expertise",
+      "status": "accepted"
+    },
+    {
+      "id": "deployable-space-optics:coverage",
+      "status": "accepted"
+    },
+    {
+      "id": "deployable-space-optics:need",
+      "status": "corrected",
+      "level": 2,
+      "note": "The need is documented in the team's own paper; a Vyoma co-author is a development partner, not an independent buyer stating a burden."
+    },
+    {
+      "id": "deployable-space-optics:advantage",
+      "status": "accepted"
+    },
+    {
+      "id": "deployable-space-optics:buyer",
+      "status": "accepted"
+    },
+    {
+      "id": "deployable-space-optics:maturity",
+      "status": "accepted"
+    },
+    {
+      "id": "deployable-space-optics:validation",
+      "status": "accepted"
+    },
+    {
+      "id": "pollsport:expertise",
+      "status": "accepted"
+    },
+    {
+      "id": "pollsport:coverage",
+      "status": "accepted"
+    },
+    {
+      "id": "pollsport:need",
+      "status": "accepted"
+    },
+    {
+      "id": "pollsport:advantage",
+      "status": "accepted"
+    },
+    {
+      "id": "pollsport:buyer",
+      "status": "accepted",
+      "note": "Re-rated under rubric v3, which the owner adopted on 15 December 2026."
+    },
+    {
+      "id": "pollsport:maturity",
+      "status": "accepted"
+    },
+    {
+      "id": "pollsport:validation",
+      "status": "accepted"
+    },
+    {
+      "id": "scentsation:expertise",
+      "status": "accepted"
+    },
+    {
+      "id": "scentsation:coverage",
+      "status": "accepted"
+    },
+    {
+      "id": "scentsation:need",
+      "status": "accepted"
+    },
+    {
+      "id": "scentsation:advantage",
+      "status": "accepted"
+    },
+    {
+      "id": "scentsation:buyer",
+      "status": "accepted"
+    },
+    {
+      "id": "scentsation:maturity",
+      "status": "accepted"
+    },
+    {
+      "id": "scentsation:validation",
+      "status": "accepted"
+    },
+    {
+      "id": "tango:expertise",
+      "status": "accepted"
+    },
+    {
+      "id": "tango:coverage",
+      "status": "accepted"
+    },
+    {
+      "id": "tango:need",
+      "status": "accepted"
+    },
+    {
+      "id": "tango:advantage",
+      "status": "accepted"
+    },
+    {
+      "id": "tango:buyer",
+      "status": "accepted"
+    },
+    {
+      "id": "tango:maturity",
+      "status": "accepted"
+    },
+    {
+      "id": "tango:validation",
+      "status": "accepted"
+    },
+    {
+      "id": "automated-breast-mri-reporting:expertise",
+      "status": "corrected",
+      "level": 4,
+      "note": "The sources name Ralph Highnam on the team, not as this venture's founder: senior domain expert with an industry delivery record, not a founder who scaled a comparable venture."
+    },
+    {
+      "id": "automated-breast-mri-reporting:coverage",
+      "status": "accepted"
+    },
+    {
+      "id": "automated-breast-mri-reporting:need",
+      "status": "accepted"
+    },
+    {
+      "id": "automated-breast-mri-reporting:advantage",
+      "status": "accepted"
+    },
+    {
+      "id": "automated-breast-mri-reporting:buyer",
+      "status": "accepted"
+    },
+    {
+      "id": "automated-breast-mri-reporting:maturity",
+      "status": "accepted"
+    },
+    {
+      "id": "automated-breast-mri-reporting:validation",
+      "status": "accepted"
+    }
+  ]
+}

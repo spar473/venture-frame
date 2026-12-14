@@ -6,7 +6,7 @@ Six 2025-2026 Velocity podium ventures, public information observed by 11 Decemb
 
 ## Weights and results
 
-The fixed anchors map to 0, 0.25, 0.5, 0.75 and 1. Equal value spacing and swing weights are analyst preferences. Rubric v2 (11 December 2026) sets its rungs for pre-seed evidence, so a strong student or university venture can reach rung 5. Unknown economics and opportunity are never a lowest-rung assumption: they keep their full weight as ranges, and a disclosed judgement rung gives a second reading. All nine criteria stay in every profile; no sector receives a bonus for its forecast growth.
+The fixed anchors map to 0, 0.25, 0.5, 0.75 and 1. Equal value spacing and swing weights are analyst preferences. Rubric v2 (11 December 2026) sets its rungs for pre-seed evidence, so a strong student or university venture can reach rung 5; rubric v3 (15 December 2026) rewrites the solution-advantage and buyer ladders, which bunched five of six ventures on one rung (change log in [reviews.json](reviews.json)). Unknown economics and opportunity are never a lowest-rung assumption: they keep their full weight as ranges, and a disclosed judgement rung gives a second reading. All nine criteria stay in every profile; no sector receives a bonus for its forecast growth.
 
 | Criterion | Generalist | Technical | Commercial |
 | --- | ---: | ---: | ---: |
@@ -24,12 +24,12 @@ The fixed anchors map to 0, 0.25, 0.5, 0.75 and 1. Equal value spacing and swing
 
 | Venture | Entered ratings | Covered weight | Attainable score range | Guaranteed above |
 | --- | ---: | ---: | ---: | --- |
-| IVF Decision Support Tool | 7/9 | 85.0% | 0.3625 to 0.5125 | Scentsation |
-| Deployable Space Optics | 7/9 | 85.0% | 0.4375 to 0.5875 | Scentsation, Tango |
-| NextPlay (Pollsport) | 7/9 | 85.0% | 0.3950 to 0.5450 | Scentsation, Tango |
+| IVF Decision Support Tool | 7/9 | 85.0% | 0.3500 to 0.5000 | Scentsation |
+| Deployable Space Optics | 7/9 | 85.0% | 0.4250 to 0.5750 | Scentsation, Tango |
+| NextPlay (Pollsport) | 7/9 | 85.0% | 0.4200 to 0.5700 | Scentsation, Tango |
 | Scentsation | 7/9 | 85.0% | 0.1750 to 0.3250 | None certified |
 | Tango | 7/9 | 85.0% | 0.2200 to 0.3700 | None certified |
-| Automated Breast MRI Reporting | 7/9 | 85.0% | 0.4500 to 0.6000 | Scentsation, Tango |
+| Automated Breast MRI Reporting | 7/9 | 85.0% | 0.4375 to 0.5875 | Scentsation, Tango |
 
 Attainable score ranges at the selected fixed weights: each unknown qualitative rating can independently take any level on its stated scale. Entered ratings are held fixed, including unreviewed proposals. These are not confidence intervals, ranks or probabilities. Coverage is the weight attached to entered ratings, not source reliability.
 
@@ -37,12 +37,12 @@ Attainable score ranges at the selected fixed weights: each unknown qualitative 
 
 | Venture | Entered ratings | Covered weight | Attainable score range | Guaranteed above |
 | --- | ---: | ---: | ---: | --- |
-| IVF Decision Support Tool | 7/9 | 91.0% | 0.3812 to 0.4713 | Scentsation, Tango |
-| Deployable Space Optics | 7/9 | 91.0% | 0.4700 to 0.5600 | Scentsation, Tango |
-| NextPlay (Pollsport) | 7/9 | 91.0% | 0.4225 to 0.5125 | Scentsation, Tango |
+| IVF Decision Support Tool | 7/9 | 91.0% | 0.3525 to 0.4425 | Scentsation, Tango |
+| Deployable Space Optics | 7/9 | 91.0% | 0.4413 to 0.5312 | Scentsation, Tango |
+| NextPlay (Pollsport) | 7/9 | 91.0% | 0.4375 to 0.5275 | Scentsation, Tango |
 | Scentsation | 7/9 | 91.0% | 0.1925 to 0.2825 | None certified |
 | Tango | 7/9 | 91.0% | 0.2425 to 0.3325 | None certified |
-| Automated Breast MRI Reporting | 7/9 | 91.0% | 0.4875 to 0.5775 | IVF Decision Support Tool, Scentsation, Tango |
+| Automated Breast MRI Reporting | 7/9 | 91.0% | 0.4575 to 0.5475 | IVF Decision Support Tool, Scentsation, Tango |
 
 Attainable score ranges at the selected fixed weights: each unknown qualitative rating can independently take any level on its stated scale. Entered ratings are held fixed, including unreviewed proposals. These are not confidence intervals, ranks or probabilities. Coverage is the weight attached to entered ratings, not source reliability.
 
@@ -50,9 +50,9 @@ Attainable score ranges at the selected fixed weights: each unknown qualitative 
 
 | Venture | Entered ratings | Covered weight | Attainable score range | Guaranteed above |
 | --- | ---: | ---: | ---: | --- |
-| IVF Decision Support Tool | 7/9 | 82.0% | 0.3588 to 0.5387 | Scentsation |
-| Deployable Space Optics | 7/9 | 82.0% | 0.4200 to 0.6000 | Scentsation, Tango |
-| NextPlay (Pollsport) | 7/9 | 82.0% | 0.4050 to 0.5850 | Scentsation, Tango |
+| IVF Decision Support Tool | 7/9 | 82.0% | 0.3575 to 0.5375 | Scentsation |
+| Deployable Space Optics | 7/9 | 82.0% | 0.4188 to 0.5988 | Scentsation, Tango |
+| NextPlay (Pollsport) | 7/9 | 82.0% | 0.4350 to 0.6150 | Scentsation, Tango |
 | Scentsation | 7/9 | 82.0% | 0.1525 to 0.3325 | None certified |
 | Tango | 7/9 | 82.0% | 0.1975 to 0.3775 | None certified |
 | Automated Breast MRI Reporting | 7/9 | 82.0% | 0.4275 to 0.6075 | Scentsation, Tango |
@@ -65,10 +65,10 @@ The same model with each unknown cell set to the analyst's disclosed judgement r
 
 | Venture | Generalist pre-seed / seed | Technical delivery scenario | Commercial evidence scenario |
 | --- | ---: | ---: | ---: |
-| Automated Breast MRI Reporting | 0.4875 | 0.5100 | 0.4725 |
-| Deployable Space Optics | 0.4750 | 0.4925 | 0.4650 |
-| NextPlay (Pollsport) | 0.4325 | 0.4450 | 0.4500 |
-| IVF Decision Support Tool | 0.4000 | 0.4037 | 0.4037 |
+| Automated Breast MRI Reporting | 0.4750 | 0.4800 | 0.4725 |
+| Deployable Space Optics | 0.4625 | 0.4637 | 0.4637 |
+| NextPlay (Pollsport) | 0.4575 | 0.4600 | 0.4800 |
+| IVF Decision Support Tool | 0.3875 | 0.3750 | 0.4025 |
 | Tango | 0.2575 | 0.2650 | 0.2425 |
 | Scentsation | 0.1875 | 0.2000 | 0.1675 |
 
@@ -102,8 +102,8 @@ Rungs run from 1 to 5; the same anchors apply to every venture.
 
 ### Comparative solution advantage
 
-1. No clear difference from alternatives
-2. Specific proposition described
+1. No named gap against alternatives, or an incumbent already offers the core benefit
+2. Specific proposition with a named gap against alternatives
 3. Comparative benefit shown in tests
 4. Benefit shown independently or in the target setting
 5. Validated, defensible advantage (IP, data or results)
@@ -112,9 +112,9 @@ Rungs run from 1 to 5; the same anchors apply to every venture.
 
 1. Payer unclear
 2. Payer hypothesis named
-3. Named buyer-side party engaged
-4. LOI, paid pilot or procurement route
-5. Paying customers
+3. Payer type shown paying in the venture's own channel (not named)
+4. Named buyer-side party engaged
+5. LOI, paid pilot, procurement route or paying customers
 
 ### Scalable unit economics
 
@@ -150,29 +150,29 @@ Rungs run from 1 to 5; the same anchors apply to every venture.
 
 ## Rating rationales
 
-Every entry is an unreviewed analyst proposal, reviewed with the owner on 11 December 2026 against rubric v2. Published self-reports are labelled in the dossier.
+Every entry is an analyst proposal that the owner reviewed claim by claim against its sources on 15 December 2026 ([reviews.json](reviews.json)): 40 accepted and 2 corrected, not an independent review. The Rung column is the drafted rung; the dossier records each correction. A review sits on the rating's first source, because the engine accepts one claim per cell; a second source stays recorded as a supporting draft. Published self-reports are labelled in the dossier.
 
 | Venture | Criterion | Rung | Rationale | Sources |
 | --- | --- | ---: | --- | --- |
 | IVF Decision Support Tool | Domain and delivery expertise | 3 | Senior lecturers in medical and health sciences (MBIE Smart Ideas-funded concept) and a doctoral researcher give direct domain research. No industry delivery record is shown. | [R01](https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html) |
 | IVF Decision Support Tool | Team coverage | 2 | Clinical-science and machine-learning researchers are named; no commercial lead is named. | [R01](https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html) |
 | IVF Decision Support Tool | Problem significance | 3 | An independent embryo-selection trial measures a material manual assessment burden. It does not validate this venture or quantify its savings. | [R03](https://www.hra.nhs.uk/planning-and-improving-research/application-summaries/research-summaries/evaluating-ida-on-day-5/) |
-| IVF Decision Support Tool | Comparative solution advantage | 2 | Combining imaging and cycle inputs is a specific proposition. No comparison with existing embryo-ranking tools is published. | [R01](https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html) |
-| IVF Decision Support Tool | Buyer and route to market | 3 | Developed with Fertility Associates, a clinic group of the buyer type. Budget authority and purchasing terms are not shown; a collaborator is not automatically a payer. | [R01](https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html) |
+| IVF Decision Support Tool | Comparative solution advantage | 1 | Combining imaging and cycle inputs is specific, but no alternative embryo-ranking tool is named and no gap against one is stated (rubric v3). | [R01](https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html) |
+| IVF Decision Support Tool | Buyer and route to market | 4 | Developed with Fertility Associates, a clinic group of the buyer type. Budget authority and purchasing terms are not shown; a collaborator is not automatically a payer. | [R01](https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html) |
 | IVF Decision Support Tool | Technical execution maturity | 3 | A peer-reviewed component model reports lab accuracy. This is component maturity, not clinical product validation. | [IVF-STAGE](https://link.springer.com/article/10.1007/s10815-025-03585-4) |
 | IVF Decision Support Tool | External customer commitment | 3 | Fertility Associates is a named development partner. No paid pilot is shown. | [R01](https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html) |
 | Deployable Space Optics | Domain and delivery expertise | 4 | Team lead Professor Aglietti reports industry delivery on the ISS Columbus module and ESA work and led university space centres. No prior scaled venture is shown. | [R06](https://www.deployabledynamics.net/about) |
 | Deployable Space Optics | Team coverage | 2 | Technical founders and a technical adviser are named; the company page names no commercial lead. | [R06](https://www.deployabledynamics.net/about) |
 | Deployable Space Optics | Problem significance | 3 | The abstract describes baffles developed for Vyoma's space-domain-awareness constellations, with a Vyoma officer as co-author: a named buyer-side party corroborates the engineering need. | [R05](https://2026.smallsateurope.com/paper/broadband-vibration-isolation-in-a-deployable-telescopic-baffle-exploiting-post-buckling-thrust-tube-dynamics/) |
 | Deployable Space Optics | Comparative solution advantage | 3 | Qualification tests report broadband vibration attenuation against the described architecture. Author-reported, not independently confirmed. | [R05](https://2026.smallsateurope.com/paper/broadband-vibration-isolation-in-a-deployable-telescopic-baffle-exploiting-post-buckling-thrust-tube-dynamics/) |
-| Deployable Space Optics | Buyer and route to market | 3 | Vyoma is a named buyer-side party in development. The company page names no customers, contracts or procurement route. | [R05](https://2026.smallsateurope.com/paper/broadband-vibration-isolation-in-a-deployable-telescopic-baffle-exploiting-post-buckling-thrust-tube-dynamics/) |
+| Deployable Space Optics | Buyer and route to market | 4 | Vyoma is a named buyer-side party in development. The company page names no customers, contracts or procurement route. | [R05](https://2026.smallsateurope.com/paper/broadband-vibration-isolation-in-a-deployable-telescopic-baffle-exploiting-post-buckling-thrust-tube-dynamics/) |
 | Deployable Space Optics | Technical execution maturity | 3 | Ground qualification tests and flight assemblies are reported. Flight or on-orbit acceptance is not confirmed in public sources. | [R04](https://2025.smallsateurope.com/sessions-three/passive-wire-driven-deployable-baffle-for-space-debris-monitoring/) |
 | Deployable Space Optics | External customer commitment | 3 | A second generation of baffles was developed for Vyoma, with buyer-side authorship. Signed procurement terms are not disclosed. | [R05](https://2026.smallsateurope.com/paper/broadband-vibration-isolation-in-a-deployable-telescopic-baffle-exploiting-post-buckling-thrust-tube-dynamics/) |
 | NextPlay (Pollsport) | Domain and delivery expertise | 3 | Undergraduate founders have shipped a product to outside users (almost 4,000) and came from an external case competition. No prior scaled venture. | [R10](https://kiwinet.org.nz/Awards/Awards2026Finalists), [R01](https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html) |
 | NextPlay (Pollsport) | Team coverage | 3 | Engineering, science and business founders; the co-founder leading growth and monetisation covers the commercial role. | [R01](https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html), [R10](https://kiwinet.org.nz/Awards/Awards2026Finalists) |
 | NextPlay (Pollsport) | Problem significance | 2 | A recurring live-sports engagement use case with reported users. Sponsor or host burden is not corroborated by an independent source. | [R10](https://kiwinet.org.nz/Awards/Awards2026Finalists) |
 | NextPlay (Pollsport) | Comparative solution advantage | 2 | Free-to-play, sponsor-backed live prediction with leaderboards is a specific proposition beside existing score-predictor products. No comparative result is published. | [R10](https://kiwinet.org.nz/Awards/Awards2026Finalists), [R11](https://monterosa.co/blog/making-sports-predictions-more-valuable-the-all-new-score-predictor) |
-| NextPlay (Pollsport) | Buyer and route to market | 2 | Sponsors back the prizes, but none is named; the payer model is a hypothesis while monetisation is being built. | [R10](https://kiwinet.org.nz/Awards/Awards2026Finalists) |
+| NextPlay (Pollsport) | Buyer and route to market | 3 | Sponsors already back the prizes on the platform, so the payer type pays in its own channel; no sponsor is named and monetisation is still being built (rubric v3). | [R10](https://kiwinet.org.nz/Awards/Awards2026Finalists) |
 | NextPlay (Pollsport) | Technical execution maturity | 5 | The live profile reports almost 4,000 users and repeated live use across World Cup games. Self-reported, not audited analytics. | [R10](https://kiwinet.org.nz/Awards/Awards2026Finalists) |
 | NextPlay (Pollsport) | External customer commitment | 4 | Outside streamers ran live trials with real engagement data. No paid contract is shown. | [R10](https://kiwinet.org.nz/Awards/Awards2026Finalists) |
 | Scentsation | Domain and delivery expertise | 3 | The founder is a supermarket duty manager with direct retail floor experience. | [R12](https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html) |
@@ -193,7 +193,7 @@ Every entry is an unreviewed analyst proposal, reviewed with the owner on 11 Dec
 | Automated Breast MRI Reporting | Team coverage | 4 | ABI engineering researchers, a clinical radiology collaborator and a founder with commercial scale-up experience are named. | [R14](https://www.auckland.ac.nz/en/news/2026/10/28/snoring-success-leads-ABI-double-success-velocity.html), [R18](https://news.microsoft.com/en-au/features/everyday-innovators-ralph-highnam/) |
 | Automated Breast MRI Reporting | Problem significance | 2 | The team describes faster reporting for high-risk women; the reporting burden is not independently quantified here. | [R12](https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html) |
 | Automated Breast MRI Reporting | Comparative solution advantage | 2 | Digital-twin measurement and prior-scan comparison are specific; Philips already offers automated breast MRI reporting features. The team's 'no product automates this' is its own claim. | [R12](https://www.auckland.ac.nz/en/news/2026/10/22/entrepreneurship-velocity-100k-winners-auckland.html), [R16](https://www.philips.co.uk/healthcare/product/HC784027/dynacad-breast) |
-| Automated Breast MRI Reporting | Buyer and route to market | 3 | Continuity lead: the ABI breast workflow project names Anthony Doyle at Auckland City Hospital as clinical collaborator, a buyer-side party. Its link to the venture entity is not confirmed. | [R19](https://www.auckland.ac.nz/en/abi/our-research/research-groups-themes/12-labours-project/projects/automated-clinical-workflows-for-breast-cancer-diagnosis-and-tre.html) |
+| Automated Breast MRI Reporting | Buyer and route to market | 4 | Continuity lead: the ABI breast workflow project names Anthony Doyle at Auckland City Hospital as clinical collaborator, a buyer-side party. Its link to the venture entity is not confirmed. | [R19](https://www.auckland.ac.nz/en/abi/our-research/research-groups-themes/12-labours-project/projects/automated-clinical-workflows-for-breast-cancer-diagnosis-and-tre.html) |
 | Automated Breast MRI Reporting | Technical execution maturity | 3 | Continuity lead: the ABI workflow has a co-designed radiologist tool in ongoing retrospective clinical studies; external validation on 230 patients is planned. | [R19](https://www.auckland.ac.nz/en/abi/our-research/research-groups-themes/12-labours-project/projects/automated-clinical-workflows-for-breast-cancer-diagnosis-and-tre.html) |
 | Automated Breast MRI Reporting | External customer commitment | 3 | Continuity lead: the co-designed tool is developed with a named hospital clinical collaborator. No pilot contract is shown. | [R19](https://www.auckland.ac.nz/en/abi/our-research/research-groups-themes/12-labours-project/projects/automated-clinical-workflows-for-breast-cancer-diagnosis-and-tre.html) |
 

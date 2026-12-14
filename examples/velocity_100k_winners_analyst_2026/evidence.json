@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project_fingerprint": "cf5fd3cb48ea003a9ece1615daf15eac53f112bdbb6220a96787ec22c6ab0bfb",
+  "project_fingerprint": "9962c6879e82a990961d6c5922d0625d9558ad087b5da4d2746d3f693226e630",
   "claims": [
     {
       "id": "ivf-decision-support-tool-expertise-0",
@@ -22,7 +22,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": "The owner first proposed level 4, then kept 3: level 4 needs an industry delivery record and the source shows none."
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -47,7 +53,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -72,7 +84,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -81,14 +99,14 @@
       "id": "ivf-decision-support-tool-advantage-0",
       "alternative_id": "ivf-decision-support-tool",
       "criterion_id": "advantage",
-      "value": "Specific proposition described",
+      "value": "No named gap against alternatives, or an incumbent already offers the core benefit",
       "unit": null,
       "source": {
         "name": "University of Auckland: 2025 award projects",
         "reference": "https://www.auckland.ac.nz/en/news/2025/10/17/start-ups-reach-for-the-stars---literally---in--100k-challenge-.html",
         "location": "Published: 2025-10-17; observed: 2026-12-04",
         "date": "2025-10-17",
-        "description": "Judgement. Combining imaging and cycle inputs is a specific proposition. No comparison with existing embryo-ranking tools is published.",
+        "description": "Judgement. Combining imaging and cycle inputs is specific, but no alternative embryo-ranking tool is named and no gap against one is stated (rubric v3).",
         "classification": "self_reported"
       },
       "origin": {
@@ -97,7 +115,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": "Re-rated under rubric v3, which the owner adopted on 15 December 2026."
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -122,7 +146,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -147,7 +177,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -172,7 +208,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -197,7 +239,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -222,7 +270,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -247,7 +301,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "corrected",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": "Recurring use case described by the team",
+        "note": "The need is documented in the team's own paper; a Vyoma co-author is a development partner, not an independent buyer stating a burden."
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -272,7 +332,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -297,7 +363,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -322,7 +394,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -347,7 +425,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -372,7 +456,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -422,7 +512,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -472,7 +568,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -481,7 +583,7 @@
       "id": "pollsport-advantage-0",
       "alternative_id": "pollsport",
       "criterion_id": "advantage",
-      "value": "Specific proposition described",
+      "value": "Specific proposition with a named gap against alternatives",
       "unit": null,
       "source": {
         "name": "KiwiNet: NextPlay live finalist profile",
@@ -497,7 +599,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -506,7 +614,7 @@
       "id": "pollsport-advantage-1",
       "alternative_id": "pollsport",
       "criterion_id": "advantage",
-      "value": "Specific proposition described",
+      "value": "Specific proposition with a named gap against alternatives",
       "unit": null,
       "source": {
         "name": "Monterosa: Score Predictor",
@@ -531,14 +639,14 @@
       "id": "pollsport-buyer-0",
       "alternative_id": "pollsport",
       "criterion_id": "buyer",
-      "value": "Payer hypothesis named",
+      "value": "Payer type shown paying in the venture's own channel (not named)",
       "unit": null,
       "source": {
         "name": "KiwiNet: NextPlay live finalist profile",
         "reference": "https://kiwinet.org.nz/Awards/Awards2026Finalists",
         "location": "Published: undated; observed: 2026-12-04",
         "date": "2026-12-04",
-        "description": "Judgement. Sponsors back the prizes, but none is named; the payer model is a hypothesis while monetisation is being built.",
+        "description": "Judgement. Sponsors already back the prizes on the platform, so the payer type pays in its own channel; no sponsor is named and monetisation is still being built (rubric v3).",
         "classification": "self_reported"
       },
       "origin": {
@@ -547,7 +655,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": "Re-rated under rubric v3, which the owner adopted on 15 December 2026."
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -572,7 +686,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -597,7 +717,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -622,7 +748,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -647,7 +779,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -672,7 +810,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -681,7 +825,7 @@
       "id": "scentsation-advantage-0",
       "alternative_id": "scentsation",
       "criterion_id": "advantage",
-      "value": "Specific proposition described",
+      "value": "Specific proposition with a named gap against alternatives",
       "unit": null,
       "source": {
         "name": "University of Auckland: 2026 award projects",
@@ -697,7 +841,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -706,7 +856,7 @@
       "id": "scentsation-advantage-1",
       "alternative_id": "scentsation",
       "criterion_id": "advantage",
-      "value": "Specific proposition described",
+      "value": "Specific proposition with a named gap against alternatives",
       "unit": null,
       "source": {
         "name": "ScentAir retail service",
@@ -747,7 +897,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -772,7 +928,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -797,7 +959,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -822,7 +990,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -847,7 +1021,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -872,7 +1052,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -881,7 +1067,7 @@
       "id": "tango-advantage-0",
       "alternative_id": "tango",
       "criterion_id": "advantage",
-      "value": "Specific proposition described",
+      "value": "Specific proposition with a named gap against alternatives",
       "unit": null,
       "source": {
         "name": "University of Auckland: Tango prototype and MRI follow-up",
@@ -897,7 +1083,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -906,7 +1098,7 @@
       "id": "tango-advantage-1",
       "alternative_id": "tango",
       "criterion_id": "advantage",
-      "value": "Specific proposition described",
+      "value": "Specific proposition with a named gap against alternatives",
       "unit": null,
       "source": {
         "name": "Philips: NightBalance launch",
@@ -947,7 +1139,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -972,7 +1170,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -997,7 +1201,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -1022,7 +1232,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "corrected",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": "Senior domain expert with an industry delivery record",
+        "note": "The sources name Ralph Highnam on the team, not as this venture's founder: senior domain expert with an industry delivery record, not a founder who scaled a comparable venture."
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -1072,7 +1288,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -1122,7 +1344,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -1131,7 +1359,7 @@
       "id": "automated-breast-mri-reporting-advantage-0",
       "alternative_id": "automated-breast-mri-reporting",
       "criterion_id": "advantage",
-      "value": "Specific proposition described",
+      "value": "Specific proposition with a named gap against alternatives",
       "unit": null,
       "source": {
         "name": "University of Auckland: 2026 award projects",
@@ -1147,7 +1375,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -1156,7 +1390,7 @@
       "id": "automated-breast-mri-reporting-advantage-1",
       "alternative_id": "automated-breast-mri-reporting",
       "criterion_id": "advantage",
-      "value": "Specific proposition described",
+      "value": "Specific proposition with a named gap against alternatives",
       "unit": null,
       "source": {
         "name": "Philips: DynaCAD Breast features",
@@ -1197,7 +1431,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -1222,7 +1462,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false
@@ -1247,7 +1493,13 @@
         "tool_id": "codex",
         "tool_version": null
       },
-      "review": null,
+      "review": {
+        "status": "accepted",
+        "reviewer": "Kevin Park (owner)",
+        "reviewed_at": "2026-12-15T12:00:00+13:00",
+        "corrected_value": null,
+        "note": ""
+      },
       "uncertainty_lower": null,
       "uncertainty_upper": null,
       "outdated": false

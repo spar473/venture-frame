@@ -53,22 +53,23 @@ weights and entered ratings. It is not a confidence interval or probability of s
 
 | Venture | Generalist range | Covered weight |
 | --- | ---: | ---: |
-| IVF Decision Support Tool | 0.3625–0.5125 | 85% |
-| Deployable Space Optics | 0.4375–0.5875 | 85% |
-| NextPlay (Pollsport) | 0.3950–0.5450 | 85% |
+| IVF Decision Support Tool | 0.3500–0.5000 | 85% |
+| Deployable Space Optics | 0.4250–0.5750 | 85% |
+| NextPlay (Pollsport) | 0.4200–0.5700 | 85% |
 | Scentsation | 0.1750–0.3250 | 85% |
 | Tango | 0.2200–0.3700 | 85% |
-| Automated Breast MRI Reporting | 0.4500–0.6000 | 85% |
+| Automated Breast MRI Reporting | 0.4375–0.5875 | 85% |
 
 **Two tiers are certified under Generalist:** Breast MRI, Space Optics and NextPlay are above
 Scentsation and Tango for every unknown completion, and IVF is above Scentsation. Inside the top
-tier no order is certified. Under Technical, Breast MRI is also above IVF. These relations are
+tier no order is certified. Under Technical, Breast MRI is also above IVF, and IVF above Tango. These relations are
 conditional on the entered ratings. Do not rank by interval midpoints.
 
 A second, labelled **judgement reading** fills the two unknown criteria with disclosed analyst
-rungs (Generalist: Breast MRI 0.4875, Space Optics 0.4750, NextPlay 0.4325, IVF 0.4000, Tango
-0.2575, Scentsation 0.1875). It sits beside the ranges and never replaces them; the closest pair,
-Breast MRI and Space Optics, turns on whether Space Optics' baffle has flown.
+rungs (Generalist: Breast MRI 0.4750, Space Optics 0.4625, NextPlay 0.4575, IVF 0.3875, Tango
+0.2575, Scentsation 0.1875). It sits beside the ranges and never replaces them; the closest pair is
+Space Optics and NextPlay, half a point apart. These figures follow the owner's claim-by-claim
+review and rubric v3 of 15 December 2026.
 
 ![All six ventures with score ranges at the generalist weights](images/readme/current-results.jpg)
 

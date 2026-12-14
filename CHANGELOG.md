@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+### Velocity ratings carry the owner's review; rubric v3 for advantage and buyer
+
+- The owner reviewed all 42 Velocity ratings claim by claim against their sources on 15 December
+  2026 (`examples/velocity_100k_winners_analyst_2026/reviews.json`): 40 accepted, 2 corrected
+  (Breast MRI expertise 5 to 4; Space Optics problem significance 3 to 2). A proposed raise of
+  IVF expertise to 4 was not recorded, because level 4 needs an industry delivery record and the
+  source shows none. The builder writes each review onto the rating's first claim (the engine
+  accepts one claim per cell); the 8 second sources stay supporting drafts. Tags now read
+  *Judgement* for the 42 reviewed ratings instead of *Unreviewed draft*.
+- Rubric v3 rewrites two ladders that put five of six ventures on one rung. Solution advantage:
+  level 1 also covers an incumbent already offering the core benefit, and level 2 needs a named
+  gap against alternatives (IVF 2 to 1). Buyer: a new level 3, the payer type already pays in the
+  venture's own channel (NextPlay 2 to 3; named buyer-side parties move from 3 to 4 with the same
+  meaning). The change log is in `reviews.json`.
+- Generalist ranges are now Breast MRI 0.4375–0.5875, Space Optics 0.4250–0.5750, NextPlay
+  0.4200–0.5700, IVF 0.3500–0.5000, Tango 0.2200–0.3700 and Scentsation 0.1750–0.3250. The same two
+  tiers are certified; inside the top tier no order is. README, landing page, walkthrough, memos,
+  report and screenshots are updated.
+
 ### Screening memo
 
 - The memo is now titled **Screening memo** in the app and the showcase memos, since it is written
