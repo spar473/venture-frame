@@ -102,6 +102,6 @@ a measurement. Targets with stated SMAA-2 uncertainty remain refused. Missing in
   rebind events embed the full project, so the 8 MB request bound applies.
 - Identities are local assertions; digests are unsigned and detect accidental changes only.
 - Applying/compiling writes deterministic values only. The separate factor-run editor follows
-  the [uncertainty plan](derived-uncertainty-verification-plan.md); no distribution is inferred or
+  the [uncertainty plan](../archive/derived-uncertainty-verification-plan.md); no distribution is inferred or
   embedded in a project.
 - No autosave, no merge of two workspaces and no rebinding across project IDs.

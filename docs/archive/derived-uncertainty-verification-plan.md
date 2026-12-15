@@ -141,7 +141,7 @@ The development record (not included) lists remaining limits.
 
 ## Arithmetic clarification (1 November 2026)
 
-The [arithmetic contract](derived-measurements.md#arithmetic-contract) governs new verification:
+The [arithmetic contract](../design/derived-measurements.md#arithmetic-contract) governs new verification:
 engine-to-engine claims are bit-exact, and exact-oracle comparisons use independently propagated
 rational forward-error bounds. Existing engine arithmetic, interpreter order, checks and pinned
 outputs are unchanged. All formula mutants must remain caught; any survivor is a stop.

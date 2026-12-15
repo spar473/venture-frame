@@ -2,6 +2,32 @@
 
 ## Unreleased
 
+### Shorter README; what is core
+
+- The README is cut by about a third (to about 200 lines): Case 2 and Velocity each in one screen,
+  one paragraph each for method and architecture, one install block with a Windows note. The full
+  click paths stay in the walkthroughs, and the dated test count is replaced by a link to CI.
+- `docs/architecture/overview.md` gains *What is core*, which sorts every service into the
+  screening path, weight aids, cross-checks, proposal intake and research modules, and *Where it
+  would go next*, with a diagram for ingestion, multi-user use and how experiments would graduate.
+  The landing page links it.
+- Seven design notes that describe finished implementation slices move to `docs/archive/`, and the
+  design-note index is grouped by role. All relative links were checked.
+- The Case 2 walkthrough's Case 3 add-on gives the re-rated order (RosterLab third, Argo Navis
+  fourth) and no longer calls Croptide and Argo Navis almost tied.
+
+### Case 3 off the public pages; "What this cannot show yet"
+
+- The README and landing page no longer mention Case 3 (owner decision, 15 December 2026); its
+  brief, report and example stay in the repository. A new section, *What this cannot show yet*,
+  says that nothing here tests predictive validity and that a look-back cannot, because the rater
+  knows the outcomes. The landing page's limits now say the Velocity ratings carry the owner's
+  review.
+- The Case 3 brief no longer warns about a "0 of 80" report line: the report already shows the
+  judgement-only count as pending review while all 95 claims are unreviewed.
+- The backup test for case-only duplicate member names uses fixed ids, so it no longer fails when
+  a random project id has no letters to change case.
+
 ### Velocity ratings carry the owner's review; rubric v3 for advantage and buyer
 
 - The owner reviewed all 42 Velocity ratings claim by claim against their sources on 15 December

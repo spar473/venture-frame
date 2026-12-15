@@ -81,7 +81,7 @@ rather than reinterpretation of historical runs.
 
 ## Arithmetic and frozen numeric conventions
 
-The [arithmetic contract](derived-measurements.md#arithmetic-contract) applies to verification.
+The [arithmetic contract](../design/derived-measurements.md#arithmetic-contract) applies to verification.
 This standalone script computes counts, coverage, Cohen/Fleiss agreement, kappa, confusion metrics,
 Brier scores and reliability-bin summaries as exact `Fraction` values. Supplied decimal probability
 or confidence values are parsed exactly from their decimal text; they are never sample weights.

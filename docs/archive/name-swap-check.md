@@ -1,7 +1,7 @@
 # Name-swap check
 
 **Accepted by the owner through the overnight prompt, 7 November 2026** (ROADMAP row 12h). Part of
-the external [typed-proposal runner](typed-proposal-runner.md); the application is unchanged.
+the external [typed-proposal runner](../design/typed-proposal-runner.md); the application is unchanged.
 
 ## Purpose
 

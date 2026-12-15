@@ -3,7 +3,7 @@
 Separately versioned and bound to both the project and the deterministic model digest. A
 distribution never names a formula: derived values are always recalculated from their factors.
 Accepting a factor value and accepting its distribution are separate judgements. See
-``docs/design/derived-uncertainty-verification-plan.md``.
+``docs/archive/derived-uncertainty-verification-plan.md``.
 """
 
 from typing import Annotated, Literal

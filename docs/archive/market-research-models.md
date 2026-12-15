@@ -252,7 +252,7 @@ first.
 
 ## Arithmetic clarification (1 November 2026)
 
-Apply the [arithmetic contract](derived-measurements.md#arithmetic-contract): engine-to-engine
+Apply the [arithmetic contract](../design/derived-measurements.md#arithmetic-contract): engine-to-engine
 claims are bit-exact; exact-rational oracles independently derive forward rounding-error bounds.
 Quantity checks use the computed binary64 value with no hidden tolerance: `0.1 + 0.2` exceeds an
 inclusive upper bound of `0.3`. Starter checks prefer fundamental factors and never put a derived

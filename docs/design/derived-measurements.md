@@ -48,7 +48,7 @@ is checked against this deterministic engine version; no cross-version migration
 
 ## Separate fundamental-factor uncertainty integration
 
-The [focused implementation and independent verification plan](derived-uncertainty-verification-plan.md)
+The [focused implementation and independent verification plan](../archive/derived-uncertainty-verification-plan.md)
 specifies exact discrete dependency cases and analytic-moment gates. The separate integration now
 implements factor-based MAVT/sorting/SMAA-2 runs with fixed weights; see the
 development record (not included). The remaining paragraphs
