@@ -316,9 +316,16 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--border); color: var(-
   numbers and the Case 2 golden report byte for byte), Vitest component tests, Playwright browser
   tests with screenshot baselines, a mutation-testing harness with checked anchors, and a
   byte-identity check that engine outputs match across Linux and native Windows. CI runs all of it
-  on every pull request, on Linux and native Windows (macOS is not tested in CI). On 13 December
-  2026, 2,872 Python tests passed and 21 were skipped (native-Windows-only); the CI runs link below
-  shows the current state.</p>
+  on every pull request, on Linux and native Windows (macOS is not tested in CI); the CI runs link
+  below shows the current state.</p>
+  <h3>What is core</h3>
+  <p>About twenty services make up the screening path, from the project file to Results, the report,
+  the memo and the decision record. Weight aids, cross-check methods and proposal intake sit beside
+  it. Research modules (calibration, trade-off elicitation, reference cases, derived measurements)
+  and <code>experiments/</code> are tested but not used by the showcase screens, and the app never
+  imports <code>experiments/</code>. The
+  <a href="https://github.com/spar473/venture-frame/blob/main/docs/architecture/overview.md#what-is-core">architecture overview</a>
+  draws the line and sketches how ingestion and multi-user use would extend the same layers.</p>
   <p class="links">
     <a href="https://github.com/spar473/venture-frame/blob/main/docs/architecture/overview.md">Architecture overview</a>
     <a href="https://github.com/spar473/venture-frame/blob/main/docs/architecture/project-schema.md">Project schema</a>

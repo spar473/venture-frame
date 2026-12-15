@@ -7,7 +7,7 @@ proposal or result format changes, and the classifier agreement benchmark is unc
 
 ## Problem
 
-The [classifier agreement benchmark](classifier-agreement-benchmark.md) refuses to compare any
+The [classifier agreement benchmark](../archive/classifier-agreement-benchmark.md) refuses to compare any
 tool with a reference until two people have labelled the same items independently and their
 agreement passes a frozen gate. The venture-screening study has one rater, its author. Without a
 second, blind rater no classifier result can be read honestly. This kit lets a second person rate

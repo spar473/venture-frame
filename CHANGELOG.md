@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+### Shorter README; what is core
+
+- The README is cut by about a third (to about 200 lines): Case 2 and Velocity each in one screen,
+  one paragraph each for method and architecture, one install block with a Windows note. The full
+  click paths stay in the walkthroughs, and the dated test count is replaced by a link to CI.
+- `docs/architecture/overview.md` gains *What is core*, which sorts every service into the
+  screening path, weight aids, cross-checks, proposal intake and research modules, and *Where it
+  would go next*, with a diagram for ingestion, multi-user use and how experiments would graduate.
+  The landing page links it.
+- Seven design notes that describe finished implementation slices move to `docs/archive/`, and the
+  design-note index is grouped by role. All relative links were checked.
+- The Case 2 walkthrough's Case 3 add-on gives the re-rated order (RosterLab third, Argo Navis
+  fourth) and no longer calls Croptide and Argo Navis almost tied.
+
 ### Case 3 moves to "What this cannot show yet"
 
 - The README and landing page no longer list Case 3 beside the showcase cases. A new section,

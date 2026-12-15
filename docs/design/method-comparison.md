@@ -142,7 +142,7 @@ No mark counts methods, scores agreement, or ranks alternatives by how many meth
   - the agreement marks and the reasons above the table, and the context sentence;
   - each column's disclosed quantity drawn on its own axis in its own units, never on a shared axis.
 
-These display amendments were accepted in the [showcase polish design](showcase-polish.md)
+These display amendments were accepted in the [showcase polish design](../archive/showcase-polish.md)
 on 6 November 2026. Comparison calculations and download bodies are unchanged.
 - **Downloads** (decision 6): the comparison as JSON and a long CSV (one row per alternative and
   method).

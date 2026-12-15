@@ -262,7 +262,7 @@ as for every method.
     writes explicit numbers;
   - a compact table, with zero-weight rows and labelled codings available in disclosures;
   - a note on why swing weights are not reused.
-  The accepted [showcase polish amendments](showcase-polish.md) of 6 November 2026 remove
+  The accepted [showcase polish amendments](../archive/showcase-polish.md) of 6 November 2026 remove
   illustrative client function curves. Direction, weight, q/p units, validation and saved-section
   semantics remain unchanged.
 - **A Flows panel:** the table of Φ⁺, Φ⁻, Φ and rank, and a bar chart of Φ diverging from zero on

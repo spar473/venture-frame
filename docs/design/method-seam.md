@@ -175,7 +175,7 @@ rule only projects that actually use a new section change.
   the analysis context, so request keys and stale-response protection already cover it. **Use
   viewed method as saved default** writes `project.analysis.method` through the normal undoable
   edit, as the profile control does today.
-- **Availability and settings** follow the accepted [showcase polish design](showcase-polish.md)
+- **Availability and settings** follow the accepted [showcase polish design](../archive/showcase-polish.md)
   of 6 November 2026. Each method's own validation identifies missing setup; unavailable choices
   have direct setup actions. Method run parameters live in a collapsed Results section and remain
   transient until the existing explicit saved-default action is used.

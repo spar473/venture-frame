@@ -61,7 +61,7 @@ Contribution SVGs include a criterion legend. Display formatting may round label
 JSON/CSV retain numerical data. The heatmap has numerical CSV/JSON exports; there is no heatmap
 SVG and no PNG/PDF export yet.
 
-Under the accepted [showcase polish amendments](showcase-polish.md) of 6 November 2026,
+Under the accepted [showcase polish amendments](../archive/showcase-polish.md) of 6 November 2026,
 the original SVG export variant is rendered on demand from the same completed record.
 Fixtures captured from `8efe702` preserve every text node, numeric attribute and metadata
 field; only React-generated ID attribute values may differ. No hidden duplicate SVG is mounted.
