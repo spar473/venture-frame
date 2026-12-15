@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### Case 3 moves to "What this cannot show yet"
+
+- The README and landing page no longer list Case 3 beside the showcase cases. A new section,
+  *What this cannot show yet*, explains why its match with later outcomes is not evidence
+  (ratings drafted and re-rated knowing the outcomes; thin records score low) and links its brief
+  and report. The landing page's limits now say the Velocity ratings carry the owner's review.
+- The Case 3 brief no longer warns about a "0 of 80" report line: the report already shows the
+  judgement-only count as pending review while all 95 claims are unreviewed.
+- The backup test for case-only duplicate member names uses fixed ids, so it no longer fails when
+  a random project id has no letters to change case.
+
 ### Velocity ratings carry the owner's review; rubric v3 for advantage and buyer
 
 - The owner reviewed all 42 Velocity ratings claim by claim against their sources on 15 December

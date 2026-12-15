@@ -242,10 +242,11 @@ def test_duplicate_member_names_are_refused_including_case_only_collisions(tmp_p
     _, archive = backup(tmp_path)
     name = first_active(archive)
     content = dict(members(archive))[name]
-    case_twin = "projects/" + name.removeprefix("projects/").removesuffix(".json").upper() + ".json"
-    assert case_twin != name
-    for i, twin in enumerate((name, case_twin)):
-        bad = rewrite(archive, tmp_path / f"dup{i}.zip", extra=[(twin, content)])
+    # Project ids are random and may hold no letters, so the case-only pair uses fixed ids.
+    exact = [(name, content)]
+    case_only = [("projects/Case-Twin.json", content), ("projects/CASE-TWIN.json", content)]
+    for i, extra in enumerate((exact, case_only)):
+        bad = rewrite(archive, tmp_path / f"dup{i}.zip", extra=extra)
         with pytest.raises(BackupError, match="duplicate member name"):
             lb.verify_backup(bad)
 

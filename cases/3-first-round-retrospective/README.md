@@ -33,10 +33,10 @@ This case uses the **seed to Series A framework** ([screening frameworks](../../
 - **Draft ratings, made with hindsight.** AI coding assistants drafted and checked the ratings
   while knowing each outcome. Every rating is marked *draft; author review pending*, and source
   dates cannot remove hindsight bias.
-- **Read one report line with care.** The report says "0 of 80 scored ratings rest on judgement
-  alone" because it counts only reviewed claims, and all 95 claims here are unreviewed drafts (the
-  report lists them as "Not yet reviewed: 95"). In fact every claim is a judgement against the
-  rubric, and 39 cells rest on the absence rule below or a sector judgement.
+- **Judgement count pending.** All 95 claims here are unreviewed drafts, so the report shows the
+  judgement-only count as "pending review" (and lists "Not yet reviewed: 95"). In fact every claim
+  is a judgement against the rubric, and 39 cells rest on the absence rule below or a sector
+  judgement.
 - **Thin records score low.** Where in-window sources say nothing, a cell gets the rubric's lowest
   "nothing public" label. This biases against companies that later closed, because they tend to
   leave fewer public traces.

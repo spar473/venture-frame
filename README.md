@@ -46,8 +46,7 @@ reasons are lost. Venture Frame makes the ranking explicit:
   reviewer can see what rests on independent evidence and what rests on judgement.
 - **The app never calls a model.** All maths runs in a tested Python engine. AI may draft
   ratings offline; a draft is labelled *Unreviewed draft* until a person accepts, corrects or
-  rejects it. The Case 3 ratings are such drafts today; the Velocity ratings carry the owner's
-  review of 15 December 2026.
+  rejects it. The Velocity ratings carry the owner's review of 15 December 2026.
 
 ## The showcase: Case 2, eight NZ startups
 
@@ -137,7 +136,6 @@ award-day tour and the December 2026 snapshot are in the
 | --- | --- | --- |
 | **2 · Eight NZ startups (seed to Series A)**, public information as of 4 November 2026. The showcase | [Brief](cases/2-venture-screening/README.md) | [Open](https://spar473.github.io/venture-frame/cases/2-venture-screening/screening-report.html) · [memo: Upstock](https://spar473.github.io/venture-frame/cases/memos/case-2/upstock.html) · [all memos](cases/memos/README.md) |
 | **5 · Velocity $100k Challenge winners, 2025–2026 (pre-seed)**, current analyst assessment with ranges for unknowns, plus historical snapshots | [Brief and sources](cases/5-velocity-100k-winners/README.md) | [Current report](https://spar473.github.io/venture-frame/cases/5-velocity-100k-winners/analyst-2026/screening-report.html) · [history](docs/velocity-walkthrough.md) |
-| **3 · Five NZ first rounds, looking back**, sources from 12 months before to 180 days after each anchor date, with two approved exceptions (SatNews, 13 March 2023, for Argo Navis Aerospace's stage; Croptide's patent application, published 2024, filed six days after its round); AI-assisted ratings beside later outcomes. It does not test predictive validity | [Brief](cases/3-first-round-retrospective/README.md) | [Open](https://spar473.github.io/venture-frame/cases/3-first-round-retrospective/screening-report.html) |
 | **1 · Four NZ deep-tech startups**, the author's September 2026 DECERNS study reproduced; its numbers anchor the engine's regression tests | [Brief](cases/1-original-deep-tech-study/README.md) | [Open](https://spar473.github.io/venture-frame/cases/1-original-deep-tech-study/screening-report.html) |
 | **4 · Model suggestions, reviewed by a person** (invented data) | [Brief](cases/4-model-proposals-reviewed/README.md) | — |
 
@@ -151,6 +149,20 @@ Cases 1–3 and 5 use public information about real ventures. The ventures were 
 are not affiliated with this project. Nothing here is investment advice or a statement about any
 company beyond what its cited source says. Award placement records the competition result and
 does not establish investment merit.
+
+## What this cannot show yet
+
+- **Whether the screen predicts success.** Case 3 rates five NZ companies as they stood around
+  their first rounds (2021–2023), using only sources from that time, and sets the result beside
+  what happened next. The order matches the outcomes, but the ratings were drafted, and later
+  re-rated, by people who knew those outcomes, and thin public records score low, which favours
+  companies that survived. So it is a worked look-back, not evidence. Showing predictive validity
+  needs a study whose deals are rated before their outcomes are known, then followed.
+  [Case 3 brief](cases/3-first-round-retrospective/README.md) ·
+  [report](https://spar473.github.io/venture-frame/cases/3-first-round-retrospective/screening-report.html)
+- **Whether reviewers other than the author agree.** Every rating so far was drafted with AI
+  assistance and reviewed, where reviewed at all, by the author. Case 3's 95 claims are still
+  unreviewed drafts.
 
 ## Methodology
 
