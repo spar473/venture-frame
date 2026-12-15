@@ -16,12 +16,13 @@
 - The Case 2 walkthrough's Case 3 add-on gives the re-rated order (RosterLab third, Argo Navis
   fourth) and no longer calls Croptide and Argo Navis almost tied.
 
-### Case 3 moves to "What this cannot show yet"
+### Case 3 off the public pages; "What this cannot show yet"
 
-- The README and landing page no longer list Case 3 beside the showcase cases. A new section,
-  *What this cannot show yet*, explains why its match with later outcomes is not evidence
-  (ratings drafted and re-rated knowing the outcomes; thin records score low) and links its brief
-  and report. The landing page's limits now say the Velocity ratings carry the owner's review.
+- The README and landing page no longer mention Case 3 (owner decision, 15 December 2026); its
+  brief, report and example stay in the repository. A new section, *What this cannot show yet*,
+  says that nothing here tests predictive validity and that a look-back cannot, because the rater
+  knows the outcomes. The landing page's limits now say the Velocity ratings carry the owner's
+  review.
 - The Case 3 brief no longer warns about a "0 of 80" report line: the report already shows the
   judgement-only count as pending review while all 95 claims are unreviewed.
 - The backup test for case-only duplicate member names uses fixed ids, so it no longer fails when

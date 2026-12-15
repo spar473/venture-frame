@@ -106,17 +106,12 @@ investment advice or a statement about any company beyond what its cited source 
 
 ## What this cannot show yet
 
-- **Whether the screen predicts success.** Case 3 rates five NZ companies as they stood around
-  their first rounds (2021–2023), using only sources from that time, and sets the result beside
-  what happened next. The order matches the outcomes, but the ratings were drafted, and later
-  re-rated, by people who knew those outcomes, and thin public records score low, which favours
-  companies that survived. So it is a worked look-back, not evidence. Showing predictive validity
-  needs a study whose deals are rated before their outcomes are known, then followed.
-  [Case 3 brief](cases/3-first-round-retrospective/README.md) ·
-  [report](https://spar473.github.io/venture-frame/cases/3-first-round-retrospective/screening-report.html)
+- **Whether the screen predicts success.** No case here rates deals before their outcomes are
+  known and then follows them, so nothing here tests predictive validity. A look-back at past
+  companies cannot do it either, because whoever rates them already knows what happened. That
+  needs a pre-registered study.
 - **Whether reviewers other than the author agree.** Every rating so far was drafted with AI
-  assistance and reviewed, where reviewed at all, by the author. Case 3's 95 claims are still
-  unreviewed drafts.
+  assistance and reviewed, where reviewed at all, by the author.
 
 ## Methodology
 
