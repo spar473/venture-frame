@@ -2,11 +2,11 @@
 
 import argparse
 import json
-from datetime import date
+from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 
 from mcda_studio.domain.criteria import QualitativeValueFunction
-from mcda_studio.domain.evidence import Claim, EvidenceDossier, Origin, Source
+from mcda_studio.domain.evidence import Claim, EvidenceDossier, Origin, Review, Source
 from mcda_studio.domain.preferences import Elicitation, GroupElicitation, WeightProfile
 from mcda_studio.domain.project import Project
 from mcda_studio.domain.scales import Scale, ScaleType
@@ -19,6 +19,8 @@ from mcda_studio.storage.json_repository import to_json_text
 HERE = Path(__file__).resolve().parent
 #: Owner-reviewed weight reasons and conviction (12 December 2026).
 REASONS = HERE / "weight_reasons.json"
+#: The owner's claim-by-claim review (15 December 2026) and the rubric v3 change log.
+REVIEWS = HERE / "reviews.json"
 OUT = HERE.parents[1] / "cases/5-velocity-100k-winners/analyst-2026"
 TITLE = "Venture screening: Velocity winners (analyst assessment)"
 SCOPE = (
@@ -101,6 +103,13 @@ def build():
         for when in (source["published_on"], source["observed_on"]):
             if when and date.fromisoformat(when) > cutoff:
                 raise ValueError(f"Source after cutoff: {source['id']}")
+    reviewed = json.loads(REVIEWS.read_text(encoding="utf-8"))
+    decisions = {d["id"]: d for d in reviewed["decisions"]}
+    if len(decisions) != len(reviewed["decisions"]):
+        raise ValueError("Duplicate review decision")
+    reviewed_at = datetime.combine(
+        date.fromisoformat(reviewed["reviewed_on"]), time(12), tzinfo=timezone(timedelta(hours=13))
+    )
     rated = set()
     claims = []
     for rating in inputs["ratings"]:
@@ -109,8 +118,24 @@ def build():
         if cell in rated or not 1 <= rating["rung"] <= 5 or not rating["sources"]:
             raise ValueError(f"Invalid rating: {cell}")
         rated.add(cell)
-        label = criteria[criterion]["levels"][rating["rung"] - 1]
-        project = ps.set_performance(project, alt, criterion, label)
+        levels = criteria[criterion]["levels"]
+        label = levels[rating["rung"] - 1]
+        decision = decisions.pop(f"{alt}:{criterion}", None)
+        review = None
+        if decision is not None:
+            corrected = levels[decision["level"] - 1] if decision["status"] == "corrected" else None
+            review = Review(
+                status=decision["status"],
+                reviewer=reviewed["reviewer"],
+                reviewed_at=reviewed_at,
+                corrected_value=corrected,
+                note=decision.get("note", ""),
+            )
+            if decision["status"] == "rejected":
+                raise ValueError(f"Rejected rating: move {cell} to the explicit unknowns")
+            project = ps.set_performance(project, alt, criterion, corrected or label)
+        else:
+            project = ps.set_performance(project, alt, criterion, label)
         for number, source_id in enumerate(rating["sources"]):
             source = sources[source_id]
             when = source["published_on"] or source["observed_on"]
@@ -137,8 +162,13 @@ def build():
                         proposed_by="Public-information analyst screen",
                         tool_id="codex",
                     ),
+                    # The engine accepts one claim per cell: the review sits on the rating's
+                    # first source; further sources stay recorded as supporting drafts.
+                    review=review if number == 0 else None,
                 )
             )
+    if decisions:
+        raise ValueError(f"Review decisions for unrated cells: {sorted(decisions)}")
     opened = {(o["venture"], o["criterion"]) for o in inputs["open"]}
     every = {(a.id, leaf) for a in project.alternatives for leaf in project.tree().leaves()}
     if rated & opened or rated | opened != every or len(opened) != len(inputs["open"]):
@@ -184,7 +214,10 @@ def artifacts():
         "",
         "The fixed anchors map to 0, 0.25, 0.5, 0.75 and 1. Equal value spacing and swing "
         "weights are analyst preferences. Rubric v2 (11 December 2026) sets its rungs for "
-        "pre-seed evidence, so a strong student or university venture can reach rung 5. "
+        "pre-seed evidence, so a strong student or university venture can reach rung 5; "
+        "rubric v3 (15 December 2026) rewrites the solution-advantage and buyer ladders, "
+        "which bunched five of six ventures on one rung (change log in "
+        "[reviews.json](reviews.json)). "
         "Unknown economics and opportunity are never a lowest-rung assumption: they keep "
         "their full weight as ranges, and a disclosed judgement rung gives a second reading. "
         "All nine criteria stay in every profile; no sector receives a bonus "
@@ -270,9 +303,12 @@ def artifacts():
         [
             "## Rating rationales",
             "",
-            "Every entry is an unreviewed analyst proposal, reviewed with the owner on "
-            "11 December 2026 against rubric v2. Published self-reports are labelled in the "
-            "dossier.",
+            "Every entry is an analyst proposal that the owner reviewed claim by claim against "
+            "its sources on 15 December 2026 ([reviews.json](reviews.json)): 40 accepted and "
+            "2 corrected, not an independent review. The Rung column is the drafted rung; the "
+            "dossier records each correction. A review sits on the rating's first source, "
+            "because the engine accepts one claim per cell; a second source stays recorded as "
+            "a supporting draft. Published self-reports are labelled in the dossier.",
             "",
             "| Venture | Criterion | Rung | Rationale | Sources |",
             "| --- | --- | ---: | --- | --- |",

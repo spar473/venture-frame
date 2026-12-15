@@ -126,14 +126,27 @@ def test_inspection_and_details_carry_engine_tags_without_changing_inputs():
     )
 
 
-@pytest.mark.parametrize(
-    ("example", "claims"),
-    [("velocity_100k_winners_analyst_2026", 50), ("nz_first_round_retrospective", 95)],
-)
-def test_unreviewed_drafts_never_pass_for_judgement(example, claims):
+def test_unreviewed_drafts_never_pass_for_judgement():
     """Model-drafted claims nobody has reviewed show as unreviewed, not as a rater's judgement."""
     dossier = EvidenceDossier.model_validate(
-        json.loads((ROOT / f"examples/{example}/evidence.json").read_text("utf-8"))
+        json.loads(
+            (ROOT / "examples/nz_first_round_retrospective/evidence.json").read_text("utf-8")
+        )
     )
     assert all(c.review is None for c in dossier.claims)
-    assert Counter(claim_tag(c) for c in dossier.claims) == {"unreviewed": claims}
+    assert Counter(claim_tag(c) for c in dossier.claims) == {"unreviewed": 95}
+
+
+def test_velocity_ratings_carry_the_owners_review_and_supporting_sources_stay_drafts():
+    """After the owner's review the 42 rated claims read as judgement; the 8 second sources,
+    which the engine cannot also accept for the same cell, stay unreviewed drafts."""
+    dossier = EvidenceDossier.model_validate(
+        json.loads(
+            (ROOT / "examples/velocity_100k_winners_analyst_2026/evidence.json").read_text("utf-8")
+        )
+    )
+    reviewed = [c for c in dossier.claims if c.review is not None]
+    assert {c.review.reviewer for c in reviewed} == {"Kevin Park (owner)"}
+    assert Counter(c.review.status for c in reviewed) == {"accepted": 40, "corrected": 2}
+    assert Counter(claim_tag(c) for c in dossier.claims) == {"judgement": 42, "unreviewed": 8}
+    assert all(c.id.endswith("-0") for c in reviewed)

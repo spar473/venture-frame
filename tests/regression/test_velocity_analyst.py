@@ -27,11 +27,18 @@ def test_build_and_source_coverage():
         project.performance_index()
     )
     assert all(
-        c.review is None
-        and c.origin.kind == "tool"
-        and c.source.description.startswith("Judgement.")
+        c.origin.kind == "tool" and c.source.description.startswith("Judgement.")
         for c in dossier.claims
     )
+    # The owner's review (15 December 2026) sits on each rating's first claim.
+    reviews = json.loads((HERE / "reviews.json").read_text(encoding="utf-8"))
+    assert len(reviews["decisions"]) == 42
+    first = {(c.alternative_id, c.criterion_id): c for c in dossier.claims if c.id.endswith("-0")}
+    for d in reviews["decisions"]:
+        claim = first[tuple(d["id"].split(":"))]
+        assert claim.review is not None and claim.review.status == d["status"]
+        assert claim.review.reviewer == reviews["reviewer"]
+    assert all(c.review is None for c in dossier.claims if not c.id.endswith("-0"))
     assert dossier.project_fingerprint == project.fingerprint()
     assert all(c.source.date.isoformat() <= data["snapshot_on"] for c in dossier.claims)
     assert all(a.metadata["screening"]["request"] for a in project.alternatives)
@@ -65,9 +72,17 @@ def test_generalist_bounds_against_independent_direct_sum():
     }
     data = json.loads((HERE / "inputs.json").read_text(encoding="utf-8"))
     expected = {}
+    corrected = {
+        tuple(d["id"].split(":")): d["level"]
+        for d in json.loads((HERE / "reviews.json").read_text(encoding="utf-8"))["decisions"]
+        if d["status"] == "corrected"
+    }
     for row in result.bounds.rows:
         known = [r for r in data["ratings"] if r["venture"] == row.alternative_id]
-        lower = sum(weights[r["criterion"]] * (r["rung"] - 1) / 4 for r in known)
+        rung = {
+            r["criterion"]: corrected.get((r["venture"], r["criterion"]), r["rung"]) for r in known
+        }
+        lower = sum(weights[c] * (level - 1) / 4 for c, level in rung.items())
         covered = sum(weights[r["criterion"]] for r in known)
         assert abs(row.lower - lower) < 1e-12
         assert abs(row.upper - (lower + 1 - covered)) < 1e-12

@@ -46,7 +46,8 @@ reasons are lost. Venture Frame makes the ranking explicit:
   reviewer can see what rests on independent evidence and what rests on judgement.
 - **The app never calls a model.** All maths runs in a tested Python engine. AI may draft
   ratings offline; a draft is labelled *Unreviewed draft* until a person accepts, corrects or
-  rejects it. The Velocity and Case 3 ratings are such drafts today.
+  rejects it. The Case 3 ratings are such drafts today; the Velocity ratings carry the owner's
+  review of 15 December 2026.
 
 ## The showcase: Case 2, eight NZ startups
 
@@ -101,7 +102,7 @@ is the same screen as one HTML file.
 [Case 5](cases/5-velocity-100k-winners/README.md) screens all six 2025–2026 Velocity $100k
 Challenge winners for a hypothetical generalist pre-seed/seed fund, using the nine-criterion
 **pre-seed framework**. At pre-seed most evidence does not exist yet, so this case shows the other
-half of the method: **42 draft ratings and 12 explicit unknowns**, with scalable economics and
+half of the method: **42 owner-reviewed ratings and 12 explicit unknowns**, with scalable economics and
 reachable opportunity unknown for every venture.
 
 Instead of forcing a ranking, Results shows each venture's **attainable score range**: the lowest
@@ -111,10 +112,10 @@ and highest score it could reach as the unknown ratings vary over their scales.
 
 | Venture | Generalist range |
 | --- | ---: |
-| Automated Breast MRI Reporting | 0.4500–0.6000 |
-| Deployable Space Optics | 0.4375–0.5875 |
-| NextPlay (Pollsport) | 0.3950–0.5450 |
-| IVF Decision Support Tool | 0.3625–0.5125 |
+| Automated Breast MRI Reporting | 0.4375–0.5875 |
+| Deployable Space Optics | 0.4250–0.5750 |
+| NextPlay (Pollsport) | 0.4200–0.5700 |
+| IVF Decision Support Tool | 0.3500–0.5000 |
 | Tango | 0.2200–0.3700 |
 | Scentsation | 0.1750–0.3250 |
 
@@ -123,9 +124,10 @@ NextPlay sit above Tango and Scentsation, and IVF sits above Scentsation. Inside
 order is certified, and the screen does not pretend otherwise. Each venture also has a commercial
 thesis, main falsifier and a concrete evidence request.
 
-**Honest limits of this case:** the 42 ratings are AI-assisted drafts, checked with the owner on
-11 December 2026 but not yet reviewed claim by claim, and the author has a disclosed link to the
-programme (see [scope and limitations](#scope-and-limitations)). The full seven-step tour, the
+**Honest limits of this case:** the 42 ratings are AI-assisted drafts that the owner reviewed claim
+by claim against their sources on 15 December 2026 (40 accepted, 2 corrected; rubric v3 for
+solution advantage and buyer). That is the author's review, not an independent one, and the author
+has a disclosed link to the programme (see [scope and limitations](#scope-and-limitations)). The full seven-step tour, the
 award-day tour and the December 2026 snapshot are in the
 [Velocity walkthrough](docs/velocity-walkthrough.md).
 
@@ -257,10 +259,10 @@ mcda report screening examples/nz_venture_screening/project.json \
 
 ## Scope and limitations
 
-- **AI-assisted inputs.** The current Case 5 has 42 draft ratings, checked with the owner on
-  11 December but not yet reviewed claim by claim; its award-day archive has 36.
-  These and Case 3's ratings were drafted with AI
-  assistance and await human review. Model output enters only as a proposal that a person accepts,
+- **AI-assisted inputs.** The current Case 5 has 42 ratings drafted with AI assistance; the owner
+  reviewed them claim by claim on 15 December 2026 (not an independent review). Its award-day
+  archive has 36 drafts, and Case 3's ratings were also drafted with AI assistance and await human
+  review. Model output enters only as a proposal that a person accepts,
   corrects or rejects.
 - **Judgement-only ratings.** In Case 2, 71 of 128 scored ratings rest on judgement alone.
 - **Public evidence has gaps.** Missing information is not weak performance; open cells stay open.

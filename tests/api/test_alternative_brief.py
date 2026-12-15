@@ -149,6 +149,7 @@ def test_ranged_ratings_show_the_attainable_range_and_unknowns() -> None:
     html = (MEMOS / "velocity" / "ivf-decision-support-tool.html").read_text(encoding="utf-8")
     assert "no single order" in html and "Unknown ratings:" in html
     assert '<span class="tag unknown">Unknown</span>' in html
+    assert '<span class="tag judgement">Judgement</span>' in html  # the owner's review
     assert "Rated 3 against 2 for coverage" in html  # the owner's weight reason
     for topic in WORDING.not_assessed:
         assert f"<li>{topic}</li>" in html
