@@ -2,7 +2,7 @@
 
 **Research, decisions, processes and methods, from the first DECERNS study to 16 December 2026**
 
-*A dated snapshot, as of 16 December 2026 (`main` = `21c056c`, merge of PR #61; PRs #39 to #61). The body through 10 December (`bd9413d`, PR #38) was compiled from the repository, its design notes and the project's planning records; later updates (#39 to #61) record what shipped in December. Where a figure was an owner's report of an agent's work and not something checked independently, it says so. Read it as history: the code and the design notes under `docs/design/` are the source of truth.*
+*A dated snapshot, as of 16 December 2026 (`main` = `b5f971e`, merge of PR #65; PRs #39 to #65). The body through 10 December (`bd9413d`, PR #38) was compiled from the repository, its design notes and the project's planning records; later updates (#39 to #65) record what shipped in December. Where a figure was an owner's report of an agent's work and not something checked independently, it says so. Read it as history: the code and the design notes under `docs/design/` are the source of truth.*
 
 ---
 
@@ -58,7 +58,7 @@ If you only have ten minutes, read **Part 1** (the story on one page) and **Part
 - **So the informative data is a fund's own decision log.** On synthetic data, several hundred to about 1,000 logged calls per decision-maker are needed to move weights meaningfully away from a stated prior. That became the concrete ask of any fund that wants to take the method further: an anonymised log of its own advance and pass decisions.
 - **Failures are reported, not hidden.** The trade-off questionnaire missed its pre-registered bar (0.564 against 0.5). No classifier rung beat a simple baseline. On VCBench (an external founder-success benchmark), nothing beat TF-IDF plus logistic regression (average precision 0.289).
 
-**Where it is now (16 December 2026).** **Case 2** (eight NZ startups, seed to Series A) leads the showcase (`README.md` and the root `index.html` GitHub Pages landing page): Upstock leads (`0.6616`, *Prioritise for diligence*, first in 97.2% of draws when judgement ratings vary, and 78.6% / 86.2% in a second *claims-shaken* reading), while Hnry fails the stage mandate beside its ranking. **Velocity** (Case 5, six Auckland pre-seed winners) comes second: 42 owner-reviewed ratings (rubric v3) and 12 explicit unknowns, shown as attainable score ranges instead of a fake point ranking, with two tiers certified. Every rating carries an honest derived evidence tag (*Independent source*, *Company-reported*, *Judgement*, *Unreviewed draft*, *Unknown*), weights carry one-line reasons and conviction, and each company has a one-page **Screening memo** (`cases/memos/`). **Case 3** (the first-round retrospective) was taken off the README and landing page because its ratings were drafted with outcomes known, and **no hosted demo** will be built (GitHub Pages reports/memos plus a local laptop demo). Expert review and an outside user test are planned for early 2027.
+**Where it is now (16 December 2026).** **Case 2** (eight NZ startups, seed to Series A) leads the showcase (`README.md` and the root `index.html` GitHub Pages landing page): Upstock leads (`0.6616`, *Prioritise for diligence*, first in 97.2% of draws when judgement ratings vary, and 78.6% / 86.2% in a second *claims-shaken* reading), while Hnry fails the stage mandate beside its ranking. **Velocity** (Case 5, six Auckland pre-seed winners) comes second: 42 owner-reviewed ratings (rubric v3) and 12 explicit unknowns, shown as attainable score ranges instead of a fake point ranking, with two tiers certified. Every rating carries an honest derived evidence tag (*Independent source*, *Company-reported*, *Judgement*, *Unreviewed draft*, *Unknown*), weights carry one-line reasons and conviction, and each company has a one-page **Screening memo** (`cases/memos/`). **Case 3** (the first-round retrospective) was taken off the README and landing page because its ratings were drafted with outcomes known, and **no hosted demo** will be built (GitHub Pages reports/memos plus a local laptop demo). Ready for external showcase and live feedback (the owner chose to showcase directly to external reviewers rather than run an intermediate staged user test).
 
 ## Timeline
 
@@ -1087,15 +1087,16 @@ On 4–5 December the owner wanted deeper data and AI engineering tested **witho
 
 ## 17.1 State
 
-- `main` = `21c056c` (PR #61). Key additions since 10 December (#41–#61): Case 2 leads the showcase (`0.6616`, `0.972` first-place share; `0.7861` / `0.8615` *claims-shaken*), Velocity rubric v2 & v3 with owner claim review (42 rated, 12 unknown, Breast MRI `0.4375–0.5875`), derived honest evidence tags, weight reasons and conviction, printable Screening memos with Upstock's signed thesis, raw-text decision record opening, shorter README + `index.html` landing page + *What is core* in `docs/architecture/overview.md`, Case 3 removed from public pages (**D8**, #55/#57), P12 method-clarity wording (*overlapping rank ranges*, class-boundary origins, Velocity *illustrative weights, owner's reasons* phrased as swings, #58), project rules moved to `AGENTS.md` (#60), and the Case 2 README/landing screenshot refreshed to match (#61).
+- `main` = `b5f971e` (PR #65). Key additions since 10 December (#41–#65): Case 2 leads the showcase (`0.6616`, `0.972` first-place share; `0.7861` / `0.8615` *claims-shaken*), Velocity rubric v2 & v3 with owner claim review (42 rated, 12 unknown, Breast MRI `0.4375–0.5875`), derived honest evidence tags, weight reasons and conviction, printable Screening memos with Upstock's signed thesis, raw-text decision record opening, shorter README + `index.html` landing page + *What is core* in `docs/architecture/overview.md`, Case 3 removed from public pages (**D8**, #55/#57), P12 method-clarity wording (*overlapping rank ranges*, class-boundary origins, Velocity *illustrative weights, owner's reasons* phrased as swings, #58), project rules moved to `AGENTS.md` (#60), refreshed Case 2 README/landing screenshot (#61), PR #58 byte-identity clarification & **D9** (#62), availability-free Velocity swing-importance reasons (#63), inward-only boundary-cell truncation note / Node 26 CI note / `86%` Commercial caption on `index.html` (#64), and a one-click Case 2 start card with simpler gallery & `(default)` profile wording (#65).
 - **PR #58 byte-identity clarification (`0ff88dc` → `2dd6e86`):** `scripts/byte_identity.py --portable` confirmed `969 of 969` outputs byte-identical across the 4 classic bundled examples (`nz_deeptech_vc`, `supplier_selection`, `infrastructure_procurement`, `supplier_qualification`), which do not include Case 2, Velocity, screening reports or memos. Direct comparison of `0ff88dc` against `2dd6e86` confirmed that PR #58 changed only the expected wording/prose outputs: 4 wording lines in both Case 2 HTML reports (`tests/fixtures/screening_report_nz_venture_screening.html` and `cases/2-venture-screening/screening-report.html`, owner-approved as **D9**), the two Linux Playwright screenshot baselines, and the Velocity project/report/memo weight-label and swing-reason prose, while all Case 2 scores, ranks, robustness outputs and Velocity attainable score ranges stayed identical.
 - Scope cuts (**D3**): feasible weight ranges, contradiction finder, ranged sensitivity/what-if, panel v2.3 independent review and feature 8 were cut; open-cell priority was folded into Open Questions; no hosted demo will be built (**D7**).
 
-## 17.2 Remaining wrap-up items (target: ready by mid-January 2027)
+## 17.2 Remaining wrap-up items (target: ready for showcase / freeze)
 
-- Run one outside analyst/associate user session in early January (P11) and fix what it finds in the same week.
-- Run a final pre-freeze review (P13) and tag a release if the owner decides to.
-- Kept out of scope for January: read VCBench terms before any Kaggle/leaderboard submission; independent second rater (`scripts/rater_kit.py`).
+- Completed a six-lens pre-freeze re-review against `main` (`21c056c`) and landed pre-freeze doc and UI polish fixes (#64–#65).
+- Owner decision **D10**: skip the intermediate staged user test and showcase directly to external reviewers to gather feedback.
+- Remaining before or at freeze: refresh `graphify-out/` on Linux/macOS (`graphify update .`), update private story/handover records outside the repository, and decide whether to tag a release (e.g. `v0.1.0`).
+- Kept out of scope: read VCBench terms before any Kaggle/leaderboard submission; independent second rater (`scripts/rater_kit.py`).
 
 ## 17.3 Earlier December feature plan (superseded by D3 cuts)
 
@@ -1192,7 +1193,7 @@ DD2 (second blind rater and α); DD6 on a real cohort; DD7/DD8 on a real decisio
 | 42 / 12 | Velocity analyst owner-reviewed ratings / explicit unknowns (#41, #54) |
 | 969 of 969 | Byte-identical historical outputs across the 4 classic bundled examples on Linux and native Windows (`scripts/byte_identity.py`; excludes Case 2/Velocity reports and memos) |
 | 767 of 767 | Valid mutation anchors |
-| 2,811 | Python tests passed (4 December baseline) |
+| 2,909 non-slow Python + 626 Vitest | Tests passed (16 Dec baseline; 4 Dec Python baseline was 2,811; 10 slow tests covered in CI) |
 | 0.073 [0.061, 0.087] | Synthetic panel v2.3: pooled low-minus-high noise contrast against the generator's truth |
 
 # Appendix C. Pull request history (`spar473/venture-frame`)
@@ -1246,6 +1247,10 @@ DD2 (second blind rater and α); DD6 on a real cohort; DD7/DD8 on a real decisio
 | #59 | 16 Dec | Update `docs/story.md` through PR #55 |
 | #60 | 16 Dec | Move project rules from `CLAUDE.md` to `AGENTS.md` |
 | #61 | 16 Dec | Refresh Case 2 summary JPEG (*Overlapping rank ranges*) and update `docs/story.md` through PR #60 |
+| #62 | 16 Dec | Clarify PR #58 byte-identity scope (`969` classic outputs vs Case 2/Velocity wording) and **D9** approval in `docs/story.md` |
+| #63 | 16 Dec | Refine Velocity swing weight reasons in `weight_reasons.json` to remove availability phrasing and rebuild memos |
+| #64 | 16 Dec | Document boundary-cell truncation (**M11**), Node 26 CI (**L4**), and `86%` Commercial claims-shaken in `index.html` |
+| #65 | 16 Dec | One-click Case 2 start card (**M3**), simpler gallery wording, `(default)` profile label (**L7**), and refreshed Linux baselines |
 
 # Appendix D. Where everything lives
 
