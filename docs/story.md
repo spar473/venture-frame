@@ -142,7 +142,7 @@ Venture Frame **screens and prioritises**. It answers "where should we spend dil
 
 Values between 0 and 1 express preference under stated weights. They are not probabilities: do not read 0.72 as a 72% chance of anything.
 
-## 3.3 The ten rules (from `CLAUDE.md`), and why each exists
+## 3.3 The ten rules (from `AGENTS.md`), and why each exists
 
 | # | Rule | Why |
 | --- | --- | --- |
@@ -1219,6 +1219,6 @@ DD2 (second blind rater and α); DD6 on a real cohort; DD7/DD8 on a real decisio
 | Case briefs and reports | `cases/1-…` to `cases/5-…` |
 | Examples and build scripts | `examples/` |
 | Experiments | `experiments/vcbench/` (PROTOCOL.md, FINDINGS.md), `experiments/synthetic_nz/` (REPORT.md and designs) |
-| Agent rules | `CLAUDE.md` |
+| Agent rules | `AGENTS.md` (imported by `CLAUDE.md`) |
 | Real data, handoffs, notebooks | outside the repository, in `$MCDA_DATA` |
 | Sister project | `github.com/spar473/venture_evidence_explorer` |
