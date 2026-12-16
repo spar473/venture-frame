@@ -644,8 +644,8 @@
             "reasons": {
               "team": "25 (tied second with market, behind problem and solution): moving team from worst to best carries a quarter of the total swing, because at pre-seed the people are most of what can be judged.",
               "problem_solution": "30 (largest branch): moving problem and solution from worst to best matters more than any other branch's swing, because a real problem with a better solution is the core pre-seed bet.",
-              "market": "25 (tied second with team): moving market from worst to best carries a quarter of the total swing — buyer, economics and opportunity matter, though most are still unknown this early.",
-              "traction": "20 (smallest branch): moving traction from worst to best matters less than moving any other branch across its range, because little traction is expected before seed."
+              "market": "25 (tied second with team): moving market from worst to best carries a quarter of the total swing, equal to team and behind problem and solution, because buyer clarity, unit economics and reachable opportunity together determine whether a solution can become a venture-scale business.",
+              "traction": "20 (smallest branch): moving traction from worst to best matters less than moving any other branch across its range, because at pre-seed a strong team, problem and market outweigh early milestone spread."
             }
           },
           {
@@ -667,7 +667,7 @@
             "reasons": {
               "buyer": "Rated 2 (equal to economics, double opportunity): moving buyer and route to market from worst to best matters twice as much as moving reachable opportunity, because a named buyer is the first commercial test at pre-seed.",
               "economics": "Rated 2 (equal to buyer, double opportunity): moving scalable economics from worst to best matters twice as much as moving reachable opportunity, because unit economics decide whether the venture can be fund-sized.",
-              "opportunity": "Rated 1 against 2 for buyer and economics: moving reachable opportunity from worst to best carries half the swing, because early market-size evidence is thin and overlaps with buyer."
+              "opportunity": "Rated 1 against 2 for buyer and economics: moving reachable opportunity from worst to best carries half the swing, because at pre-seed a credible buyer route and scalable unit economics differentiate ventures more than top-line market size, which also overlaps with buyer."
             }
           },
           {
@@ -710,7 +710,7 @@
             "reasons": {
               "team": "30 (second largest, behind problem and solution): moving team from worst to best matters more than moving market or traction across their ranges, because delivery-heavy ventures depend on the builders.",
               "problem_solution": "35 (largest branch): moving problem and solution from worst to best carries the largest swing in this scenario, which asks who has the strongest technical answer.",
-              "market": "15 (smallest branch): moving market from worst to best carries less than half the swing of problem and solution, because this scenario discounts thin pre-seed market evidence.",
+              "market": "15 (smallest branch): moving market from worst to best carries less than half the swing of problem and solution, because this scenario prioritises technical and delivery strength over commercial market upside.",
               "traction": "20 (above market, below team): moving traction from worst to best matters more than moving market across its range, because technical milestones still count as traction."
             }
           },
@@ -733,7 +733,7 @@
             "reasons": {
               "buyer": "Rated 2 (equal to economics, double opportunity): moving buyer and route to market from worst to best matters twice as much as moving reachable opportunity, because a named buyer is the first commercial test at pre-seed.",
               "economics": "Rated 2 (equal to buyer, double opportunity): moving scalable economics from worst to best matters twice as much as moving reachable opportunity, because unit economics decide whether the venture can be fund-sized.",
-              "opportunity": "Rated 1 against 2 for buyer and economics: moving reachable opportunity from worst to best carries half the swing, because early market-size evidence is thin and overlaps with buyer."
+              "opportunity": "Rated 1 against 2 for buyer and economics: moving reachable opportunity from worst to best carries half the swing, because at pre-seed a credible buyer route and scalable unit economics differentiate ventures more than top-line market size, which also overlaps with buyer."
             }
           },
           {
@@ -799,7 +799,7 @@
             "reasons": {
               "buyer": "Rated 2 (equal to economics, double opportunity): moving buyer and route to market from worst to best matters twice as much as moving reachable opportunity, because a named buyer is the first commercial test at pre-seed.",
               "economics": "Rated 2 (equal to buyer, double opportunity): moving scalable economics from worst to best matters twice as much as moving reachable opportunity, because unit economics decide whether the venture can be fund-sized.",
-              "opportunity": "Rated 1 against 2 for buyer and economics: moving reachable opportunity from worst to best carries half the swing, because early market-size evidence is thin and overlaps with buyer."
+              "opportunity": "Rated 1 against 2 for buyer and economics: moving reachable opportunity from worst to best carries half the swing, because at pre-seed a credible buyer route and scalable unit economics differentiate ventures more than top-line market size, which also overlaps with buyer."
             }
           },
           {
