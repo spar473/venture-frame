@@ -70,7 +70,7 @@ export function AnalysisControls({ project, context, onSelect, disabled = false,
   </select></label>;
   const profileControl = <label>{profileLabel} <select aria-label={profileLabel} disabled={disabled} value={context.profileId ?? ""}
     onChange={(e) => onSelect({ profileId: e.target.value || null })}>
-    <option value="" title="Automatic: the scenario's profile, otherwise the first profile">{automaticProfile ? `${automaticProfile.name} (automatic)` : "Automatic"}</option>
+    <option value="" title="Default: the scenario's profile, otherwise the first profile">{automaticProfile ? `${automaticProfile.name} (default)` : "Default"}</option>
     {project.weight_profiles.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
   </select></label>;
   const notes = <>

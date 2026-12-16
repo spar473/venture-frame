@@ -10,7 +10,6 @@ async function openStudyInBuilder(page: Page) {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   await starterCard(page, "Venture screening").click();
-  await page.getByRole("button", { name: "Open worked example — Venture screening", exact: true }).click();
   await page.getByLabel("Partner weighting", { exact: true }).selectOption("technical_ip");
   await page.getByRole("button", { name: "Builder view", exact: true }).click();
   await page.getByRole("tab", { name: "Judgement", exact: true }).click();

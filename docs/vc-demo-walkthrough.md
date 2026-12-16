@@ -13,7 +13,7 @@ three decimals (Builder view shows four); if the study is rebuilt they may move.
 built from public information on eight real New Zealand companies. It is not investment advice and
 it does not predict success.
 
-**Two views.** **Open worked example** opens the study in **Analyst view**: results, sensitivity, comparison,
+**Two views.** Clicking **Venture screening** on the start page opens the study in **Analyst view**: results, sensitivity, comparison,
 evidence, questions and the decision record, with nothing to edit by accident. **Builder view**
 (top right) adds the model editors. In Analyst view the bar shows **Partner weighting**; method and
 scenario sit under **Advanced**. Everything below is read-only: looking never changes the saved
@@ -24,7 +24,7 @@ cannot save a profile.
 
 | Time | Click | What it shows |
 | --- | --- | --- |
-| 0:00 | Start page → **Venture screening** card → **Open worked example — Venture screening** | Eight real NZ startups across six sectors, as of 4 November 2026. Every rating is a judgement against a written rubric, and every fact behind it is a sourced claim. Companies were not contacted. |
+| 0:00 | Start page → **Venture screening** card (or **New project… → Starter gallery → Open worked example — Venture screening**) | Eight real NZ startups across six sectors, as of 4 November 2026. Every rating is a judgement against a written rubric, and every fact behind it is a sourced claim. Companies were not contacted. |
 | 0:30 | **Results** (it opens on the screening summary) | One row per company: rank, class, whether it meets the mandate, what drives its value, how close it is to changing place, and how many questions are open. The value is this partner's preference, on a 0–1 scale, not a probability. Each rank shows its range, for example Wellumio *2 (2–6)*, and the six middle companies are marked **Overlapping rank ranges**: under the uncertainty the study states, only Upstock and Kea Aerospace are separated. Optional: **Download screening report** saves one self-contained HTML file (it prints to A4) that carries the whole reading, with the study's own description and statements at the top, for a partner who has not installed anything. |
 | 1:15 | Click **Upstock** | **Why the leader leads:** the company detail shows its requirements, every scored contribution (largest first: product readiness 0.092, then market size 0.065) and, under *Ratings and sources*, the rubric level behind each rating. It is the only company in *Prioritise for diligence* under the Technical/IP-led profile. Close it with Escape. |
 | 2:00 | Upstock's **Closest change** cell, or **Show in Sensitivity** in its detail; then **Sensitivity** | **How fragile:** *Moves to Monitor if Problem severity and willingness to pay gains 6.1 pts of weight*: adding 6.1 percentage points of the total weight to problem severity would drop Upstock to *Monitor*. Elsewhere in the queue, neighbours swap for 1–4 points of the weight: the middle of the queue is close. Sensitivity shows every exact crossover; nothing is sampled. |
@@ -77,6 +77,6 @@ different profile, scenario or revision) discards the trial.
 - *A control says "Reset what-if to use this" or a download is disabled:* a what-if trial is
   active; use **Reset** under **What-if weights** in Results.
 - *There is no Model or Present tab:* switch to **Builder view**.
-- *The study opened in Builder view:* only the gallery's **Open worked example** opens it in Analyst
+- *The study opened in Builder view:* clicking the **Venture screening** start card (or **Open worked example** in the starter gallery) opens it in Analyst
   view automatically. Reopening it from the Projects table, or after you chose a view in the same
   session, uses that choice; press **Analyst view**.

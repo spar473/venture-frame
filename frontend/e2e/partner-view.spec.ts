@@ -26,7 +26,6 @@ async function settled(page: Page) {
 async function openStudy(page: Page) {
   await page.goto("/");
   await starterCard(page, "Venture screening").click();
-  await page.getByRole("button", { name: "Open worked example — Venture screening", exact: true }).click();
   await expect(page.getByRole("button", { name: "Analyst view", exact: true })).toHaveAttribute("aria-pressed", "true");
   await page.getByLabel("Partner weighting", { exact: true }).selectOption("technical_ip");
   await expect(summaryTable(page).getByText("(2–6)")).toBeVisible({ timeout: 30_000 });
@@ -48,7 +47,7 @@ test("the start page names the product and shows only the configured starters", 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Screen companies for due diligence");
   const cards = page.locator(".starter-card");
   await expect(cards).toHaveCount(START_PAGE_STARTERS.length + START_PAGE_EXAMPLES.length);
-  await expect(cards.locator(".starter-title")).toHaveText(["Blank", "Venture screening", "Venture screening: evidence and model workflows (invented data)", "Pre-seed screening: Velocity winners"]);
+  await expect(cards.locator(".starter-title")).toHaveText(["Blank", "Venture screening: evidence and model workflows (invented data)", "Venture screening", "Pre-seed screening: Velocity winners"]);
   await expect(page.getByText("Runs locally · your files stay on this computer")).toBeVisible();
   await settled(page);
   if (screenshots) {
