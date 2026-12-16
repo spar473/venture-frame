@@ -506,12 +506,8 @@ closed. When the reference cases are the project's own alternatives, tick **Leav
 alternative's own case** (off by default) so an alternative is compared only with the others; the
 panel says when the engine left a case out. From the command line: `mcda reference-cases PROJECT
 --reference-cases FILE [--exclude-same-id]` and `mcda reference-cases validate FILE --project
-PROJECT`. The worked example is `examples/nz_first_round_retrospective/`. It uses the same five
-companies as alternatives and reference cases. Its owner-approved source windows run from 12
-months before each first-round anchor through 180 days after it. Cells its sources are silent on
-carry the rubric's lowest "nothing public" label, as in the venture study, so it ranks under both
-profiles; its README shows the ranks beside what happened next, each rating's basis, the market
-estimates and the hindsight and thin-record warnings.
+PROJECT`. None of the showcased cases ships a reference-cases file; the file format is in the
+[design note](design/reference-cases.md).
 
 ## 16. Feasibility check: mandatory requirements
 
