@@ -45,28 +45,6 @@ cannot save a profile.
 This is deliberate: those views and files always describe the saved model. Reset (or choosing a
 different profile, scenario or revision) discards the trial.
 
-## Looking back: five first rounds
-
-A two-minute add-on using the
-[first-round retrospective](../examples/nz_first_round_retrospective/README.md). It asks what the
-public evidence could support around the first rounds of Vertus Energy, Croptide, RosterLab,
-Argo Navis Aerospace and Helico, and sets the method's ranking beside what happened next. It
-demonstrates how the method behaves on old cases, not predictive accuracy.
-
-| Click | What it shows |
-| --- | --- |
-| Start page → **Examples…** → **Add to my projects** on *Looking back: five NZ first rounds (public information)* → **Analyst view** | Five past companies, each with its own first-round anchor. Sources range from 12 months before that anchor through 180 days after it, plus earlier own-site captures. The owner-approved exception is SatNews (13 March 2023), reporting a 2020 pre-seed round, used only for Argo Navis's mandate stage at its 20 March 2021 snapshot, never a reference-case rating. Later-in-window progress is not an announcement-day fact. Helico's first round was labelled seed; Argo's exact first-round date is unconfirmed. |
-| **Results**, then switch between **Technical/IP-led** and **Commercial/traction-led** | Both profiles give the same order: Vertus Energy, Croptide, RosterLab, Argo Navis Aerospace, Helico. All five are in the lowest class: the classes were set for a seed/Series A fund's current pipeline, and these are first-round snapshots. Neighbours sit 2.4 to 11.5 points apart under Technical/IP-led since the 11 December 2026 re-rating. The venture study's criteria, profiles, classes and mandate are unchanged. |
-| **Evidence** → open `examples/nz_first_round_retrospective/evidence.json` | One unreviewed claim for each of the 95 cells, with a dated source and the rubric step. 39 claims follow the study's gap rule: where the sources were silent, the lowest "nothing public" label, as in the venture study. Argo Navis has seven of them, so its thin record pulls it down. The market estimates were available around each company's own date; some segments are broad. |
-| **Reference cases** → open `examples/nz_first_round_retrospective/reference-cases.json` → select **Vertus Energy** → tick **Leave out this alternative's own case** | First Vertus matches its own case exactly, a consistency check. With its own case left out it is compared with the other four on all 14 labelled criteria. Numeric market criteria are not part of this similarity. |
-| **Show what happened next** | Outcomes are off by default and appear only on request. They are dated public facts, kept out of every input, and say nothing about the people involved. In the [Case 3 brief](../cases/3-first-round-retrospective/README.md)'s results table: the top three raised larger rounds and the 4th and 5th were liquidated, but the ratings were drafted knowing that. That is five cases, not evidence either way. |
-
-**Limits.** The ratings were drafted and checked by AI coding assistants under the study's gap
-rule, with the outcomes known; author review is pending. The gap rule penalises thin public
-records, source-date checks cannot remove hindsight bias, and public sources under-report
-companies that closed. Five selected companies cannot show whether the method predicts anything.
-A blind re-rating is the next research step and has not been done.
-
 ## Limits
 
 - **Screening, not prediction.** The model ranks companies for diligence under stated preferences.
