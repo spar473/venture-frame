@@ -40,8 +40,8 @@ an excuse to delete a criterion. Open Questions carries the gaps into diligence.
 
 **Judgement** exposes the default Generalist profile: Team **25%**, Problem and solution **30%**,
 Market **25%**, Traction **20%**. Technical (**30/35/15/20**) and Commercial (**20/25/30/25**)
-are alternative preference scenarios. These exact swings are illustrative analyst proposals under
-the owner's selected mandate; no partner elicitation is claimed.
+are alternative preference scenarios. These profiles use *illustrative weights, owner's reasons*
+under the owner's selected mandate; no partner elicitation is claimed.
 
 ![The generalist weight profile in Judgement](images/readme/current-weights.jpg)
 

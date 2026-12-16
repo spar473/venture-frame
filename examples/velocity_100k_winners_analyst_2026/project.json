@@ -2,7 +2,7 @@
   "schema_version": 7,
   "id": "velocity_100k_winners_analyst_2026",
   "title": "Venture screening: Velocity winners (analyst assessment)",
-  "description": "Six 2025-2026 Velocity podium ventures, public information observed by 11 December 2026. Generalist New Zealand pre-seed/seed diligence mandate. All ratings and exact weights are illustrative analyst proposals, not reviewed company facts or a partner's elicited preferences. Unknowns retain their original weight. Broad sector forecasts are context, not company TAM or a forecast of success. Proposed diligence actions are judgements, not numerical ranks. The author led Velocity's 2026 student committee; only public information is used. No ventures were contacted. The two cohorts have unequal time since award.",
+  "description": "Six 2025-2026 Velocity podium ventures, public information observed by 11 December 2026. Generalist New Zealand pre-seed/seed diligence mandate. Ratings are public-source judgements with the owner's review (not verified company facts); weights are illustrative weights, owner's reasons (not a partner's elicited preferences). Unknowns retain their original weight. Broad sector forecasts are context, not company TAM or a forecast of success. Proposed diligence actions are judgements, not numerical ranks. The author led Velocity's 2026 student committee; only public information is used. No ventures were contacted. The two cohorts have unequal time since award.",
   "decision_maker": "Hypothetical generalist pre-seed / seed diligence team",
   "alternatives": [
     {
@@ -634,47 +634,47 @@
         "validation": 3.0
       },
       "elicitation": {
-        "elicited_by": "Illustrative analyst proposal",
+        "elicited_by": "Illustrative weights, owner's reasons",
         "elicited_on": "2026-12-11",
         "conviction": "high",
-        "note": "Owner selected the generalist mandate. Exact swing weights are disclosed analyst scenarios; no partner elicitation is claimed. Owner reviewed the reasons and set the conviction on 12 December 2026.",
+        "note": "Owner selected the generalist mandate. Illustrative weights, owner's reasons: exact swing numbers are disclosed scenarios, not a partner elicitation. Owner reviewed the reasons and set the conviction on 12 December 2026.",
         "groups": [
           {
             "parent_id": null,
             "reasons": {
-              "team": "At pre-seed the team is most of what can be judged; it carries a quarter of the weight.",
-              "problem_solution": "Largest branch: a real problem with a clearly better solution is the core pre-seed bet.",
-              "market": "Buyer, economics and reachable opportunity matter, but most are unknown this early, so a quarter.",
-              "traction": "Smallest branch: little traction is expected before seed, so it informs rather than decides."
+              "team": "25 (tied second with market, behind problem and solution): moving team from worst to best carries a quarter of the total swing, because at pre-seed the people are most of what can be judged.",
+              "problem_solution": "30 (largest branch): moving problem and solution from worst to best matters more than any other branch's swing, because a real problem with a better solution is the core pre-seed bet.",
+              "market": "25 (tied second with team): moving market from worst to best carries a quarter of the total swing — buyer, economics and opportunity matter, though most are still unknown this early.",
+              "traction": "20 (smallest branch): moving traction from worst to best matters less than moving any other branch across its range, because little traction is expected before seed."
             }
           },
           {
             "parent_id": "team",
             "reasons": {
-              "expertise": "Rated 3 against 2 for coverage: depth in the domain and in delivery predicts execution more than breadth at this stage.",
-              "coverage": "Rated 2: gaps can be hired after seed, so coverage counts less than depth."
+              "expertise": "Rated 3 against 2 for coverage: moving founder expertise from worst to best matters more than moving team coverage across its range, because depth in the domain and delivery drives execution at pre-seed.",
+              "coverage": "Rated 2 against 3 for expertise: moving team coverage from worst to best matters less than founder depth, because missing roles can be hired after seed."
             }
           },
           {
             "parent_id": "problem_solution",
             "reasons": {
-              "need": "Equal to advantage: a significant problem and a better solution are both required.",
-              "advantage": "Equal to need: without a clear edge over alternatives the problem is not theirs to win."
+              "need": "Equal to advantage (1:1): moving problem significance from worst to best matters as much as moving solution advantage across its range, because both are needed.",
+              "advantage": "Equal to need (1:1): moving solution advantage from worst to best matters as much as moving problem significance across its range, because without an edge the problem is not theirs to win."
             }
           },
           {
             "parent_id": "market",
             "reasons": {
-              "buyer": "Rated 2: a named buyer and route to market is the first commercial question at pre-seed.",
-              "economics": "Rated 2: scalable unit economics decide whether the venture can be fund-sized.",
-              "opportunity": "Rated 1: reachable opportunity is hard to evidence early and overlaps with buyer."
+              "buyer": "Rated 2 (equal to economics, double opportunity): moving buyer and route to market from worst to best matters twice as much as moving reachable opportunity, because a named buyer is the first commercial test at pre-seed.",
+              "economics": "Rated 2 (equal to buyer, double opportunity): moving scalable economics from worst to best matters twice as much as moving reachable opportunity, because unit economics decide whether the venture can be fund-sized.",
+              "opportunity": "Rated 1 against 2 for buyer and economics: moving reachable opportunity from worst to best carries half the swing, because early market-size evidence is thin and overlaps with buyer."
             }
           },
           {
             "parent_id": "traction",
             "reasons": {
-              "maturity": "Rated 2: technical progress shows the team can build.",
-              "validation": "Rated 3: an external customer committing is stronger evidence than internal progress."
+              "maturity": "Rated 2 against 3 for external commitment: moving technical maturity from worst to best matters less than moving external commitment across its range, though it still shows the team can build.",
+              "validation": "Rated 3 against 2 for maturity: moving external customer commitment from worst to best matters more than moving technical maturity across its range, because outside commitment is stronger evidence than internal progress."
             }
           }
         ]
@@ -700,47 +700,47 @@
         "validation": 3.0
       },
       "elicitation": {
-        "elicited_by": "Illustrative analyst proposal",
+        "elicited_by": "Illustrative weights, owner's reasons",
         "elicited_on": "2026-12-11",
         "conviction": "low",
-        "note": "Owner selected the generalist mandate. Exact swing weights are disclosed analyst scenarios; no partner elicitation is claimed. Owner reviewed the reasons and set the conviction on 12 December 2026.",
+        "note": "Owner selected the generalist mandate. Illustrative weights, owner's reasons: exact swing numbers are disclosed scenarios, not a partner elicitation. Owner reviewed the reasons and set the conviction on 12 December 2026.",
         "groups": [
           {
             "parent_id": null,
             "reasons": {
-              "team": "Raised to 30: delivery-heavy ventures live or die on the people building them.",
-              "problem_solution": "Raised to 35: this scenario asks who has the strongest technical answer.",
-              "market": "Cut to 15: market evidence is thin at pre-seed and this scenario discounts it.",
-              "traction": "Kept at 20: technical milestones still count as traction."
+              "team": "30 (second largest, behind problem and solution): moving team from worst to best matters more than moving market or traction across their ranges, because delivery-heavy ventures depend on the builders.",
+              "problem_solution": "35 (largest branch): moving problem and solution from worst to best carries the largest swing in this scenario, which asks who has the strongest technical answer.",
+              "market": "15 (smallest branch): moving market from worst to best carries less than half the swing of problem and solution, because this scenario discounts thin pre-seed market evidence.",
+              "traction": "20 (above market, below team): moving traction from worst to best matters more than moving market across its range, because technical milestones still count as traction."
             }
           },
           {
             "parent_id": "team",
             "reasons": {
-              "expertise": "Rated 3 against 2 for coverage: depth in the domain and in delivery predicts execution more than breadth at this stage.",
-              "coverage": "Rated 2: gaps can be hired after seed, so coverage counts less than depth."
+              "expertise": "Rated 3 against 2 for coverage: moving founder expertise from worst to best matters more than moving team coverage across its range, because depth in the domain and delivery drives execution at pre-seed.",
+              "coverage": "Rated 2 against 3 for expertise: moving team coverage from worst to best matters less than founder depth, because missing roles can be hired after seed."
             }
           },
           {
             "parent_id": "problem_solution",
             "reasons": {
-              "need": "Equal to advantage: a significant problem and a better solution are both required.",
-              "advantage": "Equal to need: without a clear edge over alternatives the problem is not theirs to win."
+              "need": "Equal to advantage (1:1): moving problem significance from worst to best matters as much as moving solution advantage across its range, because both are needed.",
+              "advantage": "Equal to need (1:1): moving solution advantage from worst to best matters as much as moving problem significance across its range, because without an edge the problem is not theirs to win."
             }
           },
           {
             "parent_id": "market",
             "reasons": {
-              "buyer": "Rated 2: a named buyer and route to market is the first commercial question at pre-seed.",
-              "economics": "Rated 2: scalable unit economics decide whether the venture can be fund-sized.",
-              "opportunity": "Rated 1: reachable opportunity is hard to evidence early and overlaps with buyer."
+              "buyer": "Rated 2 (equal to economics, double opportunity): moving buyer and route to market from worst to best matters twice as much as moving reachable opportunity, because a named buyer is the first commercial test at pre-seed.",
+              "economics": "Rated 2 (equal to buyer, double opportunity): moving scalable economics from worst to best matters twice as much as moving reachable opportunity, because unit economics decide whether the venture can be fund-sized.",
+              "opportunity": "Rated 1 against 2 for buyer and economics: moving reachable opportunity from worst to best carries half the swing, because early market-size evidence is thin and overlaps with buyer."
             }
           },
           {
             "parent_id": "traction",
             "reasons": {
-              "maturity": "Rated 2: technical progress shows the team can build.",
-              "validation": "Rated 3: an external customer committing is stronger evidence than internal progress."
+              "maturity": "Rated 2 against 3 for external commitment: moving technical maturity from worst to best matters less than moving external commitment across its range, though it still shows the team can build.",
+              "validation": "Rated 3 against 2 for maturity: moving external customer commitment from worst to best matters more than moving technical maturity across its range, because outside commitment is stronger evidence than internal progress."
             }
           }
         ]
@@ -766,47 +766,47 @@
         "validation": 3.0
       },
       "elicitation": {
-        "elicited_by": "Illustrative analyst proposal",
+        "elicited_by": "Illustrative weights, owner's reasons",
         "elicited_on": "2026-12-11",
         "conviction": "medium",
-        "note": "Owner selected the generalist mandate. Exact swing weights are disclosed analyst scenarios; no partner elicitation is claimed. Owner reviewed the reasons and set the conviction on 12 December 2026.",
+        "note": "Owner selected the generalist mandate. Illustrative weights, owner's reasons: exact swing numbers are disclosed scenarios, not a partner elicitation. Owner reviewed the reasons and set the conviction on 12 December 2026.",
         "groups": [
           {
             "parent_id": null,
             "reasons": {
-              "team": "Cut to 20: this scenario tests what happens if evidence of demand counts more than people.",
-              "problem_solution": "Cut to 25 so commercial evidence can lead.",
-              "market": "Raised to 30, the largest branch: buyer, economics and reachable opportunity lead.",
-              "traction": "Raised to 25: external customer commitment is the clearest commercial signal."
+              "team": "20 (smallest branch): moving team from worst to best matters less than moving any other branch across its range, testing what happens when evidence of demand leads over people.",
+              "problem_solution": "25 (tied second with traction, behind market): moving problem and solution from worst to best matters less than moving market across its range so commercial evidence leads.",
+              "market": "30 (largest branch): moving market from worst to best carries the largest swing in this scenario — buyer, economics and reachable opportunity lead.",
+              "traction": "25 (tied second with problem and solution): moving traction from worst to best matters more than moving team across its range, because external customer commitment is the clearest commercial signal."
             }
           },
           {
             "parent_id": "team",
             "reasons": {
-              "expertise": "Rated 3 against 2 for coverage: depth in the domain and in delivery predicts execution more than breadth at this stage.",
-              "coverage": "Rated 2: gaps can be hired after seed, so coverage counts less than depth."
+              "expertise": "Rated 3 against 2 for coverage: moving founder expertise from worst to best matters more than moving team coverage across its range, because depth in the domain and delivery drives execution at pre-seed.",
+              "coverage": "Rated 2 against 3 for expertise: moving team coverage from worst to best matters less than founder depth, because missing roles can be hired after seed."
             }
           },
           {
             "parent_id": "problem_solution",
             "reasons": {
-              "need": "Equal to advantage: a significant problem and a better solution are both required.",
-              "advantage": "Equal to need: without a clear edge over alternatives the problem is not theirs to win."
+              "need": "Equal to advantage (1:1): moving problem significance from worst to best matters as much as moving solution advantage across its range, because both are needed.",
+              "advantage": "Equal to need (1:1): moving solution advantage from worst to best matters as much as moving problem significance across its range, because without an edge the problem is not theirs to win."
             }
           },
           {
             "parent_id": "market",
             "reasons": {
-              "buyer": "Rated 2: a named buyer and route to market is the first commercial question at pre-seed.",
-              "economics": "Rated 2: scalable unit economics decide whether the venture can be fund-sized.",
-              "opportunity": "Rated 1: reachable opportunity is hard to evidence early and overlaps with buyer."
+              "buyer": "Rated 2 (equal to economics, double opportunity): moving buyer and route to market from worst to best matters twice as much as moving reachable opportunity, because a named buyer is the first commercial test at pre-seed.",
+              "economics": "Rated 2 (equal to buyer, double opportunity): moving scalable economics from worst to best matters twice as much as moving reachable opportunity, because unit economics decide whether the venture can be fund-sized.",
+              "opportunity": "Rated 1 against 2 for buyer and economics: moving reachable opportunity from worst to best carries half the swing, because early market-size evidence is thin and overlaps with buyer."
             }
           },
           {
             "parent_id": "traction",
             "reasons": {
-              "maturity": "Rated 2: technical progress shows the team can build.",
-              "validation": "Rated 3: an external customer committing is stronger evidence than internal progress."
+              "maturity": "Rated 2 against 3 for external commitment: moving technical maturity from worst to best matters less than moving external commitment across its range, though it still shows the team can build.",
+              "validation": "Rated 3 against 2 for maturity: moving external customer commitment from worst to best matters more than moving technical maturity across its range, because outside commitment is stronger evidence than internal progress."
             }
           }
         ]

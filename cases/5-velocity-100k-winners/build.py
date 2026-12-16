@@ -168,7 +168,8 @@ def render(data):
         "",
         "Start with the [current analyst screening report](analyst-2026/screening-report.html) "
         "and [revised project](../../examples/velocity_100k_winners_analyst_2026/README.md): "
-        "all six ventures, nine criteria, Generalist/Technical/Commercial profiles, full-weight "
+        "all six ventures, nine criteria, Generalist/Technical/Commercial profiles "
+        "(illustrative weights, owner's reasons), full-weight "
         "score ranges and proposed diligence actions. This is the primary current assessment; "
         "the award-day and first December projects below are historical snapshots.",
         "",

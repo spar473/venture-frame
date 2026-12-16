@@ -29,7 +29,7 @@ heads. Venture Frame makes it explicit:
    rests on an independent source, the company's own claim or a judgement, or is still an
    unreviewed draft.
 3. **Read the result honestly**: which company leads, how often it would still lead if weights or
-   ratings were a little different, and which calls are too close to make.
+   ratings were a little different, and which rank ranges overlap.
 4. **Turn gaps into questions**: unknowns stay unknown, never zero, and become diligence questions.
 
 The app never calls a model, and all maths runs in a tested Python engine. It screens and
@@ -43,7 +43,7 @@ hypothetical seed to Series A fund should put into due diligence next. It uses p
 read on 4 November 2026, the sixteen-criterion **seed to Series A framework** and a mandate check.
 
 - **Upstock leads under both partner weightings** and is the only company in *Prioritise for
-  diligence*. The next six overlap in rank and are labelled *too close to separate*. Hnry fails the
+  diligence*. The next six are grouped as *overlapping rank ranges*. Hnry fails the
   stage mandate and keeps its place, with the failure shown beside it rather than netted off.
 - **Two readings of confidence.** Upstock is first in 97% of draws when only the judgement ratings
   vary. In a second reading,
@@ -85,10 +85,11 @@ instead of forcing an order.
 
 Two tiers hold for every completion of the unknowns. Breast MRI, Space Optics and NextPlay sit
 above Tango and Scentsation, and IVF sits above Scentsation. Inside the top tier no order is
-certified, and the screen does not invent one. The owner reviewed the 42 ratings claim by claim on
-15 December 2026 (40 accepted, 2 corrected). That is the author's own review, not an independent
-one, and the author has a [disclosed link](#scope-and-limitations) to the programme. Tours and
-history are in the [Velocity walkthrough](docs/velocity-walkthrough.md).
+certified, and the screen does not invent one. The three profiles use *illustrative weights,
+owner's reasons*, not partner-elicited preferences. The owner reviewed the 42 ratings claim by
+claim on 15 December 2026 (40 accepted, 2 corrected). That is the author's own review, not an
+independent one, and the author has a [disclosed link](#scope-and-limitations) to the programme.
+Tours and history are in the [Velocity walkthrough](docs/velocity-walkthrough.md).
 
 ## Case studies
 

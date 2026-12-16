@@ -1,4 +1,4 @@
-"""Robustness bands: which ranks are too close to separate under stated uncertainty.
+"""Robustness bands: which alternatives have overlapping rank ranges under stated uncertainty.
 
 Design: ``docs/design/robustness-bands.md``. A read-only reading of SMAA-2's rank
 acceptabilities. SMAA-2 runs unchanged, through the analysis service, with the project's stated

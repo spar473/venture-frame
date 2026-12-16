@@ -7,9 +7,9 @@ builds remain reproducible with their original inputs and report bytes.
 
 ## Preferences
 
-The default illustrative swings are Team 25, Problem and solution 30, Market 25, Traction 20.
-Technical uses 30/35/15/20; Commercial 20/25/30/25. These exact numbers are analyst proposals under
-the selected mandate, not claimed partner elicitation. Team divides expertise/coverage 3:2;
+The three profiles use illustrative weights, owner's reasons (no partner elicitation is claimed).
+The default swings are Team 25, Problem and solution 30, Market 25, Traction 20.
+Technical uses 30/35/15/20; Commercial 20/25/30/25. Team divides expertise/coverage 3:2;
 Problem divides need/advantage 1:1; Market divides buyer/economics/opportunity 2:2:1; Traction divides
 maturity/external commitment 2:3. Every five-level scale maps to 0/.25/.5/.75/1. Changing anchors
 changes the meaning of the swings and requires revisiting preferences.

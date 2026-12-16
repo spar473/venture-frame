@@ -29,7 +29,7 @@ What a screen uses, from the project file to the report.
 - [Feasibility check: mandatory requirements on individual measurements](design/feasibility-check.md)
 - [SMAA-2: sampled acceptability under stated uncertainty](design/smaa-2.md)
 - [Sampled weights in SMAA-2: the conviction prior and the samples weight source](design/sampled-weights-in-smaa.md)
-- [Robustness bands: which ranks are too close to separate](design/robustness-bands.md)
+- [Robustness bands: overlapping rank ranges](design/robustness-bands.md)
 - [One-way weight sensitivity](design/sensitivity.md)
 - [Screening summary: one row per alternative at the top of Results](design/screening-summary.md)
 - [Decision impact for qualitative and ordinal cells](design/decision-impact.md)

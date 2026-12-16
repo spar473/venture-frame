@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Method clarity: class boundaries, overlapping rank ranges, Velocity weight reasons
+
+- Documented where Case 2's class boundaries (`0.60`, `0.40`) come from—owner judgement anchored
+  to the fixed scale (0.5 is the middle level on every rubric), set before scoring—in the user
+  guide, known limitations and Case 2 brief.
+- Replaced "too close to separate" with "overlapping rank ranges" across the engine's robustness
+  and screening-report wording, the Results UI, the unit and browser tests, the README, the
+  landing page and the docs, and regenerated the two Case 2 HTML reports (wording lines only).
+- Labelled the Velocity analyst profiles as *illustrative weights, owner's reasons* across the
+  builder, memos, report and docs, and rephrased `weight_reasons.json` as explicit worst-to-best
+  swing comparisons (drafted for owner review; no weights, ratings or bounds changed).
+
 ### Shorter README; what is core
 
 - The README is cut by about a third (to about 200 lines): Case 2 and Velocity each in one screen,

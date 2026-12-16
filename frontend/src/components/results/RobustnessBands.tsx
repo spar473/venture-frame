@@ -59,7 +59,7 @@ export function leadSentence(layout: BandLayout, names: Record<string, string>):
 export interface GroupMarker { group: number; start: boolean; end: boolean; label: string | null }
 
 /** Layout only: where each multi-member group's marker starts and ends in the table's row order.
- * Adjacent members share one marker labelled "Too close to separate"; when a group's members are
+ * Adjacent members share one marker labelled "Overlapping rank ranges"; when a group's members are
  * not all adjacent, each run's label names the other members, so a marker never implies more. */
 export function groupMarkers(order: readonly string[], layout: BandLayout | null, names: Record<string, string>): Map<string, GroupMarker> {
   const markers = new Map<string, GroupMarker>();
@@ -74,8 +74,8 @@ export function groupMarkers(order: readonly string[], layout: BandLayout | null
     if (start) {
       let run = 0;
       while (layout.groupOf.get(order[index + run] ?? "") === group) run += 1;
-      label = run === members.length ? "Too close to separate"
-        : `Too close to separate (with ${members.filter((member) => member !== id).map((member) => names[member] ?? member).join(", ")})`;
+      label = run === members.length ? "Overlapping rank ranges"
+        : `Overlapping rank ranges (with ${members.filter((member) => member !== id).map((member) => names[member] ?? member).join(", ")})`;
     }
     markers.set(id, { group, start, end, label });
   });
@@ -89,7 +89,7 @@ export function RankCell({ id, rank, layout, marker }: { id: string; rank: numbe
   const position = marker ? ` in-group${marker.start ? " group-start" : ""}${marker.end ? " group-end" : ""}` : "";
   return <td className={`rank-cell${position}`}>
     <span className="rank-value">{rank}</span> <span className="rank-range">({band.rank_low}–{band.rank_high})</span>
-    {marker && <span className="sr-only">Group {marker.group + 1} of {layout.result.groups.length}: too close to separate</span>}
+    {marker && <span className="sr-only">Group {marker.group + 1} of {layout.result.groups.length}: overlapping rank ranges</span>}
     {marker?.label && <span className="band-label" aria-hidden="true">{marker.label}</span>}
   </td>;
 }
@@ -103,7 +103,7 @@ export function BandsLead({ request, layout, names }: { request: BandsRequest | 
   // A no-break space keeps the ⓘ with the sentence's last word.
   return <p className="summary-lead" aria-live="polite">{leadSentence(layout, names)}{" "}
     <InfoDisclosure label="How rank ranges are found">Each rank range is the shortest run of ranks that holds at least {displayShare(layout.result.coverage)} of
-      the draws; alternatives whose ranges overlap are too close to separate. {layout.result.basis} {layout.result.label}</InfoDisclosure></p>;
+      the draws; alternatives whose ranges share a rank are grouped as overlapping rank ranges. {layout.result.basis} {layout.result.label}</InfoDisclosure></p>;
 }
 
 type Share = Band["first"];

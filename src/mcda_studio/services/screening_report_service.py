@@ -237,15 +237,15 @@ def _bands_lines(bands: ScreeningRobustness, names: dict[str, str]) -> list[str]
         return [f'<p class="muted">Rank ranges: not available. {_e(bands.reason)}</p>']
     together = [group for group in bands.groups if len(group) > 1]
     lines = [
-        f"<p>Too close to separate under the stated uncertainty: "
+        f"<p>Overlapping rank ranges under the stated uncertainty: "
         f"{_e(', '.join(names.get(a, a) for a in group))}.</p>"
         for group in together
     ] or ["<p>Every rank is separated under the stated uncertainty.</p>"]
     coverage = f"{round(bands.coverage * 100)}%"
     lines.append(
         f'<p class="muted">Rank range: the shortest run of ranks holding at least {coverage} of '
-        f"SMAA-2 draws; ranges that overlap are too close to separate. {_e(bands.basis)} "
-        f"{_e(bands.label)}</p>"
+        f"SMAA-2 draws; alternatives whose ranges share a rank are grouped as overlapping rank "
+        f"ranges. {_e(bands.basis)} {_e(bands.label)}</p>"
     )
     return lines
 
