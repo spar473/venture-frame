@@ -1,10 +1,8 @@
 # Venture Frame: the story so far
 
-**Research, decisions, processes and methods, from the first DECERNS study to 10 December 2026**
+**Research, decisions, processes and methods, from the first DECERNS study to 16 December 2026**
 
-*A dated snapshot, as of 10 December 2026 (`main` = `bd9413d` when written). It was compiled from the repository, its design notes, and the project's planning records. Numbers are quoted from those records. A few were re-derived while writing (marked "checked here"); the rest were not re-run. Where a figure was an owner's report of an agent's work and not something checked independently, it says so. Read it as history: the code and the design notes under `docs/design/` are the source of truth.*
-
-> **Update, 11 December 2026.** After this snapshot the Velocity analyst case was re-rated against a pre-seed rubric (PR #41), and the shared team-completeness rubric of cases 2 and 3 now asks whether the team as a whole covers build, sell and domain. In case 2 that moved Scentian Bio, Kea Aerospace and Upstock up one team step: Upstock is now 0.6616 (Technical/IP-led) and first in 0.972 of the stated-uncertainty draws, and no class changed. Case 3 was re-rated with new in-window sources: Vertus Energy 0.3969, Croptide 0.3731, RosterLab 0.3432, Argo Navis 0.3073, Helico 0.1921. Case 2 and 3 figures quoted below are the earlier ones.
+*A dated snapshot, as of 16 December 2026 (`main` = `0ff88dc`, merge of PR #55). The body through 10 December (`bd9413d`, PR #38) was compiled from the repository, its design notes and the project's planning records; later updates (#39 to #55) record what shipped in December. Where a figure was an owner's report of an agent's work and not something checked independently, it says so. Read it as history: the code and the design notes under `docs/design/` are the source of truth.*
 
 ---
 
@@ -60,7 +58,7 @@ If you only have ten minutes, read **Part 1** (the story on one page) and **Part
 - **So the informative data is a fund's own decision log.** On synthetic data, several hundred to about 1,000 logged calls per decision-maker are needed to move weights meaningfully away from a stated prior. That became the concrete ask of any fund that wants to take the method further: an anonymised log of its own advance and pass decisions.
 - **Failures are reported, not hidden.** The trade-off questionnaire missed its pre-registered bar (0.564 against 0.5). No classifier rung beat a simple baseline. On VCBench (an external founder-success benchmark), nothing beat TF-IDF plus logistic regression (average precision 0.289).
 
-**Where it is now (10 December 2026).** The primary demo is the **Velocity $100k Challenge winners** case: six Auckland student ventures with thin evidence. It keeps all nine criteria, leaves 16 cells explicitly unknown, and shows each venture's *attainable score range* instead of a fake point ranking; no strict order can be certified under the default profile. Two research experiments were merged beside the product on 10 December: VCBench baselines (PR #37) and a synthetic New Zealand venture panel (PR #38). Expert review by an engineer and a venture investor is planned for early 2027.
+**Where it is now (16 December 2026).** **Case 2** (eight NZ startups, seed to Series A) leads the showcase (`README.md` and the root `index.html` GitHub Pages landing page): Upstock leads (`0.6616`, *Prioritise for diligence*, first in 97.2% of draws when judgement ratings vary, and 78.6% / 86.2% in a second *claims-shaken* reading), while Hnry fails the stage mandate beside its ranking. **Velocity** (Case 5, six Auckland pre-seed winners) comes second: 42 owner-reviewed ratings (rubric v3) and 12 explicit unknowns, shown as attainable score ranges instead of a fake point ranking, with two tiers certified. Every rating carries an honest derived evidence tag (*Independent source*, *Company-reported*, *Judgement*, *Unreviewed draft*, *Unknown*), weights carry one-line reasons and conviction, and each company has a one-page **Screening memo** (`cases/memos/`). **Case 3** (the first-round retrospective) was taken off the README and landing page because its ratings were drafted with outcomes known, and **no hosted demo** will be built (GitHub Pages reports/memos plus a local laptop demo). Expert review and an outside user test are planned for early 2027.
 
 ## Timeline
 
@@ -90,7 +88,12 @@ If you only have ten minutes, read **Part 1** (the story on one page) and **Part
 | 4 Dec | **Velocity winners case** merged (#34, #35); Velocity becomes the primary demo |
 | 5 Dec | December 2026 Velocity snapshot with sector conditions (#36); analyst assessment with attainable ranges. VCBench experiment protocol frozen; synthetic NZ panel started |
 | 6–10 Dec | Synthetic NZ panel v2.1 → v2.2 → v2.3 with independent review; VCBench ladder finished |
-| **10 Dec** | **PR #37 (VCBench baselines) and PR #38 (synthetic NZ panel) merged into `main`** |
+| **10 Dec** | **PR #37 (VCBench baselines) and PR #38 (synthetic NZ panel) merged into `main`** (#39 tidy-ups follow) |
+| 11 Dec | Velocity rubric v2 (42 rated, 12 unknown, #41); two named frameworks & whole-team rubric (#42: Upstock 0.6616, 97.2% first) |
+| 12 Dec | Layered README with Case 2 leading & Velocity second (#43); unknown ratings as open state (#44); range chart & one-click evidence (#45); `index.html` GitHub Pages landing page (#46); Case 1 review notes (#47); derived evidence tags (#48) |
+| 13 Dec | Weight reasons & conviction (#49); printable memos per company (#50); raw-text decision record `-0.0` fix, honest *Unreviewed draft* / *Independent source* tags, Velocity listing order (#51) |
+| 14 Dec | Case 2 *claims-shaken* second reading (#52: Upstock 78.6% / 86.2% first); *Screening memo* retitle & signed Upstock thesis (#53) |
+| **15 Dec** | **Velocity owner claim review (40 accepted, 2 corrected) & rubric v3 (#54); Case 3 off README/`index.html`, shorter README, "What is core", 7 archived design notes (#55)** |
 
 ---
 
@@ -491,10 +494,10 @@ Version 2 of this format (DD4) is described in Part 8.
 | Case | What | Status |
 | --- | --- | --- |
 | 1 | Four NZ deep-tech startups, the September 2026 coursework study | The engine's main regression test |
-| 2 | Eight NZ startups, public information as of 4 November 2026 | The mature demonstration with every feature |
-| 3 | Five NZ first rounds, beside what happened next | A look-back showcase, not validation |
+| 2 | Eight NZ startups, public information as of 4 November 2026 | **Showcase lead** (with *claims-shaken* sibling and Upstock memo) |
+| 3 | Five NZ first rounds, beside what happened next | Historical look-back only; off README and landing page (D8) |
 | 4 | Model suggestions reviewed by a person (invented data) | Workflow demonstration |
-| 5 | Velocity $100k Challenge winners, 2025–2026 | **The primary current demo** (Part 11) |
+| 5 | Velocity $100k Challenge winners, 2025–2026 | **Second showcase** (pre-seed with unknowns, Part 11) |
 
 ## 7.1 Case 1: the original deep-tech study
 
@@ -513,13 +516,13 @@ Described in Part 2. Forever Harvest 0.7227, Outlier Space 0.6599, Kura Dynamics
 - *Classes fixed before rating:* Prioritise ≥ 0.60, Monitor ≥ 0.40, Not now.
 - *Evidence:* 154 sourced claims, 2 disputed left open, 33 outdated marked.
 
-**Results:**
-- Upstock leads under both partners and is the only *Prioritise* (0.6414 Technical/IP-led), but on evidence over a year old, so say that first.
-- The middle is close: neighbours swap for 0.01–0.04 of total weight; six companies are too close to separate.
-- Under Commercial, Hectre rises to second, less than 0.001 below *Prioritise*.
+**Results (original 4–5 November baseline, and 11 December team-rubric update):**
+- Upstock leads under both partners and is the only *Prioritise* (0.6414 Technical/IP-led originally; **0.6616** after the 11 December whole-team rubric #42, which also moved Scentian Bio and Kea Aerospace up one team step), but on evidence over a year old, so say that first.
+- The middle is close: neighbours swap for 0.01–0.04 of total weight; six companies overlap in rank (including Hnry).
+- Under Commercial, Hectre rises to second, less than 0.001 below *Prioritise* (0.0009 in Builder view).
 - Hnry fails the mandate and keeps its ranking place with the failure beside it. Kea is *Not now*; everyone else *Monitor*.
-- PROMETHEE II also puts Upstock first. SMAA-2: first in 93% of draws of the stated uncertainty.
-- 71 of 128 scored ratings rest on judgement alone.
+- PROMETHEE II also puts Upstock first. SMAA-2: first in 93% of draws originally, **97.2%** after #42 when only judgement ratings vary. In a second, labelled reading (`examples/nz_venture_screening_claims_shaken/`, #52) where the 25 company-reported or outdated ratings can also move one level, Upstock stays first in **78.6%** of draws under Technical/IP-led and **86.2%** under Commercial/traction-led (85.0% and 91.1% in *Prioritise*), with its rank range reaching the middle group.
+- 71 of 128 scored ratings rest on judgement alone; 154 sourced claims carry derived tags (82 *Judgement*, 40 *Independent source*, 30 *Company-reported*, 2 *Unreviewed draft* as of #51), weight profiles carry one-line reasons and medium conviction (#49), and Upstock's [screening memo](https://spar473.github.io/venture-frame/cases/memos/case-2/upstock.html) carries the owner's signed thesis (#53).
 
 **The Scentian correction (2 December).** The review found that the original source (Scoop) never supported "offshore markets named". A source from before the as-of date was found instead: the NZ Tech Podcast of 9 June 2026, where the CEO says pilots are "predominantly in the US" (computer-generated transcript). The rung was kept and the numbers did not change. Open expert question: do US pilots count as a named target market? Scoop sources were also replaced (#27) because their free licence covers personal use only.
 
@@ -537,7 +540,7 @@ Same rubrics and partners as Case 2. Sources count only if published from 12 mon
 | RosterLab | 4 (0.2328) | 4 (0.1652) | Larger round raised (2024-11-27) |
 | Helico | 5 (0.1921) | 5 (0.1518) | Liquidator appointed (2025-12-19) |
 
-All five fall in *Not now* (the classes were set for a fund's current pipeline). Croptide and Argo Navis swap for a weight change of 0.004. The report states plainly that five hand-picked cases cannot show predictive validity, and that the "nothing public → lowest rung" rule biases against companies that later closed, because they leave fewer traces.
+**Note (11–15 December):** The #42 whole-team rubric re-rating (8 cells from new in-window sources) updated Case 3's Technical/IP-led scores to Vertus Energy 0.3969, Croptide 0.3731, RosterLab 0.3432, Argo Navis 0.3073, Helico 0.1921 (neighbours 2.4–11.5 points apart). Because its ratings were drafted with the outcomes known, owner decision **D8** (#55, 15 December) removed Case 3 from the README and landing page; its brief, report, example and tests remain in the repository.
 
 ## 7.4 Case 4: model suggestions reviewed by a person
 
@@ -858,7 +861,7 @@ Left out on purpose: founder success scores (different unit, personal-data risk)
 
 ---
 
-# Part 11. The Velocity case in depth (the current primary demo)
+# Part 11. The Velocity case in depth (the second showcase: pre-seed with unknowns)
 
 ## 11.1 Why Velocity
 
@@ -907,6 +910,13 @@ So the owner chose a **hypothetical generalist NZ pre-seed/seed fund** mandate (
 Example diligence questions from the briefs: IVF ("does the decision-support workflow improve how embryologists work across clinics?"), Space Optics ("how much technical and commercial risk remains between ground qualification and paid mission use?"), NextPlay ("does audience engagement repeat across events, and can it support sponsor or broadcaster renewals?").
 
 **Take-away:** the two main cases are the same machine meeting different amounts of evidence. Thin evidence tells you what to ask; denser evidence tells you how to decide. Both are honest.
+
+### 11.3 Mid-December refinements (#41–#55)
+
+Between 11 and 15 December the Velocity analyst case moved from its initial 38/16 build to an owner-reviewed, second-place showcase behind Case 2:
+- **Rubric v2 (#41, 11 December):** rewrote the nine scales for pre-seed evidence so rungs 1–5 all occur, yielding **42 rated cells and 12 explicit unknowns** (economics and reachable opportunity) with disclosed judgement rungs for a separate judgement reading, and certifying two tiers under Generalist.
+- **UI and wording (#43–#46, #51):** Results opens directly on Analyst view with a range chart on `[0, 1]`, alternatives listed by score floor (`listing_order`, Breast MRI first), and missing ratings shown as a blue **12 unknown** state rather than an error; Case 2 leads the README/landing page and Velocity follows second.
+- **Weight reasons, memos and owner review (#49–#50, #53–#54):** added one-line reasons and conviction (`high`/`low`/`medium`) in `weight_reasons.json`, generated printable **Screening memos** (`cases/memos/velocity/`), and recorded the owner's claim-by-claim review on 15 December (`reviews.json`: 40 accepted, 2 corrected) plus **rubric v3** for solution advantage and buyer. The 8 second-source claims remain unreviewed supporting drafts because the engine accepts one claim per cell. Updated Generalist attainable ranges: **Automated Breast MRI Reporting** 0.4375–0.5875, **Deployable Space Optics** 0.4250–0.5750, **NextPlay (Pollsport)** 0.4200–0.5700, **IVF Decision Support Tool** 0.3500–0.5000, **Tango** 0.2200–0.3700, **Scentsation** 0.1750–0.3250.
 
 ---
 
@@ -1023,6 +1033,11 @@ On 4–5 December the owner wanted deeper data and AI engineering tested **witho
 | 8 Dec | Add the screener-rating layer as panel v2.2 with pre-registered noise levels and shuffle controls |
 | 9 Dec | v2.3 to start with an erratum and make the oracle check the main part |
 | 10 Dec | Merge PR #37, rebase the synthetic chain, merge PR #38, regenerate the graph once |
+| 11 Dec | Pre-seed rubric v2 (#41); two named frameworks & whole-team rubric (#42); Case 2 leads the showcase, Velocity second (#43) |
+| 12 Dec | Derived evidence tags (**D1**, #48): *Independent source*, *Company-reported*, *Judgement*, *Unreviewed draft*, *Unknown*; weight reasons & conviction (#49); no hosted demo (**D7**, GitHub Pages reports/memos + local laptop demo) |
+| 13 Dec | Decision panel reads raw file text so `-0.0` survives the seal (**D2**, #51); unreviewed beats judgement in tag derivation (#51); scope cuts (**D3**: feasible weight ranges, contradiction finder, ranged what-if, panel v2.3 review, feature 8) |
+| 14 Dec | Case 2 *claims-shaken* second reading (**D4**, #52); *Screening memo* title & signed Upstock thesis (**D5**, #53); Velocity company names & memos stay public (**D6**) |
+| 15 Dec | Owner claim-by-claim review of Velocity + rubric v3 (#54); Case 3 off README & landing page (**D8**, #55) |
 
 ---
 
@@ -1030,7 +1045,7 @@ On 4–5 December the owner wanted deeper data and AI engineering tested **witho
 
 ## 16.1 Shown
 
-- The engine computes what it claims: reproduction of the coursework study, independent oracles, 969 byte-identical outputs across platforms, 766 valid mutation anchors, golden reports.
+- The engine computes what it claims: reproduction of the coursework study, independent oracles, 969 byte-identical outputs across Linux and native Windows (`ci.yml`), 767 valid mutation anchors, golden reports, printable screening memos and a claims-shaken sensitivity reading.
 - Decision confidence, robustness bands and attainable ranges are faithful readings of the stated model and uncertainty.
 - On synthetic data with known truth, the calibration (DD5), revealed-preference (DD8) and trade-off (DD11) methods recover planted weights with roughly nominal interval coverage, and censoring-aware fitting avoids biases that shortcuts introduce.
 - How weight uncertainty is written down changes conclusions far more than the choice between bands and a true Dirichlet.
@@ -1041,9 +1056,9 @@ On 4–5 December the owner wanted deeper data and AI engineering tested **witho
 - **Nothing predicts success.** No method here has been tested for predictive validity on real outcomes. Five first-round cases and a winners-only cohort cannot establish it.
 - **"Validated"** applies only to synthetic proofs: they show the code works, not that the method is right for real partners.
 - **The sample-size figure** (several hundred to about 1,000 calls per decider) is synthetic.
-- **No second rater** has rated any cell, so no reliability (α) and no classifier accuracy can be claimed.
+- **No independent second rater** has rated any cell, so no inter-rater reliability (α) and no classifier accuracy can be claimed. (Velocity's 42 ratings carry the author's own review of 15 December; Case 2's reviews are the author's own; Case 3 remains unreviewed drafts.)
 - **No time saving has been measured.** The weakest review lens was VC time saving (2/5).
-- **No outside user** has used the tool.
+- **No outside user** has tested the tool yet (one session planned for early January).
 - **Mutation:** no full campaign pass is claimed unless every group finished with 0 survived and 0 invalid.
 - DD10's pooled coverage figures should not be quoted with confidence intervals.
 
@@ -1067,25 +1082,24 @@ On 4–5 December the owner wanted deeper data and AI engineering tested **witho
 
 ---
 
-# Part 17. Where things stand on 10 December 2026, and what comes next
+# Part 17. Where things stand on 16 December 2026, and what comes next
 
 ## 17.1 State
 
-- `main` = `bd9413d`. Last merges: #34–#36 (Velocity, 4–5 December), #37 (VCBench, 10 December), #38 (synthetic NZ panel, 10 December).
-- Case 2 numbers unchanged since 26 November: Upstock 0.6414; first-place share 0.9302 stated, 0.8485 high-conviction prior, 0.7632 low, 0.4038 ranking-only.
-- Velocity analyst assessment is the primary demo; award-day and first December builds stay reproducible as historical snapshots.
+- `main` = `0ff88dc` (PR #55). Key additions since 10 December (#41–#55): Case 2 leads the showcase (`0.6616`, `0.972` first-place share; `0.7861` / `0.8615` *claims-shaken*), Velocity rubric v2 & v3 with owner claim review (42 rated, 12 unknown, Breast MRI `0.4375–0.5875`), derived honest evidence tags, weight reasons and conviction, printable Screening memos with Upstock's signed thesis, raw-text decision record opening, shorter README + `index.html` landing page + *What is core* in `docs/architecture/overview.md`, and Case 3 removed from public pages (**D8**).
+- Scope cuts (**D3**): feasible weight ranges, contradiction finder, ranged sensitivity/what-if, panel v2.3 independent review and feature 8 were cut; open-cell priority was folded into Open Questions; no hosted demo will be built (**D7**).
 
-## 17.2 Small open items
+## 17.2 Remaining wrap-up items (target: ready by mid-January 2027)
 
-- A README pointer to `experiments/synthetic_nz`.
-- Fix the v2.2 test scratch folder.
-- An independent review of panel v2.3.
-- Read VCBench's terms before any Kaggle upload or leaderboard submission.
-- S3 tidy-ups from the review ("1 claims", doubled parentheses, a cheaper navigation test, a macOS rebuild-noise check), the "elicitation recorded" flag computed in Python rather than React, architecture contract tests.
+- Clean up remaining Case 3 doc mentions (`docs/vc-demo-walkthrough.md`, `docs/user-guide.md`, `cases/README.md`, `examples/README.md`).
+- Method-clarity wording: document where class boundaries come from, replace "too close to separate" with "overlapping rank ranges", and label Velocity weights *illustrative weights, owner's reasons* with swing-phrased reasons.
+- Run one outside analyst/associate user session in early January and fix what it finds in the same week.
+- Run a final multi-perspective re-review plus the 13 December checklist (H1–H6), keep this story document current, and decide on `CLAUDE.md` → `AGENTS.md`.
+- Kept out of scope for January: read VCBench terms before any Kaggle/leaderboard submission; independent second rater (`scripts/rater_kit.py`).
 
-## 17.3 The December feature plan (not yet started)
+## 17.3 Earlier December feature plan (superseded by D3 cuts)
 
-From the 4 December handover, in order: a Claude Code setup PR (CLAUDE.md refresh, permissions, hooks for the CI checks and number gate, a `start-feature` skill, PR template); feature 8 (stress scenarios and a reader check); feature 3 (feasible weight ranges and a contradiction finder, which would separate genuine contradictions from prior pull); feature 7 (name-swap); feature 6 (NZBN crosswalk); feature 1 (precedent panel); feature 9 (open-cell priority: which unknown rating would narrow a range most); feature 2 (pre-committee brief); features 5 and 4 at the cut line. Features 1, 2, 3 and 9 are the priority and should not be cut. January: an optional read-only MCP server over existing services, a full review re-run and theory consolidation.
+The 4 December handover's larger feature list was narrowed in **D3** (13 December) to the focused wrap-up above so the core screening path, memos and evidence caveats are crisp and demo-ready for early 2027.
 
 ## 17.4 Questions for expert review (planned for early 2027)
 
@@ -1157,8 +1171,9 @@ DD2 (second blind rater and α); DD6 on a real cohort; DD7/DD8 on a real decisio
 | Number | What it is |
 | --- | --- |
 | 0.7227 | Forever Harvest's value in Case 1 (reproduces the coursework) |
-| 0.6414 | Upstock's value, Case 2 Technical/IP-led |
-| 0.9302 / 0.8485 / 0.7632 / 0.4038 | Upstock first-place share: stated / high-conviction prior / low-conviction prior / ranking only |
+| 0.6616 / 0.6414 | Upstock's value, Case 2 Technical/IP-led (after #42 whole-team rubric / original 4 Nov baseline) |
+| 0.972 / 0.7861 / 0.8615 | Upstock first-place share (#42 stated / #52 *claims-shaken* Technical / Commercial) |
+| 0.9302 / 0.8485 / 0.7632 / 0.4038 | Pre-11-Dec Upstock first-place share: stated / high-conviction prior / low-conviction prior / ranking only |
 | 100% / 93% / 74% / 42% | DD1: Upstock first under typed intervals / κ = 20 / unknown / ranking only |
 | 555 / 136 / 47 | κ for high / medium / low conviction on Case 2's top level |
 | 71 of 128 | Case 2 ratings resting on judgement alone |
@@ -1173,10 +1188,10 @@ DD2 (second blind rater and α); DD6 on a real cohort; DD7/DD8 on a real decisio
 | 0.564 vs 0.5 | DD11 error ratio after 15 questions vs pre-registered bar (missed) |
 | 289 of 310 (93%) | DD12 labels that were "not enough evidence" |
 | 0.289 | VCBench AP of TF-IDF + logistic regression (nothing beat it) |
-| 0.3325–0.4825 | IVF Decision Support Tool's attainable range, Velocity Generalist |
-| 38 / 16 | Velocity analyst draft judgements / explicit unknowns |
-| 969 of 969 | Byte-identical historical outputs |
-| 766 of 766 | Valid mutation anchors |
+| 0.4375–0.5875 | Automated Breast MRI Reporting's attainable range, Velocity Generalist (#54 rubric v3) |
+| 42 / 12 | Velocity analyst owner-reviewed ratings / explicit unknowns (#41, #54) |
+| 969 of 969 | Byte-identical historical outputs (Linux and native Windows) |
+| 767 of 767 | Valid mutation anchors |
 | 2,811 | Python tests passed (4 December baseline) |
 | 0.073 [0.061, 0.087] | Synthetic panel v2.3: pooled low-minus-high noise contrast against the generator's truth |
 
@@ -1209,6 +1224,23 @@ DD2 (second blind rater and α); DD6 on a real cohort; DD7/DD8 on a real decisio
 | #36 | 5 Dec | December 2026 snapshot (sector conditions) and the analyst assessment with attainable ranges |
 | #37 | 10 Dec | Experiment: VCBench ML baselines |
 | #38 | 10 Dec | Synthetic NZ venture panel v2.1 to v2.3 |
+| #39 | 10 Dec | `synthetic_nz` README section and temp-folder test scratch |
+| #40 | 11 Dec | Dated project story (`docs/story.md`) |
+| #41 | 11 Dec | Velocity analyst case rated against pre-seed rubric v2 (42 rated, 12 unknown) |
+| #42 | 11 Dec | Two named frameworks (pre-seed; seed to Series A); whole-team rubric for Cases 2 & 3 |
+| #43 | 12 Dec | Layered README: Case 2 leads, Velocity second; tours to `docs/velocity-walkthrough.md` |
+| #44 | 12 Dec | Unknown ratings shown as open state; Velocity start card opens Analyst Results |
+| #45 | 12 Dec | Range chart on Results; "No single order yet"; one-click bundled evidence |
+| #46 | 12 Dec | Root `index.html` landing page for GitHub Pages; one product name ("Venture Frame") |
+| #47 | 12 Dec | Case 1 evidence review notes (no number changes) |
+| #48 | 12 Dec | Derived evidence tag on every rating (no schema change) |
+| #49 | 13 Dec | Weight reasons and conviction (`weight_reasons.json` beside each builder) |
+| #50 | 13 Dec | Printable memo per company (`brief_service`, `mcda report brief`, `cases/memos/`) |
+| #51 | 13 Dec | Raw-text decision record opening (`-0.0` fix); honest tags; README fixes; Velocity listing order & 12 unknown |
+| #52 | 14 Dec | Case 2 *claims-shaken* second reading (`nz_venture_screening_claims_shaken`) |
+| #53 | 14 Dec | "Screening memo" title; signed Upstock thesis in `theses.json`; "80% rank band" |
+| #54 | 15 Dec | Owner's Velocity claim review (`reviews.json`: 40 accepted, 2 corrected) and rubric v3 |
+| #55 | 15 Dec | Case 3 off README & `index.html`; shorter README; *What is core* in overview; 7 design notes archived |
 
 # Appendix D. Where everything lives
 
