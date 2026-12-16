@@ -2,7 +2,7 @@
 
 **Research, decisions, processes and methods, from the first DECERNS study to 16 December 2026**
 
-*A dated snapshot, as of 16 December 2026 (`main` = `0ff88dc`, merge of PR #55). The body through 10 December (`bd9413d`, PR #38) was compiled from the repository, its design notes and the project's planning records; later updates (#39 to #55) record what shipped in December. Where a figure was an owner's report of an agent's work and not something checked independently, it says so. Read it as history: the code and the design notes under `docs/design/` are the source of truth.*
+*A dated snapshot, as of 16 December 2026 (`main` = `2dd6e86`, merge of PR #58; PRs #39 to #60). The body through 10 December (`bd9413d`, PR #38) was compiled from the repository, its design notes and the project's planning records; later updates (#39 to #60) record what shipped in December. Where a figure was an owner's report of an agent's work and not something checked independently, it says so. Read it as history: the code and the design notes under `docs/design/` are the source of truth.*
 
 ---
 
@@ -24,13 +24,13 @@ If you only have ten minutes, read **Part 1** (the story on one page) and **Part
 | 8 | The evidence-backed weighting programme (deep dives 1 to 12) |
 | 9 | How the work is verified (tests, oracles, byte identity, mutation, pre-registration) |
 | 10 | The research landscape and where Venture Frame fits |
-| 11 | The Velocity case in depth (the current primary demo) |
+| 11 | The Velocity case in depth (the second showcase: pre-seed with unknowns) |
 | 12 | Experiments beside the product: VCBench and the synthetic NZ panel |
 | 13 | The sister project, Venture Evidence Explorer (VEE) |
 | 14 | How the work was run: people, AI agents and process |
 | 15 | Decision log (dated) |
 | 16 | What has been shown, what has not, and honest limitations |
-| 17 | Where things stand on 10 December 2026, and what comes next |
+| 17 | Where things stand on 16 December 2026, and what comes next |
 | A | Glossary |
 | B | Key numbers cheat sheet |
 | C | Pull request history |
@@ -40,7 +40,7 @@ If you only have ten minutes, read **Part 1** (the story on one page) and **Part
 
 # Part 1. The story on one page
 
-**What Venture Frame is.** A local, offline decision-support tool for the first screen of early-stage ventures. An investment team states its criteria, writes a rubric for each one, attaches every rating to a dated public source, and states how much each criterion matters. The tool then ranks the ventures, sorts them into classes such as *Prioritise for diligence*, checks hard mandate rules beside the ranking, and, most importantly, says **how settled each call is**: whether a lead is solid, whether a group of ventures is too close to separate, and exactly which weight or rating would flip the order.
+**What Venture Frame is.** A local, offline decision-support tool for the first screen of early-stage ventures. An investment team states its criteria, writes a rubric for each one, attaches every rating to a dated public source, and states how much each criterion matters. The tool then ranks the ventures, sorts them into classes such as *Prioritise for diligence*, checks hard mandate rules beside the ranking, and, most importantly, says **how settled each call is**: whether a lead is solid, whether a group of ventures has overlapping rank ranges, and exactly which weight or rating would flip the order.
 
 **What it is not.** It does not recommend investments, estimate the chance that a company succeeds, or forecast returns. Every number it shows is a statement about the stated preferences and the stated evidence, never a prediction. The app never calls an AI model. A model's output can enter only as a proposal that a person accepts, edits or rejects.
 
@@ -94,6 +94,7 @@ If you only have ten minutes, read **Part 1** (the story on one page) and **Part
 | 13 Dec | Weight reasons & conviction (#49); printable memos per company (#50); raw-text decision record `-0.0` fix, honest *Unreviewed draft* / *Independent source* tags, Velocity listing order (#51) |
 | 14 Dec | Case 2 *claims-shaken* second reading (#52: Upstock 78.6% / 86.2% first); *Screening memo* retitle & signed Upstock thesis (#53) |
 | **15 Dec** | **Velocity owner claim review (40 accepted, 2 corrected) & rubric v3 (#54); Case 3 off README/`index.html`, shorter README, "What is core", 7 archived design notes (#55)** |
+| **16 Dec** | **Case 3 off remaining reader docs (#57); P12 method clarity — class boundaries, "overlapping rank ranges", Velocity swing-phrased reasons (#58); `docs/story.md` refresh (#59); rules moved to `AGENTS.md` (#60)** |
 
 ---
 
@@ -1086,15 +1087,13 @@ On 4–5 December the owner wanted deeper data and AI engineering tested **witho
 
 ## 17.1 State
 
-- `main` = `0ff88dc` (PR #55). Key additions since 10 December (#41–#55): Case 2 leads the showcase (`0.6616`, `0.972` first-place share; `0.7861` / `0.8615` *claims-shaken*), Velocity rubric v2 & v3 with owner claim review (42 rated, 12 unknown, Breast MRI `0.4375–0.5875`), derived honest evidence tags, weight reasons and conviction, printable Screening memos with Upstock's signed thesis, raw-text decision record opening, shorter README + `index.html` landing page + *What is core* in `docs/architecture/overview.md`, and Case 3 removed from public pages (**D8**).
+- `main` = `2dd6e86` (PR #58). Key additions since 10 December (#41–#60): Case 2 leads the showcase (`0.6616`, `0.972` first-place share; `0.7861` / `0.8615` *claims-shaken*), Velocity rubric v2 & v3 with owner claim review (42 rated, 12 unknown, Breast MRI `0.4375–0.5875`), derived honest evidence tags, weight reasons and conviction, printable Screening memos with Upstock's signed thesis, raw-text decision record opening, shorter README + `index.html` landing page + *What is core* in `docs/architecture/overview.md`, Case 3 removed from public pages (**D8**, #55/#57), P12 method-clarity wording (*overlapping rank ranges*, class-boundary origins, Velocity *illustrative weights, owner's reasons* phrased as swings, #58), and project rules moved to `AGENTS.md` (#60).
 - Scope cuts (**D3**): feasible weight ranges, contradiction finder, ranged sensitivity/what-if, panel v2.3 independent review and feature 8 were cut; open-cell priority was folded into Open Questions; no hosted demo will be built (**D7**).
 
 ## 17.2 Remaining wrap-up items (target: ready by mid-January 2027)
 
-- Clean up remaining Case 3 doc mentions (`docs/vc-demo-walkthrough.md`, `docs/user-guide.md`, `cases/README.md`, `examples/README.md`).
-- Method-clarity wording: document where class boundaries come from, replace "too close to separate" with "overlapping rank ranges", and label Velocity weights *illustrative weights, owner's reasons* with swing-phrased reasons.
-- Run one outside analyst/associate user session in early January and fix what it finds in the same week.
-- Run a final multi-perspective re-review plus the 13 December checklist (H1–H6), keep this story document current, and decide on `CLAUDE.md` → `AGENTS.md`.
+- Run one outside analyst/associate user session in early January (P11) and fix what it finds in the same week.
+- Run a final pre-freeze review (P13) and tag a release if the owner decides to.
 - Kept out of scope for January: read VCBench terms before any Kaggle/leaderboard submission; independent second rater (`scripts/rater_kit.py`).
 
 ## 17.3 Earlier December feature plan (superseded by D3 cuts)
@@ -1149,6 +1148,7 @@ DD2 (second blind rater and α); DD6 on a real cohort; DD7/DD8 on a real decisio
 | **MCMC** | Markov chain Monte Carlo: sampling a posterior by a guided random walk |
 | **Mutation testing** | Deliberately breaking the code to check that a test notices |
 | **Number gate** | Stop if any stored, tested or displayed number moves by more than 10⁻¹², or any rank or class changes |
+| **Overlapping rank ranges** | Ventures whose 80% rank ranges share at least one rank (previously labelled "Too close to separate") |
 | **Partial value** | A criterion's measurement turned into a 0-to-1 score by its value function |
 | **Pre-registration** | Writing down the question, metric, seeds and pass bar before running |
 | **PROMETHEE II** | Outranking method: net flow from pairwise preference degrees |
@@ -1163,7 +1163,6 @@ DD2 (second blind rater and α); DD6 on a real cohort; DD7/DD8 on a real decisio
 | **Sidecar** | A separate strict JSON file next to a project (evidence, reference sets, weight samples...) |
 | **SMAA-2** | Stochastic multicriteria acceptability analysis: rank shares under sampled inputs |
 | **Swing weight** | The importance of moving one criterion from worst to best over its stated range |
-| **Too close to separate** | Ventures whose 80% rank ranges overlap |
 | **Value function** | The mapping from a measurement to a 0-to-1 partial value |
 
 # Appendix B. Key numbers cheat sheet
@@ -1241,6 +1240,10 @@ DD2 (second blind rater and α); DD6 on a real cohort; DD7/DD8 on a real decisio
 | #53 | 14 Dec | "Screening memo" title; signed Upstock thesis in `theses.json`; "80% rank band" |
 | #54 | 15 Dec | Owner's Velocity claim review (`reviews.json`: 40 accepted, 2 corrected) and rubric v3 |
 | #55 | 15 Dec | Case 3 off README & `index.html`; shorter README; *What is core* in overview; 7 design notes archived |
+| #57 | 16 Dec | Case 3 removed from remaining reader-facing docs (`vc-demo-walkthrough`, `user-guide`, `cases/README`, `examples/README`) |
+| #58 | 16 Dec | P12 method clarity: class boundaries, "overlapping rank ranges" wording & Case 2 reports, Velocity swing-phrased weight reasons |
+| #59 | 16 Dec | Update `docs/story.md` through PR #55 |
+| #60 | 16 Dec | Move project rules from `CLAUDE.md` to `AGENTS.md` |
 
 # Appendix D. Where everything lives
 
