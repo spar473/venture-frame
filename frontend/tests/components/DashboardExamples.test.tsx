@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { api } from "../../src/api/client";
+import { ApiError, api } from "../../src/api/client";
 import type { ExampleInfo, ProjectDocument } from "../../src/api/types";
 import { Dashboard } from "../../src/components/Dashboard";
 import { viewIntent } from "../../src/state/viewMode";
@@ -74,6 +74,18 @@ it("opens an already-stored start-card example directly in Analyst view without 
   fireEvent.click(await screen.findByRole("button", { name: /^Venture screening/ }));
   await waitFor(() => expect(open).toHaveBeenCalledWith(study.project_id));
   expect(imported).not.toHaveBeenCalled();
+  expect(viewIntent(study.project_id).view).toBe("analyst");
+});
+
+it("opens an already-stored start-card example directly in Analyst view on 409 PROJECT_EXISTS", async () => {
+  const study: ExampleInfo = { ...velocity, name: "nz_venture_screening", project_id: "nz_venture_screening_study", title: "Venture screening: NZ startups" };
+  vi.mocked(api.examples).mockResolvedValue([study, velocity]);
+  vi.spyOn(api, "importExample").mockRejectedValue(new ApiError(409, "PROJECT_EXISTS", "Already exists"));
+  const open = vi.fn();
+  render(<Dashboard onOpen={open} />);
+  fireEvent.click(await screen.findByRole("button", { name: /^Venture screening/ }));
+  await waitFor(() => expect(open).toHaveBeenCalledWith(study.project_id));
+  expect(screen.queryByText("Example already added")).toBeNull();
   expect(viewIntent(study.project_id).view).toBe("analyst");
 });
 

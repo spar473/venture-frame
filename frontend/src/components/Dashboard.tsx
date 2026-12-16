@@ -158,9 +158,25 @@ export function Dashboard({ onOpen }: Props) {
     }
   }
 
-  function openStartExample(ex: ExampleInfo) {
-    if (list?.projects.some((p) => p.id === ex.project_id)) openExample(ex, ex.project_id);
-    else void addExample(ex, "error");
+  async function openStartExample(ex: ExampleInfo) {
+    try {
+      const current = list ?? (await api.listProjects());
+      if (current.projects.some((p) => p.id === ex.project_id)) {
+        openExample(ex, ex.project_id);
+        return;
+      }
+      const doc = await api.importExample(ex.name, "error");
+      setDialog({ kind: "none" });
+      openExample(ex, doc.project.id);
+    } catch (e) {
+      if (e instanceof ApiError && e.code === "PROJECT_EXISTS") {
+        setDialog({ kind: "none" });
+        openExample(ex, ex.project_id);
+      } else {
+        setDialog({ kind: "none" });
+        fail(e);
+      }
+    }
   }
 
   return (
@@ -187,7 +203,7 @@ export function Dashboard({ onOpen }: Props) {
                 key={card.name}
                 type="button"
                 className="starter-card"
-                onClick={() => openStartExample(card.example)}
+                onClick={() => void openStartExample(card.example)}
               >
                 <StarterIcon id={card.name} />
                 <span className="starter-title">{card.title}</span>
