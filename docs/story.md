@@ -2,7 +2,7 @@
 
 **Research, decisions, processes and methods, from the first DECERNS study to 16 December 2026**
 
-*A dated snapshot, as of 16 December 2026 (`main` = `2dd6e86`, merge of PR #58; PRs #39 to #60). The body through 10 December (`bd9413d`, PR #38) was compiled from the repository, its design notes and the project's planning records; later updates (#39 to #60) record what shipped in December. Where a figure was an owner's report of an agent's work and not something checked independently, it says so. Read it as history: the code and the design notes under `docs/design/` are the source of truth.*
+*A dated snapshot, as of 16 December 2026 (`main` = `21c056c`, merge of PR #61; PRs #39 to #61). The body through 10 December (`bd9413d`, PR #38) was compiled from the repository, its design notes and the project's planning records; later updates (#39 to #61) record what shipped in December. Where a figure was an owner's report of an agent's work and not something checked independently, it says so. Read it as history: the code and the design notes under `docs/design/` are the source of truth.*
 
 ---
 
@@ -1087,7 +1087,8 @@ On 4–5 December the owner wanted deeper data and AI engineering tested **witho
 
 ## 17.1 State
 
-- `main` = `2dd6e86` (PR #58). Key additions since 10 December (#41–#60): Case 2 leads the showcase (`0.6616`, `0.972` first-place share; `0.7861` / `0.8615` *claims-shaken*), Velocity rubric v2 & v3 with owner claim review (42 rated, 12 unknown, Breast MRI `0.4375–0.5875`), derived honest evidence tags, weight reasons and conviction, printable Screening memos with Upstock's signed thesis, raw-text decision record opening, shorter README + `index.html` landing page + *What is core* in `docs/architecture/overview.md`, Case 3 removed from public pages (**D8**, #55/#57), P12 method-clarity wording (*overlapping rank ranges*, class-boundary origins, Velocity *illustrative weights, owner's reasons* phrased as swings, #58), and project rules moved to `AGENTS.md` (#60).
+- `main` = `21c056c` (PR #61). Key additions since 10 December (#41–#61): Case 2 leads the showcase (`0.6616`, `0.972` first-place share; `0.7861` / `0.8615` *claims-shaken*), Velocity rubric v2 & v3 with owner claim review (42 rated, 12 unknown, Breast MRI `0.4375–0.5875`), derived honest evidence tags, weight reasons and conviction, printable Screening memos with Upstock's signed thesis, raw-text decision record opening, shorter README + `index.html` landing page + *What is core* in `docs/architecture/overview.md`, Case 3 removed from public pages (**D8**, #55/#57), P12 method-clarity wording (*overlapping rank ranges*, class-boundary origins, Velocity *illustrative weights, owner's reasons* phrased as swings, #58), project rules moved to `AGENTS.md` (#60), and the Case 2 README/landing screenshot refreshed to match (#61).
+- **PR #58 byte-identity clarification (`0ff88dc` → `2dd6e86`):** `scripts/byte_identity.py --portable` confirmed `969 of 969` outputs byte-identical across the 4 classic bundled examples (`nz_deeptech_vc`, `supplier_selection`, `infrastructure_procurement`, `supplier_qualification`), which do not include Case 2, Velocity, screening reports or memos. Direct comparison of `0ff88dc` against `2dd6e86` confirmed that PR #58 changed only the expected wording/prose outputs: 4 wording lines in both Case 2 HTML reports (`tests/fixtures/screening_report_nz_venture_screening.html` and `cases/2-venture-screening/screening-report.html`, owner-approved as **D9**), the two Linux Playwright screenshot baselines, and the Velocity project/report/memo weight-label and swing-reason prose, while all Case 2 scores, ranks, robustness outputs and Velocity attainable score ranges stayed identical.
 - Scope cuts (**D3**): feasible weight ranges, contradiction finder, ranged sensitivity/what-if, panel v2.3 independent review and feature 8 were cut; open-cell priority was folded into Open Questions; no hosted demo will be built (**D7**).
 
 ## 17.2 Remaining wrap-up items (target: ready by mid-January 2027)
@@ -1189,7 +1190,7 @@ DD2 (second blind rater and α); DD6 on a real cohort; DD7/DD8 on a real decisio
 | 0.289 | VCBench AP of TF-IDF + logistic regression (nothing beat it) |
 | 0.4375–0.5875 | Automated Breast MRI Reporting's attainable range, Velocity Generalist (#54 rubric v3) |
 | 42 / 12 | Velocity analyst owner-reviewed ratings / explicit unknowns (#41, #54) |
-| 969 of 969 | Byte-identical historical outputs (Linux and native Windows) |
+| 969 of 969 | Byte-identical historical outputs across the 4 classic bundled examples on Linux and native Windows (`scripts/byte_identity.py`; excludes Case 2/Velocity reports and memos) |
 | 767 of 767 | Valid mutation anchors |
 | 2,811 | Python tests passed (4 December baseline) |
 | 0.073 [0.061, 0.087] | Synthetic panel v2.3: pooled low-minus-high noise contrast against the generator's truth |
@@ -1244,6 +1245,7 @@ DD2 (second blind rater and α); DD6 on a real cohort; DD7/DD8 on a real decisio
 | #58 | 16 Dec | P12 method clarity: class boundaries, "overlapping rank ranges" wording & Case 2 reports, Velocity swing-phrased weight reasons |
 | #59 | 16 Dec | Update `docs/story.md` through PR #55 |
 | #60 | 16 Dec | Move project rules from `CLAUDE.md` to `AGENTS.md` |
+| #61 | 16 Dec | Refresh Case 2 summary JPEG (*Overlapping rank ranges*) and update `docs/story.md` through PR #60 |
 
 # Appendix D. Where everything lives
 
