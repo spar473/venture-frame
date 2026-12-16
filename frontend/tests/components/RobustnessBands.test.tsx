@@ -61,14 +61,14 @@ describe("group markers", () => {
   it("join adjacent members under one label", () => {
     const markers = groupMarkers(order, layoutOf(robustness()), names);
     expect(markers.get(order[0] ?? "")).toBeUndefined();
-    expect(markers.get(order[1] ?? "")).toEqual({ group: 1, start: true, end: false, label: "Too close to separate" });
+    expect(markers.get(order[1] ?? "")).toEqual({ group: 1, start: true, end: false, label: "Overlapping rank ranges" });
     expect(markers.get(order[6] ?? "")).toMatchObject({ start: false, end: true, label: null });
   });
   it("name the other members when a group is split by another row", () => {
     const split = robustness({ groups: [[order[0] ?? ""], [order[1] ?? "", order[3] ?? ""], [order[2] ?? ""], ...order.slice(4).map((id) => [id])] });
     const markers = groupMarkers(order, layoutOf(split), names);
-    expect(markers.get(order[1] ?? "")?.label).toBe("Too close to separate (with Hnry)");
-    expect(markers.get(order[3] ?? "")?.label).toBe("Too close to separate (with Hectre)");
+    expect(markers.get(order[1] ?? "")?.label).toBe("Overlapping rank ranges (with Hnry)");
+    expect(markers.get(order[3] ?? "")?.label).toBe("Overlapping rank ranges (with Hectre)");
   });
 });
 
@@ -80,8 +80,8 @@ describe("bands in the summary table", () => {
     render(<ScreeningSummaryView summary={summary} project={project} bands={ready(robustness())}/>);
     expect(screen.getByRole("columnheader", { name: "Rank (range)" })).toBeInTheDocument();
     expect(rankCells()[0]).toBe("1 (1–1)");
-    expect(rankCells()[1]).toBe("2 (2–3)Group 2 of 3: too close to separateToo close to separate");
-    expect(screen.getAllByText("Group 2 of 3: too close to separate")).toHaveLength(6);
+    expect(rankCells()[1]).toBe("2 (2–3)Group 2 of 3: overlapping rank rangesOverlapping rank ranges");
+    expect(screen.getAllByText("Group 2 of 3: overlapping rank ranges")).toHaveLength(6);
     expect(screen.getByText(/^Upstock is first in 92% of draws\./)).toBeInTheDocument();
   });
   it("shows the rank alone while bands load", () => {

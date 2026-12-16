@@ -270,7 +270,7 @@ margin, mandate status, the two largest contributions, the closest change and th
   Load the study's evidence from the ⓘ beside the header, or from **Evidence**, to include them.
 - **Rank ranges.** When the project states uncertainty (SMAA-2's ranges), the Rank column reads,
   for example, `2 (2–6)`: in at least 80 % of SMAA-2's draws the alternative's rank falls between
-  2 and 6. Alternatives whose ranges overlap share a marker labelled **Too close to separate**, and
+  2 and 6. Alternatives whose ranges overlap share a marker labelled **Overlapping rank ranges**, and
   one sentence above the table names the leader's share of first places and the overlapping group.
   The ⓘ beside it says what varied and what did not. Ranges load just after the summary, use the
   saved SMAA-2 parameters (or SMAA-2's defaults) and the selected profile and scenario, and are
@@ -291,8 +291,8 @@ Details: [results and exports](design/results-and-exports.md).
 **Download screening report** (Results) saves one HTML file you can open or forward without
 installing anything, and print to A4 PDF from a browser. It holds, for every saved weight profile,
 the screening summary (rank and rank range, class and margin, mandate status, the two largest
-contributions, the closest change and the open questions, and which alternatives are too close to
-separate), a side-by-side partner comparison, the mandate failures,
+contributions, the closest change and the open questions, and which alternatives have overlapping rank
+ranges), a side-by-side partner comparison, the mandate failures,
 each method's leader without any consensus, evidence freshness, the top open questions and the
 project fingerprint. Its "Read this first" box starts with the project's own description (that is
 where a study says what it is not, whose information it uses and whether anyone was contacted),
@@ -329,6 +329,10 @@ boundary its overall MAVT value reaches. The bundled **Supplier qualification** 
   boundary between 0 and 1. A value within 10⁻¹² of a boundary goes to the higher class.
   Boundaries must decrease down the list; they are never reordered for you, so an out-of-order
   list shows an error to fix. **Apply classes** makes one undoable edit.
+- **Where boundaries come from.** Numeric boundaries are the decision maker's own judgement
+  anchored to the fixed value scale—not learned from outcomes—and should be fixed before rating
+  alternatives (never tuned afterwards). For example, when every rubric's middle level maps to
+  0.5, a 0.60 cut-off means clearly above the middle on the weighted whole and 0.40 means below it.
 - **Audit sample (optional).** Pick a cut-off class, a sample size and a seed to list a few
   alternatives sorted below it for manual review of possible false negatives. The same seed always
   picks the same alternatives.

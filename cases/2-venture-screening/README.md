@@ -37,7 +37,9 @@ This case uses the **seed to Series A framework** ([screening frameworks](../../
   estimates.
 - **Two partners:** a Technical/IP-led and a Commercial/traction-led weighting, shown side by side.
 - **Classes fixed before any rating:** Prioritise for diligence (value ≥ 0.60), Monitor (≥ 0.40),
-  Not now.
+  Not now. On fixed scales where every rubric's middle level maps to 0.5, 0.60 is clearly above
+  the middle on the weighted whole and 0.40 is below it (owner judgement, fixed before scoring;
+  rationale in [the study design note](../../docs/design/vc-screening-study.md)).
 - **Evidence:** 154 sourced claims. Two disputed claims are left open, and 33 sources older than
   12 months are marked outdated.
 

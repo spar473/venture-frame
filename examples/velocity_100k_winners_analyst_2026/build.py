@@ -25,9 +25,9 @@ OUT = HERE.parents[1] / "cases/5-velocity-100k-winners/analyst-2026"
 TITLE = "Venture screening: Velocity winners (analyst assessment)"
 SCOPE = (
     "Six 2025-2026 Velocity podium ventures, public information observed by 11 December 2026. "
-    "Generalist New Zealand pre-seed/seed diligence mandate. All ratings and exact weights are "
-    "illustrative analyst proposals, not reviewed company facts or a partner's "
-    "elicited preferences. "
+    "Generalist New Zealand pre-seed/seed diligence mandate. Ratings are public-source judgements "
+    "with the owner's review (not verified company facts); weights are illustrative weights, "
+    "owner's reasons (not a partner's elicited preferences). "
     "Unknowns retain their original weight. Broad sector forecasts are context, not company TAM "
     "or a forecast of success. Proposed diligence actions are judgements, not numerical ranks. "
     "The author led Velocity's 2026 student committee; only public information is used. "
@@ -75,14 +75,14 @@ def build():
                     id=key,
                     **profile,
                     elicitation=Elicitation(
-                        elicited_by="Illustrative analyst proposal",
+                        elicited_by="Illustrative weights, owner's reasons",
                         elicited_on=cutoff,
                         conviction=reasons[key]["conviction"],
                         note=(
-                            "Owner selected the generalist mandate. Exact swing weights are "
-                            "disclosed analyst scenarios; no partner elicitation is claimed. "
-                            "Owner reviewed the reasons and set the conviction on 12 December "
-                            "2026."
+                            "Owner selected the generalist mandate. Illustrative weights, owner's "
+                            "reasons: exact swing numbers are disclosed scenarios, not a partner "
+                            "elicitation. Owner reviewed the reasons and set the conviction on "
+                            "12 December 2026."
                         ),
                         groups=[
                             GroupElicitation(
@@ -212,8 +212,8 @@ def artifacts():
         "",
         "## Weights and results",
         "",
-        "The fixed anchors map to 0, 0.25, 0.5, 0.75 and 1. Equal value spacing and swing "
-        "weights are analyst preferences. Rubric v2 (11 December 2026) sets its rungs for "
+        "The fixed anchors map to 0, 0.25, 0.5, 0.75 and 1. Equal value spacing and the three "
+        "profiles use illustrative weights, owner's reasons. Rubric v2 (11 December 2026) sets its rungs for "
         "pre-seed evidence, so a strong student or university venture can reach rung 5; "
         "rubric v3 (15 December 2026) rewrites the solution-advantage and buyer ladders, "
         "which bunched five of six ventures on one rung (change log in "
