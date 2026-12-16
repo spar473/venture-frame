@@ -78,7 +78,6 @@ test("clean worked study: every workspace view stays readable and read-only", as
   await page.addInitScript(id => sessionStorage.setItem(`mcda:editor-view:${id}`, "builder"), projectId);
   await page.goto("/");
   await starterCard(page, "Venture screening").click();
-  await page.getByRole("button", { name: "Open worked example — Venture screening", exact: true }).click();
   await expect(page.getByRole("button", { name: "Analyst view", exact: true })).toHaveAttribute("aria-pressed", "true");
   expect(await page.getByRole("tab").allTextContents()).toEqual(analystTabs);
   const before = await request.get(`/api/projects/${projectId}`), beforeBody: unknown = await before.json(), file = await storedFile(request, projectId);

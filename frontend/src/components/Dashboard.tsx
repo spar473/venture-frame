@@ -158,6 +158,27 @@ export function Dashboard({ onOpen }: Props) {
     }
   }
 
+  async function openStartExample(ex: ExampleInfo) {
+    try {
+      const current = list ?? (await api.listProjects());
+      if (current.projects.some((p) => p.id === ex.project_id)) {
+        openExample(ex, ex.project_id);
+        return;
+      }
+      const doc = await api.importExample(ex.name, "error");
+      setDialog({ kind: "none" });
+      openExample(ex, doc.project.id);
+    } catch (e) {
+      if (e instanceof ApiError && e.code === "PROJECT_EXISTS") {
+        setDialog({ kind: "none" });
+        openExample(ex, ex.project_id);
+      } else {
+        setDialog({ kind: "none" });
+        fail(e);
+      }
+    }
+  }
+
   return (
     <main className="dashboard">
       <section className="hero" aria-label="Start a screen">
@@ -182,7 +203,7 @@ export function Dashboard({ onOpen }: Props) {
                 key={card.name}
                 type="button"
                 className="starter-card"
-                onClick={() => void addExample(card.example, "error")}
+                onClick={() => void openStartExample(card.example)}
               >
                 <StarterIcon id={card.name} />
                 <span className="starter-title">{card.title}</span>
@@ -453,6 +474,7 @@ function StarterIcon({ id }: { id: string }) {
     supplier_selection: "M3 7l9-4 9 4-9 4-9-4zm0 0v10l9 4 9-4V7M12 11v10",
     infrastructure_procurement: "M2 18h20M4 18V10M20 18V10M2 10c4-5 16-5 20 0M9 18v-5M15 18v-5",
     venture_screening_study: "M3 17l6-6 4 4 8-8M15 7h6v6",
+    nz_venture_screening: "M3 17l6-6 4 4 8-8M15 7h6v6",
     venture_screening: "M7 3h7l5 5v13H7zM14 3v5h5M10 14l2 2 4-4",
     velocity_100k_winners_analyst_2026: "M4 20V10M10 20V6M16 20v-8M3 20h18M14 4h6M17 1v6",
   };

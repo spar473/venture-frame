@@ -58,7 +58,7 @@ export function StarterGallery({ title, description, decisionMaker, onOpen, focu
       <h4>{template.title}</h4><p>{template.description}</p>
       <ul>{template.tasks.map(task => <li key={task}>{task}</li>)}</ul>
       <details><summary>Details</summary><p>Version {template.version}; {template.artifacts.length} local materials. Manifest digest: <code className="digest">{template.digest}</code></p></details>
-      {template.artifacts.filter(artifact => artifact.optional).map(artifact => <label key={artifact.id}><input type="checkbox" checked={(optional[template.id] ?? []).includes(artifact.id)} disabled={busy} onChange={event => setOptional(previous => ({ ...previous, [template.id]: event.target.checked ? [...(previous[template.id] ?? []), artifact.id] : (previous[template.id] ?? []).filter(id => id !== artifact.id) }))}/>{artifact.label} (optional, unattached, off by default)</label>)}
+      {template.artifacts.filter(artifact => artifact.optional).map(artifact => <label key={artifact.id}><input type="checkbox" checked={(optional[template.id] ?? []).includes(artifact.id)} disabled={busy} onChange={event => setOptional(previous => ({ ...previous, [template.id]: event.target.checked ? [...(previous[template.id] ?? []), artifact.id] : (previous[template.id] ?? []).filter(id => id !== artifact.id) }))}/>{artifact.label} (optional, off by default)</label>)}
       <button type="button" disabled={busy} onClick={() => void prepare(template, "fresh")}>Create my project — {template.title}</button>{" "}
       <button type="button" disabled={busy} onClick={() => void prepare(template, "worked_example")}>Open worked example — {template.title}</button>
     </article>)}</div>

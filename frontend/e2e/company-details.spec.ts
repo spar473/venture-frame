@@ -9,7 +9,6 @@ const endpoint = `/api/projects/${project.id}`;
 async function start(page: Page, request: APIRequestContext) {
   await page.goto("/");
   await starterCard(page, "Venture screening").click();
-  await page.getByRole("button", { name: "Open worked example — Venture screening", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1, name: project.title, exact: true })).toBeVisible();
   await openTab(page, "Results"); await expect(page.getByRole("table", { name: "Screening summary", exact: true })).toBeVisible();
   return { file: await storedFile(request, project.id), response: await request.get(endpoint) };

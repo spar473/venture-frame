@@ -27,7 +27,7 @@ function detailResponse(page: Page, id: string, profile: string) {
 test("partner readings use separate engine ranks and endpoint profiles without changing the saved model", async ({ page, request }) => {
   test.setTimeout(90_000); await page.goto("/");
   await starterCard(page, "Venture screening").click();
-  await page.getByRole("button", { name: "Open worked example — Venture screening", exact: true }).click(); await openTab(page, "Results");
+  await openTab(page, "Results");
   const before = await snapshot(request, study.id), received = comparisonResponse(page);
   await page.getByRole("checkbox", { name: "Compare partners", exact: true }).check();
   const compared = await (await received).json() as ProfileComparison;

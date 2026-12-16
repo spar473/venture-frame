@@ -53,7 +53,7 @@ export function ProfileManager({ project, context, busy, manage, onSelect }: Pro
     <div className="profile-toolbar">
       <label>Profile to edit<select aria-label="Profile to edit" value={context.profileId ?? ""} disabled={busy}
         onChange={(e) => onSelect(e.target.value || null)}>
-        <option value="" title="Automatic: the scenario's profile, otherwise the first profile">{automaticName ? `${automaticName} (automatic)` : "Automatic"}</option>
+        <option value="" title="Default: the scenario's profile, otherwise the first profile">{automaticName ? `${automaticName} (default)` : "Default"}</option>
         {project.weight_profiles.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
       </select></label>
       <button type="button" disabled={busy} onClick={() => open("create")}>Create profile</button>
