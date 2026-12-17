@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 — 17 December 2026
+
+### Pre-freeze polish, Velocity weight reasons, and knowledge graph refresh
+
+- Moved agent instructions from `CLAUDE.md` to `AGENTS.md` (`CLAUDE.md` imports it).
+- Rewrote four availability-phrased reasons in `examples/velocity_100k_winners_analyst_2026/weight_reasons.json` as pure swing-importance comparisons, rebuilt Velocity and showcase memos, and refreshed `docs/images/readme/case2-summary.jpg` from Linux CI.
+- Documented inward-only boundary-cell truncation in `docs/development/known-limitations.md`, Node 26 CI in `README.md`, and the `86%` Commercial claims-shaken figure in `index.html`.
+- Added a one-click Case 2 start card on the start page, simplified starter gallery wording, renamed `(automatic)` to `(default)` in the profile selector, updated unit/browser tests, and refreshed all four Linux Playwright baselines.
+- Updated `docs/story.md` through the pre-freeze wrap-up and refreshed `graphify-out/` (`12,486` nodes, `36,963` edges, `364` communities).
 
 ### Method clarity: class boundaries, overlapping rank ranges, Velocity weight reasons
 
@@ -418,7 +426,7 @@
   `scripts/mutation_check.py` gains nine robustness mutants and two report mutants, and finds
   `npm.cmd`/`npx.cmd` on Windows.
 
-## 0.1.0 — 17 November 2026
+### Initial public snapshot — 17 November 2026
 
 First public release of Venture Frame: the `mcda_studio` engine, command line and local interface,
 with four venture case studies in [`cases/`](cases/README.md).
