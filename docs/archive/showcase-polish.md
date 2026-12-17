@@ -1,8 +1,8 @@
 # Showcase polish: investor exploration without diagnostic noise
 
 **Status: accepted with the owner's amendments, 6 November 2026.** Phase 0 fixes questions and fixture
-portability; Phase 0b fixes range-review reminders. Their Phase 0 (development record, not included) and
-Phase 0b (development record, not included) records retain
+portability; Phase 0b fixes range-review reminders. Their earlier internal Phase 0 and
+Phase 0b records retain
 the approved D1–D4 decisions. This note specifies N1–N15, I1–I4, Analyst/Builder view,
 and the clean-demo guard from the showcase brief.
 

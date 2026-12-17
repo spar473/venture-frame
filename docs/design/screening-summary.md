@@ -1,7 +1,7 @@
 # Screening summary: one row per alternative at the top of Results
 
 **Status:** accepted by the owner as proposed, 4 November 2026 (all five recommended decisions);
-built 5 November 2026 (development record, not included). It is
+built 5 November 2026. It is
 ROADMAP development 12b, following the [venture screening study](vc-screening-study.md).
 
 The summary answers, in one table, the questions an investor asks first: who leads, in which

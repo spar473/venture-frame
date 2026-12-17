@@ -1,7 +1,6 @@
 # AHP: priorities from pairwise judgements
 
-**Status:** implemented and verified, 31 October 2026
-(development record, not included). The owner chose the **full method** (open
+**Status:** implemented and verified, 31 October 2026. The owner chose the **full method** (open
 decision 5): AHP compares criteria and alternatives in pairs and synthesises its own priorities.
 The owner accepted all nine recommended [decisions](#decisions).
 

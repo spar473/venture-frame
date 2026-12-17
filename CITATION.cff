@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Venture Frame"
+authors:
+  - family-names: "Park"
+    given-names: "Sooyoung"
+version: 0.1.0
+date-released: 2026-12-17
+license: MIT
+repository-code: "https://github.com/spar473/venture-frame"

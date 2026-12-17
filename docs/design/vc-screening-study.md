@@ -1,10 +1,9 @@
 # Venture screening study: real New Zealand startups from public information
 
 **Status:** accepted by the owner as proposed, 4 November 2026, with the amendments in
-[owner decisions during the build](#owner-decisions-during-the-build); built 5 November 2026
-(development record, not included).
+[owner decisions during the build](#owner-decisions-during-the-build); built 5 November 2026.
 It is ROADMAP development 12a, brought forward by the
-the roadmap (development record, not included). Where this
+internal roadmap. Where this
 note and the ROADMAP's "Venture-screening study" section differ, this note wins once accepted.
 The owner accepted the proposed judgements and the build decisions below on 4 November 2026. These are illustrative judgements, not observed facts.
 

@@ -1,7 +1,6 @@
 # Typed-proposal runner (external; the application is unchanged)
 
-**Accepted by the owner through the overnight prompt, 7 November 2026** (ROADMAP row 12g,
-the roadmap (development record, not included), items 1–3).
+**Accepted by the owner through the overnight prompt, 7 November 2026** (ROADMAP row 12g, items 1–3 of the internal roadmap).
 Implemented as `scripts/typed_proposal_runner.py`. Usage is in the [runner README](../typed-proposal-runner.md).
 
 ## Purpose
@@ -121,7 +120,7 @@ the contract through the real CLI; and mutants.
 ## Amendment: option-order averaging and cleaner page text
 
 **Accepted by the owner through the follow-up prompt, 7 November 2026** (owner decisions 7 and 6 of
-the the roadmap (development record, not included)).
+the internal roadmap).
 The application is unchanged; question files and their digests are unchanged by the averaging.
 
 **Option-order averaging for `local-hf`, on by default.** A model that prefers a letter position

@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Post-freeze housekeeping
+
+- Extended `.gitignore` from `.venv/` to `.venv*/` so Windows virtual environments such as `.venv-win/` stay untracked.
+- Updated `docs/story.md` Part 17 and Appendix C through `main` = `8515f90` (PRs #66–#68, tagged `v0.1.0`), moved the knowledge graph refresh and `v0.1.0` tag to done, and updated section 17.4 wording to *overlapping rank ranges*.
+- Updated `docs/development/known-limitations.md` to note that `windows-python312` passes on every push to `main`, retitled the roadmap section to `## Roadmap`, and grouped items into Done, Open and Cut at `v0.1.0`.
+- Rewrote 41 dead internal-record parenthetical references across 18 documentation and example files so they read naturally without unlinked citations.
+- Clarified in `README.md` and `AGENTS.md` that Linux and Windows are tested in CI while macOS is expected to work but is not tested in CI.
+- Added `SECURITY.md` (vulnerability reporting and 14-day company correction/removal route) and `CITATION.cff` (`0.1.0`, `2026-12-17`, MIT).
+
 ## 0.1.0 — 17 December 2026
 
 ### Pre-freeze polish, Velocity weight reasons, and knowledge graph refresh

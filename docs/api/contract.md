@@ -528,7 +528,7 @@ browser. It is not a server endpoint.
   Windows.** The server
   holds lifetime OS ownership; managed-directory CLI writes and store mutations use the same lock.
   Within that server, RLock and If-Match still protect project edits. External/uncooperative programs
-  can bypass advisory locking; see operating limits (development record, not included).
+  can bypass advisory locking.
 - **No authentication.** The API is for the local user only (loopback, no CORS). Do not expose it
   on a network. State-changing requests from other websites are refused explicitly
   (`CROSS_ORIGIN_REFUSED`); this is not authentication, and any local program can still call the
@@ -551,8 +551,8 @@ numerical result contract changes for this addition.
 The server owns an advisory library lock for its lifetime (`flock` on POSIX, a `msvcrt` byte-range
 lock on native Windows). A second cooperating writer/server
 is refused with PID/port diagnostics. Project-level If-Match conflicts remain enforced within the
-owning server. External programs can bypass advisory locks; see
-coordination and manual recovery (development record, not included).
+owning server. External programs can bypass advisory locks (discussed in an earlier internal note on
+coordination and manual recovery).
 
 `GET /api/trash` returns entries with `entry`, `project_id`, `title`, `deleted_at`, `readable`,
 `conflict` and `error`. Unsafe/unreadable entries remain visible. `POST /api/trash/{entry}/restore`

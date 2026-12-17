@@ -1,7 +1,7 @@
 # Testing and quality gates
 
-Every change should pass the full gate below before it is merged. Results of the latest run are in
-validation (development record, not included).
+Every change should pass the full gate below before it is merged (an earlier internal note recorded
+the prior baseline validation results).
 
 ## One-time setup
 
@@ -291,7 +291,7 @@ two selections run the whole suite.
 
 ## Library ownership and recovery checks
 
-See ownership and manual recovery (development record, not included) and actual results (development record, not included).
+The ownership and manual recovery checks below cover the core scenarios (detailed baseline runs were recorded in an earlier internal note).
 Focused commands:
 
 ```sh

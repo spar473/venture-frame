@@ -1,7 +1,6 @@
 # Blind rater kit and a frozen benchmark protocol
 
-**Accepted by the owner through the overnight prompt, 7 November 2026** (ROADMAP row 12e,
-the roadmap (development record, not included), item 4).
+**Accepted by the owner through the overnight prompt, 7 November 2026** (ROADMAP row 12e, item 4 of the internal roadmap).
 Implemented as `scripts/rater_kit.py`, outside the application. No stored project, evidence,
 proposal or result format changes, and the classifier agreement benchmark is unchanged.
 

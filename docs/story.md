@@ -1,8 +1,8 @@
 # Venture Frame: the story so far
 
-**Research, decisions, processes and methods, from the first DECERNS study to 16 December 2026**
+**Research, decisions, processes and methods, from the first DECERNS study to 17 December 2026**
 
-*A dated snapshot, as of 16 December 2026 (`main` = `b5f971e`, merge of PR #65; PRs #39 to #65). The body through 10 December (`bd9413d`, PR #38) was compiled from the repository, its design notes and the project's planning records; later updates (#39 to #65) record what shipped in December. Where a figure was an owner's report of an agent's work and not something checked independently, it says so. Read it as history: the code and the design notes under `docs/design/` are the source of truth.*
+*A dated snapshot, as of 17 December 2026 (`main` = `8515f90`, merge of PR #68, tagged `v0.1.0`; PRs #39 to #68). The body through 10 December (`bd9413d`, PR #38) was compiled from the repository, its design notes and the project's planning records; (#39 to #68) record what shipped in December. Where a figure was an owner's report of an agent's work and not something checked independently, it says so. Read it as history: the code and the design notes under `docs/design/` are the source of truth.*
 
 ---
 
@@ -30,7 +30,7 @@ If you only have ten minutes, read **Part 1** (the story on one page) and **Part
 | 14 | How the work was run: people, AI agents and process |
 | 15 | Decision log (dated) |
 | 16 | What has been shown, what has not, and honest limitations |
-| 17 | Where things stand on 16 December 2026, and what comes next |
+| 17 | Where things stand on 17 December 2026 |
 | A | Glossary |
 | B | Key numbers cheat sheet |
 | C | Pull request history |
@@ -58,7 +58,7 @@ If you only have ten minutes, read **Part 1** (the story on one page) and **Part
 - **So the informative data is a fund's own decision log.** On synthetic data, several hundred to about 1,000 logged calls per decision-maker are needed to move weights meaningfully away from a stated prior. That became the concrete ask of any fund that wants to take the method further: an anonymised log of its own advance and pass decisions.
 - **Failures are reported, not hidden.** The trade-off questionnaire missed its pre-registered bar (0.564 against 0.5). No classifier rung beat a simple baseline. On VCBench (an external founder-success benchmark), nothing beat TF-IDF plus logistic regression (average precision 0.289).
 
-**Where it is now (16 December 2026).** **Case 2** (eight NZ startups, seed to Series A) leads the showcase (`README.md` and the root `index.html` GitHub Pages landing page): Upstock leads (`0.6616`, *Prioritise for diligence*, first in 97.2% of draws when judgement ratings vary, and 78.6% / 86.2% in a second *claims-shaken* reading), while Hnry fails the stage mandate beside its ranking. **Velocity** (Case 5, six Auckland pre-seed winners) comes second: 42 owner-reviewed ratings (rubric v3) and 12 explicit unknowns, shown as attainable score ranges instead of a fake point ranking, with two tiers certified. Every rating carries an honest derived evidence tag (*Independent source*, *Company-reported*, *Judgement*, *Unreviewed draft*, *Unknown*), weights carry one-line reasons and conviction, and each company has a one-page **Screening memo** (`cases/memos/`). **Case 3** (the first-round retrospective) was taken off the README and landing page because its ratings were drafted with outcomes known, and **no hosted demo** will be built (GitHub Pages reports/memos plus a local laptop demo). Ready for external showcase and live feedback (the owner chose to showcase directly to external reviewers rather than run an intermediate staged user test).
+**Where it is now (17 December 2026).** **Case 2** (eight NZ startups, seed to Series A) leads the showcase (`README.md` and the root `index.html` GitHub Pages landing page): Upstock leads (`0.6616`, *Prioritise for diligence*, first in 97.2% of draws when judgement ratings vary, and 78.6% / 86.2% in a second *claims-shaken* reading), while Hnry fails the stage mandate beside its ranking. **Velocity** (Case 5, six Auckland pre-seed winners) comes second: 42 owner-reviewed ratings (rubric v3) and 12 explicit unknowns, shown as attainable score ranges instead of a fake point ranking, with two tiers certified. Every rating carries an honest derived evidence tag (*Independent source*, *Company-reported*, *Judgement*, *Unreviewed draft*, *Unknown*), weights carry one-line reasons and conviction, and each company has a one-page **Screening memo** (`cases/memos/`). **Case 3** (the first-round retrospective) was taken off the README and landing page because its ratings were drafted with outcomes known, and **no hosted demo** will be built (GitHub Pages reports/memos plus a local laptop demo). Ready for external showcase and live feedback (the owner chose to showcase directly to external reviewers rather than run an intermediate staged user test).
 
 ## Timeline
 
@@ -1083,19 +1083,20 @@ On 4–5 December the owner wanted deeper data and AI engineering tested **witho
 
 ---
 
-# Part 17. Where things stand on 16 December 2026, and what comes next
+# Part 17. Where things stand on 17 December 2026
 
 ## 17.1 State
 
-- `main` = `b5f971e` (PR #65). Key additions since 10 December (#41–#65): Case 2 leads the showcase (`0.6616`, `0.972` first-place share; `0.7861` / `0.8615` *claims-shaken*), Velocity rubric v2 & v3 with owner claim review (42 rated, 12 unknown, Breast MRI `0.4375–0.5875`), derived honest evidence tags, weight reasons and conviction, printable Screening memos with Upstock's signed thesis, raw-text decision record opening, shorter README + `index.html` landing page + *What is core* in `docs/architecture/overview.md`, Case 3 removed from public pages (**D8**, #55/#57), P12 method-clarity wording (*overlapping rank ranges*, class-boundary origins, Velocity *illustrative weights, owner's reasons* phrased as swings, #58), project rules moved to `AGENTS.md` (#60), refreshed Case 2 README/landing screenshot (#61), PR #58 byte-identity clarification & **D9** (#62), availability-free Velocity swing-importance reasons (#63), inward-only boundary-cell truncation note / Node 26 CI note / `86%` Commercial caption on `index.html` (#64), and a one-click Case 2 start card with simpler gallery & `(default)` profile wording (#65).
+- `main` = `8515f90` (PR #68), tagged `v0.1.0`. Key additions since 10 December (#41–#68): Case 2 leads the showcase (`0.6616`, `0.972` first-place share; `0.7861` / `0.8615` *claims-shaken*), Velocity rubric v2 & v3 with owner claim review (42 rated, 12 unknown, Breast MRI `0.4375–0.5875`), derived honest evidence tags, weight reasons and conviction, printable Screening memos with Upstock's signed thesis, raw-text decision record opening, shorter README + `index.html` landing page + *What is core* in `docs/architecture/overview.md`, Case 3 removed from public pages (**D8**, #55/#57), P12 method-clarity wording (*overlapping rank ranges*, class-boundary origins, Velocity *illustrative weights, owner's reasons* phrased as swings, #58), project rules moved to `AGENTS.md` (#60), refreshed Case 2 README/landing screenshot (#61), PR #58 byte-identity clarification & **D9** (#62), availability-free Velocity swing-importance reasons (#63), inward-only boundary-cell truncation note / Node 26 CI note / `86%` Commercial caption on `index.html` (#64), a one-click Case 2 start card with simpler gallery & `(default)` profile wording (#65), the final story update through #65 (#66), the knowledge graph refresh (#67), and the `CHANGELOG.md` finalised for `0.1.0` (#68).
 - **PR #58 byte-identity clarification (`0ff88dc` → `2dd6e86`):** `scripts/byte_identity.py --portable` confirmed `969 of 969` outputs byte-identical across the 4 classic bundled examples (`nz_deeptech_vc`, `supplier_selection`, `infrastructure_procurement`, `supplier_qualification`), which do not include Case 2, Velocity, screening reports or memos. Direct comparison of `0ff88dc` against `2dd6e86` confirmed that PR #58 changed only the expected wording/prose outputs: 4 wording lines in both Case 2 HTML reports (`tests/fixtures/screening_report_nz_venture_screening.html` and `cases/2-venture-screening/screening-report.html`, owner-approved as **D9**), the two Linux Playwright screenshot baselines, and the Velocity project/report/memo weight-label and swing-reason prose, while all Case 2 scores, ranks, robustness outputs and Velocity attainable score ranges stayed identical.
 - Scope cuts (**D3**): feasible weight ranges, contradiction finder, ranged sensitivity/what-if, panel v2.3 independent review and feature 8 were cut; open-cell priority was folded into Open Questions; no hosted demo will be built (**D7**).
 
 ## 17.2 Remaining wrap-up items (target: ready for showcase / freeze)
 
 - Completed a six-lens pre-freeze re-review against `main` (`21c056c`) and landed pre-freeze doc and UI polish fixes (#64–#65).
+- **Done at freeze:** refreshed `graphify-out/` (#67), finalised `CHANGELOG.md` for `0.1.0` (#68), and tagged `v0.1.0` on `8515f90`.
 - Owner decision **D10**: skip the intermediate staged user test and showcase directly to external reviewers to gather feedback.
-- Remaining before or at freeze: refresh `graphify-out/` on Linux/macOS (`graphify update .`), update private story/handover records outside the repository, and decide whether to tag a release (e.g. `v0.1.0`).
+- Remaining outside the repository: update private records and handover packs outside the repository.
 - Kept out of scope: read VCBench terms before any Kaggle/leaderboard submission; independent second rater (`scripts/rater_kit.py`).
 
 ## 17.3 Earlier December feature plan (superseded by D3 cuts)
@@ -1106,9 +1107,9 @@ The 4 December handover's larger feature list was narrowed in **D3** (13 Decembe
 
 **For an engineer:** hosting, authentication and storage for internal data; whether the engine/API/UI split fits a real stack; which proof checks to keep; contract tests; what a decision-log integration would need (format, privacy, per-decider separation); package naming and repository size. Raised unprompted: the mutation drift found and guarded, the macOS floating-point rebuild noise, and the React-side "recorded" check.
 
-**For a venture investor:** the proposed ask is either a **measured 20-deal pilot** (minutes per company to enter evidence, and whether "too close to call" flags change a pipeline decision) or a **per-decider advance/pass log**. Questions: which criteria and weights are used at first screen; would "too close to call" change a meeting; would they log calls, and how; what is missing for seed versus Series A; do US pilots count as a named target market; would they answer the 20 trade-off questions; what do the conviction words mean to a partner?
+**For a venture investor:** the proposed ask is either a **measured 20-deal pilot** (minutes per company to enter evidence, and whether *overlapping rank ranges* flags change a pipeline decision) or a **per-decider advance/pass log**. Questions: which criteria and weights are used at first screen; would an *overlapping rank ranges* flag change a meeting; would they log calls, and how; what is missing for seed versus Series A; do US pilots count as a named target market; would they answer the 20 trade-off questions; what do the conviction words mean to a partner?
 
-**One-line description:** a screening second opinion that tells a partner when the ranking is solid and when it is too close to call, and exactly which weight or rating would flip it.
+**One-line description:** a screening second opinion that tells a partner when the ranking is solid and when rank ranges overlap, and exactly which weight or rating would flip it.
 
 **Path to value:** a 20-deal pilot first (measure cost and decision change), then a decision log (revealed preferences per partner, never averaged), then outcome calibration with the VEE entry cohort, gated on data.
 
@@ -1251,6 +1252,9 @@ DD2 (second blind rater and α); DD6 on a real cohort; DD7/DD8 on a real decisio
 | #63 | 16 Dec | Refine Velocity swing weight reasons in `weight_reasons.json` to remove availability phrasing and rebuild memos |
 | #64 | 16 Dec | Document boundary-cell truncation (**M11**), Node 26 CI (**L4**), and `86%` Commercial claims-shaken in `index.html` |
 | #65 | 16 Dec | One-click Case 2 start card (**M3**), simpler gallery wording, `(default)` profile label (**L7**), and refreshed Linux baselines |
+| #66 | 17 Dec | Update `docs/story.md` through PR #65 and pre-freeze status |
+| #67 | 17 Dec | Refresh `graphify` knowledge graph through PR #66 |
+| #68 | 17 Dec | Finalise `CHANGELOG.md` for `v0.1.0` (tagged `v0.1.0`) |
 
 # Appendix D. Where everything lives
 

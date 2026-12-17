@@ -1,10 +1,9 @@
 # Method seam
 
 **Status:** accepted design, 28 October 2026; **implemented in full**. The backend contract (§1,
-§2, §4 and §8) on 28 October 2026 (development record, not included);
+§2, §4 and §8) was implemented on 28 October 2026;
 the result union, version-2 records, the schema-version rule and the frontend method view (§3,
-§5, §6, §7) with [value-based sorting](value-based-sorting.md) on 29 October 2026
-(development record, not included). See the
+§5, §6, §7) with [value-based sorting](value-based-sorting.md) on 29 October 2026. See the
 [implementation notes](#implementation-notes). The owner accepted all four
 [decisions](#decisions) on 28 October 2026.
 

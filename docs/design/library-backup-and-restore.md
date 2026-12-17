@@ -1,12 +1,12 @@
 # Library backup and restore
 
-**Status:** implemented locally, 27 October 2026, in `src/mcda_studio/storage/library_backup.py`
-(development record, not included). The owner accepted the four
+**Status:** implemented locally, 27 October 2026, in `src/mcda_studio/storage/library_backup.py`.
+The owner accepted the four
 [decisions](#decisions) below. Small refinements made while building it are listed under
 [implementation notes](#implementation-notes).
 
 This note turns the roadmap's **Library backup and restore** development into rules that can be
-tested. It builds on library ownership and recovery (development record, not included), which
+tested. It builds on library ownership and recovery, which
 already provides the ownership lock, the `.trash/` naming rules and a no-overwrite restore for
 single projects. Today a whole-library backup is a manual drill that copies the folder with
 `shutil.copytree`. This development replaces that drill with three commands that check their own
