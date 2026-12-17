@@ -14,8 +14,7 @@ one column per independent factor (sorted IDs) then per quantile group (sorted I
 invariant; every draw evaluates every formula once in a deterministic dependency order with the
 bounded interpreter. Preflight uses conservative interval arithmetic for zero denominators,
 overflow and negative ratio targets. The independent checks are in
-`tests/regression/test_factor_uncertainty_reference.py` with `factor_uncertainty_oracle.py`
-(development record, not included).
+`tests/regression/test_factor_uncertainty_reference.py` with `factor_uncertainty_oracle.py`.
 
 At that starting point, not yet done: feeding sampled measurements into MAVT/sorting (step 6), SMAA-2 integration (step
 7), graphical distribution editing and recorded stochastic results (step 8), and the MAVT/sorting

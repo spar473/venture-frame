@@ -1,7 +1,6 @@
 # AHP: priorities from pairwise judgements
 
-**Status:** implemented and verified, 31 October 2026
-(development record, not included). The owner chose the **full method** (open
+**Status:** implemented and verified, 31 October 2026. The owner chose the **full method** (open
 decision 5): AHP compares criteria and alternatives in pairs and synthesises its own priorities.
 The owner accepted all nine recommended [decisions](#decisions).
 
@@ -11,7 +10,7 @@ as its principal eigenvector, checks each matrix's consistency, and multiplies t
 the criteria tree to give every alternative an overall priority. It is the next method in the
 owner's order of 28 October 2026 and comes through the [method seam](method-seam.md), like
 [value-based sorting](value-based-sorting.md), [SMAA-2](smaa-2.md) and
-[PROMETHEE II](promethee-ii.md). The earlier proposal is plan §6 (historical record, not included),
+[PROMETHEE II](promethee-ii.md). The earlier proposal was section 6 of an earlier internal plan,
 and the roadmap section "AHP" sets the scope. Where they differ, this note wins.
 
 The oracle came first: the published example below was sourced and reproduced before this note was

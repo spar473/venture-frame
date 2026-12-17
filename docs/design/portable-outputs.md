@@ -1,7 +1,7 @@
 # Portable outputs: the same bytes on every platform
 
 **Status:** direction accepted by the owner in chat on 16 November 2026, answering the decisions
-in the classifier comparison report (historical record, not included):
+in an earlier internal classifier comparison report:
 "let make it compatible for both platforms" (the supplier golden tie) and "across" (byte identity
 should hold across platforms, not only within one). The details below are Claude Code's design
 within that direction, reported for the owner's review in the

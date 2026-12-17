@@ -1,7 +1,6 @@
 # Decision impact for qualitative and ordinal cells
 
-**Accepted by the owner through the overnight prompt, 7 November 2026** (ROADMAP row 12i,
-the roadmap (development record, not included), item 6).
+**Accepted by the owner through the overnight prompt, 7 November 2026** (ROADMAP row 12i, item 6 of the internal roadmap).
 It is opt-in and read-only: it adds no stored format, changes no mathematics and leaves the
 existing `mcda open-questions` command, the Open Questions route, its exports and every pinned
 output unchanged.

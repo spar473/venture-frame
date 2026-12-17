@@ -1,7 +1,6 @@
 # Screening report export (share-readiness)
 
-**Accepted by the owner through the overnight prompt, 7 November 2026** (ROADMAP row 12f,
-the roadmap (development record, not included), item 5).
+**Accepted by the owner through the overnight prompt, 7 November 2026** (ROADMAP row 12f, item 5 of the internal roadmap).
 Implemented as `screening_report_service`, `mcda report screening` and `POST /api/screening-report`.
 It adds no stored format and changes no mathematics, project, sidecar or existing output.
 
@@ -90,8 +89,8 @@ or margin; a missing disclaimer; the wrong profile; and others).
 
 ## Amendment: domain-neutral wording and optional notes
 
-**Accepted by the owner through the follow-up prompt, 7 November 2026** (owner decision 8 of the
-the roadmap (development record, not included)).
+**Accepted by the owner through the follow-up prompt, 7 November 2026** (owner decision 8 of
+the internal roadmap).
 
 *Problem.* The first version hard-coded venture statements ("not investment advice", "public
 information", "the companies were not contacted"), so a supplier or infrastructure project would

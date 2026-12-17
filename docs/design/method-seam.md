@@ -1,18 +1,17 @@
 # Method seam
 
 **Status:** accepted design, 28 October 2026; **implemented in full**. The backend contract (§1,
-§2, §4 and §8) on 28 October 2026 (development record, not included);
+§2, §4 and §8) was implemented on 28 October 2026;
 the result union, version-2 records, the schema-version rule and the frontend method view (§3,
-§5, §6, §7) with [value-based sorting](value-based-sorting.md) on 29 October 2026
-(development record, not included). See the
+§5, §6, §7) with [value-based sorting](value-based-sorting.md) on 29 October 2026. See the
 [implementation notes](#implementation-notes). The owner accepted all four
 [decisions](#decisions) on 28 October 2026.
 
 The method seam is the first development of the method track (see the roadmap's owner decisions of
 28 October 2026). It lets more than one decision method run on the same project without changing
 anything MAVT does today. It adds no method of its own: value-based sorting, SMAA-2, PROMETHEE II
-and AHP each come later through it. The detailed earlier proposal is in
-plan §5.1 (historical record, not included); this note decides it for the new order, in which
+and AHP each come later through it. The detailed earlier proposal was in
+section 5.1 of an earlier internal plan; this note decides it for the new order, in which
 **value-based sorting**, not AHP, is the first method to use the seam.
 
 ## What exists today

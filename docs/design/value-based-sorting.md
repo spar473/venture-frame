@@ -8,8 +8,8 @@ development record (not included)). The owner accepted all six
 Value-based sorting is the first decision method after MAVT to come through the
 [method seam](method-seam.md). It assigns each alternative to an ordered class, such as
 *Qualified / Conditional / Not qualified*, by comparing its overall MAVT value with fixed numeric
-boundaries. It is the method the roadmap calls "Value-based sorting"; the earlier proposal is
-plan §8 (historical record, not included), and this note decides it. Where they differ, this
+boundaries. It is the method the roadmap calls "Value-based sorting"; the earlier proposal was
+section 8 of an earlier internal plan, and this note decides it. Where they differ, this
 note wins.
 
 Sorting is also the development that completes the seam. The parts the seam deferred until a real

@@ -35,8 +35,8 @@ Reload the app and select that exported workspace to resume. **Export reviewed d
 **Export compilation preview** produce the inputs for the CLI workflow below. Reviewing does not
 update the project, and exported dossiers bind to the original project fingerprint. Editing the
 project makes the dossier stale; there is no automatic rebinding. Open Questions uses the reviewed
-dossier while the workspace is open. See the [design](../../docs/design/evidence-workspace.md) and
-pending independent-user protocol (development record, not included).
+dossier while the workspace is open. See the [design](../../docs/design/evidence-workspace.md) (the
+independent-user protocol is pending).
 
 ## Graphical decision records
 

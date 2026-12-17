@@ -62,7 +62,7 @@ numerical change was added.
 
 ### Ideas from the landscape review, applied to the canvas
 
-Sources are the landscape and options (development record, not included) review; its
+Sources are an earlier internal landscape and options review; its
 evidence caveats apply. “Built” means implemented locally in this pass.
 
 | Source | Idea | Applied as | Status |

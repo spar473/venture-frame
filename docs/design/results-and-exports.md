@@ -109,6 +109,6 @@ and labels/descriptions to 2000 characters each. Records/downloads are capped at
 bounds gives a structured error. These bounds apply to the results workspace and export services,
 not to library or CLI evaluation. The reproducible
 benchmark (`tests/fixtures/performance_project.json`) has 50 alternatives, 40 leaves, 52 nodes and
-three hierarchy levels; measured timings are in validation (development record, not included).
+three hierarchy levels; measured timings were recorded in an earlier internal validation note.
 
 Not implemented: comparing several scenarios at once, other MCDA methods, and cloud collaboration.

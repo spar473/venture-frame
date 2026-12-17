@@ -1,6 +1,6 @@
 # Classifier agreement benchmark
 
-**Accepted — implemented and locally verified 2 November 2026** (development record, not included). This is an offline script under
+**Accepted — implemented and locally verified 2 November 2026.** This is an offline script under
 `scripts/`, outside the application and numerical engine. It evaluates imported labels for a
 predefined task and split. It neither calls a model nor predicts outcomes for a decision project.
 

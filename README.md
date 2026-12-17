@@ -150,7 +150,7 @@ React + TypeScript UI ──HTTP──► FastAPI (thin) ──► services ─�
 
 ## Getting started
 
-Python 3.12 and Node.js (tested on Node 26 in CI; 20.19 or later should work), on macOS, Linux or Windows.
+Python 3.12 and Node.js (tested on Node 26 in CI; 20.19 or later should work), on Linux or Windows, both tested in CI. macOS is expected to work but is not tested in CI.
 
 ```sh
 git clone https://github.com/spar473/venture-frame.git

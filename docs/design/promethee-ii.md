@@ -8,8 +8,8 @@ PROMETHEE II ranks alternatives by their net outranking flow. Each flow is built
 preference degrees on the raw measurements, so a large advantage on one criterion counts only up
 to full preference and cannot simply offset a poor result elsewhere. It is the next method in the
 owner's order of 28 October 2026 and comes through the [method seam](method-seam.md), like
-[value-based sorting](value-based-sorting.md) and [SMAA-2](smaa-2.md). The earlier proposal is
-plan §7 (historical record, not included), and the roadmap section "PROMETHEE II" sets the
+[value-based sorting](value-based-sorting.md) and [SMAA-2](smaa-2.md). The earlier proposal was
+section 7 of an earlier internal plan, and the roadmap section "PROMETHEE II" sets the
 scope. Where they differ, this note wins.
 
 The oracle came first: both published examples below were sourced and reproduced in exact

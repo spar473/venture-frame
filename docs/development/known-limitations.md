@@ -21,7 +21,7 @@ Mathematical limits of the method itself are in
 | Priority | Limitation | Current handling |
 | --- | --- | --- |
 | Important | Advisory library ownership; no authentication | Cooperating servers/CLI writes are coordinated; external programs can bypass locks. Verified on macOS and on hosted Ubuntu 24.04 CI, and on native Windows 11 locally (23 November 2026; see the next row). Keep loopback only |
-| Important | Native Windows defends the library less strictly than POSIX | Windows has no `O_NOFOLLOW`, `dir_fd` or directory `fsync`, so `storage/fs_platform.py` uses checks instead, for one local user: **(1) links**: a symlink or any reparse point (junctions included) is refused by `lstat` before opening, and the opened file's identity (`st_ino`, `st_dev`) must match the path's afterwards. A local process that swaps the path in the short window between the check and the open is detected and refused, but an open that creates a file (`O_CREAT`) may already have created it at the link's target; **(2) directories** are checked paths, re-checked before each operation inside them, not open descriptors, so a directory replaced between that check and the operation is the same kind of window; **(3) publication** of restores and backups is a hard link, which refuses any existing name; a folder whose file system has no hard links (FAT, exFAT, some network or synced folders) is refused, never overwritten with a rename; **(4) durability**: the directory `fsync` after publication is skipped (Windows cannot `fsync` a directory; NTFS journals the metadata, but the order is not forced as on POSIX); **(5) the lock** is `msvcrt.locking` on one byte at offset 1 MiB of the marker file, so the owner diagnostic stays readable; other programs could lock that byte too. Windows can briefly refuse to replace a file that another program, such as an antivirus scanner, has just opened; a save then fails with an error and can be retried. This was seen on 23 November 2026 only in the typed-proposal runner script, which now retries that rename briefly on Windows; the application does not retry. OneDrive Files On-Demand files are reparse points and are refused or skipped: keep the library in a local NTFS folder (the default `%USERPROFILE%\.mcda-studio\projects` is). Checked on Windows 11 Pro (22621) with Python 3.12.10: the Python suite, Ruff, strict mypy, byte identity, the frontend gate, both distribution routes, the installed smoke (browser mode too, with an installed Chrome), three browser specs, and the manual serve, recovery, ownership and backup checks. The full browser suite and the mutation check ran on Linux only. A `windows-python312` CI job is configured; it is not evidence until it has run |
+| Important | Native Windows defends the library less strictly than POSIX | Windows has no `O_NOFOLLOW`, `dir_fd` or directory `fsync`, so `storage/fs_platform.py` uses checks instead, for one local user: **(1) links**: a symlink or any reparse point (junctions included) is refused by `lstat` before opening, and the opened file's identity (`st_ino`, `st_dev`) must match the path's afterwards. A local process that swaps the path in the short window between the check and the open is detected and refused, but an open that creates a file (`O_CREAT`) may already have created it at the link's target; **(2) directories** are checked paths, re-checked before each operation inside them, not open descriptors, so a directory replaced between that check and the operation is the same kind of window; **(3) publication** of restores and backups is a hard link, which refuses any existing name; a folder whose file system has no hard links (FAT, exFAT, some network or synced folders) is refused, never overwritten with a rename; **(4) durability**: the directory `fsync` after publication is skipped (Windows cannot `fsync` a directory; NTFS journals the metadata, but the order is not forced as on POSIX); **(5) the lock** is `msvcrt.locking` on one byte at offset 1 MiB of the marker file, so the owner diagnostic stays readable; other programs could lock that byte too. Windows can briefly refuse to replace a file that another program, such as an antivirus scanner, has just opened; a save then fails with an error and can be retried. This was seen on 23 November 2026 only in the typed-proposal runner script, which now retries that rename briefly on Windows; the application does not retry. OneDrive Files On-Demand files are reparse points and are refused or skipped: keep the library in a local NTFS folder (the default `%USERPROFILE%\.mcda-studio\projects` is). Checked on Windows 11 Pro (22621) with Python 3.12.10: the Python suite, Ruff, strict mypy, byte identity, the frontend gate, both distribution routes, the installed smoke (browser mode too, with an installed Chrome), three browser specs, and the manual serve, recovery, ownership and backup checks. The full browser suite and the mutation check ran on Linux only. The `windows-python312` CI job runs and passes on every push to `main` |
 | Important | Save order relies on the file system's time resolution | Each save gives the file a modified time after every other project file's, by the file system's smallest step (`MTIME_STEP_NS` in `storage/fs_platform.py`: 100 ns on Windows for NTFS, 1 ns elsewhere for APFS and ext4), so the project list shows the exact save order however close together the saves are. On a file system with coarser times (FAT and exFAT: 2 s; HFS+: 1 s) saves closer together than that can still tie, and the list then orders them by project id. Keep the library on NTFS, APFS or ext4 (the default locations are) |
 | Important | Unsaved drafts and undo history are session-only | Leave/refresh guards, explicit Save, conflict choices and backups. Durable draft recovery needs its own design |
 | Enhancement | Retry covers analysis requests, not previews | Results, the scoped analysis check, sensitivity (sweep and probe) and scenario comparison offer Retry; Weights, value-function and canvas-weight previews re-request on the next edit; Save has its own retry |
@@ -79,40 +79,38 @@ Mathematical limits of the method itself are in
 | Data | The first-round retrospective ranks on a thin public record | Since 14 November 2026 (owner decision) the 39 cells its sources are silent on carry the rubric's lowest "nothing public" label or a sector judgement, as the venture study does; a thin record therefore lowers a score, which biases against companies that later closed (Argo Navis has 7 absence-rule cells). Ranks 2 to 5 change if a single absence-rule cell moves one step. Argo Navis's stage uses one window exception (a 2023 report of its 2020 round). Windows run from 12 months before each anchor through 180 days after it, so some inputs describe post-round progress. Market segments are broad for Vertus, RosterLab and Argo Navis; Argo Navis and Helico have only one paired publisher estimate. The same companies are the reference cases; leave-one-out (`exclude_same_id`) removes self-matches. Ratings were drafted with hindsight, author review pending; five selected cases cannot establish prediction ([design](../design/first-round-study.md)) |
 | Research | No authorised DECERNS installation has been examined | Not a release blocker. DECERNS compatibility is not claimed |
 
-## Roadmap (proposed, not started)
+## Roadmap
 
-The direction, order and work-package acceptance criteria are in the roadmap (development record, not included).
-The code-backed plan (historical record, not included) keeps the detailed specifications; its
-baseline review (historical record, not included) distinguishes checks rerun then from historical
-claims. Implemented so far: installation and startup (development record, not included), library
-ownership and recovery with its manual recovery drill (development record, not included), the
-[visible model](../archive/live-model-canvas.md) (development record, not included),
-analysis retry (development record, not included), measurement coverage
-(development record, not included), library backup and restore
-(development record, not included), the method seam
-(development record, not included), value-based sorting
-(development record, not included), SMAA-2 (development record, not included), PROMETHEE II
-(development record, not included), AHP (development record, not included), the method comparison
-view (development record, not included) and the feasibility check
-(development record, not included). Coverage shows only whether a measurement was
-entered; integrated evidence provenance and the human usability and screen-reader checkpoints remain pending.
+Status at `v0.1.0` (17 December 2026).
 
-Evidence has a graphical review, compilation and export workflow with retained history, a
-support audit and reproducible bundles; imported copies are related to bundles through unsigned
-copy receipts, which must be downloaded at import time. Version-2 decision records cite those
-bundles and trace measurements to them; records are unsigned exported files with no browser or
-library storage, and the CLI still writes version 1.
-Open Questions includes fixed-anchor measurement-range crossings, with analytical
-boundary contacts and engine-evaluated witnesses; it does not propagate shared factors or establish
-global robustness. Derived measurements support graphical authoring and review in a calculation
-workspace, application to the open project as one undoable edit, separate static copies and
-reproducible calculation bundles. Formulas live in the exported workspace file, not in the project;
-there is no autosave, merging of workspaces or rebinding across project IDs, and uncertainty
-propagation remains.
-Support auditing concerns the supplied dossier and current entered measurements; propagation of
-evidence support through formula inputs into decision records remains outstanding.
-A fresh-user checkpoint is pending
-a participant. No human usability checkpoint has passed yet.
+### Done
 
-Independent numerical reference checks remain release gates. Authorised DECERNS behavioural
-comparison is separate research, not a dependency of the application roadmap.
+All items below were done before the public PR history (native Windows support landed in #1; SMAA-2 rank ranges and decision confidence were extended in #4 and #11):
+
+- Installation and startup.
+- Library ownership and recovery with the manual recovery drill.
+- The [visible model](../archive/live-model-canvas.md).
+- Analysis retry.
+- Measurement coverage (shows only whether a measurement was entered).
+- Library backup and restore.
+- The method seam.
+- Value-based sorting, SMAA-2, PROMETHEE II, AHP, the method comparison view and the feasibility check.
+- Evidence review, compilation and export workflow with retained history, a support audit and reproducible bundles (caveats: imported copies are related to bundles through unsigned copy receipts, which must be downloaded at import time; version-2 decision records cite those bundles and trace measurements to them, are unsigned exported files with no browser or library storage, and the CLI still writes version 1).
+- Open Questions fixed-anchor measurement-range crossings, with analytical boundary contacts and engine-evaluated witnesses (caveat: does not propagate shared factors or establish global robustness).
+- Derived measurements with graphical authoring and review in a calculation workspace, application to the open project as one undoable edit, separate static copies and reproducible calculation bundles (caveats: formulas live in the exported workspace file, not in the project; there is no autosave, merging of workspaces or rebinding across project IDs).
+
+### Open
+
+- Integrated evidence provenance; support auditing concerns the supplied dossier and current entered measurements, and propagating evidence support through formula inputs into decision records remains outstanding.
+- Uncertainty propagation for derived measurements.
+- CLI support for writing version-2 decision records.
+- Human usability, fresh-user and screen-reader checkpoints (pending a participant; no human usability checkpoint has passed yet).
+- Independent second rater (`scripts/rater_kit.py`).
+- Independent numerical reference checks (remain release gates).
+
+### Cut
+
+- Feasible weight ranges, the contradiction finder, ranged sensitivity/what-if, and independent review of synthetic panel v2.3 (owner decision **D3**, 13 December 2026); open-cell priority was folded into Open Questions.
+- Hosted demo (owner decision **D7**).
+
+Authorised DECERNS behavioural comparison is separate research, not a dependency of the application roadmap.
