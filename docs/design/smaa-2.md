@@ -9,7 +9,7 @@ SMAA-2 (stochastic multicriteria acceptability analysis) asks how often each alt
 each rank, and each class, when uncertain inputs are drawn from distributions the analyst states.
 It is the next method in the owner's order of 28 October 2026 and comes through the
 [method seam](method-seam.md) like [value-based sorting](value-based-sorting.md). The earlier
-proposal is plan §9 (historical record, not included); the roadmap section "SMAA" sets the
+proposal was section 9 of an earlier internal plan; the roadmap section "SMAA" sets the
 scope. Where they differ, this note wins.
 
 The specification comes first (§1–§5). Nothing is sampled until it is accepted.

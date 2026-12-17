@@ -152,7 +152,7 @@ it is the second, so version-1 question files are byte-identical to before.
 ## Amendment: the Laya backend, a model allowlist and option-order averaging for jev
 
 **Accepted by the owner through the
-classifier comparison prompt (historical record, not included)
+internal classifier comparison prompt
 (12 November 2026, amended 16 November 2026) and, in an attended session on 16 November 2026, in
 chat.** The application is unchanged. Question files, extractor output and the `local-hf`,
 `replay` and single-order (`--order-averaging none`) `jev` outputs are unchanged.
@@ -260,8 +260,8 @@ bypassed.
 
 ## Amendment: a second Laya reading, the most confident chunk (16 November 2026)
 
-**Status:** accepted by the owner in chat on 16 November 2026, answering decision 1 of the
-classifier comparison report (historical record, not included): "keep
+**Status:** accepted by the owner in chat on 16 November 2026, answering decision 1 of an earlier
+internal classifier comparison report: "keep
 the mean, also record a reading where the most confident chunk decides".
 
 **Why.** For the base checkpoint, single chunks are often confident (69 of 112 questions have a chunk

@@ -1,7 +1,7 @@
 # Looking back: five first rounds
 
 **Status:** Accepted by the owner in chat, 13 November 2026, through the
-first-round study prompt (historical record, not included).
+internal first-round study prompt.
 The owner also requested deletion of `examples/nz_preseed_reference_cases/` in this session.
 Ratings remain a draft; accepting this design does not review any rating.
 

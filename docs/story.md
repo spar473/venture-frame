@@ -2,7 +2,7 @@
 
 **Research, decisions, processes and methods, from the first DECERNS study to 17 December 2026**
 
-*A dated snapshot, as of 17 December 2026 (`main` = `8515f90`, merge of PR #68, tagged `v0.1.0`; PRs #39 to #68). The body through 10 December (`bd9413d`, PR #38) was compiled from the repository, its design notes and the project's planning records; (#39 to #68) record what shipped in December. Where a figure was an owner's report of an agent's work and not something checked independently, it says so. Read it as history: the code and the design notes under `docs/design/` are the source of truth.*
+*A dated snapshot, as of 17 December 2026 (`main` = `8515f90`, merge of PR #68, tagged `v0.1.0`; PRs #39 to #68). The body through 10 December (`bd9413d`, PR #38) was compiled from the repository, its design notes and the project's planning records; later updates (#39 to #68) record what shipped in December. Where a figure was an owner's report of an agent's work and not something checked independently, it says so. Read it as history: the code and the design notes under `docs/design/` are the source of truth.*
 
 ---
 
@@ -1096,7 +1096,7 @@ On 4–5 December the owner wanted deeper data and AI engineering tested **witho
 - Completed a six-lens pre-freeze re-review against `main` (`21c056c`) and landed pre-freeze doc and UI polish fixes (#64–#65).
 - **Done at freeze:** refreshed `graphify-out/` (#67), finalised `CHANGELOG.md` for `0.1.0` (#68), and tagged `v0.1.0` on `8515f90`.
 - Owner decision **D10**: skip the intermediate staged user test and showcase directly to external reviewers to gather feedback.
-- Remaining outside the repository: update private records and handover packs outside the repository.
+- Remaining: update private records and handover packs outside the repository.
 - Kept out of scope: read VCBench terms before any Kaggle/leaderboard submission; independent second rater (`scripts/rater_kit.py`).
 
 ## 17.3 Earlier December feature plan (superseded by D3 cuts)
