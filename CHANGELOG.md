@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Velocity weight reasons sign-off
+
+- Signed off on all 39 swing-phrased weight reasons in `examples/velocity_100k_winners_analyst_2026/weight_reasons.json` (kept 33 as drafted; updated `generalist` `team` and `traction`, `commercial` `problem_solution`, and `market.opportunity` across all three profiles; no weights, conviction, ratings, or bounds changed), and rebuilt the Velocity example and screening memos.
+
 ### Post-freeze housekeeping
 
 - Extended `.gitignore` from `.venv/` to `.venv*/` so Windows virtual environments such as `.venv-win/` stay untracked.
