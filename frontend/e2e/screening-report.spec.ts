@@ -1,5 +1,6 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import type { ProjectDocument } from "../src/api/types";
 import { openTab, saveState, starterCard, storedFile } from "./helpers";
 const id = "nz_venture_screening_study";
@@ -68,7 +69,7 @@ test("the Analyst view downloads one company's screening memo; a recommendation 
   expect(bare.name).toBe("brief-upstock.html");
   for (const text of ["<h1>Screening memo: Upstock</h1>", "No decision recorded.", "Assessment by area", "Not assessed", "Round size, valuation, cap table and terms"]) expect(bare.text).toContain(text);
   expect(bare.text).not.toMatch(/<script|<link|<img|\bsrc=|@import|url\(/i);
-  await page.getByLabel(/Decision record/).setInputFiles(new URL("../../examples/nz_venture_screening/decision.json", import.meta.url).pathname);
+  await page.getByLabel(/Decision record/).setInputFiles(fileURLToPath(new URL("../../examples/nz_venture_screening/decision.json", import.meta.url)));
   await expect(page.getByText("Uses decision.json; it is verified before it is shown.", { exact: true })).toBeVisible();
   const decided = await memo();
   expect(decided.text).toContain("Selected: Upstock.");
