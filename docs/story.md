@@ -1,8 +1,8 @@
 # Venture Frame: the story so far
 
-**Research, decisions, processes and methods, from the first DECERNS study to 17 December 2026**
+**Research, decisions, processes and methods, from the first DECERNS study to 19 December 2026**
 
-*A dated snapshot, as of 17 December 2026 (`main` = `8515f90`, merge of PR #68, tagged `v0.1.0`; PRs #39 to #68). The body through 10 December (`bd9413d`, PR #38) was compiled from the repository, its design notes and the project's planning records; later updates (#39 to #68) record what shipped in December. Where a figure was an owner's report of an agent's work and not something checked independently, it says so. Read it as history: the code and the design notes under `docs/design/` are the source of truth.*
+*A dated snapshot, as of 19 December 2026 (`main` = `553fdc7`, merge of PR #72, after Release `v0.1.0` on `8515f90`; PRs #39 to #72). The body through 10 December (`bd9413d`, PR #38) was compiled from the repository, its design notes and the project's planning records; later updates (#39 to #72) record what shipped in December. Where a figure was an owner's report of an agent's work and not something checked independently, it says so. Read it as history: the code and the design notes under `docs/design/` are the source of truth.*
 
 ---
 
@@ -30,7 +30,7 @@ If you only have ten minutes, read **Part 1** (the story on one page) and **Part
 | 14 | How the work was run: people, AI agents and process |
 | 15 | Decision log (dated) |
 | 16 | What has been shown, what has not, and honest limitations |
-| 17 | Where things stand on 17 December 2026 |
+| 17 | Where things stand on 19 December 2026 |
 | A | Glossary |
 | B | Key numbers cheat sheet |
 | C | Pull request history |
@@ -1083,20 +1083,21 @@ On 4–5 December the owner wanted deeper data and AI engineering tested **witho
 
 ---
 
-# Part 17. Where things stand on 17 December 2026
+# Part 17. Where things stand on 19 December 2026
 
 ## 17.1 State
 
-- `main` = `8515f90` (PR #68), tagged `v0.1.0`. Key additions since 10 December (#41–#68): Case 2 leads the showcase (`0.6616`, `0.972` first-place share; `0.7861` / `0.8615` *claims-shaken*), Velocity rubric v2 & v3 with owner claim review (42 rated, 12 unknown, Breast MRI `0.4375–0.5875`), derived honest evidence tags, weight reasons and conviction, printable Screening memos with Upstock's signed thesis, raw-text decision record opening, shorter README + `index.html` landing page + *What is core* in `docs/architecture/overview.md`, Case 3 removed from public pages (**D8**, #55/#57), P12 method-clarity wording (*overlapping rank ranges*, class-boundary origins, Velocity *illustrative weights, owner's reasons* phrased as swings, #58), project rules moved to `AGENTS.md` (#60), refreshed Case 2 README/landing screenshot (#61), PR #58 byte-identity clarification & **D9** (#62), availability-free Velocity swing-importance reasons (#63), inward-only boundary-cell truncation note / Node 26 CI note / `86%` Commercial caption on `index.html` (#64), a one-click Case 2 start card with simpler gallery & `(default)` profile wording (#65), the final story update through #65 (#66), the knowledge graph refresh (#67), and the `CHANGELOG.md` finalised for `0.1.0` (#68).
+- `main` = `553fdc7` (merge of PR #72), after GitHub Release `v0.1.0` (published 18 December on tag `8515f90` with the verified wheel `mcda_studio-0.1.0-py3-none-any.whl`). Key additions since 10 December (#41–#72): Case 2 leads the showcase (`0.6616`, `0.972` first-place share; `0.7861` / `0.8615` *claims-shaken*), Velocity rubric v2 & v3 with owner claim review (42 rated, 12 unknown, Breast MRI `0.4375–0.5875`), derived honest evidence tags, weight reasons and conviction, printable Screening memos with Upstock's signed thesis, raw-text decision record opening, shorter README + `index.html` landing page + *What is core* in `docs/architecture/overview.md`, Case 3 removed from public pages (**D8**, #55/#57), P12 method-clarity wording (*overlapping rank ranges*, class-boundary origins, Velocity *illustrative weights, owner's reasons* phrased as swings, #58), project rules moved to `AGENTS.md` (#60), refreshed Case 2 README/landing screenshot (#61), PR #58 byte-identity clarification & **D9** (#62), availability-free Velocity swing-importance reasons (#63), inward-only boundary-cell truncation note / Node 26 CI note / `86%` Commercial caption on `index.html` (#64), a one-click Case 2 start card with simpler gallery & `(default)` profile wording (#65), the pre-freeze story update through #65 (#66), the knowledge graph refresh (#67), `CHANGELOG.md` finalised for `0.1.0` (#68), post-freeze housekeeping adding `SECURITY.md` and `CITATION.cff` and cleaning up unlinked record references (#69), frontend dev-dependency audit fixes clearing all 12 `npm audit` findings (#70), Dependabot's `filelock` bump from `4.2.4` to `4.3.0` (#71), and owner sign-off on all 39 Velocity swing weight reasons with rebuilt example and memos (#72).
+- **Release and repository hardening (18–19 December):** GitHub Release `v0.1.0` was published with `mcda_studio-0.1.0-py3-none-any.whl` built from a clean detached worktree at `8515f90` and smoke-tested in a fresh Python 3.12 environment. Branch protection on `main` requires pull requests and all 7 CI checks (with force pushes and deletion blocked). Dependabot vulnerability alerts, Dependabot security updates, private vulnerability reporting, GitHub Pages homepage metadata, repository topics and automatic deletion of merged head branches are enabled; 37 stale remote branches were deleted.
 - **PR #58 byte-identity clarification (`0ff88dc` → `2dd6e86`):** `scripts/byte_identity.py --portable` confirmed `969 of 969` outputs byte-identical across the 4 classic bundled examples (`nz_deeptech_vc`, `supplier_selection`, `infrastructure_procurement`, `supplier_qualification`), which do not include Case 2, Velocity, screening reports or memos. Direct comparison of `0ff88dc` against `2dd6e86` confirmed that PR #58 changed only the expected wording/prose outputs: 4 wording lines in both Case 2 HTML reports (`tests/fixtures/screening_report_nz_venture_screening.html` and `cases/2-venture-screening/screening-report.html`, owner-approved as **D9**), the two Linux Playwright screenshot baselines, and the Velocity project/report/memo weight-label and swing-reason prose, while all Case 2 scores, ranks, robustness outputs and Velocity attainable score ranges stayed identical.
 - Scope cuts (**D3**): feasible weight ranges, contradiction finder, ranged sensitivity/what-if, panel v2.3 independent review and feature 8 were cut; open-cell priority was folded into Open Questions; no hosted demo will be built (**D7**).
 
-## 17.2 Remaining wrap-up items (target: ready for showcase / freeze)
+## 17.2 Remaining wrap-up items
 
 - Completed a six-lens pre-freeze re-review against `main` (`21c056c`) and landed pre-freeze doc and UI polish fixes (#64–#65).
-- **Done at freeze:** refreshed `graphify-out/` (#67), finalised `CHANGELOG.md` for `0.1.0` (#68), and tagged `v0.1.0` on `8515f90`.
+- **Done at freeze and release:** refreshed `graphify-out/` (#67), finalised `CHANGELOG.md` for `0.1.0` (#68), tagged `v0.1.0` on `8515f90`, landed post-freeze housekeeping (#69), cleared frontend `npm audit` findings (#70), published GitHub Release `v0.1.0` with verified wheel and enabled repository protections/security settings, merged the Dependabot `filelock` bump (#71), and applied owner sign-off to all 39 Velocity weight reasons (#72).
 - Owner decision **D10**: skip the intermediate staged user test and showcase directly to external reviewers to gather feedback.
-- Remaining: update private records and handover packs outside the repository.
+- Remaining: update private records and handover packs outside the repository; address any follow-up maintenance or patch release decisions under `## Unreleased`.
 - Kept out of scope: read VCBench terms before any Kaggle/leaderboard submission; independent second rater (`scripts/rater_kit.py`).
 
 ## 17.3 Earlier December feature plan (superseded by D3 cuts)
@@ -1255,6 +1256,10 @@ DD2 (second blind rater and α); DD6 on a real cohort; DD7/DD8 on a real decisio
 | #66 | 17 Dec | Update `docs/story.md` through PR #65 and pre-freeze status |
 | #67 | 17 Dec | Refresh `graphify` knowledge graph through PR #66 |
 | #68 | 17 Dec | Finalise `CHANGELOG.md` for `v0.1.0` (tagged `v0.1.0`) |
+| #69 | 18 Dec | Post-freeze housekeeping: `story.md`, `known-limitations.md`, `SECURITY.md`, `CITATION.cff`, `.venv*/`, dead record references |
+| #70 | 18 Dec | Update frontend dev dependencies to clear all 12 `npm audit` findings (followed by GitHub Release `v0.1.0` on tag `8515f90`) |
+| #71 | 19 Dec | Dependabot: bump `filelock` from `4.2.4` to `4.3.0` in `/requirements` |
+| #72 | 19 Dec | Apply owner sign-off to all 39 Velocity weight reasons and rebuild example and screening memos |
 
 # Appendix D. Where everything lives
 

@@ -81,11 +81,11 @@ Mathematical limits of the method itself are in
 
 ## Roadmap
 
-Status at `v0.1.0` (17 December 2026).
+Status after `v0.1.0` release and post-release PRs #69–#72 (19 December 2026).
 
 ### Done
 
-All items below were done before the public PR history (native Windows support landed in #1; SMAA-2 rank ranges and decision confidence were extended in #4 and #11):
+All items below were done before the public PR history unless a PR number is noted (native Windows support landed in #1; SMAA-2 rank ranges and decision confidence were extended in #4 and #11):
 
 - Installation and startup.
 - Library ownership and recovery with the manual recovery drill.
@@ -98,6 +98,7 @@ All items below were done before the public PR history (native Windows support l
 - Evidence review, compilation and export workflow with retained history, a support audit and reproducible bundles (caveats: imported copies are related to bundles through unsigned copy receipts, which must be downloaded at import time; version-2 decision records cite those bundles and trace measurements to them, are unsigned exported files with no browser or library storage, and the CLI still writes version 1).
 - Open Questions fixed-anchor measurement-range crossings, with analytical boundary contacts and engine-evaluated witnesses (caveat: does not propagate shared factors or establish global robustness).
 - Derived measurements with graphical authoring and review in a calculation workspace, application to the open project as one undoable edit, separate static copies and reproducible calculation bundles (caveats: formulas live in the exported workspace file, not in the project; there is no autosave, merging of workspaces or rebinding across project IDs).
+- Release `v0.1.0` published with verified wheel (`mcda_studio-0.1.0-py3-none-any.whl`), branch protection on `main` (PRs + 7 CI checks), Dependabot alerts/security updates, private vulnerability reporting, `SECURITY.md`, `CITATION.cff`, frontend `npm audit` cleared (#69, #70), `filelock` bumped to `4.3.0` (#71), and owner sign-off on all 39 Velocity swing weight reasons (#72).
 
 ### Open
 
