@@ -1,7 +1,7 @@
 {
   "name": "mcda-studio-frontend",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "MCDA Studio - additive MAVT analysis workspace (React + TypeScript)",
   "engines": {

@@ -2,13 +2,22 @@
 
 ## Unreleased
 
-### Windows Playwright e2e fix
+## 0.1.1 — 19 December 2026
 
-- Fixed `frontend/e2e/screening-report.spec.ts` to convert the `decision.json` fixture URL with `fileURLToPath` from `node:url` instead of `.pathname`, fixing the `C:\C:\...` path failure on native Windows.
+### Post-release fixes and documentation
+
+- Fixed `frontend/e2e/screening-report.spec.ts` to convert the `decision.json` fixture URL with `fileURLToPath` from `node:url` instead of `.pathname`, fixing the `C:\C:\...` path failure on native Windows (#73).
+- Updated `docs/story.md` (Part 17, Appendix C) and `docs/development/known-limitations.md` (`Roadmap → Done`) through Release `v0.1.0` and PRs #69–#72 (#74).
+- Bumped package version from `0.1.0` to `0.1.1` across `pyproject.toml`, `src/mcda_studio/__init__.py`, `frontend/package.json`, `frontend/package-lock.json`, `CITATION.cff`, `docs/api/openapi.json`, and provenance version footers in the golden fixtures, published reports, and screening memos.
+
+### Dependency updates
+
+- Updated frontend dev dependencies (`vite`, `eslint`, `typescript-eslint`, `overrides.cross-spawn`) to clear all 12 `npm audit` findings (#70).
+- Bumped `filelock` from `4.2.4` to `4.3.0` in `/requirements` (#71).
 
 ### Velocity weight reasons sign-off
 
-- Signed off on all 39 swing-phrased weight reasons in `examples/velocity_100k_winners_analyst_2026/weight_reasons.json` (kept 33 as drafted; updated `generalist` `team` and `traction`, `commercial` `problem_solution`, and `market.opportunity` across all three profiles; no weights, conviction, ratings, or bounds changed), and rebuilt the Velocity example and screening memos.
+- Signed off on all 39 swing-phrased weight reasons in `examples/velocity_100k_winners_analyst_2026/weight_reasons.json` (kept 33 as drafted; updated `generalist` `team` and `traction`, `commercial` `problem_solution`, and `market.opportunity` across all three profiles; no weights, conviction, ratings, or bounds changed), and rebuilt the Velocity example and screening memos (#72).
 
 ### Post-freeze housekeeping
 

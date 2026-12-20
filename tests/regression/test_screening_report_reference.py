@@ -389,7 +389,7 @@ def test_the_provenance_footer_names_the_project_the_app_the_profiles_and_the_op
     html = render()
     text = re.sub(r"<[^>]+>", " ", html)
     assert project.fingerprint() in text
-    assert "0.1.0" in text and "technical_ip" in text and "commercial_traction" in text
+    assert "0.1.1" in text and "technical_ip" in text and "commercial_traction" in text
     assert "Evidence dossier digest" in text and "generated_on" in text and "2026-11-07" in text
     assert "Generated on:" in html
 
