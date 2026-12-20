@@ -2,10 +2,11 @@
 
 One-way sensitivity and SMAA-2 differed between a Mac and Linux in their last bits (a BLAS product,
 the C maths library, vector-instruction reductions; see ``docs/design/portable-outputs.md``). These
-hashes are the bodies ``scripts/byte_identity.py --portable`` hashes, with the recorded machine held
-fixed; Linux x86_64 and native Windows x86_64 produced them identically on 16 November 2026. Every
-platform that runs this file must reproduce them. Never update a hash to make a platform pass: a
-mismatch means that platform computes different numbers.
+hashes are the bodies ``scripts/byte_identity.py --portable`` hashes, with the recorded environment
+held fixed: the machine, and the NumPy version string that SMAA-2 records beside its numbers. Linux
+x86_64 and native Windows x86_64 produced them identically on 16 November 2026, under NumPy 2.5.4.
+Every platform and NumPy release that runs this file must reproduce them. Never update a hash to
+make a platform pass: a mismatch means that platform, or that NumPy, computes different numbers.
 """
 
 import hashlib
@@ -14,6 +15,7 @@ import json
 import platform
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from mcda_studio.domain.uncertainty import GroupUncertainty, SmaaModel
@@ -24,6 +26,9 @@ from mcda_studio.storage.json_repository import JsonProjectRepository, to_json_t
 ROOT = Path(__file__).resolve().parents[2]
 #: The machine ``byte_identity.py --portable`` reports: Python version, system, processor.
 PORTABLE_MACHINE = ("3.12", "Portable", "machine")
+#: The NumPy version string ``byte_identity.py --portable`` records: the one the hashes were made
+#: under. Only the string is held; the installed NumPy still draws every number.
+PORTABLE_NUMPY = "2.5.4"
 
 PINNED = {
     "infrastructure_procurement/base/sensitivity-all": (
@@ -63,27 +68,47 @@ def fixed_machine(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(platform, "python_version", lambda: version)
     monkeypatch.setattr(platform, "system", lambda: system)
     monkeypatch.setattr(platform, "machine", lambda: machine)
+    monkeypatch.setattr(np, "__version__", PORTABLE_NUMPY)
+
+
+def _smaa_body(name: str) -> str:
+    project = JsonProjectRepository().load(ROOT / "examples" / name / "project.json")
+    stated = ps.set_smaa_model(
+        project, SmaaModel(groups=[GroupUncertainty(parent_id=None, kind="unknown")])
+    )
+    cfg = stated.analysis.model_copy(
+        update={"scenario_id": None, "method": "smaa2", "parameters": {}}
+    )
+    return to_json_text(svc.evaluate_project(stated, cfg))
 
 
 @pytest.mark.parametrize("key", sorted(PINNED))
 def test_the_output_has_the_pinned_bits(key: str, fixed_machine: None) -> None:
     name, context, output = key.split("/")
-    project = JsonProjectRepository().load(ROOT / "examples" / name / "project.json")
-    base = project.analysis.model_copy(update={"scenario_id": None})
     if output == "sensitivity-all":
+        project = JsonProjectRepository().load(ROOT / "examples" / name / "project.json")
+        base = project.analysis.model_copy(update={"scenario_id": None})
         body = json.dumps(
             [r.model_dump(mode="json") for r in svc.sensitivity_all(project, base)], indent=2
         )
     else:
         assert context == "smaa2-base"
-        stated = ps.set_smaa_model(
-            project, SmaaModel(groups=[GroupUncertainty(parent_id=None, kind="unknown")])
-        )
-        cfg = stated.analysis.model_copy(
-            update={"scenario_id": None, "method": "smaa2", "parameters": {}}
-        )
-        body = to_json_text(svc.evaluate_project(stated, cfg))
+        body = _smaa_body(name)
     assert _sha(body) == PINNED[key]
+
+
+def test_the_numpy_version_string_enters_only_the_environment_record(
+    fixed_machine: None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Holding the string fixed hides nothing else: under another string only that field moves."""
+    held = json.loads(_smaa_body("supplier_selection"))
+    monkeypatch.setattr(np, "__version__", "9.9.9")
+    other = json.loads(_smaa_body("supplier_selection"))
+    assert held["environment"]["numpy"] == PORTABLE_NUMPY
+    assert other["environment"]["numpy"] == "9.9.9"
+    held["environment"].pop("numpy")
+    other["environment"].pop("numpy")
+    assert held == other
 
 
 def test_the_machine_is_still_recorded_outside_the_portable_check() -> None:
@@ -103,10 +128,10 @@ def test_the_machine_is_still_recorded_outside_the_portable_check() -> None:
     }
 
 
-def test_byte_identity_portable_mode_reports_the_same_machine(
+def test_byte_identity_portable_mode_reports_the_same_environment(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """``byte_identity.py --portable`` holds the machine this file's hashes were made with."""
+    """``byte_identity.py --portable`` holds the machine and NumPy string these hashes used."""
     spec = importlib.util.spec_from_file_location(
         "byte_identity_script", ROOT / "scripts" / "byte_identity.py"
     )
@@ -115,6 +140,8 @@ def test_byte_identity_portable_mode_reports_the_same_machine(
     spec.loader.exec_module(script)
     for name in ("python_version", "system", "machine"):
         monkeypatch.setattr(platform, name, getattr(platform, name))  # restored afterwards
-    assert script.PORTABLE_MACHINE == PORTABLE_MACHINE
+    monkeypatch.setattr(np, "__version__", np.__version__)  # restored afterwards
+    assert (script.PORTABLE_MACHINE, script.PORTABLE_NUMPY) == (PORTABLE_MACHINE, PORTABLE_NUMPY)
     script.hold_machine_fixed()
     assert (platform.python_version(), platform.system(), platform.machine()) == PORTABLE_MACHINE
+    assert np.__version__ == PORTABLE_NUMPY

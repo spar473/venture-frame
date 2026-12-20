@@ -5,7 +5,9 @@ x86_64 / Python 3.12 CI job; since 23 November 2026 the locks also install on na
 x86_64 / Python 3.12 (see below). Other Python/platform combinations are not covered by these
 locks. The package's public minimum Python remains 3.12; this is not a tested-platform matrix.
 
-- `runtime-py312.txt`: hash-pinned transitive dependencies for the `api` extra.
+- `runtime-py312.txt`: hash-pinned transitive dependencies for the `api` extra. It is also the
+  install lock for a release wheel: `pip install --require-hashes -r runtime-py312.txt`, then
+  `pip install --no-deps <wheel>` (the root README gives the full commands for a tag).
 - `dev-py312.txt`: hash-pinned application/test/lint/type dependencies for `dev` (including SciPy).
 - `build-py312.txt`: hash-pinned build frontend/backend, editable-install helper, pip-tools and pipx, including pip/setuptools.
 - `baseline-py312.txt`: constraints retaining the existing verified application's versions during
