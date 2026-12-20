@@ -43,14 +43,25 @@ hypothetical seed to Series A fund should put into due diligence next. It uses p
 read on 4 November 2026, the sixteen-criterion **seed to Series A framework** and a mandate check.
 
 - **Upstock leads under both partner weightings** and is the only company in *Prioritise for
-  diligence*. The next six are grouped as *overlapping rank ranges*. Hnry fails the
-  stage mandate and keeps its place, with the failure shown beside it rather than netted off.
-- **Two readings of confidence.** Upstock is first in 97% of draws when only the judgement ratings
-  vary. In a second reading,
+  diligence*. The next six form one group of *overlapping rank ranges*: each range overlaps
+  another in the group, though not every pair overlaps (under Technical/IP-led, Hectre's 2–4 does
+  not reach Captivate's or Hnry's 5–7). Hnry fails the stage mandate and keeps its place, with the
+  failure shown beside it rather than netted off.
+- **Readings of confidence.** In SMAA-2's default run Upstock is first in 97% of draws. That run
+  moves three things at once: the 71 judgement-only ratings by one level, the 16 market-size
+  estimates across their publishers' range, and the top-level weights across one interval that
+  covers both partners' views, in place of each partner's own. With each partner's weights held
+  fixed (`--uncertainty performance`), Upstock is first in 94% of draws under Technical/IP-led
+  and 98% under Commercial/traction-led.
+- **Company claims shaken.** In
   [`nz_venture_screening_claims_shaken`](examples/nz_venture_screening_claims_shaken/README.md),
-  the 25 ratings that rest on company-reported or outdated sources can also move one level. There
-  it is first in 79% of draws (86% under Commercial/traction-led), and its rank range reaches the
-  middle group. The first diligence task is to refresh that evidence.
+  the 25 ratings that rest on company-reported or outdated sources can also move one level up or
+  down. There Upstock is first in 79% of draws (86% under Commercial/traction-led). Under
+  Technical/IP-led its rank range (1–2) reaches the middle group; under Commercial/traction-led it
+  stays 1–1. If those 25 claims are all one level too generous, Upstock is still first, but under
+  Technical/IP-led its value falls to 0.545, below the 0.60 *Prioritise* boundary (an author check
+  on 21 December 2026, not yet a committed example). The first diligence task is to refresh that
+  evidence.
 - **Partners disagree, and the screen says so.** Under Commercial/traction-led, Hectre rises to
   second and sits 0.0009 below the *Prioritise* boundary. **Compare partners** shows both.
 - **Gaps become questions.** Open Questions lists what could change each call, sortable by
@@ -59,7 +70,11 @@ read on 4 November 2026, the sixteen-criterion **seed to Series A framework** an
 
 ![Decision confidence for Case 2: share of draws first, top-three and in-class for each company](docs/images/readme/case2-confidence.jpg)
 
-One person rated every cell, and 71 of the 128 scored ratings rest on judgement alone. The
+One person rated every cell, and 71 of the 128 scored ratings rest on judgement alone. The ratings
+were drafted with AI assistance, but Case 2's evidence file records every claim as proposed by the
+study author, and its 152 accepted claims share one review entry, "Study author (illustrative
+review)", with one timestamp. The evidence tags therefore show them as reviewed. Read them as the
+author's own reading, not an independent check. The
 [six-minute walkthrough](docs/vc-demo-walkthrough.md) is the click path, and the
 [screening report](https://spar473.github.io/venture-frame/cases/2-venture-screening/screening-report.html)
 is the same screen as one HTML file.
@@ -87,7 +102,8 @@ Two tiers hold for every completion of the unknowns. Breast MRI, Space Optics an
 above Tango and Scentsation, and IVF sits above Scentsation. Inside the top tier no order is
 certified, and the screen does not invent one. The three profiles use *illustrative weights,
 owner's reasons*, not partner-elicited preferences. The owner reviewed the 42 ratings claim by
-claim on 15 December 2026 (40 accepted, 2 corrected). That is the author's own review, not an
+claim on 15 December 2026 (40 accepted, 2 corrected); the file records one review time for all
+42. That is the author's own review, not an
 independent one, and the author has a [disclosed link](#scope-and-limitations) to the programme.
 Tours and history are in the [Velocity walkthrough](docs/velocity-walkthrough.md).
 
@@ -182,7 +198,9 @@ mcda report screening examples/nz_venture_screening/project.json \
 
 - **AI-assisted, author-reviewed inputs.** Ratings were drafted with AI assistance offline. A draft
   enters only as a proposal and is labelled *Unreviewed draft* until a person accepts, corrects or
-  rejects it. No independent reviewer has checked any case.
+  rejects it. Case 2's evidence file does not record that path: its claims are entered as the
+  author's, with one illustrative review (see [Case 2](#the-showcase-case-2-eight-nz-startups)). No
+  independent reviewer has checked any case.
 - **Scores express preferences.** Values, classes and shares of draws depend on the stated rubric,
   weights and uncertainty. Public evidence has gaps, and open cells stay open.
 - **Research prototype.** Built and tested by one author, with no external user study yet.

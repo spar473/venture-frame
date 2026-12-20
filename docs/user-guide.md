@@ -270,8 +270,10 @@ margin, mandate status, the two largest contributions, the closest change and th
   Load the study's evidence from the ⓘ beside the header, or from **Evidence**, to include them.
 - **Rank ranges.** When the project states uncertainty (SMAA-2's ranges), the Rank column reads,
   for example, `2 (2–6)`: in at least 80 % of SMAA-2's draws the alternative's rank falls between
-  2 and 6. Alternatives whose ranges overlap share a marker labelled **Overlapping rank ranges**, and
-  one sentence above the table names the leader's share of first places and the overlapping group.
+  2 and 6. Alternatives linked by overlapping ranges share a marker labelled **Overlapping rank
+  ranges**. The link chains: if A's range overlaps B's and B's overlaps C's, all three share the
+  marker even when A's and C's ranges do not touch, so read each row's own range before treating
+  two alternatives as indistinguishable. One sentence above the table names the leader's share of first places and the overlapping group.
   The ⓘ beside it says what varied and what did not. Ranges load just after the summary, use the
   saved SMAA-2 parameters (or SMAA-2's defaults) and the selected profile and scenario, and are
   hidden during a what-if trial. A project with no stated uncertainty shows the rank alone and says

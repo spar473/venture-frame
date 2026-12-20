@@ -60,6 +60,30 @@ This case uses the **seed to Series A framework** ([screening frameworks](../../
   first in most draws of the stated uncertainty and in every draw across the two partners'
   weights. These are preference values under stated assumptions, not probabilities of success.
 
+## Readings of confidence
+
+Upstock's share of first places depends on what the run lets move. All rows use SMAA-2's
+defaults (10,000 draws, seed 0) and come from `mcda evaluate <project> --method smaa2 --profile
+<profile> [--uncertainty <run>]`.
+
+| Reading | What varies | Technical/IP-led | Commercial/traction-led |
+| --- | --- | ---: | ---: |
+| Default (`combined`) | 71 judgement-only ratings by one level; 16 market-size estimates across publishers; top-level weights across one interval covering both partners' views, in place of each partner's own | 97.20% | 97.87% |
+| Ratings only (`--uncertainty performance`) | The same 71 ratings and 16 market estimates; each partner's own weights | 93.94% | 97.95% |
+| Weights only (`--uncertainty preference`) | Top-level weights only | 100% | 100% |
+| Company claims shaken ([`nz_venture_screening_claims_shaken`](../../examples/nz_venture_screening_claims_shaken/README.md), default run) | Also the 25 company-reported or outdated ratings, one level up or down | 78.61% | 86.15% |
+
+Under the claims-shaken reading Upstock's 80% rank range is 1–2 under Technical/IP-led, which
+reaches the middle group, and 1–1 under Commercial/traction-led. That reading moves claims up and
+down equally. An author check on 21 December 2026, not yet a committed example, set all 25 of those
+claims one level lower instead. Upstock stays first under both partners. Under Technical/IP-led its
+value falls from 0.662 to 0.545 (*Monitor*, with Captivate second at 0.529). Under
+Commercial/traction-led it falls from 0.724 to 0.624 and stays in *Prioritise*.
+
+A group of *overlapping rank ranges* is linked, not pairwise: each range overlaps another in the
+group, but two members can have ranges that do not touch. Under Technical/IP-led, Hectre (2–4)
+and Captivate (5–7) are in the same group. Read each company's own range.
+
 ## Limits
 
 - Public, mostly company-published information; a quiet company scores lower than a loud one with
@@ -67,6 +91,11 @@ This case uses the **seed to Series A framework** ([screening frameworks](../../
 - Not checked against what later happened to these companies.
 - One person rated every cell. A blind rating kit for a second person exists, but no second rating
   has been made yet.
+- The ratings were drafted with AI assistance, but `examples/nz_venture_screening/evidence.json`
+  records every claim with `origin.kind` `"human"` (proposed by the study author), and its 152
+  accepted claims share one review, "Study author (illustrative review)", timestamped
+  2026-11-04 12:00 NZDT. The evidence tags therefore show them as reviewed; they are the author's
+  own reading, not an independent check.
 
 The [six-minute walkthrough](../../docs/vc-demo-walkthrough.md) is a click path through this case
 in the app.
