@@ -40,7 +40,7 @@ If you only have ten minutes, read **Part 1** (the story on one page) and **Part
 
 # Part 1. The story on one page
 
-**What Venture Frame is.** A local, offline decision-support tool for the first screen of early-stage ventures. An investment team states its criteria, writes a rubric for each one, attaches every rating to a dated public source, and states how much each criterion matters. The tool then ranks the ventures, sorts them into classes such as *Prioritise for diligence*, checks hard mandate rules beside the ranking, and, most importantly, says **how settled each call is**: whether a lead is solid, whether a group of ventures has overlapping rank ranges, and exactly which weight or rating would flip the order.
+**What Venture Frame is.** A local, offline decision-support tool for the first screen of early-stage ventures. An investment team states its criteria, writes a rubric for each one, attaches every rating to a dated public source, and states how much each criterion matters. The tool then ranks the ventures, sorts them into classes such as *Prioritise for diligence*, checks hard mandate rules beside the ranking, and, most importantly, says **how settled each call is**: whether a lead is solid, whether a group of ventures has linked rank ranges, and exactly which weight or rating would flip the order.
 
 **What it is not.** It does not recommend investments, estimate the chance that a company succeeds, or forecast returns. Every number it shows is a statement about the stated preferences and the stated evidence, never a prediction. The app never calls an AI model. A model's output can enter only as a proposal that a person accepts, edits or rejects.
 
@@ -1108,7 +1108,7 @@ The 4 December handover's larger feature list was narrowed in **D3** (13 Decembe
 
 **For an engineer:** hosting, authentication and storage for internal data; whether the engine/API/UI split fits a real stack; which proof checks to keep; contract tests; what a decision-log integration would need (format, privacy, per-decider separation); package naming and repository size. Raised unprompted: the mutation drift found and guarded, the macOS floating-point rebuild noise, and the React-side "recorded" check.
 
-**For a venture investor:** the proposed ask is either a **measured 20-deal pilot** (minutes per company to enter evidence, and whether *overlapping rank ranges* flags change a pipeline decision) or a **per-decider advance/pass log**. Questions: which criteria and weights are used at first screen; would an *overlapping rank ranges* flag change a meeting; would they log calls, and how; what is missing for seed versus Series A; do US pilots count as a named target market; would they answer the 20 trade-off questions; what do the conviction words mean to a partner?
+**For a venture investor:** the proposed ask is either a **measured 20-deal pilot** (minutes per company to enter evidence, and whether *linked rank ranges* flags change a pipeline decision) or a **per-decider advance/pass log**. Questions: which criteria and weights are used at first screen; would a *linked rank ranges* flag change a meeting; would they log calls, and how; what is missing for seed versus Series A; do US pilots count as a named target market; would they answer the 20 trade-off questions; what do the conviction words mean to a partner?
 
 **One-line description:** a screening second opinion that tells a partner when the ranking is solid and when rank ranges overlap, and exactly which weight or rating would flip it.
 
@@ -1152,7 +1152,7 @@ DD2 (second blind rater and α); DD6 on a real cohort; DD7/DD8 on a real decisio
 | **MCMC** | Markov chain Monte Carlo: sampling a posterior by a guided random walk |
 | **Mutation testing** | Deliberately breaking the code to check that a test notices |
 | **Number gate** | Stop if any stored, tested or displayed number moves by more than 10⁻¹², or any rank or class changes |
-| **Overlapping rank ranges** | Ventures whose 80% rank ranges share at least one rank (previously labelled "Too close to separate") |
+| **Linked rank ranges** | A chain of ventures whose 80% rank ranges each share at least one rank with another in the group, not necessarily with every other (labelled "Too close to separate", then "Overlapping rank ranges", up to v0.1.1) |
 | **Partial value** | A criterion's measurement turned into a 0-to-1 score by its value function |
 | **Pre-registration** | Writing down the question, metric, seeds and pass bar before running |
 | **PROMETHEE II** | Outranking method: net flow from pairwise preference degrees |

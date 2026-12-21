@@ -51,6 +51,8 @@ describe("the lead sentence", () => {
     expect(leadSentence(layoutOf(joined), names)).toBe("Upstock is first in 92% of draws, but its rank range is linked with Hectre. Every other rank is separated under the stated uncertainty.");
     const more = robustness({ groups: [[order[0] ?? ""], order.slice(1, 3), order.slice(3, 5), order.slice(5, 7), [order[7] ?? ""]] });
     expect(leadSentence(layoutOf(more), names)).toBe("Upstock is first in 92% of draws. Hectre and Wych have linked rank ranges under the stated uncertainty, and 2 more groups are linked too (see the table).");
+    const one = robustness({ groups: [[order[0] ?? ""], order.slice(1, 3), order.slice(3, 5), ...order.slice(5).map((id) => [id])] });
+    expect(leadSentence(layoutOf(one), names)).toBe("Upstock is first in 92% of draws. Hectre and Wych have linked rank ranges under the stated uncertainty, and 1 more group is linked too (see the table).");
   });
   it("never shows a share as 0 % or 100 % unless it is", () => {
     expect([displayShare(0), displayShare(0.004), displayShare(0.9302), displayShare(0.996), displayShare(1)]).toEqual(["0%", "< 1%", "93%", "> 99%", "100%"]);

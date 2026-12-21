@@ -237,7 +237,7 @@ def _basis(project: Project, result: SmaaResult, saved: bool) -> str:
 def screening_robustness(
     project: Project, configuration: AnalysisConfiguration | None = None
 ) -> ScreeningRobustness:
-    """Rank ranges and overlap groups for one project revision, profile and scenario. Read-only."""
+    """Rank ranges and linked groups for one project revision, profile and scenario. Read-only."""
     requested = (configuration or project.analysis).model_copy(deep=True)
     saved = project.analysis.method == "smaa2"
     parameters = dict(project.analysis.parameters) if saved else {}

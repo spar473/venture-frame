@@ -32,8 +32,8 @@ alternatives have linked rank ranges. It is a reading of SMAA-2's rank acceptabi
   overlap. Because components chain, a group can hold two ranges that do not overlap each other
   (`[2–4]` and `[5–7]`, linked by `[3–6]`): the label says linked, not pairwise overlap. In case 2
   under Technical/IP-led, Hectre `[2–4]` and Captivate `[5–7]` share a group this way. Members and
-  groups are listed in MAVT rank order. A group of one means the alternative
-  is separated; a group of several is labelled "linked rank ranges". (Until v0.1.1 the label was
+  groups are listed in MAVT rank order. A group of one means the alternative is separated; a group
+  of several is labelled "linked rank ranges". (Up to and including v0.1.1 the label was
   "overlapping rank ranges", which read as pairwise; the groups themselves are unchanged.)
 - **`rank1_share`** is the rank-1 acceptability, tied first places included. `mavt_rank` is
   SMAA-2's reference ranking, MAVT at the entered values and the profile's ratings, which equals the
