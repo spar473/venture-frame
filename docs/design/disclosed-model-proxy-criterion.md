@@ -125,9 +125,8 @@ score-review draft, and ordinary calculation bundles retain the score identity f
 compatibility is an explicit review; unknown licence or use restrictions block activation. An
 explicit removal cannot erase a feasibility requirement. `proxy start/revise/inspect/preview-pair/
 run-pair/verify` and corresponding local stateless endpoints share the same implementation. Stale
-review/preview requests use the existing 412 `STALE_REVISION`. See the
-verification development record (not included) for actual checks and
-remaining authoring/usability limits.
+review/preview requests use the existing 412 `STALE_REVISION`. The verification record, with the
+actual checks and remaining authoring/usability limits, is kept in the private development repository.
 
 ## Excluded
 

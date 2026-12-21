@@ -146,8 +146,8 @@ Graphical evidence compilation, compilation bundles and separate-copy receipts a
 MCDA_PYTHON="$PWD/.venv/bin/python" npm --prefix frontend run test:e2e -- e2e/evidence-compilation.spec.ts e2e/derived-measurements.spec.ts
 ```
 
-`--evidence-workspace-only` also runs the `EVIDENCE` compilation and `PROVENANCE` mutants. See the
-evidence compilation development record (not included).
+`--evidence-workspace-only` also runs the `EVIDENCE` compilation and `PROVENANCE` mutants. The
+evidence compilation development record is kept in the private development repository.
 
 Version-2 decision records add:
 
@@ -157,7 +157,7 @@ MCDA_PYTHON="$PWD/.venv/bin/python" npm --prefix frontend run test:e2e -- e2e/de
 .venv/bin/python scripts/mutation_check.py --decision-only
 ```
 
-See the decision records development record (not included).
+The development record for decision records is kept in the private development repository.
 
 The calculation workspace adds:
 
@@ -182,12 +182,14 @@ MCDA_PYTHON="$PWD/.venv/bin/python" npm --prefix frontend run test:e2e -- e2e/fa
 .venv/bin/python scripts/mutation_check.py --uncertainty-only --backend-only
 ```
 
-The uncertainty group includes the existing sampler and new integration mutations. See the
-factor integration development record (not included) for actual counts,
-near-tie oracles, supported combinations and previous-output byte identity.
+The uncertainty group includes the existing sampler and new integration mutations. The factor
+integration record, with the actual counts, near-tie oracles, supported combinations and
+previous-output byte identity, is kept in the private development repository. Its figures are
+historical and not re-run here.
 
-See the integrated sprint development record (not included) for final combined
-counts, local/hosted distinctions and the pending independent-user protocol. Review exports
+The integrated sprint record, with the final combined counts, local/hosted distinctions and the
+pending independent-user protocol, is kept in the private development repository; its counts are
+historical too. Review exports
 reopen original inputs and appended history; calculation bundles reconstruct compilation before
 previewing. Browser tests also exercise both domain examples without changing the source project.
 
@@ -444,8 +446,8 @@ runs per fixture. `visibleTree.test.ts` exercises iterative traversal including 
 
 The installed `smoke_install.py --browser` additionally builds/edits/undoes/redoes/saves/reopens a
 small model in each installed GUI and writes `installed-visible-model.png` and `.json`.
-Use `--dist dist/d1` for the visible-model evidence. See visible-model development record (not included). Automated
-keyboard checks and screenshot inspection do not replace screen-reader or independent user trials.
+Use `--dist dist/d1` for the visible-model evidence. The visible-model development record is kept in
+the private development repository. Automated keyboard checks and screenshot inspection do not replace screen-reader or independent user trials.
 
 ### Model comparisons, starter lineage and arithmetic
 

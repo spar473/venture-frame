@@ -1,8 +1,8 @@
 # Value-based sorting
 
 **Status:** accepted design, 29 October 2026; **implemented** 29 October 2026 (see the
-[implementation notes](#implementation-notes) and the
-development record (not included)). The owner accepted all six
+[implementation notes](#implementation-notes); the development record is kept in the private
+development repository). The owner accepted all six
 [decisions](#decisions) on 29 October 2026, as recommended.
 
 Value-based sorting is the first decision method after MAVT to come through the
@@ -433,9 +433,9 @@ Accepted by the owner on 29 October 2026, as recommended ("accept all").
 
 ## Implementation notes
 
-Implemented 29 October 2026 as designed, MAVT byte-identical (410 outputs; see the
-development record (not included)). Where the code refines the
-design:
+Implemented 29 October 2026 as designed, MAVT byte-identical (410 outputs, a historical figure from
+a check not re-run here; the development record is kept in the private development repository). Where
+the code refines the design:
 
 - **Modules:** `domain/sorting.py` (the section), `methods/sorting/classes.py` (rule, result,
   audit sample, validation), `methods/sorting/sensitivity.py` (class changes and the probe),
