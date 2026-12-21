@@ -364,7 +364,7 @@ These two outputs are readings of SMAA-2's rank acceptabilities; they add no new
 
 **Rank range.** For each alternative, the shortest run of consecutive ranks holding at least 80% of draws. With integer counts the test is exact: `held × 5 ≥ 4 × draws`. Ties go to the run containing the alternative's MAVT rank.
 
-**Too close to separate.** Two rank ranges overlap if they share a rank ([2–4] and [4–7] overlap; [2–3] and [4–5] do not). Connected groups of overlapping ranges are "too close to separate". The groups are found by sweeping ranges in order of their lowest rank, never in MAVT order (which could wrongly join ranges that do not overlap).
+**Linked rank ranges.** Two rank ranges are linked if they share a rank ([2–4] and [4–7] are linked; [2–3] and [4–5] are not). Linked ranges form one group, so a group is a chain: each range shares a rank with at least one other, not necessarily with every other. The groups are found by sweeping ranges in order of their lowest rank, never in MAVT order (which could wrongly join ranges that share no rank). (Labelled "Too close to separate", then "Overlapping rank ranges", up to and including v0.1.1.)
 
 **Decision confidence (DD1).** Per alternative and profile:
 - *First:* share of draws at rank 1 (ties included).
