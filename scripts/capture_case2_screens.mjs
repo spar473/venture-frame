@@ -124,7 +124,11 @@ try {
   await page.goto(URL);
   await settle(page);
   await page.locator(".starter-card").filter({ hasText: /^Venture screening$|Eight real NZ startups/ }).first().click();
-  await page.getByRole("button", { name: "Open worked example — Venture screening", exact: true }).click();
+  // Since 16 December 2026 the Case 2 start card opens the worked example directly; older builds
+  // show the starter gallery first.
+  const worked = page.getByRole("button", { name: "Open worked example — Venture screening", exact: true });
+  await Promise.race([page.waitForURL(/#\/p\//), worked.waitFor()]);
+  if (!/#\/p\//.test(page.url())) await worked.click();
   await page.waitForURL(/#\/p\//);
   await page.getByLabel("Partner weighting", { exact: true }).selectOption("technical_ip");
   await waitForDecisionConfidence(page);
@@ -153,5 +157,6 @@ try {
 } finally {
   await browser.close();
   server.kill();
-  rmSync(store, { recursive: true, force: true });
+  // On Windows the killed server can hold the store briefly, so retry the removal.
+  rmSync(store, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
 }
