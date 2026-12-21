@@ -166,6 +166,22 @@ npm --prefix frontend run build
 On Windows (PowerShell), create the environment with `py -3.12 -m venv .venv` and use
 `.venv\Scripts\` in place of `.venv/bin/`.
 
+To run a release wheel without a checkout, install the hash-locked runtime requirements first, then
+the wheel with `--no-deps`, so pip resolves nothing newer than the tested versions:
+
+```sh
+python3.12 -m venv vf
+vf/bin/python -m pip install --require-hashes -r https://raw.githubusercontent.com/spar473/venture-frame/v0.1.1/requirements/runtime-py312.txt
+vf/bin/python -m pip install --no-deps https://github.com/spar473/venture-frame/releases/download/v0.1.1/mcda_studio-0.1.1-py3-none-any.whl
+vf/bin/python -m pip check
+vf/bin/mcda serve --open
+```
+
+On Windows, use `py -3.12 -m venv vf` and `vf\Scripts\` in place of `vf/bin/`.
+
+A plain `pip install 'mcda_studio-0.1.1-py3-none-any.whl[api]'` also works, but resolves the newest
+matching NumPy, FastAPI and pydantic rather than the tested ones. Use the same tag in both URLs.
+
 The app opens at <http://127.0.0.1:8765>, on the local machine only and without authentication.
 Choose **Venture screening** for Case 2 or **Pre-seed screening: Velocity winners** for Case 5.
 The [user guide](docs/user-guide.md) covers every screen. The same engine runs from the command

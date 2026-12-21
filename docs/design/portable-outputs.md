@@ -79,14 +79,19 @@ on these code paths and stay unchanged (checked, not assumed).
 
 ### Checking it across platforms
 
-- `scripts/byte_identity.py --portable` writes the same manifest with the machine record held fixed
-  (`platform` reports a fixed Python version, system and processor while the manifest is built), so
-  every other byte, including digests over the record, can be compared between machines. The
-  default mode is unchanged.
-- `tests/fixtures/portable-outputs.json` pins the portable manifest's hashes of the sensitivity and
-  SMAA-2 outputs of the four examples, and a regression test regenerates them. **The gate on any
-  platform now fails if that platform computes different bytes**, so the next Mac gate checks the
-  Mac.
+- `scripts/byte_identity.py --portable` writes the same manifest with the environment record held
+  fixed (`platform` reports a fixed Python version, system and processor, and `numpy.__version__`
+  reads `2.5.4`, while the manifest is built), so every other byte, including digests over the
+  record, can be compared between machines and between NumPy releases. Only the recorded string is
+  held: the installed NumPy still draws every number. The default mode is unchanged, and saved
+  results outside this check still record the real NumPy version.
+- `PINNED` in `tests/regression/test_portable_outputs.py` holds the portable manifest's hashes of the
+  sensitivity and SMAA-2 outputs of the four examples, and the test regenerates them. **The gate on
+  any platform now fails if that platform computes different bytes**, so the next Mac gate checks
+  the Mac. Since 21 December 2026 the NumPy string is held too, so a NumPy patch release that draws
+  the same numbers passes (2.5.5 does) and one that draws different numbers fails. Before that, a
+  NumPy bump failed the four SMAA-2 hashes on the version string alone. A second test checks that
+  the string enters only `environment.numpy`.
 - A unit test pins a digest of the portable functions over a fixed grid of inputs, so the
   functions themselves are checked bit for bit on every platform that runs the tests.
 

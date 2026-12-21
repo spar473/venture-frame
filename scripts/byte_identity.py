@@ -20,9 +20,10 @@ service and over HTTP, with its JSON and CSV downloads. A method the tree predat
 The manifest maps an output name to its SHA-256.
 
 ``--portable`` compares machines rather than commits. SMAA-2 results record the machine they ran
-on (Python version, system and processor), deliberately; with ``--portable`` that record reads
-``PORTABLE_MACHINE`` while the manifest is built, so every other byte, digests over the record
-included, can be compared between a Mac and Linux:
+on (Python version, system and processor) and the NumPy version, deliberately; with ``--portable``
+that record reads ``PORTABLE_MACHINE`` and ``PORTABLE_NUMPY`` while the manifest is built, so every
+other byte, digests over the record included, can be compared between a Mac and Linux, or between
+two NumPy releases (only the recorded string is held; the installed NumPy draws every number):
 
     python scripts/byte_identity.py --root . --out mac.json --portable      # on the Mac
     python scripts/byte_identity.py --root . --out linux.json --portable    # on Linux
@@ -48,14 +49,19 @@ EXAMPLES = (
 CSV_TABLES = ("ranking", "contributions", "partial_values", "dominance", "comparison")
 #: What ``platform`` reports under ``--portable``: Python version, system, processor.
 PORTABLE_MACHINE = ("3.12", "Portable", "machine")
+#: The NumPy version string ``--portable`` records: the one the pinned hashes were made with.
+PORTABLE_NUMPY = "2.5.4"
 
 
 def hold_machine_fixed() -> None:
-    """Make the recorded machine the same everywhere, for a cross-platform manifest."""
+    """Make the recorded machine and NumPy string the same everywhere, for a portable manifest."""
+    import numpy
+
     version, system, machine = PORTABLE_MACHINE
     platform.python_version = lambda: version
     platform.system = lambda: system
     platform.machine = lambda: machine
+    numpy.__version__ = PORTABLE_NUMPY
 
 
 def _sha(data: bytes | str) -> str:
@@ -308,7 +314,7 @@ def main() -> int:
     ap.add_argument(
         "--portable",
         action="store_true",
-        help="hold the recorded machine fixed, to compare manifests across platforms",
+        help="hold the recorded machine and NumPy string fixed, to compare across platforms",
     )
     args = ap.parse_args()
     if args.compare:
