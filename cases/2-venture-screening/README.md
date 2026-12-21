@@ -68,14 +68,17 @@ defaults (10,000 draws, seed 0) and come from `mcda evaluate <project> --method 
 
 | Reading | What varies | Technical/IP-led | Commercial/traction-led |
 | --- | --- | ---: | ---: |
-| Default (`combined`) | 71 judgement-only ratings by one level; 16 market-size estimates across publishers; top-level weights across one interval covering both partners' views, in place of each partner's own | 97.20% | 97.87% |
+| Default (`combined`) | 71 judgement-only ratings by one level; 16 market estimates (size and growth) across publishers; top-level swing ratings within stated intervals spanning both partners' ratings, in place of each partner's own | 97.20% | 97.87% |
 | Ratings only (`--uncertainty performance`) | The same 71 ratings and 16 market estimates; each partner's own weights | 93.94% | 97.95% |
 | Weights only (`--uncertainty preference`) | Top-level weights only | 100% | 100% |
-| Company claims shaken ([`nz_venture_screening_claims_shaken`](../../examples/nz_venture_screening_claims_shaken/README.md), default run) | Also the 25 company-reported or outdated ratings, one level up or down | 78.61% | 86.15% |
+| Company claims shaken ([`nz_venture_screening_claims_shaken`](../../examples/nz_venture_screening_claims_shaken/README.md), default run) | Also the 25 company-reported or outdated ratings, by one level | 78.61% | 86.15% |
 
 Under the claims-shaken reading Upstock's 80% rank range is 1–2 under Technical/IP-led, which
-reaches the middle group, and 1–1 under Commercial/traction-led. That reading moves claims up and
-down equally. An author check on 21 December 2026, not yet a committed example, set all 25 of those
+reaches the middle group, and 1–1 under Commercial/traction-led, where Wych's 1–4 still reaches
+rank 1 and keeps Upstock in one group with the middle six. Each shaken claim moves to a neighbouring
+level, so 15 of the 25 can move either way, 9 sit at the top of their scale and can only fall (3 of
+Upstock's, 2 of Hectre's and 4 of Hnry's), and 1 sits at the bottom and can only rise. An author
+check on 21 December 2026, not yet a committed example, set all 25 of those
 claims one level lower instead. Upstock stays first under both partners. Under Technical/IP-led its
 value falls from 0.662 to 0.545 (*Monitor*, with Captivate second at 0.529). Under
 Commercial/traction-led it falls from 0.724 to 0.624 and stays in *Prioritise*.

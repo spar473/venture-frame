@@ -47,18 +47,21 @@ read on 4 November 2026, the sixteen-criterion **seed to Series A framework** an
   another in the group, though not every pair overlaps (under Technical/IP-led, Hectre's 2–4 does
   not reach Captivate's or Hnry's 5–7). Hnry fails the stage mandate and keeps its place, with the
   failure shown beside it rather than netted off.
-- **Readings of confidence.** In SMAA-2's default run Upstock is first in 97% of draws. That run
-  moves three things at once: the 71 judgement-only ratings by one level, the 16 market-size
-  estimates across their publishers' range, and the top-level weights across one interval that
-  covers both partners' views, in place of each partner's own. With each partner's weights held
+- **Readings of confidence.** In SMAA-2's default run Upstock is first in 97% of draws under
+  Technical/IP-led (98% under Commercial/traction-led). That run moves three things at once: the
+  71 judgement-only ratings by one level, 16 market estimates (size and growth for each company)
+  across their publishers' range, and the top-level swing ratings within stated intervals that
+  span both partners' ratings, in place of each partner's own. With each partner's weights held
   fixed (`--uncertainty performance`), Upstock is first in 94% of draws under Technical/IP-led
   and 98% under Commercial/traction-led.
 - **Company claims shaken.** In
   [`nz_venture_screening_claims_shaken`](examples/nz_venture_screening_claims_shaken/README.md),
-  the 25 ratings that rest on company-reported or outdated sources can also move one level up or
-  down. There Upstock is first in 79% of draws (86% under Commercial/traction-led). Under
-  Technical/IP-led its rank range (1–2) reaches the middle group; under Commercial/traction-led it
-  stays 1–1. If those 25 claims are all one level too generous, Upstock is still first, but under
+  the 25 ratings that rest on company-reported or outdated sources can also move by one level. A
+  rating at the end of its scale can move only one way, so 9 of the 25, including 3 of Upstock's,
+  can only fall. There Upstock is first in 79% of draws (86% under Commercial/traction-led). Under
+  Technical/IP-led its rank range (1–2) reaches the middle group. Under Commercial/traction-led its
+  own range stays 1–1, but Wych's 1–4 reaches rank 1, so Upstock still sits in one group with the
+  middle six. If those 25 claims are all one level too generous, Upstock is still first, but under
   Technical/IP-led its value falls to 0.545, below the 0.60 *Prioritise* boundary (an author check
   on 21 December 2026, not yet a committed example). The first diligence task is to refresh that
   evidence.
