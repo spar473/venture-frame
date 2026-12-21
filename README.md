@@ -177,6 +177,8 @@ vf/bin/python -m pip check
 vf/bin/mcda serve --open
 ```
 
+On Windows, use `py -3.12 -m venv vf` and `vf\Scripts\` in place of `vf/bin/`.
+
 A plain `pip install 'mcda_studio-0.1.1-py3-none-any.whl[api]'` also works, but resolves the newest
 matching NumPy, FastAPI and pydantic rather than the tested ones. Use the same tag in both URLs.
 

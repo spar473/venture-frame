@@ -123,7 +123,7 @@ def test_the_machine_is_still_recorded_outside_the_portable_check() -> None:
     result = svc.evaluate_project(stated, cfg)
     assert result.environment == {  # type: ignore[union-attr]
         "python": platform.python_version(),
-        "numpy": result.environment["numpy"],  # type: ignore[union-attr]
+        "numpy": np.__version__,
         "system": f"{platform.system()} {platform.machine()}",
     }
 
