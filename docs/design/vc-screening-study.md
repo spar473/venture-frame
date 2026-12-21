@@ -336,6 +336,9 @@ A version-1 `EvidenceDossier` (`evidence.json`), bound to the project fingerprin
   2026 and kind (*observed*, *judgement* or *proxy*);
 - every claim behind an entered measurement reviewed and accepted by "Study author (illustrative
   review)", so the support audit shows them as Supported;
+- every claim's origin a tool proposal ("Study author, drafting with AI assistance offline", tool
+  `ai-assistant`), since the ratings were drafted with AI assistance (until 21 December 2026 the
+  dossier recorded them as `human`);
 - **at least two disputed claims left open**: Kea Aerospace's stage (Series A by size and dilution,
   as a judgement, against an aggregator's seed/crowdfunding reading) and Scentian Bio's market size
   (company-stated figure against a third-party estimate for the same segment);

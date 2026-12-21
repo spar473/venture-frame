@@ -155,9 +155,10 @@ unreviewed *proxy* claim beside the median.
 
 ## Evidence
 
-`evidence.json` is a version-1 dossier bound to `project.json`: 154 claims, one accepted claim per
-entered measurement (reviewer "Study author (illustrative review)") plus two **disputed claims left
-open**: Kea Aerospace's stage (an aggregator lists the last round as crowdfunding with no label)
+`evidence.json` is a version-1 dossier bound to `project.json`: 154 claims, each recorded as a tool
+proposal ("Study author, drafting with AI assistance offline", tool `ai-assistant`), one accepted
+claim per entered measurement (reviewer "Study author (illustrative review)", one timestamp for
+all) plus two **disputed claims left open**: Kea Aerospace's stage (an aggregator lists the last round as crowdfunding with no label)
 and Scentian Bio's market size. A source published more than 12 months before the as-of date is
 marked **outdated** (33 claims). Twelve of Upstock's 19 claims are marked outdated as of
 4 November 2026; its market-size and growth sources are dated 31 July 2026. Refresh the older

@@ -104,11 +104,12 @@ and Captivate (5–7) are in the same group. Read each company's own range.
 - Not checked against what later happened to these companies.
 - One person rated every cell. A blind rating kit for a second person exists, but no second rating
   has been made yet.
-- The ratings were drafted with AI assistance, but `examples/nz_venture_screening/evidence.json`
-  records every claim with `origin.kind` `"human"` (proposed by the study author), and its 152
-  accepted claims share one review, "Study author (illustrative review)", timestamped
-  2026-11-04 12:00 NZDT. The evidence tags therefore show them as reviewed; they are the author's
-  own reading, not an independent check.
+- The ratings were drafted with AI assistance. `examples/nz_venture_screening/evidence.json`
+  records each claim as a tool proposal (`origin.kind` `"tool"`, "Study author, drafting with AI
+  assistance offline"; until 21 December 2026 it said `"human"`). Its 152 accepted claims share one
+  review, "Study author (illustrative review)", timestamped 2026-11-04 12:00 NZDT, not a claim-by-claim
+  review. The evidence tags therefore show them as reviewed; they are the author's own reading, not
+  an independent check.
 
 The [six-minute walkthrough](../../docs/vc-demo-walkthrough.md) is a click path through this case
 in the app.
