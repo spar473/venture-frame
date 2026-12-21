@@ -7,8 +7,9 @@ and must not be edited by hand.
 ## Why it exists
 
 The [claims-shaken reading](../nz_venture_screening_claims_shaken/README.md) lets the 25 ratings
-that rest on company-reported or outdated sources move one level up or down with equal chance.
-Company claims are more often generous than modest, so that reading is not a downside case. This
+that rest on company-reported or outdated sources move to a neighbouring level (9 of them sit at
+the top of their scale and can only fall). If company claims tend to be generous rather than
+modest, which this study assumes but has not measured, that reading is not a downside case. This
 one is: it lowers each of those ratings by one rubric level and holds it there.
 
 Of the 25, 24 move. Wellumio's commercial stage is already on the lowest level and stays. The 24

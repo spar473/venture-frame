@@ -83,7 +83,7 @@ sets each of those claims one level lower instead (24 move; Wellumio's commercia
 on the lowest level). Upstock still ranks first on each partner's weights. Under Technical/IP-led
 its value falls from 0.662 to 0.545 (*Monitor*, with Captivate second at 0.529). Under
 Commercial/traction-led it falls from 0.724 to 0.624 and stays in *Prioritise*. With the stated
-uncertainty added, the Technical/IP-led lead goes:
+uncertainty added, Upstock's first-place share is:
 
 | Haircut reading | Technical/IP-led | Commercial/traction-led |
 | --- | ---: | ---: |

@@ -463,6 +463,31 @@ def test_the_haircut_values_match_an_independent_oracle(
     assert (top.alternative_id, round(top.value, 4)) == ("upstock", value)
     assert (runner_up.alternative_id, round(runner_up.value, 4)) == (second, second_value)
     assert oracle.class_of(expected["upstock"], raw) == klass
+    for a in result.assignments:
+        assert a.class_id == oracle.class_of(expected[a.alternative_id], raw), a.alternative_id
+    assert next(a for a in result.assignments if a.alternative_id == "upstock").class_id == klass
+
+
+@pytest.mark.parametrize("profile", PROFILES)
+@pytest.mark.parametrize("run", ["performance", "combined"])
+def test_the_haircut_agrees_with_an_independent_sampler(run: str, profile: str) -> None:
+    """The haircut's SMAA-2 shares, which the docs quote, against the independent sampler."""
+    raw = oracle.load(HAIRCUT / "project.json")
+    draws = 10_000
+    independent = smaa_sampling_oracle.rank_acceptability(
+        raw, run, draws, seed=7, profile_id=profile
+    )
+    cfg = AnalysisConfiguration(
+        method="smaa2", weight_profile_id=profile, parameters={"uncertainty": run, "seed": 2026}
+    )
+    result = svc.evaluate_project(JsonProjectRepository().load(HAIRCUT / "project.json"), cfg)
+    assert isinstance(result, SmaaResult)
+    for row in result.acceptability:
+        mine = independent[row.alternative_id][0]
+        engine = row.ranks[0].frequency
+        pooled = (mine + engine) / 2
+        bound = 4 * math.sqrt(max(pooled * (1 - pooled), 1e-4) * 2 / draws) + 0.002
+        assert abs(mine - engine) <= bound, (row.alternative_id, mine, engine, bound)
 
 
 def test_under_the_haircut_upstock_no_longer_leads_clearly() -> None:
