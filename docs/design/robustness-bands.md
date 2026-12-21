@@ -29,7 +29,10 @@ alternatives have overlapping rank ranges. It is a reading of SMAA-2's rank acce
 - **Groups.** Connected components of the interval graph: two ranges overlap when they share at
   least one rank (`[2–4]` and `[4–7]` overlap; `[2–3]` and `[4–5]` do not). Components are found
   by sweeping the ranges in order of `low`, never in MAVT order, which could join ranges that do not
-  overlap. Members and groups are listed in MAVT rank order. A group of one means the alternative
+  overlap. Because components chain, a group can hold two ranges that do not overlap each other
+  (`[2–4]` and `[5–7]`, linked by `[3–6]`): the label means linked, not pairwise overlap. In case 2
+  under Technical/IP-led, Hectre `[2–4]` and Captivate `[5–7]` share a group this way. Members and
+  groups are listed in MAVT rank order. A group of one means the alternative
   is separated; a group of several is labelled "overlapping rank ranges".
 - **`rank1_share`** is the rank-1 acceptability, tied first places included. `mavt_rank` is
   SMAA-2's reference ranking, MAVT at the entered values and the profile's ratings, which equals the

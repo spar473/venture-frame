@@ -146,8 +146,9 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--border); color: var(-
       score. Where ratings are missing, the screen shows the range a company could reach, not a made-up
       point.</p></div>
     <div class="card"><h3>Ranges before order</h3><p>Every rank comes with a rank range and a share of
-      draws, for example <i>first in 97% of draws</i>. Companies whose ranges share a rank are
-      grouped as <i>overlapping rank ranges</i>.</p></div>
+      draws, for example <i>first in 97% of draws</i>. Companies linked by ranges that share a rank
+      are grouped as <i>overlapping rank ranges</i>; the link chains, so read each company's own
+      range.</p></div>
     <div class="card"><h3>Every rating is sourced</h3><p>Claims carry a source, date, review status and
       source class, so a reviewer sees what rests on independent evidence and what rests on
       judgement.</p></div>
@@ -169,14 +170,17 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--border); color: var(-
     <img src="docs/images/readme/case2-summary.jpg" alt="Case 2 screening summary: eight NZ startups, Upstock first in 97% of draws, rank ranges, classes and mandate checks side by side" loading="lazy">
     <figcaption><b>The screening summary.</b> Upstock leads under both partner weightings and is the
     only company in <i>Prioritise for diligence</i> (0.662 under the Technical/IP-led weighting).
-    Wellumio, Hectre, Wych, Captivate, Scentian and Hnry have <i>overlapping rank
-    ranges</i>. Hnry also fails the stage mandate and keeps its place, with the failure shown beside it rather than netted off.</figcaption>
+    Wellumio, Hectre, Wych, Captivate, Scentian and Hnry form one group of <i>overlapping rank
+    ranges</i>, linked rather than pairwise: Hectre's 2–4 does not reach Captivate's 5–7. Hnry also fails the stage mandate and keeps its place, with the failure shown beside it rather than netted off.</figcaption>
   </figure>
   <div class="grid2">
     <figure>
       <img src="docs/images/readme/case2-confidence.jpg" alt="Decision confidence for Case 2: share of draws first, top-three and in-class for each company" loading="lazy">
-      <figcaption><b>Decision confidence.</b> Upstock is first in 97% of draws if company claims hold,
-      and 79% (86% under Commercial/traction-led) if they can also be one level off. Each share carries an interval for sampling
+      <figcaption><b>Decision confidence.</b> Under Technical/IP-led, Upstock is first in 97% of draws
+      when judgement ratings, market estimates and top-level weights move within their stated
+      ranges (94% with the partner's own weights held; 98% for both under Commercial/traction-led),
+      and 79% (86% under Commercial/traction-led) if company claims can also be
+      one level off. Each share carries an interval for sampling
       error.</figcaption>
     </figure>
     <figure>
@@ -188,7 +192,8 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--border); color: var(-
   <p>Partners disagree, and the screen says so: under the Commercial/traction-led weighting, Hectre
   rises to second and sits 0.0009 below the <i>Prioritise</i> boundary.</p>
   <p class="limits"><b>Honest limits of this case:</b> one person rated every cell, 71 of the 128
-  scored ratings rest on judgement alone (the report shows which), and the results were not checked
+  scored ratings rest on judgement alone (the report shows which), the AI-assisted claims are recorded
+  as the author's with one illustrative review, and the results were not checked
   against what later happened to these companies.</p>
 
   <h3 id="velocity">Pre-seed with unknowns: Velocity $100k Challenge winners</h3>

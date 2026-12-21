@@ -6,8 +6,10 @@ and must not be edited by hand.
 
 ## Why it exists
 
-The pinned study states uncertainty only on the ratings that rest on the author's judgement: each
-can move one rubric level (half the weight on the rating, a quarter on each neighbour). The
+The pinned study states rating uncertainty only on the ratings that rest on the author's
+judgement: each can move one rubric level (half the weight on the rating, a quarter on each
+neighbour, or half on the one neighbour at the end of a scale). Its default run also varies the
+market estimates and the top-level weights. The
 ratings read from a company's own pages, or from sources more than 12 months older than the
 as-of date, are held fixed. Upstock has 6 of those, tied with Hectre for the most, so the pinned
 headline, *first in 97% of draws*, quietly assumes its company claims hold.
@@ -23,7 +25,7 @@ evidence dossier apart from the project fingerprint it binds to.
 | Upstock first, Commercial/traction-led | 97.9% | 86.2% |
 | Upstock in *Prioritise for diligence*, Technical/IP-led | 99.5% | 85.0% |
 | Upstock in *Prioritise for diligence*, Commercial/traction-led | 99.7% | 91.1% |
-| Upstock's rank range | stands alone | overlaps the middle group |
+| Upstock's rank range | stands alone | grouped with the middle six (1–2 under Technical/IP-led; 1–1 under Commercial/traction-led, linked through Wych's 1–4) |
 
 Shares are from the app's decision-confidence run (10,000 draws, seed 0). A regression test
 rebuilds this folder and checks these figures.
