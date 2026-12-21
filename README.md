@@ -68,8 +68,9 @@ read on 4 November 2026, the sixteen-criterion **seed to Series A framework** an
   Upstock still ranks first on each partner's weights, but under Technical/IP-led its value falls
   to 0.545, below the 0.60 *Prioritise* boundary, and in SMAA-2's default run Wych is first in 44%
   of draws to Upstock's 41%. Under Commercial/traction-led Upstock stays in *Prioritise* (0.624) and
-  is first in 81% of draws. Reproduce with `mcda evaluate
-  examples/nz_venture_screening_claims_haircut/project.json --method smaa2 --profile technical_ip`.
+  is first in 81% of draws. Reproduce the values with `mcda evaluate
+  examples/nz_venture_screening_claims_haircut/project.json --profile technical_ip`, and the draws
+  by adding `--method smaa2`.
   The lead rests on Upstock's own claims, so the first diligence task is to refresh that evidence.
 - **Partners disagree, and the screen says so.** Under Commercial/traction-led, Hectre rises to
   second and sits 0.0009 below the *Prioritise* boundary. **Compare partners** shows both.
