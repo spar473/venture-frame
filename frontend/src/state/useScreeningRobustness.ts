@@ -4,7 +4,7 @@ import type { Project } from "../api/types";
 import { analysisKey, canonical, type AnalysisContext } from "./analysisContext";
 import { useAnalysisRequest } from "./useAnalysisRequest";
 
-/** Rank ranges and overlap groups for one revision, profile and scenario. Python computes every
+/** Rank ranges and linked groups for one revision, profile and scenario. Python computes every
  * range and group; a response for another context is never shown, and an older request is
  * aborted when the context changes. Requested only once the summary itself is ready. */
 export function useScreeningRobustness(project: Project, context: AnalysisContext, enabled: boolean) {

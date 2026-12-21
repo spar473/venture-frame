@@ -106,7 +106,7 @@ test("Analyst numbers use three decimals with full values on hover; Builder keep
   await expect(builderRow.locator(".value-text")).toHaveCount(0);
 });
 
-test("case 2 shows rank ranges, one overlapping group and the lead sentence", async ({ page }) => {
+test("case 2 shows rank ranges, one linked group and the lead sentence", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await openStudy(page);
   const table = summaryTable(page);
@@ -114,10 +114,10 @@ test("case 2 shows rank ranges, one overlapping group and the lead sentence", as
   const ranks = await table.locator("td.rank-cell .rank-range").allTextContents();
   expect(ranks).toEqual(["(1–1)", "(2–6)", "(2–4)", "(2–4)", "(5–7)", "(3–6)", "(5–7)", "(8–8)"]);
   await expect(table.locator("td.rank-cell.in-group")).toHaveCount(6);
-  await expect(table.getByText("Group 2 of 3: overlapping rank ranges")).toHaveCount(6);
-  await expect(table.locator(".band-label")).toHaveText(["Overlapping rank ranges"]);
+  await expect(table.getByText("Group 2 of 3: linked rank ranges")).toHaveCount(6);
+  await expect(table.locator(".band-label")).toHaveText(["Linked rank ranges"]);
   await expect(page.locator(".summary-lead")).toContainText(
-    "Upstock is first in 97% of draws. Wellumio, Hectre, Wych, Captivate Technology, Scentian Bio and Hnry overlap in rank under the stated uncertainty.");
+    "Upstock is first in 97% of draws. Wellumio, Hectre, Wych, Captivate Technology, Scentian Bio and Hnry have linked rank ranges under the stated uncertainty.");
   if (screenshots) await expect(page).toHaveScreenshot("analyst-summary.png", { animations: "disabled", caret: "hide" });
   await axe(page, "analyst-summary");
   // Another weighting re-requests; an old reply is never shown under the new one.

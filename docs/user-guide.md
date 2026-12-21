@@ -270,10 +270,10 @@ margin, mandate status, the two largest contributions, the closest change and th
   Load the study's evidence from the ⓘ beside the header, or from **Evidence**, to include them.
 - **Rank ranges.** When the project states uncertainty (SMAA-2's ranges), the Rank column reads,
   for example, `2 (2–6)`: in at least 80 % of SMAA-2's draws the alternative's rank falls between
-  2 and 6. Alternatives linked by overlapping ranges share a marker labelled **Overlapping rank
+  2 and 6. Alternatives linked by overlapping ranges share a marker labelled **Linked rank
   ranges**. The link chains: if A's range overlaps B's and B's overlaps C's, all three share the
   marker even when A's and C's ranges do not touch, so read each row's own range before treating
-  two alternatives as indistinguishable. One sentence above the table names the leader's share of first places and the overlapping group.
+  two alternatives as indistinguishable. One sentence above the table names the leader's share of first places and the linked group.
   The ⓘ beside it says what varied and what did not. Ranges load just after the summary, use the
   saved SMAA-2 parameters (or SMAA-2's defaults) and the selected profile and scenario, and are
   hidden during a what-if trial. A project with no stated uncertainty shows the rank alone and says
@@ -293,7 +293,7 @@ Details: [results and exports](design/results-and-exports.md).
 **Download screening report** (Results) saves one HTML file you can open or forward without
 installing anything, and print to A4 PDF from a browser. It holds, for every saved weight profile,
 the screening summary (rank and rank range, class and margin, mandate status, the two largest
-contributions, the closest change and the open questions, and which alternatives have overlapping rank
+contributions, the closest change and the open questions, and which alternatives have linked rank
 ranges), a side-by-side partner comparison, the mandate failures,
 each method's leader without any consensus, evidence freshness, the top open questions and the
 project fingerprint. Its "Read this first" box starts with the project's own description (that is

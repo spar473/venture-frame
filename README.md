@@ -29,7 +29,7 @@ heads. Venture Frame makes it explicit:
    rests on an independent source, the company's own claim or a judgement, or is still an
    unreviewed draft.
 3. **Read the result honestly**: which company leads, how often it would still lead if weights or
-   ratings were a little different, and which rank ranges overlap.
+   ratings were a little different, and which rank ranges are linked.
 4. **Turn gaps into questions**: unknowns stay unknown, never zero, and become diligence questions.
 
 The app never calls a model, and all maths runs in a tested Python engine. It screens and
@@ -43,8 +43,8 @@ hypothetical seed to Series A fund should put into due diligence next. It uses p
 read on 4 November 2026, the sixteen-criterion **seed to Series A framework** and a mandate check.
 
 - **Upstock leads under both partner weightings** and is the only company in *Prioritise for
-  diligence*. The next six form one group of *overlapping rank ranges*: each range overlaps
-  another in the group, though not every pair overlaps (under Technical/IP-led, Hectre's 2–4 does
+  diligence*. The next six form one group of *linked rank ranges*: each range shares a
+  rank with another in the group, though not every pair overlaps (under Technical/IP-led, Hectre's 2–4 does
   not reach Captivate's or Hnry's 5–7). Hnry fails the stage mandate and keeps its place, with the
   failure shown beside it rather than netted off.
 - **Readings of confidence.** In SMAA-2's default run Upstock is first in 97% of draws under

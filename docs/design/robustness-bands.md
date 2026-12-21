@@ -1,4 +1,4 @@
-# Robustness bands: overlapping rank ranges
+# Robustness bands: linked rank ranges
 
 **Status:** accepted by the owner through the partner-view prompt, 24 November 2026 (design
 decisions D5 and D6); implemented as `screening_robustness_service` and
@@ -10,7 +10,7 @@ project, sidecar or existing output, and SMAA-2 itself is unchanged.
 The screening summary ranks alternatives by their MAVT value under one profile. When the project
 states how uncertain its inputs are, some of those rank ranges overlap. Robustness bands
 say so in one reading: for each alternative, the run of ranks it takes in most draws, and which
-alternatives have overlapping rank ranges. It is a reading of SMAA-2's rank acceptabilities, not a new method.
+alternatives have linked rank ranges. It is a reading of SMAA-2's rank acceptabilities, not a new method.
 
 ## Definitions
 
@@ -30,10 +30,11 @@ alternatives have overlapping rank ranges. It is a reading of SMAA-2's rank acce
   least one rank (`[2–4]` and `[4–7]` overlap; `[2–3]` and `[4–5]` do not). Components are found
   by sweeping the ranges in order of `low`, never in MAVT order, which could join ranges that do not
   overlap. Because components chain, a group can hold two ranges that do not overlap each other
-  (`[2–4]` and `[5–7]`, linked by `[3–6]`): the label means linked, not pairwise overlap. In case 2
+  (`[2–4]` and `[5–7]`, linked by `[3–6]`): the label says linked, not pairwise overlap. In case 2
   under Technical/IP-led, Hectre `[2–4]` and Captivate `[5–7]` share a group this way. Members and
-  groups are listed in MAVT rank order. A group of one means the alternative
-  is separated; a group of several is labelled "overlapping rank ranges".
+  groups are listed in MAVT rank order. A group of one means the alternative is separated; a group
+  of several is labelled "linked rank ranges". (Up to and including v0.1.1 the label was
+  "overlapping rank ranges", which read as pairwise; the groups themselves are unchanged.)
 - **`rank1_share`** is the rank-1 acceptability, tied first places included. `mavt_rank` is
   SMAA-2's reference ranking, MAVT at the entered values and the profile's ratings, which equals the
   screening summary's rank.
@@ -73,7 +74,7 @@ stated in the project. They are not probabilities of success or predictions."
 plan), including the regenerated golden report. It changes no mathematics, project, sidecar or
 method output, and SMAA-2 itself is unchanged.
 
-Rank ranges show which alternatives have overlapping rank ranges. Decision confidence states the same draws
+Rank ranges show which alternatives have linked rank ranges. Decision confidence states the same draws
 as plain shares, per alternative and per profile, so a partner can read how settled each reading
 is:
 
@@ -107,7 +108,7 @@ about partners' real uncertainty only when weights are elicited with ranges (dee
   routes behind `CrossOriginGuard`, with no exemption: a same-origin browser request is served and
   a cross-site one is refused with 403 `CROSS_ORIGIN_REFUSED`.
 - The screening summary (Analyst and Builder views): the Rank column reads `2 (2–6)` once bands
-  arrive, rows in a multi-member group share a marker labelled "Overlapping rank ranges", and a lead
+  arrive, rows in a multi-member group share a marker labelled "Linked rank ranges", and a lead
   sentence above the table is built from these fields only. Bands load after the summary renders,
   through the keyed, abortable request pattern, and are hidden during a what-if trial.
 - The HTML screening report: the rank range in each profile's table and one line per group.

@@ -232,20 +232,21 @@ def _summary_table(
 
 
 def _bands_lines(bands: ScreeningRobustness, names: dict[str, str]) -> list[str]:
-    """Escaped paragraphs under a profile's table: the overlapping groups and the run's basis."""
+    """Escaped paragraphs under a profile's table: the linked groups and the run's basis."""
     if not bands.available:
         return [f'<p class="muted">Rank ranges: not available. {_e(bands.reason)}</p>']
     together = [group for group in bands.groups if len(group) > 1]
     lines = [
-        f"<p>Overlapping rank ranges under the stated uncertainty: "
+        f"<p>Linked rank ranges under the stated uncertainty: "
         f"{_e(', '.join(names.get(a, a) for a in group))}.</p>"
         for group in together
     ] or ["<p>Every rank is separated under the stated uncertainty.</p>"]
     coverage = f"{round(bands.coverage * 100)}%"
     lines.append(
         f'<p class="muted">Rank range: the shortest run of ranks holding at least {coverage} of '
-        f"SMAA-2 draws; alternatives whose ranges share a rank are grouped as overlapping rank "
-        f"ranges. {_e(bands.basis)} {_e(bands.label)}</p>"
+        f"SMAA-2 draws. Ranges that share a rank are linked, and linked ranges form one group, so "
+        f"each range in a group shares a rank with at least one other, not necessarily with every "
+        f"other. {_e(bands.basis)} {_e(bands.label)}</p>"
     )
     return lines
 

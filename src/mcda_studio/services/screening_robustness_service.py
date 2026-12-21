@@ -1,12 +1,13 @@
-"""Robustness bands: which alternatives have overlapping rank ranges under stated uncertainty.
+"""Robustness bands: which alternatives have linked rank ranges under stated uncertainty.
 
 Design: ``docs/design/robustness-bands.md``. A read-only reading of SMAA-2's rank
 acceptabilities. SMAA-2 runs unchanged, through the analysis service, with the project's stated
 uncertainty (its ``smaa`` section), the selected profile and scenario, and the saved SMAA-2
 parameters (or SMAA-2's defaults). For each alternative it reports the shortest run of
 consecutive ranks that holds at least ``COVERAGE`` of the draws, and groups the alternatives
-whose runs overlap. Nothing is invented: a project that states no uncertainty, or one SMAA-2
-cannot run, gives an unavailable result with its reason.
+whose runs are linked: each run in a group shares a rank with at least one other in it, not
+necessarily with every other. Nothing is invented: a project that states no uncertainty, or one
+SMAA-2 cannot run, gives an unavailable result with its reason.
 
 Each row also carries its decision confidence (``docs/design/robustness-bands.md``, "Decision
 confidence"): the share of the same draws in which the alternative is first, is in the top
@@ -93,7 +94,7 @@ class ScreeningRobustness(DomainModel):
     top_k: int | None = None  # the ranks counted in each row's top_ranks: min(TOP_K, alternatives)
     confidence: float | None = None  # level of the rows' intervals; None under exact enumeration
     rows: list[RobustnessRow] = []  # in MAVT rank order
-    groups: list[list[Id]] = []  # overlapping rank ranges; members and groups in MAVT rank order
+    groups: list[list[Id]] = []  # linked rank ranges; members and groups in MAVT rank order
     basis: str = ""
     label: str = LABEL
     confidence_label: str = CONFIDENCE_LABEL
@@ -236,7 +237,7 @@ def _basis(project: Project, result: SmaaResult, saved: bool) -> str:
 def screening_robustness(
     project: Project, configuration: AnalysisConfiguration | None = None
 ) -> ScreeningRobustness:
-    """Rank ranges and overlap groups for one project revision, profile and scenario. Read-only."""
+    """Rank ranges and linked groups for one project revision, profile and scenario. Read-only."""
     requested = (configuration or project.analysis).model_copy(deep=True)
     saved = project.analysis.method == "smaa2"
     parameters = dict(project.analysis.parameters) if saved else {}
