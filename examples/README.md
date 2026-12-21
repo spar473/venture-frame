@@ -8,6 +8,7 @@ The venture cases are presented in [`cases/`](../cases/README.md). Their project
 | [`nz_deeptech_vc`](nz_deeptech_vc/README.md) | 1. Venture screening: four NZ deep-tech startups |
 | [`nz_venture_screening`](nz_venture_screening/README.md) | 2. Venture screening: eight NZ startups |
 | [`nz_venture_screening_claims_shaken`](nz_venture_screening_claims_shaken/README.md) | 2. The same study, if company claims can also be one level off (built by the folder above; a second reading, not a replacement) |
+| [`nz_venture_screening_claims_haircut`](nz_venture_screening_claims_haircut/README.md) | 2. The same study, if every company claim is one level too generous (built by `nz_venture_screening`; a downside reading, not a replacement) |
 | [`external_proposals`](external_proposals/README.md) | 4. Model suggestions, reviewed by a person |
 | [`velocity_100k_winners`](velocity_100k_winners/README.md) | 5. Venture screening: Velocity $100k Challenge winners (2025–2026) |
 | [`velocity_100k_winners_evidence_only`](velocity_100k_winners_evidence_only/README.md) | 5. Velocity winners: all-winners evidence view (derived from the folder above; all six winners on the four criteria every winner has a rating for; not a judgement of the teams) |

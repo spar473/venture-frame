@@ -77,11 +77,21 @@ Under the claims-shaken reading Upstock's 80% rank range is 1–2 under Technica
 reaches the middle group, and 1–1 under Commercial/traction-led, where Wych's 1–4 still reaches
 rank 1 and keeps Upstock in one group with the middle six. Each shaken claim moves to a neighbouring
 level, so 15 of the 25 can move either way, 9 sit at the top of their scale and can only fall (3 of
-Upstock's, 2 of Hectre's and 4 of Hnry's), and 1 sits at the bottom and can only rise. An author
-check on 21 December 2026, not yet a committed example, set all 25 of those
-claims one level lower instead. Upstock stays first under both partners. Under Technical/IP-led its
-value falls from 0.662 to 0.545 (*Monitor*, with Captivate second at 0.529). Under
-Commercial/traction-led it falls from 0.724 to 0.624 and stays in *Prioritise*.
+Upstock's, 2 of Hectre's and 4 of Hnry's), and 1 sits at the bottom and can only rise.
+The [claims-haircut reading](../../examples/nz_venture_screening_claims_haircut/README.md)
+sets each of those claims one level lower instead (24 move; Wellumio's commercial stage is already
+on the lowest level). Upstock still ranks first on each partner's weights. Under Technical/IP-led
+its value falls from 0.662 to 0.545 (*Monitor*, with Captivate second at 0.529). Under
+Commercial/traction-led it falls from 0.724 to 0.624 and stays in *Prioritise*. With the stated
+uncertainty added, Upstock's first-place share is:
+
+| Haircut reading | Technical/IP-led | Commercial/traction-led |
+| --- | ---: | ---: |
+| Upstock first, default run | 40.76% (Wych 43.53%) | 81.01% |
+| Upstock first, partner's weights held | 34.82% | 76.02% |
+
+Reproduce with `mcda evaluate examples/nz_venture_screening_claims_haircut/project.json --method
+smaa2 --profile <profile> [--uncertainty performance]`.
 
 A group of *overlapping rank ranges* is linked, not pairwise: each range overlaps another in the
 group, but two members can have ranges that do not touch. Under Technical/IP-led, Hectre (2–4)

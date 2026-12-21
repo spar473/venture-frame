@@ -64,6 +64,8 @@ HERE = Path(__file__).parent
 STARTER = HERE.parent / "starter_templates" / "venture_screening_study"
 #: The claims-shaken sibling: the same study with company claims allowed to be one level off.
 SHAKEN = HERE.parent / "nz_venture_screening_claims_shaken"
+#: The claims-haircut sibling: the same study with every company claim one level lower.
+HAIRCUT = HERE.parent / "nz_venture_screening_claims_haircut"
 
 #: Every fact is read on this date; a source published more than 12 months earlier is outdated.
 AS_OF = date(2026, 11, 4)
@@ -2171,6 +2173,47 @@ def _as_claims_shaken(p: Project) -> Project:
     )
 
 
+def haircut_cells() -> list[tuple[str, str, str, str]]:
+    """Each company claim the haircut lowers: company, leaf, the claimed rung, the rung below.
+
+    A claim already on the lowest rung has nothing below it and is left out.
+    """
+    out: list[tuple[str, str, str, str]] = []
+    for alt, leaf_id in company_claim_cells():
+        labels = LEAF[leaf_id].labels
+        claimed = measurements(alt)[leaf_id]
+        assert isinstance(claimed, str)
+        i = labels.index(claimed)
+        if i > 0:
+            out.append((alt, leaf_id, claimed, labels[i - 1]))
+    return out
+
+
+def build_claims_haircut() -> Project:
+    """The pinned study with every company-reported or outdated rating one rubric level lower.
+
+    A deterministic downside reading: each claim is taken to be one level too generous. The
+    judgement ratings, market ranges, weights, classes, mandate and SMAA-2 model are the pinned
+    study's, so SMAA-2 still varies what the study varies.
+    """
+    p = build_project()
+    lowered = haircut_cells()
+    for alt, leaf_id, _, below in lowered:
+        p = ps.set_performance(p, alt, leaf_id, below)
+    return p.model_copy(
+        update={
+            "id": "nz_venture_screening_claims_haircut",
+            "title": p.title + ", if every company claim is one level too generous",
+            "description": (
+                f"{p.description} This reading lowers each of the {len(lowered)} rubric ratings "
+                "that rest on company-reported or outdated sources by one level (of the "
+                f"{len(company_claim_cells())} such ratings, the rest are already on the lowest "
+                "level). Everything else is identical to the pinned study."
+            ),
+        }
+    )
+
+
 # ----------------------------------------------------------------------------------------------
 # Evidence dossier and decision record
 # ----------------------------------------------------------------------------------------------
@@ -2458,6 +2501,9 @@ def main() -> None:
     shaken_dossier = build_dossier(shaken)
     (SHAKEN / "evidence.json").write_bytes(_canonical(shaken_dossier.model_dump(mode="json")))
     print(f"wrote the claims-shaken sibling in {SHAKEN}")
+    HAIRCUT.mkdir(exist_ok=True)
+    JsonProjectRepository().save(build_claims_haircut(), HAIRCUT / "project.json")
+    print(f"wrote the claims-haircut sibling in {HAIRCUT}")
     print(
         "wrote project.json, evidence.json, decision.json and rubrics.json "
         f"in {HERE} and the starter in {STARTER}"

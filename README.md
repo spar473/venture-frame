@@ -61,10 +61,17 @@ read on 4 November 2026, the sixteen-criterion **seed to Series A framework** an
   can only fall. There Upstock is first in 79% of draws (86% under Commercial/traction-led). Under
   Technical/IP-led its rank range (1–2) reaches the middle group. Under Commercial/traction-led its
   own range stays 1–1, but Wych's 1–4 reaches rank 1, so Upstock still sits in one group with the
-  middle six. If those 25 claims are all one level too generous, Upstock is still first, but under
-  Technical/IP-led its value falls to 0.545, below the 0.60 *Prioritise* boundary (an author check
-  on 21 December 2026, not yet a committed example). The first diligence task is to refresh that
-  evidence.
+  middle six.
+- **Company claims one level too generous.** In
+  [`nz_venture_screening_claims_haircut`](examples/nz_venture_screening_claims_haircut/README.md)
+  each of those ratings is set one level lower (24 move; one is already on the lowest level).
+  Upstock still ranks first on each partner's weights, but under Technical/IP-led its value falls
+  to 0.545, below the 0.60 *Prioritise* boundary, and in SMAA-2's default run Wych is first in 44%
+  of draws to Upstock's 41%. Under Commercial/traction-led Upstock stays in *Prioritise* (0.624) and
+  is first in 81% of draws. Reproduce the values with `mcda evaluate
+  examples/nz_venture_screening_claims_haircut/project.json --profile technical_ip`, and the draws
+  by adding `--method smaa2`.
+  The lead rests on Upstock's own claims, so the first diligence task is to refresh that evidence.
 - **Partners disagree, and the screen says so.** Under Commercial/traction-led, Hectre rises to
   second and sits 0.0009 below the *Prioritise* boundary. **Compare partners** shows both.
 - **Gaps become questions.** Open Questions lists what could change each call, sortable by

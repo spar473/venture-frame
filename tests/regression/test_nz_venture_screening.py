@@ -406,3 +406,111 @@ def test_the_sibling_agrees_with_an_independent_sampler(run: str) -> None:
         pooled = (mine + engine) / 2
         bound = 4 * math.sqrt(max(pooled * (1 - pooled), 1e-4) * 2 / draws) + 0.002
         assert abs(mine - engine) <= bound, (row.alternative_id, mine, engine, bound)
+
+
+# ---- the claims-haircut sibling ------------------------------------------------------------
+HAIRCUT = ROOT / "examples" / "nz_venture_screening_claims_haircut"
+
+
+def test_the_claims_haircut_sibling_matches_the_build_script() -> None:
+    build = _build_module()
+    haircut = build.build_claims_haircut()
+    assert to_json_text(haircut) == (HAIRCUT / "project.json").read_text(encoding="utf-8")
+    # its ratings depart from the sources on purpose, so no dossier describes them
+    assert not (HAIRCUT / "evidence.json").exists()
+
+
+def test_the_haircut_lowers_each_company_claim_one_level_and_changes_nothing_else() -> None:
+    build = _build_module()
+    pinned = json.loads(FILE.read_text(encoding="utf-8"))
+    haircut = json.loads((HAIRCUT / "project.json").read_text(encoding="utf-8"))
+    for key in set(pinned) | set(haircut):
+        if key not in {"id", "title", "description", "performances"}:
+            assert pinned[key] == haircut[key], key
+    before = {(m["alternative_id"], m["criterion_id"]): m for m in pinned["performances"]}
+    after = {(m["alternative_id"], m["criterion_id"]): m for m in haircut["performances"]}
+    assert before.keys() == after.keys()
+    changed = {k for k in before if before[k] != after[k]}
+    claims = set(build.company_claim_cells())
+    assert changed <= claims and len(claims) == 25 and len(changed) == 24
+    for key in claims:
+        labels = build.LEAF[key[1]].labels  # worst first
+        was = labels.index(before[key]["value"])
+        assert labels.index(after[key]["value"]) == max(was - 1, 0), key
+        assert {f for f in before[key] if before[key][f] != after[key][f]} <= {"value"}, key
+
+
+@pytest.mark.parametrize(
+    ("profile", "klass", "second", "second_value"),
+    [
+        ("technical_ip", "monitor", "captivate", 0.529),
+        ("commercial_traction", "prioritise_for_diligence", "wych", 0.5542),
+    ],
+)
+def test_the_haircut_values_match_an_independent_oracle(
+    profile: str, klass: str, second: str, second_value: float
+) -> None:
+    raw = oracle.load(HAIRCUT / "project.json")
+    expected = oracle.overall_values(raw, None, profile)
+    project = JsonProjectRepository().load(HAIRCUT / "project.json")
+    cfg = project.analysis.model_copy(update={"weight_profile_id": profile})
+    result = svc.evaluate_project(project, cfg)
+    assert isinstance(result, MavtSortingResult)
+    for row in result.ranking:
+        assert row.value == pytest.approx(expected[row.alternative_id], abs=1e-12)
+    top, runner_up = result.ranking[:2]
+    value = {"technical_ip": 0.5455, "commercial_traction": 0.6244}[profile]
+    assert (top.alternative_id, round(top.value, 4)) == ("upstock", value)
+    assert (runner_up.alternative_id, round(runner_up.value, 4)) == (second, second_value)
+    assert oracle.class_of(expected["upstock"], raw) == klass
+    for a in result.assignments:
+        assert a.class_id == oracle.class_of(expected[a.alternative_id], raw), a.alternative_id
+    assert next(a for a in result.assignments if a.alternative_id == "upstock").class_id == klass
+
+
+@pytest.mark.parametrize("profile", PROFILES)
+@pytest.mark.parametrize("run", ["performance", "combined"])
+def test_the_haircut_agrees_with_an_independent_sampler(run: str, profile: str) -> None:
+    """The haircut's SMAA-2 shares, which the docs quote, against the independent sampler."""
+    raw = oracle.load(HAIRCUT / "project.json")
+    draws = 10_000
+    independent = smaa_sampling_oracle.rank_acceptability(
+        raw, run, draws, seed=7, profile_id=profile
+    )
+    cfg = AnalysisConfiguration(
+        method="smaa2", weight_profile_id=profile, parameters={"uncertainty": run, "seed": 2026}
+    )
+    result = svc.evaluate_project(JsonProjectRepository().load(HAIRCUT / "project.json"), cfg)
+    assert isinstance(result, SmaaResult)
+    for row in result.acceptability:
+        mine = independent[row.alternative_id][0]
+        engine = row.ranks[0].frequency
+        pooled = (mine + engine) / 2
+        bound = 4 * math.sqrt(max(pooled * (1 - pooled), 1e-4) * 2 / draws) + 0.002
+        assert abs(mine - engine) <= bound, (row.alternative_id, mine, engine, bound)
+
+
+def test_under_the_haircut_upstock_no_longer_leads_clearly() -> None:
+    """The figures the sibling's README and the Case 2 brief quote (10,000 draws, seed 0)."""
+    from mcda_studio.services.screening_robustness_service import screening_robustness
+
+    project = JsonProjectRepository().load(HAIRCUT / "project.json")
+    expected = {
+        "technical_ip": {"wych": 0.4353, "upstock": 0.4076},
+        "commercial_traction": {"upstock": 0.8101, "wych": 0.143},
+    }
+    for profile, shares in expected.items():
+        result = screening_robustness(project, AnalysisConfiguration(weight_profile_id=profile))
+        first = {r.alternative_id: r.first.share for r in result.rows}
+        assert {alt: first[alt] for alt in shares} == shares, profile
+        assert max(first, key=first.__getitem__) == next(iter(shares)), profile
+    held = {}
+    for profile in expected:
+        cfg = AnalysisConfiguration(
+            weight_profile_id=profile, method="smaa2", parameters={"uncertainty": "performance"}
+        )
+        smaa = svc.evaluate_project(project, cfg)
+        assert isinstance(smaa, SmaaResult)
+        upstock = next(a for a in smaa.acceptability if a.alternative_id == "upstock")
+        held[profile] = round(upstock.ranks[0].frequency, 4)
+    assert held == {"technical_ip": 0.3482, "commercial_traction": 0.7602}
