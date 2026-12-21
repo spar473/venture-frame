@@ -1,8 +1,8 @@
 # Venture Frame: the story so far
 
-**Research, decisions, processes and methods, from the first DECERNS study to 19 December 2026**
+**Research, decisions, processes and methods, from the first DECERNS study to 22 December 2026**
 
-*A dated snapshot, as of 19 December 2026 (`main` = `553fdc7`, merge of PR #72, after Release `v0.1.0` on `8515f90`; PRs #39 to #72). The body through 10 December (`bd9413d`, PR #38) was compiled from the repository, its design notes and the project's planning records; later updates (#39 to #72) record what shipped in December. Where a figure was an owner's report of an agent's work and not something checked independently, it says so. Read it as history: the code and the design notes under `docs/design/` are the source of truth.*
+*A dated snapshot, as of 22 December 2026 (`main` = `5ce4e4c`, merge of PR #80, after Release `v0.1.1` on `70752fc`; PRs #39 to #80). The body through 10 December (`bd9413d`, PR #38) was compiled from the repository, its design notes and the project's planning records; later updates (#39 to #80) record what shipped in December. Where a figure was an owner's report of an agent's work and not something checked independently, it says so. Read it as history: the code and the design notes under `docs/design/` are the source of truth.*
 
 ---
 
@@ -30,7 +30,7 @@ If you only have ten minutes, read **Part 1** (the story on one page) and **Part
 | 14 | How the work was run: people, AI agents and process |
 | 15 | Decision log (dated) |
 | 16 | What has been shown, what has not, and honest limitations |
-| 17 | Where things stand on 19 December 2026 |
+| 17 | Where things stand on 22 December 2026 |
 | A | Glossary |
 | B | Key numbers cheat sheet |
 | C | Pull request history |
@@ -51,14 +51,14 @@ If you only have ten minutes, read **Part 1** (the story on one page) and **Part
 **The big idea of the weighting work.** Keep the engine's methods unchanged and change *where the weights come from*. Three layers of evidence can inform a weight: (1) a partner's own **judgement**, (2) a fund's **behaviour**, meaning its logged advance or pass decisions, and (3) **outcomes**, meaning what later happened to past ventures. A reliability guard (a second, blind rater) caps what any layer can claim. Twelve "deep dives" (DD1 to DD12) built and tested this between 25 November and 2 December.
 
 **The headline findings.**
-- **How weights are written down changes the answer more than anything else.** On Case 2 (eight NZ startups), Upstock is first in 93% of draws under the author's stated weight ranges, but in only about 40% when a partner states only the *order* of the criteria. So the real question for a fund is how much its partners know beyond ranking their criteria.
+- **How weights are written down changes the answer more than anything else.** On Case 2 (eight NZ startups), Upstock is first in 93% of draws under the author's stated weight ranges, but in only about 40% when a partner states only the *order* of the criteria (figures from before the 11 December rubric change). So the real question for a fund is how much its partners know beyond ranking their criteria.
 - **"Conviction" bands are tighter than they sound.** A partner who says their weights could move by ±50% is, mathematically, as confident as a Dirichlet distribution with concentration κ ≈ 47; ±30% ≈ 136; ±15% ≈ 555 (checked here).
 - **The learning methods work on synthetic data.** Outcome calibration recovers planted weights (error 0.111 → 0.021 as cases rise from 50 to 2,000), its 90% intervals cover the truth about 88% of the time, and handling censored cases properly matters (shortcuts bias a planted effect of 3.0 down to about 1).
 - **Real public data is far too thin to learn from.** The VEE cohort has 2 qualifying events among 16 resolved cases (12.5%, 95% interval 1.6–38%). In a 12-company pilot, 69% of team-criterion proposals were "not enough evidence". In an evidence classifier study, 289 of 310 labelled snippets (93%) were "not enough evidence". **The binding constraint is evidence coverage, not modelling.**
 - **So the informative data is a fund's own decision log.** On synthetic data, several hundred to about 1,000 logged calls per decision-maker are needed to move weights meaningfully away from a stated prior. That became the concrete ask of any fund that wants to take the method further: an anonymised log of its own advance and pass decisions.
 - **Failures are reported, not hidden.** The trade-off questionnaire missed its pre-registered bar (0.564 against 0.5). No classifier rung beat a simple baseline. On VCBench (an external founder-success benchmark), nothing beat TF-IDF plus logistic regression (average precision 0.289).
 
-**Where it is now (17 December 2026).** **Case 2** (eight NZ startups, seed to Series A) leads the showcase (`README.md` and the root `index.html` GitHub Pages landing page): Upstock leads (`0.6616`, *Prioritise for diligence*, first in 97.2% of draws when judgement ratings vary, and 78.6% / 86.2% in a second *claims-shaken* reading), while Hnry fails the stage mandate beside its ranking. **Velocity** (Case 5, six Auckland pre-seed winners) comes second: 42 owner-reviewed ratings (rubric v3) and 12 explicit unknowns, shown as attainable score ranges instead of a fake point ranking, with two tiers certified. Every rating carries an honest derived evidence tag (*Independent source*, *Company-reported*, *Judgement*, *Unreviewed draft*, *Unknown*), weights carry one-line reasons and conviction, and each company has a one-page **Screening memo** (`cases/memos/`). **Case 3** (the first-round retrospective) was taken off the README and landing page because its ratings were drafted with outcomes known, and **no hosted demo** will be built (GitHub Pages reports/memos plus a local laptop demo). Ready for external showcase and live feedback (the owner chose to showcase directly to external reviewers rather than run an intermediate staged user test).
+**Where it is now (22 December 2026).** `v0.1.1` is the latest release, and `main` adds the fixes from a review of it (#76–#80). **Case 2** (eight NZ startups, seed to Series A) leads the showcase (`README.md` and the root `index.html` GitHub Pages landing page): Upstock leads under both partner profiles (`0.6616` under Technical/IP-led, *Prioritise for diligence*). In SMAA-2's default run, which varies the 71 judgement-only ratings, 16 market estimates and the top-level swing ratings together, it is first in 97% of draws under Technical/IP-led and 98% under Commercial/traction-led; with each partner's own weights held, in 94% and 98%. The lead leans on Upstock's own claims: when company-reported and outdated ratings can also move one level (*claims-shaken*) the shares are 79% and 86%, and when each is set one level lower (*claims-haircut*) Upstock drops to *Monitor* under Technical/IP-led and Wych is first slightly more often. Hnry fails the stage mandate beside its ranking. **Velocity** (Case 5, six Auckland pre-seed winners) comes second: 42 owner-reviewed ratings (rubric v3) and 12 explicit unknowns, shown as attainable score ranges instead of a fake point ranking, with two tiers certified. Every rating carries an honest derived evidence tag (*Independent source*, *Company-reported*, *Judgement*, *Unreviewed draft*, *Unknown*), weights carry one-line reasons and conviction, and each company has a one-page **Screening memo** (`cases/memos/`). **Case 3** (the first-round retrospective) was taken off the README and landing page because its ratings were drafted with outcomes known, and **no hosted demo** will be built (GitHub Pages reports/memos plus a local laptop demo). Ready for external showcase and live feedback (the owner chose to showcase directly to external reviewers rather than run an intermediate staged user test).
 
 ## Timeline
 
@@ -94,7 +94,12 @@ If you only have ten minutes, read **Part 1** (the story on one page) and **Part
 | 13 Dec | Weight reasons & conviction (#49); printable memos per company (#50); raw-text decision record `-0.0` fix, honest *Unreviewed draft* / *Independent source* tags, Velocity listing order (#51) |
 | 14 Dec | Case 2 *claims-shaken* second reading (#52: Upstock 78.6% / 86.2% first); *Screening memo* retitle & signed Upstock thesis (#53) |
 | **15 Dec** | **Velocity owner claim review (40 accepted, 2 corrected) & rubric v3 (#54); Case 3 off README/`index.html`, shorter README, "What is core", 7 archived design notes (#55)** |
-| **16 Dec** | **Case 3 off remaining reader docs (#57); P12 method clarity — class boundaries, "overlapping rank ranges", Velocity swing-phrased reasons (#58); `docs/story.md` refresh (#59); rules moved to `AGENTS.md` (#60)** |
+| **16 Dec** | **Case 3 off remaining reader docs (#57); P12 method clarity — class boundaries, "overlapping rank ranges" (the wording of its day; *linked rank ranges* since #80), Velocity swing-phrased reasons (#58); `docs/story.md` refresh (#59); rules moved to `AGENTS.md` (#60)** |
+| 17 Dec | Story and knowledge graph refreshed, `CHANGELOG.md` finalised (#66–#68); `v0.1.0` tagged on `8515f90` |
+| **18 Dec** | **Release `v0.1.0` published**; `SECURITY.md` and `CITATION.cff` (#69); frontend `npm audit` cleared (#70); branch protection and security settings turned on (18–19 December) |
+| 19 Dec | `filelock` bump (#71); owner sign-off on all 39 Velocity weight reasons (#72); Windows browser-test path fix (#73); story update (#74) |
+| **20 Dec** | **Release `v0.1.1` published** (#75) |
+| **21–22 Dec** | **Review of `v0.1.1` and its fixes, merged 22 December: headline wording corrected (#76); portable digest no longer moves with the NumPy version (#77); *claims-haircut* example (#78); Case 2 claims recorded as tool proposals (#79); groups renamed *linked rank ranges* (#80)** |
 
 ---
 
@@ -321,7 +326,7 @@ Classes such as *Prioritise for diligence*, *Monitor* and *Not now* are assigned
 
 A value within τ of a boundary goes to the higher class. The **distance** to the nearest boundary is reported as a margin. Under one-way sensitivity, the class changes where `U_a(t) − (b_k − τ)` crosses zero, again a straight line with an exact root.
 
-**Worked example (Case 2).** Boundaries are 0.60 (Prioritise) and 0.40 (Monitor). Upstock's value 0.6414 is above 0.60, so it is *Prioritise for diligence* with a margin of 0.0414. Under the Commercial profile, Hectre sits less than 0.001 below 0.60: one small judgement could promote it. Class names were made deliberately neutral (no "Invest" or "Pass") to avoid any reputational harm to real companies.
+**Worked example (Case 2).** Boundaries are 0.60 (Prioritise) and 0.40 (Monitor). Upstock's value 0.6616 (Technical/IP-led) is above 0.60, so it is *Prioritise for diligence* with a margin of 0.0616. Under the Commercial profile, Hectre sits less than 0.001 below 0.60: one small judgement could promote it. Class names were made deliberately neutral (no "Invest" or "Pass") to avoid any reputational harm to real companies.
 
 An optional **audit sample** picks n alternatives below a cut-off class for a manual false-negative check, ordered by the SHA-256 hash of `"seed:id"`, so the sample is reproducible and not chosen by hand.
 
@@ -373,7 +378,7 @@ These two outputs are readings of SMAA-2's rank acceptabilities; they add no new
 
 Each comes with its Clopper–Pearson interval. Displayed shares never round to "0%" or "100%" for a share that is neither ("< 1%", "> 99%"), and interval ends are widened outward to whole percents.
 
-**Case 2 default run (Technical/IP-led).** Groups: [Upstock] · [Wellumio, Hectre, Wych, Captivate, Scentian Bio, Hnry] · [Kea Aerospace]. Rank ranges in MAVT order: 1–1, 2–6, 2–4, 2–4, 4–7, 3–6, 5–7, 8–8.
+**Case 2 default run (Technical/IP-led), as run before the 11 December rubric change.** Groups: [Upstock] · [Wellumio, Hectre, Wych, Captivate, Scentian Bio, Hnry] · [Kea Aerospace]. Rank ranges in MAVT order: 1–1, 2–6, 2–4, 2–4, 4–7, 3–6, 5–7, 8–8.
 
 | Venture | First | Top 3 | Prioritise | Monitor | Not now |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -386,7 +391,7 @@ Each comes with its Clopper–Pearson interval. Displayed shares never round to 
 | Hnry | 0.0001 | 0.0554 | 0.0072 | 0.9900 | 0.0028 |
 | Kea Aerospace | 0 | 0 | 0 | 0.2810 | 0.7190 |
 
-Wych, fourth by MAVT, is in *Prioritise* in about a third of draws; Kea Aerospace, last, is in *Monitor* in more than a quarter. **Crucially, these shares describe the uncertainty the study author typed in** (87 measurement ranges and top-level rating intervals). They become a statement about a partner's real uncertainty only when weights are elicited with ranges, which is what DD3 set out to do.
+Wych, fourth by MAVT, is in *Prioritise* in about a third of draws; Kea Aerospace, last, is in *Monitor* in more than a quarter. **Crucially, these shares describe the uncertainty the study author typed in** (87 measurement ranges and top-level rating intervals). They become a statement about a partner's real uncertainty only when weights are elicited with ranges, which is what DD3 set out to do. After the rubric change Upstock is first in 0.9720 of draws and the groups are the same; the current table is in [the robustness-bands note](design/robustness-bands.md#case-2-venture-study-default-run).
 
 ## 5.9 PROMETHEE II: a cross-check from a different family
 
@@ -420,7 +425,7 @@ AHP is deliberately not set up in Case 2 (the interface says so plainly). It is 
 
 ## 5.12 Attainable score ranges when ratings are unknown (Velocity, 4 December)
 
-The newest addition answers a problem central to thin-evidence ventures: what can you say when some cells are honestly unknown?
+This addition answers a problem central to thin-evidence ventures: what can you say when some cells are honestly unknown?
 
 **Method.** Hold the full weights and every entered rating fixed. For each unknown rubric cell, the partial value could be anything from 0 (worst rung) to 1 (best rung). Because MAVT is a weighted sum, the lowest attainable value sets every unknown to its worst rung and the highest sets every unknown to its best:
 
@@ -433,7 +438,7 @@ The newest addition answers a problem central to thin-evidence ventures: what ca
 `lower = 0.15×0.5 + 0.10×0.25 + 0.15×0.5 + 0.15×0.25 + 0.10×0.5 + 0.08×0.5 + 0.12×0.25 = 0.3325`
 `upper = 0.3325 + 0.10 + 0.05 = 0.4825`, covered weight 85%.
 
-All six:
+All six, as built on 4 December, before rubrics v2 and v3 (Part 11.3 has the current ranges):
 
 | Venture | Generalist range | Covered weight |
 | --- | ---: | ---: |
@@ -444,7 +449,7 @@ All six:
 | Tango | 0.2200–0.4900 | 73% |
 | Automated Breast MRI Reporting | 0.2000–0.4700 | 73% |
 
-Every range overlaps another, so **no strict pairwise order is certified under Generalist**. (Under the Technical profile, Space Optics is above Scentsation and Breast MRI for every completion.) The range is not a confidence interval, the lower bound is not a pessimistic forecast, and ranking by midpoints is explicitly discouraged. Unknowns are varied independently; numeric unknowns are refused rather than given invented anchors. The source project is never changed, and the stored schema and normal maths are untouched; the report shows ranges only when asked (`include_incomplete_bounds=True`) so that old report bytes stay identical.
+In that build every range overlapped another, so **no strict pairwise order was certified under Generalist**. (Under the Technical profile, Space Optics was above Scentsation and Breast MRI for every completion.) With the current ratings two tiers are certified: Breast MRI, Space Optics and NextPlay are above Tango and Scentsation, and IVF is above Scentsation. The range is not a confidence interval, the lower bound is not a pessimistic forecast, and ranking by midpoints is explicitly discouraged. Unknowns are varied independently; numeric unknowns are refused rather than given invented anchors. The source project is never changed, and the stored schema and normal maths are untouched; the report shows ranges only when asked (`include_incomplete_bounds=True`) so that old report bytes stay identical.
 
 ---
 
@@ -495,7 +500,7 @@ Version 2 of this format (DD4) is described in Part 8.
 | Case | What | Status |
 | --- | --- | --- |
 | 1 | Four NZ deep-tech startups, the September 2026 coursework study | The engine's main regression test |
-| 2 | Eight NZ startups, public information as of 4 November 2026 | **Showcase lead** (with *claims-shaken* sibling and Upstock memo) |
+| 2 | Eight NZ startups, public information as of 4 November 2026 | **Showcase lead** (with *claims-shaken* and *claims-haircut* siblings and Upstock memo) |
 | 3 | Five NZ first rounds, beside what happened next | Historical look-back only; off README and landing page (D8) |
 | 4 | Model suggestions reviewed by a person (invented data) | Workflow demonstration |
 | 5 | Velocity $100k Challenge winners, 2025–2026 | **Second showcase** (pre-seed with unknowns, Part 11) |
@@ -519,11 +524,13 @@ Described in Part 2. Forever Harvest 0.7227, Outlier Space 0.6599, Kura Dynamics
 
 **Results (original 4–5 November baseline, and 11 December team-rubric update):**
 - Upstock leads under both partners and is the only *Prioritise* (0.6414 Technical/IP-led originally; **0.6616** after the 11 December whole-team rubric #42, which also moved Scentian Bio and Kea Aerospace up one team step), but on evidence over a year old, so say that first.
-- The middle is close: neighbours swap for 0.01–0.04 of total weight; six companies overlap in rank (including Hnry).
+- The middle is close: neighbours swap for 0.01–0.04 of total weight; six companies (including Hnry) form one group of linked rank ranges.
 - Under Commercial, Hectre rises to second, less than 0.001 below *Prioritise* (0.0009 in Builder view).
 - Hnry fails the mandate and keeps its ranking place with the failure beside it. Kea is *Not now*; everyone else *Monitor*.
-- PROMETHEE II also puts Upstock first. SMAA-2: first in 93% of draws originally, **97.2%** after #42 when only judgement ratings vary. In a second, labelled reading (`examples/nz_venture_screening_claims_shaken/`, #52) where the 25 company-reported or outdated ratings can also move one level, Upstock stays first in **78.6%** of draws under Technical/IP-led and **86.2%** under Commercial/traction-led (85.0% and 91.1% in *Prioritise*), with its rank range reaching the middle group.
-- 71 of 128 scored ratings rest on judgement alone; 154 sourced claims carry derived tags (82 *Judgement*, 40 *Independent source*, 30 *Company-reported*, 2 *Unreviewed draft* as of #51), weight profiles carry one-line reasons and medium conviction (#49), and Upstock's [screening memo](https://spar473.github.io/venture-frame/cases/memos/case-2/upstock.html) carries the owner's signed thesis (#53).
+- PROMETHEE II also puts Upstock first. In SMAA-2's default run Upstock was first in 93% of draws originally (Technical/IP-led), and since #42 in **97.20%** under Technical/IP-led and **97.87%** under Commercial/traction-led. That run varies three things at once: the 71 judgement-only ratings by one level, 16 market estimates (size and growth for each company) across their publishers' range, and the top-level swing ratings within stated intervals that span both partners' ratings, in place of each partner's own. With each partner's own weights held (`--uncertainty performance`) the shares are **93.94%** and **97.95%**. (The README, until #76, and earlier versions of this page wrongly said that only judgement ratings varied.)
+- *Claims shaken* (`examples/nz_venture_screening_claims_shaken/`, #52): the 25 company-reported or outdated ratings can also move one level. Upstock stays first in **78.61%** of draws under Technical/IP-led and **86.15%** under Commercial/traction-led (85.0% and 91.1% in *Prioritise*). Under Technical/IP-led its rank range (1–2) reaches the middle group. Under Commercial/traction-led its own range stays 1–1, but Wych's 1–4 links it to the middle six.
+- *Claims haircut* (`examples/nz_venture_screening_claims_haircut/`, #78): each of those 25 ratings is set one level lower (24 move; one is already on the lowest level). Upstock still ranks first on each partner's weights. Under Technical/IP-led its value falls from 0.662 to **0.545** (*Monitor*), and in the default run Wych is first in 43.53% of draws to Upstock's 40.76%. Under Commercial/traction-led it falls from 0.724 to 0.624, stays in *Prioritise* and is first in 81.01% of draws. So the lead depends on Upstock's own claims, and refreshing that evidence is the first diligence task.
+- 71 of 128 scored ratings rest on judgement alone; 154 sourced claims carry derived tags (82 *Judgement*, 40 *Independent source*, 30 *Company-reported*, 2 *Unreviewed draft* as of #51), weight profiles carry one-line reasons and medium conviction (#49), and Upstock's [screening memo](https://spar473.github.io/venture-frame/cases/memos/case-2/upstock.html) carries the owner's signed thesis (#53). Since #79 every one of the 154 claims is recorded as a tool proposal (`origin.kind = "tool"`, "Study author, drafting with AI assistance offline") instead of as a person's entry. The 152 accepted claims still share one illustrative review with one timestamp, so read the tags as the author's own reading, not an independent check.
 
 **The Scentian correction (2 December).** The review found that the original source (Scoop) never supported "offshore markets named". A source from before the as-of date was found instead: the NZ Tech Podcast of 9 June 2026, where the CEO says pilots are "predominantly in the US" (computer-generated transcript). The rung was kept and the numbers did not change. Open expert question: do US pilots count as a named target market? Scoop sources were also replaced (#27) because their free licence covers personal use only.
 
@@ -792,9 +799,9 @@ The project's credibility rests on being able to show that every number is what 
 - **Synthetic recovery before real data.** Every learning method must recover a planted truth (recovery error, interval coverage, SBC) before it touches a real case.
 - **Byte identity.** `scripts/byte_identity.py` regenerates 969 engine outputs and checks they are byte-identical to a pinned commit. Every feature up to the 4 December baseline kept 969 of 969. CI compares Linux and Windows manifests.
 - **Golden reports.** The Case 2 and supplier-qualification HTML reports are regenerated byte for byte in the test suite. Regenerating a golden needs owner approval; the report command refuses to overwrite, so goldens are generated to a fresh path, compared, then copied.
-- **Mutation testing.** `scripts/mutation_check.py` deliberately breaks the code (flip a sign, drop a term) and checks that some test fails. 766 of 766 mutation anchors are valid; groups such as SMAA 15/15, sorting 18/18, reference cases 32/32, PROMETHEE 17/17, calibration 22/22, revealed 16/16 were killed in full. The full unmutated control took 71.75 minutes, so the full campaign runs locally, never in CI.
+- **Mutation testing.** `scripts/mutation_check.py` deliberately breaks the code (flip a sign, drop a term) and checks that some test fails. 767 of 767 mutation anchors are valid; groups such as SMAA 15/15, sorting 18/18, reference cases 32/32, PROMETHEE 17/17, calibration 22/22, revealed 16/16 were killed in full. The full unmutated control took 71.75 minutes, so the full campaign runs locally, never in CI.
 - **Pre-registration.** For experiments (DD11, DD12, VCBench, the synthetic panel), the question, metric, seeds and success bar are written and committed before the first run, and never changed afterwards. Deviations are appended with dates.
-- **The number gate** (learned 2 December). Any change larger than 10⁻¹² to a stored, tested or displayed number, or any rank, class, mandate or too-close change, means stop. Changes ≤ 10⁻¹² are floating-point noise: never committed, and the stored file is restored. The historical `decision.json` stays byte-identical to `73a1c27`.
+- **The number gate** (learned 2 December). Any change larger than 10⁻¹² to a stored, tested or displayed number, or any change to a rank, class, mandate result or rank-range group, means stop. Changes ≤ 10⁻¹² are floating-point noise: never committed, and the stored file is restored. The historical `decision.json` stays byte-identical to `73a1c27`.
 
 ## 9.2 Scale (from the repository's records)
 
@@ -889,7 +896,7 @@ On 4 December the author added a case on the six podium teams of the University 
 
 **(c) December 2026 snapshot (#36, merged 5 December).** Tried three *Sector conditions* criteria (segment growth, funding climate, path-to-market burden) as conditions in each venture's market as of 4 December, not forecasts. **None met the evidence bar for all six** (no independent second source for Scentsation's growth; no period-on-period funding reports for scent marketing or sleep devices; regulator pages unreadable at that build). Pollsport's readiness rose one rung and it joined the tie at 0.3125. Had segment growth entered alone, it would have carried the whole sector weight and put Breast MRI first under Commercial on a single growth band: a warning about thin criteria.
 
-**(d) Analyst assessment (current; built 4 December, merged with #36 on 5 December).** An analyst review found the reduced view insufficient for a real decision:
+**(d) Analyst assessment (first build, 4 December, merged with #36 on 5 December; since updated by rubrics v2 and v3, see 11.3).** An analyst review found the reduced view insufficient for a real decision:
 - The question had drifted from "which venture deserves diligence?" to "what can be documented at prizegiving?"
 - The Velocity "problem significance" scale measured validation depth rather than the underlying need; "viability" had become "readiness".
 - **The weakest-covered venture determined the model**: the December all-winners comparison kept 4 of 13 criteria.
@@ -1046,7 +1053,7 @@ On 4–5 December the owner wanted deeper data and AI engineering tested **witho
 
 ## 16.1 Shown
 
-- The engine computes what it claims: reproduction of the coursework study, independent oracles, 969 byte-identical outputs across Linux and native Windows (`ci.yml`), 767 valid mutation anchors, golden reports, printable screening memos and a claims-shaken sensitivity reading.
+- The engine computes what it claims: reproduction of the coursework study, independent oracles, 969 byte-identical outputs across Linux and native Windows (`ci.yml`), 767 valid mutation anchors, golden reports, printable screening memos, and claims-shaken and claims-haircut readings of Case 2.
 - Decision confidence, robustness bands and attainable ranges are faithful readings of the stated model and uncertainty.
 - On synthetic data with known truth, the calibration (DD5), revealed-preference (DD8) and trade-off (DD11) methods recover planted weights with roughly nominal interval coverage, and censoring-aware fitting avoids biases that shortcuts introduce.
 - How weight uncertainty is written down changes conclusions far more than the choice between bands and a true Dirichlet.
@@ -1077,17 +1084,25 @@ On 4–5 December the owner wanted deeper data and AI engineering tested **witho
 10. Small alternative sets demonstrate a method but cannot evaluate a decision process.
 11. Reproducing the DECERNS study shows agreement with that report, not with DECERNS.
 12. Public evidence favours loud companies over quiet ones, and the "nothing public → lowest rung" rule biases against companies that later closed.
-13. Many ratings are AI-assisted drafts awaiting human review (Case 3, Case 5's 38 judgements); Case 2 has 71 of 128 judgement-only ratings.
+13. The ratings in Cases 2, 3 and 5 were drafted with AI assistance. Case 3's still await human review, Case 5's 42 carry the author's own review, and Case 2's 152 accepted claims share one illustrative review; 71 of Case 2's 128 scored ratings rest on judgement alone.
 14. Compensatory scoring penalises power-law outliers; say so first to VCs.
 15. One-person maintenance.
 
 ---
 
-# Part 17. Where things stand on 19 December 2026
+# Part 17. Where things stand on 22 December 2026
 
 ## 17.1 State
 
-- `main` = `553fdc7` (merge of PR #72), after GitHub Release `v0.1.0` (published 18 December on tag `8515f90` with the verified wheel `mcda_studio-0.1.0-py3-none-any.whl`). Key additions since 10 December (#41–#72): Case 2 leads the showcase (`0.6616`, `0.972` first-place share; `0.7861` / `0.8615` *claims-shaken*), Velocity rubric v2 & v3 with owner claim review (42 rated, 12 unknown, Breast MRI `0.4375–0.5875`), derived honest evidence tags, weight reasons and conviction, printable Screening memos with Upstock's signed thesis, raw-text decision record opening, shorter README + `index.html` landing page + *What is core* in `docs/architecture/overview.md`, Case 3 removed from public pages (**D8**, #55/#57), P12 method-clarity wording (*overlapping rank ranges*, class-boundary origins, Velocity *illustrative weights, owner's reasons* phrased as swings, #58), project rules moved to `AGENTS.md` (#60), refreshed Case 2 README/landing screenshot (#61), PR #58 byte-identity clarification & **D9** (#62), availability-free Velocity swing-importance reasons (#63), inward-only boundary-cell truncation note / Node 26 CI note / `86%` Commercial caption on `index.html` (#64), a one-click Case 2 start card with simpler gallery & `(default)` profile wording (#65), the pre-freeze story update through #65 (#66), the knowledge graph refresh (#67), `CHANGELOG.md` finalised for `0.1.0` (#68), post-freeze housekeeping adding `SECURITY.md` and `CITATION.cff` and cleaning up unlinked record references (#69), frontend dev-dependency audit fixes clearing all 12 `npm audit` findings (#70), Dependabot's `filelock` bump from `4.2.4` to `4.3.0` (#71), and owner sign-off on all 39 Velocity swing weight reasons with rebuilt example and memos (#72).
+- `main` = `5ce4e4c` (merge of PR #80). Two GitHub Releases are out: `v0.1.0` (published 18 December on tag `8515f90` with the verified wheel `mcda_studio-0.1.0-py3-none-any.whl`) and `v0.1.1` (published 20 December on tag `70752fc` with `mcda_studio-0.1.1-py3-none-any.whl`), which is the latest. PRs #76–#80 are on `main` but in no release yet.
+- **Since `v0.1.0` (#73–#75):** the Windows path fix in the screening-report browser test (#73), the story and roadmap update (#74), and the `v0.1.1` patch release (#75).
+- **Review fixes (#76–#80, merged 22 December).** A review of `v0.1.1` found the engine sound and some public wording stronger than the numbers behind it. The fixes change no engine maths, value, rank or class:
+  - *Headline wording (#76).* The 97% first-place share had been described as varying only the judgement ratings. The default run also varies 16 market estimates and the top-level swing ratings. The docs now say so, and give the shares per profile (97.20% / 97.87%) and with each partner's weights held (93.94% / 97.95%).
+  - *Portable digest (#77).* The pinned SMAA-2 hashes covered the recorded NumPy version string, so a NumPy patch release failed them even when every number was the same. The check now holds that string fixed. No pinned portable hash changed.
+  - *Claims-haircut example (#78).* `examples/nz_venture_screening_claims_haircut` sets each company-reported or outdated rating one level lower, tested against the independent oracles. Under Technical/IP-led Upstock falls to 0.545, *Monitor* (Part 7.2).
+  - *Provenance (#79).* Case 2's 154 claims now say `origin.kind = "tool"`. The dossier digests, the reports and memos that print them, and the starter template's manifest hashes were regenerated to match.
+  - *Linked rank ranges (#80).* The app, the report and the docs no longer call a group "overlapping rank ranges", because a group is a chain and two of its members need not share a rank.
+- Key additions from 10 December to `v0.1.0` and just after (#41–#72): Case 2 leads the showcase (`0.6616`, `0.972` first-place share under Technical/IP-led; `0.7861` / `0.8615` *claims-shaken*), Velocity rubric v2 & v3 with owner claim review (42 rated, 12 unknown, Breast MRI `0.4375–0.5875`), derived honest evidence tags, weight reasons and conviction, printable Screening memos with Upstock's signed thesis, raw-text decision record opening, shorter README + `index.html` landing page + *What is core* in `docs/architecture/overview.md`, Case 3 removed from public pages (**D8**, #55/#57), P12 method-clarity wording (*overlapping rank ranges*, the wording of its day; class-boundary origins; Velocity *illustrative weights, owner's reasons* phrased as swings, #58), project rules moved to `AGENTS.md` (#60), refreshed Case 2 README/landing screenshot (#61), PR #58 byte-identity clarification & **D9** (#62), availability-free Velocity swing-importance reasons (#63), inward-only boundary-cell truncation note / Node 26 CI note / `86%` Commercial caption on `index.html` (#64), a one-click Case 2 start card with simpler gallery & `(default)` profile wording (#65), the pre-freeze story update through #65 (#66), the knowledge graph refresh (#67), `CHANGELOG.md` finalised for `0.1.0` (#68), post-freeze housekeeping adding `SECURITY.md` and `CITATION.cff` and cleaning up unlinked record references (#69), frontend dev-dependency audit fixes clearing all 12 `npm audit` findings (#70), Dependabot's `filelock` bump from `4.2.4` to `4.3.0` (#71), and owner sign-off on all 39 Velocity swing weight reasons with rebuilt example and memos (#72).
 - **Release and repository hardening (18–19 December):** GitHub Release `v0.1.0` was published with `mcda_studio-0.1.0-py3-none-any.whl` built from a clean detached worktree at `8515f90` and smoke-tested in a fresh Python 3.12 environment. Branch protection on `main` requires pull requests and all 7 CI checks (with force pushes and deletion blocked). Dependabot vulnerability alerts, Dependabot security updates, private vulnerability reporting, GitHub Pages homepage metadata, repository topics and automatic deletion of merged head branches are enabled; 37 stale remote branches were deleted.
 - **PR #58 byte-identity clarification (`0ff88dc` → `2dd6e86`):** `scripts/byte_identity.py --portable` confirmed `969 of 969` outputs byte-identical across the 4 classic bundled examples (`nz_deeptech_vc`, `supplier_selection`, `infrastructure_procurement`, `supplier_qualification`), which do not include Case 2, Velocity, screening reports or memos. Direct comparison of `0ff88dc` against `2dd6e86` confirmed that PR #58 changed only the expected wording/prose outputs: 4 wording lines in both Case 2 HTML reports (`tests/fixtures/screening_report_nz_venture_screening.html` and `cases/2-venture-screening/screening-report.html`, owner-approved as **D9**), the two Linux Playwright screenshot baselines, and the Velocity project/report/memo weight-label and swing-reason prose, while all Case 2 scores, ranks, robustness outputs and Velocity attainable score ranges stayed identical.
 - Scope cuts (**D3**): feasible weight ranges, contradiction finder, ranged sensitivity/what-if, panel v2.3 independent review and feature 8 were cut; open-cell priority was folded into Open Questions; no hosted demo will be built (**D7**).
@@ -1097,8 +1112,11 @@ On 4–5 December the owner wanted deeper data and AI engineering tested **witho
 - Completed a six-lens pre-freeze re-review against `main` (`21c056c`) and landed pre-freeze doc and UI polish fixes (#64–#65).
 - **Done at freeze and release:** refreshed `graphify-out/` (#67), finalised `CHANGELOG.md` for `0.1.0` (#68), tagged `v0.1.0` on `8515f90`, landed post-freeze housekeeping (#69), cleared frontend `npm audit` findings (#70), published GitHub Release `v0.1.0` with verified wheel and enabled repository protections/security settings, merged the Dependabot `filelock` bump (#71), and applied owner sign-off to all 39 Velocity weight reasons (#72).
 - Owner decision **D10**: skip the intermediate staged user test and showcase directly to external reviewers to gather feedback.
-- Remaining: update private records and handover packs outside the repository; address any follow-up maintenance or patch release decisions under `## Unreleased`.
-- Kept out of scope: read VCBench terms before any Kaggle/leaderboard submission; independent second rater (`scripts/rater_kit.py`).
+- **Done since:** the `v0.1.1` patch release (#75) and the review fixes (#76–#80).
+- Remaining from the review fixes: a scheduled CI job on an unpinned NumPy; Case 2's 152 accepted claims still share one review stamp, and the project description in its report header still says "rated by the study author" with no mention of AI; and the claims-haircut project's description says "the rest" where it means one rating. Changing either description changes a project fingerprint, so both wait for the owner.
+- Remaining: update private records and handover packs outside the repository; decide when #76–#80 go into a release.
+- Planned for January 2027: one session with an outside analyst, and one blind second rater (`scripts/rater_kit.py`).
+- Kept out of scope: read VCBench terms before any Kaggle/leaderboard submission.
 
 ## 17.3 Earlier December feature plan (superseded by D3 cuts)
 
@@ -1110,7 +1128,7 @@ The 4 December handover's larger feature list was narrowed in **D3** (13 Decembe
 
 **For a venture investor:** the proposed ask is either a **measured 20-deal pilot** (minutes per company to enter evidence, and whether *linked rank ranges* flags change a pipeline decision) or a **per-decider advance/pass log**. Questions: which criteria and weights are used at first screen; would a *linked rank ranges* flag change a meeting; would they log calls, and how; what is missing for seed versus Series A; do US pilots count as a named target market; would they answer the 20 trade-off questions; what do the conviction words mean to a partner?
 
-**One-line description:** a screening second opinion that tells a partner when the ranking is solid and when rank ranges overlap, and exactly which weight or rating would flip it.
+**One-line description:** a screening second opinion that tells a partner when the ranking is solid and when rank ranges are linked, and exactly which weight or rating would flip it.
 
 **Path to value:** a 20-deal pilot first (measure cost and decision change), then a decision log (revealed preferences per partner, never averaged), then outcome calibration with the VEE entry cohort, gated on data.
 
@@ -1175,7 +1193,11 @@ DD2 (second blind rater and α); DD6 on a real cohort; DD7/DD8 on a real decisio
 | --- | --- |
 | 0.7227 | Forever Harvest's value in Case 1 (reproduces the coursework) |
 | 0.6616 / 0.6414 | Upstock's value, Case 2 Technical/IP-led (after #42 whole-team rubric / original 4 Nov baseline) |
-| 0.972 / 0.7861 / 0.8615 | Upstock first-place share (#42 stated / #52 *claims-shaken* Technical / Commercial) |
+| 0.9720 / 0.9787 | Upstock first-place share, SMAA-2 default run, Technical / Commercial (varies 71 judgement-only ratings, 16 market estimates and the top-level swing ratings; since #42) |
+| 0.9394 / 0.9795 | The same with each partner's own weights held (`--uncertainty performance`) |
+| 0.7861 / 0.8615 | *Claims-shaken* default run, Technical / Commercial (#52) |
+| 0.4076 / 0.8101 | *Claims-haircut* default run, Technical (Wych 0.4353) / Commercial (#78) |
+| 0.5455 / 0.6244 | Upstock's value under *claims-haircut*, Technical (*Monitor*) / Commercial (*Prioritise*) |
 | 0.9302 / 0.8485 / 0.7632 / 0.4038 | Pre-11-Dec Upstock first-place share: stated / high-conviction prior / low-conviction prior / ranking only |
 | 100% / 93% / 74% / 42% | DD1: Upstock first under typed intervals / κ = 20 / unknown / ranking only |
 | 555 / 136 / 47 | κ for high / medium / low conviction on Case 2's top level |
@@ -1195,7 +1217,7 @@ DD2 (second blind rater and α); DD6 on a real cohort; DD7/DD8 on a real decisio
 | 42 / 12 | Velocity analyst owner-reviewed ratings / explicit unknowns (#41, #54) |
 | 969 of 969 | Byte-identical historical outputs across the 4 classic bundled examples on Linux and native Windows (`scripts/byte_identity.py`; excludes Case 2/Velocity reports and memos) |
 | 767 of 767 | Valid mutation anchors |
-| 2,909 non-slow Python + 626 Vitest | Tests passed (16 Dec baseline; 4 Dec Python baseline was 2,811; 10 slow tests covered in CI) |
+| 2,918 non-slow Python + 626 Vitest | Tests passed (recorded in #80 on native Windows; the 16 Dec Python baseline was 2,909 and the 4 Dec one 2,811; 10 slow tests covered in CI) |
 | 0.073 [0.061, 0.087] | Synthetic panel v2.3: pooled low-minus-high noise contrast against the generator's truth |
 
 # Appendix C. Pull request history (`spar473/venture-frame`)
@@ -1245,10 +1267,10 @@ DD2 (second blind rater and α); DD6 on a real cohort; DD7/DD8 on a real decisio
 | #54 | 15 Dec | Owner's Velocity claim review (`reviews.json`: 40 accepted, 2 corrected) and rubric v3 |
 | #55 | 15 Dec | Case 3 off README & `index.html`; shorter README; *What is core* in overview; 7 design notes archived |
 | #57 | 16 Dec | Case 3 removed from remaining reader-facing docs (`vc-demo-walkthrough`, `user-guide`, `cases/README`, `examples/README`) |
-| #58 | 16 Dec | P12 method clarity: class boundaries, "overlapping rank ranges" wording & Case 2 reports, Velocity swing-phrased weight reasons |
+| #58 | 16 Dec | P12 method clarity: class boundaries, "overlapping rank ranges" wording (of its day; see #80) & Case 2 reports, Velocity swing-phrased weight reasons |
 | #59 | 16 Dec | Update `docs/story.md` through PR #55 |
 | #60 | 16 Dec | Move project rules from `CLAUDE.md` to `AGENTS.md` |
-| #61 | 16 Dec | Refresh Case 2 summary JPEG (*Overlapping rank ranges*) and update `docs/story.md` through PR #60 |
+| #61 | 16 Dec | Refresh Case 2 summary JPEG (*Overlapping rank ranges*, the wording of its day) and update `docs/story.md` through PR #60 |
 | #62 | 16 Dec | Clarify PR #58 byte-identity scope (`969` classic outputs vs Case 2/Velocity wording) and **D9** approval in `docs/story.md` |
 | #63 | 16 Dec | Refine Velocity swing weight reasons in `weight_reasons.json` to remove availability phrasing and rebuild memos |
 | #64 | 16 Dec | Document boundary-cell truncation (**M11**), Node 26 CI (**L4**), and `86%` Commercial claims-shaken in `index.html` |
@@ -1260,6 +1282,14 @@ DD2 (second blind rater and α); DD6 on a real cohort; DD7/DD8 on a real decisio
 | #70 | 18 Dec | Update frontend dev dependencies to clear all 12 `npm audit` findings (followed by GitHub Release `v0.1.0` on tag `8515f90`) |
 | #71 | 19 Dec | Dependabot: bump `filelock` from `4.2.4` to `4.3.0` in `/requirements` |
 | #72 | 19 Dec | Apply owner sign-off to all 39 Velocity weight reasons and rebuild example and screening memos |
+| #73 | 19 Dec | Fix the Windows file-URL path in the screening-report browser test |
+| #74 | 19 Dec | Update `docs/story.md` and `known-limitations.md` through `v0.1.0` and PRs #69–#72 |
+| #75 | 20 Dec | Prepare patch release `v0.1.1` (tagged `v0.1.1` on `70752fc`; GitHub Release published the same day) |
+| #76 | 22 Dec | Correct the Case 2 confidence and claims-shaken wording (docs only) |
+| #77 | 22 Dec | Make the portable digest independent of the NumPy version; hash-locked wheel install in the README |
+| #78 | 22 Dec | Add the *claims-haircut* reading of Case 2 as a tested example |
+| #79 | 22 Dec | Record Case 2's AI-drafted claims as tool proposals; regenerate its reports, memos and starter template |
+| #80 | 22 Dec | Rename robustness groups to *linked rank ranges* in the app, report and docs; knowledge graph refresh |
 
 # Appendix D. Where everything lives
 

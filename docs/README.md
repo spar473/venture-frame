@@ -12,7 +12,7 @@
 | Know the limits | [Known limitations](development/known-limitations.md) |
 | See what is core and what is research | [Architecture overview: what is core](architecture/overview.md#what-is-core) |
 | Read about the original study | [Original study citation and summary](reference/original-study/) |
-| Read the whole story: research, decisions and methods | [The story so far](story.md) (a dated snapshot, 10 December 2026) |
+| Read the whole story: research, decisions and methods | [The story so far](story.md) (a dated snapshot, 22 December 2026) |
 
 ## Design notes
 
