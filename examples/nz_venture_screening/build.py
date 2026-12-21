@@ -71,7 +71,12 @@ HAIRCUT = HERE.parent / "nz_venture_screening_claims_haircut"
 AS_OF = date(2026, 11, 4)
 OUTDATED_BEFORE = AS_OF - timedelta(days=365)
 REVIEWED_AT = datetime(2026, 11, 4, 12, 0, tzinfo=timezone(timedelta(hours=13)))
-AUTHOR = "Study author"
+#: Every claim was drafted with AI assistance offline, then reviewed by the study author.
+DRAFTED_BY = Origin(
+    kind="tool",
+    proposed_by="Study author, drafting with AI assistance offline",
+    tool_id="ai-assistant",
+)
 REVIEWER = "Study author (illustrative review)"
 
 Kind = Literal["observed", "judgement", "proxy"]
@@ -2272,7 +2277,7 @@ def _market_source(alt: str, leaf: str) -> Source:
 
 def build_dossier(project: Project) -> EvidenceDossier:
     claims: list[Claim] = []
-    origin = Origin(kind="human", proposed_by=AUTHOR)
+    origin = DRAFTED_BY
     for alt, _ in COMPANIES:
         for leaf_id, (value, key, location, note, kind) in CELLS[alt].items():
             source = _source(key, location, note, kind)

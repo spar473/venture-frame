@@ -81,10 +81,10 @@ read on 4 November 2026, the sixteen-criterion **seed to Series A framework** an
 ![Decision confidence for Case 2: share of draws first, top-three and in-class for each company](docs/images/readme/case2-confidence.jpg)
 
 One person rated every cell, and 71 of the 128 scored ratings rest on judgement alone. The ratings
-were drafted with AI assistance, but Case 2's evidence file records every claim as proposed by the
-study author, and its 152 accepted claims share one review entry, "Study author (illustrative
-review)", with one timestamp. The evidence tags therefore show them as reviewed. Read them as the
-author's own reading, not an independent check. The
+were drafted with AI assistance, and Case 2's evidence file records each claim as a tool proposal
+("Study author, drafting with AI assistance offline"). Its 152 accepted claims share one review
+entry, "Study author (illustrative review)", with one timestamp, so the evidence tags show them as
+reviewed. Read them as the author's own reading, not an independent check. The
 [six-minute walkthrough](docs/vc-demo-walkthrough.md) is the click path, and the
 [screening report](https://spar473.github.io/venture-frame/cases/2-venture-screening/screening-report.html)
 is the same screen as one HTML file.
@@ -224,9 +224,9 @@ mcda report screening examples/nz_venture_screening/project.json \
 
 - **AI-assisted, author-reviewed inputs.** Ratings were drafted with AI assistance offline. A draft
   enters only as a proposal and is labelled *Unreviewed draft* until a person accepts, corrects or
-  rejects it. Case 2's evidence file does not record that path: its claims are entered as the
-  author's, with one illustrative review (see [Case 2](#the-showcase-case-2-eight-nz-startups)). No
-  independent reviewer has checked any case.
+  rejects it. Case 2's claims record that origin, but were accepted in one illustrative review
+  with a single timestamp, not claim by claim (see
+  [Case 2](#the-showcase-case-2-eight-nz-startups)). No independent reviewer has checked any case.
 - **Scores express preferences.** Values, classes and shares of draws depend on the stated rubric,
   weights and uncertainty. Public evidence has gaps, and open cells stay open.
 - **Research prototype.** Built and tested by one author, with no external user study yet.

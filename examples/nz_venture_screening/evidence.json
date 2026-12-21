@@ -17,9 +17,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -48,9 +48,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -79,9 +79,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -110,9 +110,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -141,9 +141,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -172,9 +172,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -203,9 +203,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -234,9 +234,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -265,9 +265,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -296,9 +296,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -327,9 +327,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -358,9 +358,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -389,9 +389,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -420,9 +420,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -451,9 +451,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -482,9 +482,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -513,9 +513,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -544,9 +544,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -575,9 +575,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -606,9 +606,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -637,9 +637,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -668,9 +668,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -699,9 +699,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -730,9 +730,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -761,9 +761,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -792,9 +792,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -823,9 +823,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -854,9 +854,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -885,9 +885,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -916,9 +916,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -947,9 +947,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -978,9 +978,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1009,9 +1009,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1040,9 +1040,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1071,9 +1071,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1102,9 +1102,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1133,9 +1133,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1164,9 +1164,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1195,9 +1195,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1226,9 +1226,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1257,9 +1257,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1288,9 +1288,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1319,9 +1319,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1350,9 +1350,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1381,9 +1381,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1412,9 +1412,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1443,9 +1443,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1474,9 +1474,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1505,9 +1505,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1536,9 +1536,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1567,9 +1567,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1598,9 +1598,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1629,9 +1629,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1660,9 +1660,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1691,9 +1691,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1722,9 +1722,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1753,9 +1753,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1784,9 +1784,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1815,9 +1815,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1846,9 +1846,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1877,9 +1877,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1908,9 +1908,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1939,9 +1939,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -1970,9 +1970,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2001,9 +2001,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2032,9 +2032,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2063,9 +2063,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2094,9 +2094,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2125,9 +2125,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2156,9 +2156,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2187,9 +2187,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2218,9 +2218,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2249,9 +2249,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2280,9 +2280,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2311,9 +2311,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2342,9 +2342,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2373,9 +2373,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2404,9 +2404,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2435,9 +2435,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2466,9 +2466,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2497,9 +2497,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2528,9 +2528,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2559,9 +2559,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2590,9 +2590,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2621,9 +2621,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2652,9 +2652,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2683,9 +2683,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2714,9 +2714,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2745,9 +2745,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2776,9 +2776,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2807,9 +2807,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2838,9 +2838,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2869,9 +2869,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2900,9 +2900,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2931,9 +2931,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2962,9 +2962,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -2993,9 +2993,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3024,9 +3024,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3055,9 +3055,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3086,9 +3086,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3117,9 +3117,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3148,9 +3148,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3179,9 +3179,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3210,9 +3210,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3241,9 +3241,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3272,9 +3272,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3303,9 +3303,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3334,9 +3334,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3365,9 +3365,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3396,9 +3396,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3427,9 +3427,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3458,9 +3458,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3489,9 +3489,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3520,9 +3520,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3551,9 +3551,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3582,9 +3582,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3613,9 +3613,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3644,9 +3644,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3675,9 +3675,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3706,9 +3706,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3737,9 +3737,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3768,9 +3768,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3799,9 +3799,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3830,9 +3830,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3861,9 +3861,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3892,9 +3892,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3923,9 +3923,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3954,9 +3954,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -3985,9 +3985,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -4016,9 +4016,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -4047,9 +4047,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -4078,9 +4078,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -4109,9 +4109,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -4140,9 +4140,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -4171,9 +4171,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -4202,9 +4202,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -4233,9 +4233,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -4264,9 +4264,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -4295,9 +4295,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -4326,9 +4326,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -4357,9 +4357,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -4388,9 +4388,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -4419,9 +4419,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -4450,9 +4450,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -4481,9 +4481,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -4512,9 +4512,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -4543,9 +4543,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -4574,9 +4574,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -4605,9 +4605,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -4636,9 +4636,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -4667,9 +4667,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -4698,9 +4698,9 @@
         "classification": "independent"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": {
@@ -4729,9 +4729,9 @@
         "classification": "unknown"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": null,
@@ -4754,9 +4754,9 @@
         "classification": "self_reported"
       },
       "origin": {
-        "kind": "human",
-        "proposed_by": "Study author",
-        "tool_id": null,
+        "kind": "tool",
+        "proposed_by": "Study author, drafting with AI assistance offline",
+        "tool_id": "ai-assistant",
         "tool_version": null
       },
       "review": null,
