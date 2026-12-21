@@ -93,9 +93,9 @@ uncertainty added, Upstock's first-place share is:
 Reproduce with `mcda evaluate examples/nz_venture_screening_claims_haircut/project.json --method
 smaa2 --profile <profile> [--uncertainty performance]`.
 
-A group of *overlapping rank ranges* is linked, not pairwise: each range overlaps another in the
-group, but two members can have ranges that do not touch. Under Technical/IP-led, Hectre (2–4)
-and Captivate (5–7) are in the same group. Read each company's own range.
+A group of *linked rank ranges* is a chain, not pairwise overlap: each range overlaps another
+in the group, but two members can have ranges that do not touch. Under Technical/IP-led, Hectre
+(2–4) and Captivate (5–7) are in the same group. Read each company's own range.
 
 ## Limits
 

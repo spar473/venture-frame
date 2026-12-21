@@ -44,13 +44,13 @@ export function leadSentence(layout: BandLayout, names: Record<string, string>):
   else if (leader) {
     const group = result.groups[groupOf.get(leader.alternative_id) ?? -1] ?? [];
     const others = group.filter((id) => id !== leader.alternative_id).map(name);
-    parts.push(`${name(leader.alternative_id)} is first in ${displayShare(leader.rank1_share)} of draws${others.length ? `, but its rank overlaps with ${list(others)}` : ""}.`);
+    parts.push(`${name(leader.alternative_id)} is first in ${displayShare(leader.rank1_share)} of draws${others.length ? `, but its rank range is linked with ${list(others)}` : ""}.`);
   }
-  const overlapping = result.groups.filter((group, index) => group.length > 1 && !leaderGroups.has(index));
-  const [first, ...more] = overlapping;
+  const linked = result.groups.filter((group, index) => group.length > 1 && !leaderGroups.has(index));
+  const [first, ...more] = linked;
   if (!first) parts.push(leaders.length ? "Every other rank is separated under the stated uncertainty." : "Every rank is separated under the stated uncertainty.");
   else {
-    parts.push(`${list(first.map(name))} overlap in rank under the stated uncertainty${more.length ? `, and ${String(more.length)} more group${more.length > 1 ? "s" : ""} overlap too (see the table)` : ""}.`);
+    parts.push(`${list(first.map(name))} have linked rank ranges under the stated uncertainty${more.length ? `, and ${String(more.length)} more group${more.length > 1 ? "s are" : " is"} linked too (see the table)` : ""}.`);
   }
   return parts.join(" ");
 }
@@ -59,8 +59,9 @@ export function leadSentence(layout: BandLayout, names: Record<string, string>):
 export interface GroupMarker { group: number; start: boolean; end: boolean; label: string | null }
 
 /** Layout only: where each multi-member group's marker starts and ends in the table's row order.
- * Adjacent members share one marker labelled "Overlapping rank ranges"; when a group's members are
- * not all adjacent, each run's label names the other members, so a marker never implies more. */
+ * Adjacent members share one marker labelled "Linked rank ranges"; when a group's members are
+ * not all adjacent, each run's label names the other members, so a marker never implies more.
+ * Linked means each range shares a rank with at least one other in the group, not with every other. */
 export function groupMarkers(order: readonly string[], layout: BandLayout | null, names: Record<string, string>): Map<string, GroupMarker> {
   const markers = new Map<string, GroupMarker>();
   if (!layout) return markers;
@@ -74,8 +75,8 @@ export function groupMarkers(order: readonly string[], layout: BandLayout | null
     if (start) {
       let run = 0;
       while (layout.groupOf.get(order[index + run] ?? "") === group) run += 1;
-      label = run === members.length ? "Overlapping rank ranges"
-        : `Overlapping rank ranges (with ${members.filter((member) => member !== id).map((member) => names[member] ?? member).join(", ")})`;
+      label = run === members.length ? "Linked rank ranges"
+        : `Linked rank ranges (with ${members.filter((member) => member !== id).map((member) => names[member] ?? member).join(", ")})`;
     }
     markers.set(id, { group, start, end, label });
   });
@@ -89,7 +90,7 @@ export function RankCell({ id, rank, layout, marker }: { id: string; rank: numbe
   const position = marker ? ` in-group${marker.start ? " group-start" : ""}${marker.end ? " group-end" : ""}` : "";
   return <td className={`rank-cell${position}`}>
     <span className="rank-value">{rank}</span> <span className="rank-range">({band.rank_low}–{band.rank_high})</span>
-    {marker && <span className="sr-only">Group {marker.group + 1} of {layout.result.groups.length}: overlapping rank ranges</span>}
+    {marker && <span className="sr-only">Group {marker.group + 1} of {layout.result.groups.length}: linked rank ranges</span>}
     {marker?.label && <span className="band-label" aria-hidden="true">{marker.label}</span>}
   </td>;
 }
@@ -103,7 +104,8 @@ export function BandsLead({ request, layout, names }: { request: BandsRequest | 
   // A no-break space keeps the ⓘ with the sentence's last word.
   return <p className="summary-lead" aria-live="polite">{leadSentence(layout, names)}{" "}
     <InfoDisclosure label="How rank ranges are found">Each rank range is the shortest run of ranks that holds at least {displayShare(layout.result.coverage)} of
-      the draws; alternatives whose ranges share a rank are grouped as overlapping rank ranges. {layout.result.basis} {layout.result.label}</InfoDisclosure></p>;
+      the draws. Ranges that share a rank are linked, and linked ranges form one group, so each range in a group
+      shares a rank with at least one other, not necessarily with every other. {layout.result.basis} {layout.result.label}</InfoDisclosure></p>;
 }
 
 type Share = Band["first"];

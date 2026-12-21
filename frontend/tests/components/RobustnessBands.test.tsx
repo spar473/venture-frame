@@ -42,15 +42,15 @@ const layoutOf = (result: ScreeningRobustness) => {
 };
 
 describe("the lead sentence", () => {
-  it("names the leader's share and the engine's overlapping group in its own order", () => {
+  it("names the leader's share and the engine's linked group in its own order", () => {
     expect(leadSentence(layoutOf(robustness()), names)).toBe(
-      "Upstock is first in 92% of draws. Hectre, Wych, Hnry, Wellumio, Scentian Bio and Captivate Technology overlap in rank under the stated uncertainty.");
+      "Upstock is first in 92% of draws. Hectre, Wych, Hnry, Wellumio, Scentian Bio and Captivate Technology have linked rank ranges under the stated uncertainty.");
   });
-  it("says when the leader itself overlaps, and when every rank is separated", () => {
+  it("says when the leader itself is linked, and when every rank is separated", () => {
     const joined = robustness({ groups: [order.slice(0, 2), order.slice(2, 3), ...order.slice(3).map((id) => [id])] });
-    expect(leadSentence(layoutOf(joined), names)).toBe("Upstock is first in 92% of draws, but its rank overlaps with Hectre. Every other rank is separated under the stated uncertainty.");
+    expect(leadSentence(layoutOf(joined), names)).toBe("Upstock is first in 92% of draws, but its rank range is linked with Hectre. Every other rank is separated under the stated uncertainty.");
     const more = robustness({ groups: [[order[0] ?? ""], order.slice(1, 3), order.slice(3, 5), order.slice(5, 7), [order[7] ?? ""]] });
-    expect(leadSentence(layoutOf(more), names)).toBe("Upstock is first in 92% of draws. Hectre and Wych overlap in rank under the stated uncertainty, and 2 more groups overlap too (see the table).");
+    expect(leadSentence(layoutOf(more), names)).toBe("Upstock is first in 92% of draws. Hectre and Wych have linked rank ranges under the stated uncertainty, and 2 more groups are linked too (see the table).");
   });
   it("never shows a share as 0 % or 100 % unless it is", () => {
     expect([displayShare(0), displayShare(0.004), displayShare(0.9302), displayShare(0.996), displayShare(1)]).toEqual(["0%", "< 1%", "93%", "> 99%", "100%"]);
@@ -61,14 +61,14 @@ describe("group markers", () => {
   it("join adjacent members under one label", () => {
     const markers = groupMarkers(order, layoutOf(robustness()), names);
     expect(markers.get(order[0] ?? "")).toBeUndefined();
-    expect(markers.get(order[1] ?? "")).toEqual({ group: 1, start: true, end: false, label: "Overlapping rank ranges" });
+    expect(markers.get(order[1] ?? "")).toEqual({ group: 1, start: true, end: false, label: "Linked rank ranges" });
     expect(markers.get(order[6] ?? "")).toMatchObject({ start: false, end: true, label: null });
   });
   it("name the other members when a group is split by another row", () => {
     const split = robustness({ groups: [[order[0] ?? ""], [order[1] ?? "", order[3] ?? ""], [order[2] ?? ""], ...order.slice(4).map((id) => [id])] });
     const markers = groupMarkers(order, layoutOf(split), names);
-    expect(markers.get(order[1] ?? "")?.label).toBe("Overlapping rank ranges (with Hnry)");
-    expect(markers.get(order[3] ?? "")?.label).toBe("Overlapping rank ranges (with Hectre)");
+    expect(markers.get(order[1] ?? "")?.label).toBe("Linked rank ranges (with Hnry)");
+    expect(markers.get(order[3] ?? "")?.label).toBe("Linked rank ranges (with Hectre)");
   });
 });
 
@@ -80,8 +80,8 @@ describe("bands in the summary table", () => {
     render(<ScreeningSummaryView summary={summary} project={project} bands={ready(robustness())}/>);
     expect(screen.getByRole("columnheader", { name: "Rank (range)" })).toBeInTheDocument();
     expect(rankCells()[0]).toBe("1 (1–1)");
-    expect(rankCells()[1]).toBe("2 (2–3)Group 2 of 3: overlapping rank rangesOverlapping rank ranges");
-    expect(screen.getAllByText("Group 2 of 3: overlapping rank ranges")).toHaveLength(6);
+    expect(rankCells()[1]).toBe("2 (2–3)Group 2 of 3: linked rank rangesLinked rank ranges");
+    expect(screen.getAllByText("Group 2 of 3: linked rank ranges")).toHaveLength(6);
     expect(screen.getByText(/^Upstock is first in 92% of draws\./)).toBeInTheDocument();
   });
   it("shows the rank alone while bands load", () => {
