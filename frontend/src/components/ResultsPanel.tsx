@@ -25,6 +25,7 @@ import type { StudyEvidenceOffer } from "./CompanyExplorer";
 import { MemoButton } from "./results/MemoButton";
 import { ScreeningReportButton } from "./results/ScreeningReportButton";
 import { saveDownload } from "./results/downloads";
+import type { DownloadTextState } from "./results/downloadText";
 import { panelsFor } from "./results/panels";
 import { RunSettings } from "./AnalysisControls";
 import { Caveat } from "./InfoDisclosure";
@@ -51,8 +52,9 @@ interface Props {
   workspaceDossier?: EvidenceDossier | null;
   /** The bundled study's evidence, offered beside the open-question counts when it can be loaded. */
   studyEvidence?: StudyEvidenceOffer | null;
+  downloadText?: DownloadTextState;
 }
-export function ResultsPanel({ project, context, validation, onSelectCriterion, methods, workspaceDossier, studyEvidence, onParameters, onOpenTab, weightTrial, onExploreMavt }: Props) {
+export function ResultsPanel({ project, context, validation, onSelectCriterion, methods, workspaceDossier, studyEvidence, onParameters, onOpenTab, weightTrial, downloadText, onExploreMavt }: Props) {
   const method = context.configuration.method;
   const localTrial = useWeightTrial(canonical({ fingerprint: context.fingerprint, configuration: context.configuration, dossier: workspaceDossier }));
   const trial = weightTrial ?? localTrial;
@@ -137,8 +139,8 @@ export function ResultsPanel({ project, context, validation, onSelectCriterion, 
       {trialSummary ? <ScreeningSummaryView summary={trialSummary} project={project} hideOpenQuestions/> : <p role="status">{trialRequest.status === "loading" ? "Calculating what-if screening…" : "What-if screening unavailable. Reset to return to the saved reading."}</p>}
     </section> : <ScreeningSummarySection project={project} request={screening} collapsed={method !== "mavt" && method !== "mavt_sorting"}
       questions={{ dossier: Boolean(workspaceDossier), offer: studyEvidence ?? null }} bands={bands}/>}
-    {supported && <ScreeningReportButton project={project} context={context} dossier={workspaceDossier ?? null} trial={{ active: trial.active, generation: trial.generation }}/>}
-    {supported && <MemoButton project={project} context={context} dossier={workspaceDossier ?? null} trial={{ active: trial.active, generation: trial.generation }}/>}
+    {supported && <ScreeningReportButton {...(downloadText ? { text: downloadText } : {})} project={project} context={context} dossier={workspaceDossier ?? null} trial={{ active: trial.active, generation: trial.generation }}/>}
+    {supported && <MemoButton {...(downloadText ? { text: downloadText } : {})} project={project} context={context} dossier={workspaceDossier ?? null} trial={{ active: trial.active, generation: trial.generation }}/>}
     {record && result && has("overall") && <><h3 tabIndex={-1} ref={element => { sections.current.overall = element; }}>Overall values and competition ranks</h3>
       {trial.active ? trialRecord && <RankingChart record={trialRecord} view={view} order={trialRecord.result.ranking.map(row => row.alternative_id)} selectedAlternative={null} selectedCriterion={null} onAlternative={() => undefined} onCriterion={() => undefined}/>
         : <RankingChart record={record} view={view} order={order} selectedAlternative={validAlternative} selectedCriterion={selectedCriterion} onAlternative={setAlternative} onCriterion={criterion}/>}

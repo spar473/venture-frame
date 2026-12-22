@@ -8,6 +8,7 @@ import { ProxyCriterionPanel } from "./ProxyCriterionPanel";
 import type { ProxyInputs } from "../api/types";
 import type { ModelComparison } from "../api/types";
 import type { ExternalProposals } from "../api/types";
+import { NO_DOWNLOAD_TEXT } from "./results/downloadText";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api } from "../api/client";
 import type { CalculationAssignment, EvidenceDossier, Issue, Meta, Operation, Project } from "../api/types";
@@ -216,6 +217,7 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
   const dirty = proxyDirty || evidenceDirty || decisionDirty || calculationDirty || candidateDirty || (session ? isDirty(session) : false);
   const context = useMemo(() => session ? resolveContext(session.draft.project, session.draft.fingerprint, state.analysis) : null,
     [session, state.analysis]);
+  const downloadText = useState(NO_DOWNLOAD_TEXT);
   const trial = useWeightTrial(canonical({ fingerprint: context?.fingerprint, configuration: context?.configuration, dossier: evidenceDossier }));
 
   // Leaving the editor (Close, browser back, a typed address) is confirmed while dirty.
@@ -603,7 +605,7 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
           {tab === "sensitivity" && (trial.active ? <p>{RESET_TRIAL}</p> : <ScopedAnalysis project={project} context={context}>{report =>
             <SensitivityPanel project={project} context={context} validation={report} onSelectCriterion={id => { setSensitivityDestination(null); setSelectedId(id); }} initialProbe={sensitivityDestination}/>}</ScopedAnalysis>)}
           {tab === "results" && <ScopedAnalysis project={project} context={context}>{report =>
-            <ResultsPanel weightTrial={trial} onExploreMavt={() => store.selectAnalysis({ method: project.sorting ? "mavt_sorting" : "mavt", parameters: null })} onOpenTab={setTab} project={project} context={context} validation={report} onSelectCriterion={setSelectedId} methods={meta?.methods} workspaceDossier={evidenceDossier} studyEvidence={studyEvidence} onParameters={parameters => store.selectAnalysis({ parameters })}/>}</ScopedAnalysis>}
+            <ResultsPanel weightTrial={trial} downloadText={downloadText} onExploreMavt={() => store.selectAnalysis({ method: project.sorting ? "mavt_sorting" : "mavt", parameters: null })} onOpenTab={setTab} project={project} context={context} validation={report} onSelectCriterion={setSelectedId} methods={meta?.methods} workspaceDossier={evidenceDossier} studyEvidence={studyEvidence} onParameters={parameters => store.selectAnalysis({ parameters })}/>}</ScopedAnalysis>}
           {tab === "compare" && <ComparePanel project={project} context={context} onOpenTab={setTab}/>}
           {tab === "references" && <ReferenceCasesPanel project={project} context={context}/>}
           {/* Kept mounted while hidden so an open proxy declaration survives leaving the tab. */}
