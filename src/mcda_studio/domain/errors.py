@@ -35,8 +35,8 @@ class ProjectLoadError(McdaError):
     """A project file cannot be read, parsed, migrated or schema-validated."""
 
 
-class StorageWriteError(McdaError):
-    """A file cannot be created in the folder it belongs in."""
+class StorageWriteError(McdaError, OSError):
+    """A file cannot be created or replaced. The file that was there, if any, is unchanged."""
 
 
 class ProjectNotFoundError(McdaError):

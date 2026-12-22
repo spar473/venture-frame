@@ -118,6 +118,12 @@ def _atomic_write(path: Path, text: str, modified_ns: int | None = None) -> None
         if modified_ns is not None:
             os.utime(tmp, ns=(modified_ns, modified_ns))
         os.replace(tmp, path)
+    except OSError as exc:
+        Path(tmp).unlink(missing_ok=True)
+        raise StorageWriteError(
+            f"cannot write {path}: {exc}. If it is read-only or open in another program, change "
+            "that and save again; the file is unchanged"
+        ) from exc
     except BaseException:
         Path(tmp).unlink(missing_ok=True)
         raise
@@ -178,6 +184,13 @@ class JsonProjectRepository:
         except ValidationError as exc:
             raise ProjectLoadError(f"project file failed schema validation:\n{exc}") from exc
         return project.model_copy(update={"schema_version": project.required_schema_version()})
+
+
+def save_text(text: str, path: str | Path) -> Path:
+    """Write a result that is already text (atomic)."""
+    target = Path(path)
+    _atomic_write(target, text)
+    return target
 
 
 def save_model(model: BaseModel, path: str | Path) -> Path:
