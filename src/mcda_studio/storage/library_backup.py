@@ -127,7 +127,7 @@ def _describe(path: str, data: bytes, modified_ns: int) -> dict[str, Any]:
         if isinstance(raw, dict) and type(raw.get("schema_version")) is int:
             entry["schema_version"] = raw["schema_version"]
         project = _load(kind, name, raw)
-    except (McdaError, ValueError) as exc:
+    except (McdaError, ValueError, RecursionError) as exc:
         entry["error"] = str(exc).splitlines()[0]
         return entry
     entry.update(readable=True, project_id=project.id, fingerprint=project.fingerprint())
@@ -450,7 +450,7 @@ def _check_content(entry: dict[str, Any], data: bytes, report: BackupReport) -> 
         return None
     try:
         project = _load(entry["kind"], path.split("/", 1)[1], json.loads(data.decode("utf-8")))
-    except (McdaError, ValueError) as exc:
+    except (McdaError, ValueError, RecursionError) as exc:
         return f"{path!r}: no longer loads: {str(exc).splitlines()[0]}"
     if project.id != entry["project_id"] or project.fingerprint() != entry["fingerprint"]:
         return f"{path!r}: project id or fingerprint differs from the manifest"

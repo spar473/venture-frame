@@ -54,15 +54,20 @@ def _v5_to_v6(raw: dict[str, Any]) -> dict[str, Any]:
     return raw
 
 
+def _items(value: Any) -> list[Any]:
+    """A list's items; anything else has none, and schema validation then names the wrong type."""
+    return value if isinstance(value, list) else []
+
+
 def _v6_to_v7(raw: dict[str, Any]) -> dict[str, Any]:
     """Version 7 only adds optional fields (an elicitation record per weight profile, and the
     SMAA-2 ``ranking`` kind with ``order`` and ``held`` children), which an older file cannot
     hold."""
-    for profile in raw.get("weight_profiles") or []:
+    for profile in _items(raw.get("weight_profiles")):
         if isinstance(profile, dict) and "elicitation" in profile:
             raise ProjectLoadError("schema version 6 cannot contain a weight profile 'elicitation'")
     smaa = raw.get("smaa")
-    for group in (smaa.get("groups") or []) if isinstance(smaa, dict) else []:
+    for group in _items(smaa.get("groups")) if isinstance(smaa, dict) else []:
         if isinstance(group, dict) and (
             group.get("kind") == "ranking" or "order" in group or "held" in group
         ):
@@ -131,9 +136,21 @@ class JsonProjectRepository:
             raise ProjectLoadError(f"cannot read {source}: {exc}") from exc
         except json.JSONDecodeError as exc:
             raise ProjectLoadError(f"{source} is not valid JSON: {exc}") from exc
+        except (ValueError, RecursionError) as exc:  # an integer too long, or nesting too deep
+            raise ProjectLoadError(f"cannot read {source}: {exc}") from exc
         return self.from_dict(raw)
 
     def from_dict(self, raw: Any) -> Project:
+        """The project in ``raw``, or ``ProjectLoadError``. A project that loads can be saved: text
+        that is not valid Unicode, or nesting too deep to write, is refused here."""
+        try:
+            project = self._from_dict(raw)
+            to_json_text(project).encode("utf-8")
+        except (ValueError, RecursionError) as exc:
+            raise ProjectLoadError(f"project file cannot be stored as JSON: {exc}") from exc
+        return project
+
+    def _from_dict(self, raw: Any) -> Project:
         if not isinstance(raw, dict):
             raise ProjectLoadError("project file must contain a JSON object")
         version = raw.get("schema_version")
