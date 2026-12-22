@@ -71,6 +71,7 @@ async function addExample(page, name) {
   await settle(page);
   await page.getByRole("button", { name: "Examples…" }).click();
   const history = page.locator("details.example-history");
+  await history.waitFor(); // the examples load after the dialog opens
   if (await history.count() && !(await history.getAttribute("open") !== null)) await history.locator("summary").click();
   await page.getByRole("button", { name }).click();
   await page.waitForURL(/#\/p\//);
@@ -188,7 +189,7 @@ try {
     await settle(page);
   }
 
-  // 8 · Results, also the README hero: ranks, ties and closest change.
+  // 8 · Results: ranks, ties and closest change.
   await openTab(page, "Results");
   await waitForDecisionConfidence(page);
   await shot(page, "step-08-results.jpg");
@@ -217,5 +218,6 @@ try {
 } finally {
   await browser.close();
   server.kill();
-  rmSync(store, { recursive: true, force: true });
+  // On Windows the killed server can hold the store briefly, so retry the removal.
+  rmSync(store, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
 }
