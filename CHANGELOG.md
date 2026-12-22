@@ -125,6 +125,13 @@ pinned portable-output hash changes.
 - `testing.md` and `frontend/README.md` say how to leave out the slow Python tests for a quick run, and that
   the four screenshot comparisons can pass only on Linux.
 
+### Weekly NumPy compatibility check (#89)
+
+- A separate workflow runs the quick Python suite each Monday on the oldest NumPy the package accepts
+  (1.26) and on the newest release. The main checks still use one locked version. On 23 December 2026 the
+  pinned outputs and the Case 2 tests passed on Windows with NumPy 1.26.4 and 2.5.5, and the quick suite
+  with 1.26.4.
+
 ## 0.1.1 — 20 December 2026
 
 ### Post-release fixes and documentation
