@@ -601,12 +601,11 @@ def screening_report(
     body.append("<h2>Mandate failures</h2>")
     if not project.requirements:
         body.append("<p>The project states no mandatory requirements.</p>")
+    elif not feasibility_service.validate_requirements(project).ok:
+        body.append("<p>The requirements have errors, so they are not checked.</p>")
     elif primary.status != "available":
         # The check needs no ranking, so a missing rating never hides a failed requirement.
-        if not feasibility_service.validate_requirements(project).ok:
-            body.append("<p>The requirements have errors, so they are not checked.</p>")
-        else:
-            body.append(_unranked_mandates(project, names))
+        body.append(_unranked_mandates(project, names))
     else:
         requirement_names = {r.id: r.name for r in project.requirements}
         failing = [
