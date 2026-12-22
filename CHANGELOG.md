@@ -176,6 +176,15 @@ pinned portable-output hash changes.
   13 to 6 seconds for the summary and from 86 to 48 for the report. Results are unchanged: 878 outputs of
   the example and test projects are byte-identical before and after.
 
+### Dark mode and high zoom (#96)
+
+- In dark mode the preference profiles, swing cards, weight tree, judgement badges, charts and delete buttons
+  used light-theme colours, and some text could not be read. They now follow the theme, and a browser test
+  checks the contrast of every tab. Light mode is unchanged.
+- At high zoom the name and reason fields keep a readable width.
+- The Velocity walkthrough said its ratings were unreviewed under rubric v2. It now states the owner's review
+  of 15 December and rubric v3.
+
 ## 0.1.1 — 20 December 2026
 
 ### Post-release fixes and documentation

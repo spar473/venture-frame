@@ -49,7 +49,7 @@ export function AlternativesPanel({ project, busy, apply, focusAlternative }: Pr
           <p>No alternatives yet.</p>
         </div>
       ) : (
-        <table className="grid" aria-label="Alternatives">
+        <div className="table-scroll"><table className="grid" aria-label="Alternatives">
           <thead>
             <tr>
               <th className="num">#</th>
@@ -86,7 +86,7 @@ export function AlternativesPanel({ project, busy, apply, focusAlternative }: Pr
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
 
       {removing && (

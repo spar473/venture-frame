@@ -6,11 +6,12 @@ This page holds the full click-by-click tour of the Velocity $100k Challenge win
 
 The current [Velocity analyst assessment](../examples/velocity_100k_winners_analyst_2026/README.md)
 screens all six 2025-2026 winners for a hypothetical **generalist pre-seed/seed fund** as of
-11 December 2026. It retains all nine criteria, **42 draft judgements and 12 explicit unknowns**,
-rated against a rubric set for pre-seed evidence (v2, 11 December), so rungs 1 to 5 all occur.
+11 December 2026. It retains all nine criteria, **42 judgements and 12 explicit unknowns**,
+rated against a rubric set for pre-seed evidence (v3, 15 December), so rungs 1 to 5 all occur.
 [Commercial research](../cases/5-velocity-100k-winners/december-2026/ANALYST-REVIEW.md) supplies
-buyers, alternatives, hypotheses and falsifiers. All ratings remain unreviewed proposals; programme
-involvement is disclosed in the case brief.
+buyers, alternatives, hypotheses and falsifiers. The owner reviewed the 42 judgements claim by claim on
+15 December 2026 (40 accepted, 2 corrected); that is not an independent review. Programme involvement
+is disclosed in the case brief.
 
 ### 1 · Start with the decision and rubric
 
