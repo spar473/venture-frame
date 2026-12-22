@@ -30,6 +30,7 @@ import { UncertaintyPanel } from "./UncertaintyPanel";
 import { ElicitationPanel } from "./ElicitationPanel";
 import { useEditorStore } from "../state/editorStore";
 import { setLeaveGuard } from "../state/navigation";
+import { DRAFT_TAB_IDS, DRAFT_TABS, type DraftTab } from "../state/unapplied";
 import { AlternativesPanel } from "./AlternativesPanel";
 import { CoverageMatrix } from "./CoverageMatrix";
 import { Inspector } from "./Inspector";
@@ -188,6 +189,18 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
       .catch(() => undefined);
   }, []);
 
+  // A draft that has not been applied keeps its tab mounted, so the typed work survives other tabs.
+  const [unapplied, setUnapplied] = useState<readonly DraftTab[]>([]);
+  const unappliedRef = useRef(unapplied);
+  const onUnapplied = useMemo(() => {
+    const report = (id: DraftTab) => (value: boolean) => {
+      if (unappliedRef.current.includes(id) === value) return;
+      unappliedRef.current = DRAFT_TAB_IDS.filter((t) => t === id ? value : unappliedRef.current.includes(t));
+      setUnapplied(unappliedRef.current);
+    };
+    return Object.fromEntries(DRAFT_TAB_IDS.map((id) => [id, report(id)])) as Record<DraftTab, (value: boolean) => void>;
+  }, []);
+
   const [functionEditor, setFunctionEditor] = useState(false);
   const [editorScenario, setEditorScenario] = useState<string | null>(null);
   const [candidateDirty, setCandidateDirty] = useState(false);
@@ -228,21 +241,25 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
       title: session.draft.project.title,
       isDirty: () => {
         const { session: s, pending } = store.getState();
-        return pending > 0 || proxyDirtyRef.current || evidenceDirtyRef.current || decisionDirtyRef.current || calculationDirtyRef.current || (candidateGuard.current?.dirty ?? false) || (s ? isDirty(s) : false);
+        return pending > 0 || unappliedRef.current.length > 0 || proxyDirtyRef.current || evidenceDirtyRef.current || decisionDirtyRef.current || calculationDirtyRef.current || (candidateGuard.current?.dirty ?? false) || (s ? isDirty(s) : false);
       },
-      save: saveCurrent,
+      save: () => {
+        const first = unappliedRef.current[0]; // only the user can decide to apply or cancel it
+        if (first) { setTab(first); return Promise.resolve(false); }
+        return saveCurrent();
+      },
     });
     return () => setLeaveGuard(null);
-  }, [store, saveCurrent, session?.draft.project.title]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [store, saveCurrent, setTab, session?.draft.project.title]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (!dirty && state.pending === 0) return;
+    if (!dirty && unapplied.length === 0 && state.pending === 0) return;
     const handler = (e: BeforeUnloadEvent) => {
       e.preventDefault(); // asks the browser to confirm leaving the page
     };
     window.addEventListener("beforeunload", handler);
     return () => window.removeEventListener("beforeunload", handler);
-  }, [dirty, state.pending]);
+  }, [dirty, unapplied, state.pending]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -375,9 +392,14 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
   const showOutranking = Boolean(project.promethee) || Boolean(viewedMethod?.capabilities.includes("flows"));
   const showPairwise = Boolean(project.ahp) || Boolean(viewedMethod?.capabilities.includes("consistency"));
   // A method editor opened from elsewhere (for example a comparison column's link) shows its tab too.
-  const shown = (id: EditorTab) => (view === "builder" || ANALYST_TABS.has(id)) && (id === tab ||
+  const shown = (id: EditorTab) => (view === "builder" || ANALYST_TABS.has(id)) && (id === tab || unapplied.some((t) => t === id) ||
     ((id !== "classes" || showClasses) && (id !== "uncertainty" || showUncertainty) &&
     (id !== "outranking" || showOutranking) && (id !== "pairwise" || showPairwise)));
+  // While presenting, only panels that hold unfinished work stay mounted.
+  const openTab = presenting ? null : tab;
+  const draftTab = (id: DraftTab, panel: ReactNode) => (openTab === id || unapplied.includes(id)) &&
+    <div hidden={openTab !== id}>{panel}</div>;
+  const notApplied = unapplied.map((id) => DRAFT_TABS[id]).join(", ");
   const useMethodAsDefault = () => { void apply([{ op: "set_analysis_method", method: context.configuration.method }]); };
   const selectCoverage = (cell: CoverageCell) => {
     setCoverageSelection(current => current?.alternativeId === cell.alternativeId && current.criterionId === cell.criterionId ? current : cell);
@@ -433,8 +455,10 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
     <EvidenceWorkspacePanel project={project} fingerprint={context.fingerprint} active={tab === "evidence" && !presenting}
             onStudyEvidence={setStudyEvidence} onDossier={setEvidenceDossier} onProposals={setProposalWorkspace} onDirty={evidenceDirtyChanged} onMeasurement={(alternativeId, criterionId) => {
               setFocusCell({ alternativeId, criterionId }); setTab("measurements");
-            }} renderWorkspace={evidenceWorkspace => presenting ? presentationScreen : (
-    <div className="editor">
+            }} renderWorkspace={evidenceWorkspace => <>
+    {presenting && presentationScreen}
+    {/* Kept mounted while presenting, so work that is not yet applied or exported survives it. */}
+    <div className="editor" hidden={presenting}>
       <header className="appbar editor-bar">
         <button type="button" className="link back" onClick={onClose}>
           ← Projects
@@ -443,12 +467,12 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
           {project.title}
         </h1>
         <span
-          className={`save-state ${dirty ? "dirty" : "clean"}`}
+          className={`save-state ${dirty || notApplied ? "dirty" : "clean"}`}
           role="status"
           data-testid="save-state"
           aria-live="polite"
         >
-          {state.saving ? "Saving…" : candidateDirty ? "● Pending candidate (not applied)" : dirty ? "● Unsaved changes" : "All changes saved"}
+          {state.saving ? "Saving…" : candidateDirty ? "● Pending candidate (not applied)" : dirty ? `● Unsaved changes${notApplied && `; not applied yet: ${notApplied}`}` : notApplied ? `● Not applied yet: ${notApplied}` : "All changes saved"}
         </span>
         <span className="spacer" />
           <div className="editor-view" role="group" aria-label="Workspace view">
@@ -526,8 +550,8 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
         <div className="tabpanel" id="tabpanel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
           {trial.active && <p className="note">What-if, not saved. Other views use saved weights. Company details: {RESET_TRIAL}</p>}
           {coverageReturn && coverageCell && <p><button type="button" onClick={returnToCoverage}>Return to coverage</button></p>}
-          {tab === "project" && <ProjectPanel project={project} apply={apply} />}
-          {tab === "model" && (
+          {openTab === "project" && <ProjectPanel project={project} apply={apply} />}
+          {openTab === "model" && (
             <div className={`split model-workspace ${treePresentation.mode}`}>
               <StructureWeights project={project} context={context} enabled={treePresentation.mode === "canvas" && showWeights}>{(weights) =>
                 <TreePanel
@@ -570,8 +594,8 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
                 onIssue={goToIssue} focusKey={coverageFocusKey} />}
             </div>
           )}
-          {tab === "alternatives" && <AlternativesPanel project={project} busy={busy} apply={apply} focusAlternative={alternativeFocus} />}
-          {tab === "measurements" && <>
+          {openTab === "alternatives" && <AlternativesPanel project={project} busy={busy} apply={apply} focusAlternative={alternativeFocus} />}
+          {openTab === "measurements" && <>
             <MeasurementsPanel
               project={project}
               validation={validation}
@@ -587,28 +611,28 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
           </>}
           <div hidden={tab !== "measurements"}><DerivedMeasurementsPanel project={project} fingerprint={context.fingerprint}
             onDirty={calculationDirtyChanged} onApply={applyCalculated} busy={busy} configuration={context.configuration} onComparison={setModelComparison}/></div>
-          {tab === "weights" && (
+          {openTab === "weights" && (
             <WeightsPanel project={project} context={context} validation={validation} busy={busy} apply={apply} manage={manageProfile}
               onSelectProfile={(profileId) => store.selectAnalysis({ profileId })} onSelectCriterion={setSelectedId} focusGroup={weightsFocus}/>
           )}
-          {tab === "scenarios" && <ScenarioPanel project={project} context={context} busy={busy} manage={manageScenario}
+          {openTab === "scenarios" && <ScenarioPanel project={project} context={context} busy={busy} manage={manageScenario}
             onSelect={scenarioId=>store.selectAnalysis({scenarioId})} onEdit={criterionId=>{setSelectedId(criterionId);setEditorScenario(context.scenarioId);setFunctionEditor(true);}}/>}
-          {tab === "classes" && <ClassesPanel project={project} context={context} busy={busy} apply={apply}/>}
-          {tab === "judgement" && <ElicitationPanel project={project} context={context} busy={busy} apply={apply}/>}
-          {tab === "uncertainty" && <UncertaintyPanel project={project} context={context} busy={busy} apply={apply}/>}
-          {tab === "outranking" && <OutrankingPanel project={project} context={context} busy={busy} apply={apply}/>}
-          {tab === "pairwise" && <PairwisePanel project={project} context={context} busy={busy} apply={apply}/>}
-          {tab === "requirements" && <RequirementsPanel project={project} busy={busy} apply={apply}/>}
+          {draftTab("classes", <ClassesPanel project={project} context={context} busy={busy} apply={apply} onUnapplied={onUnapplied.classes}/>)}
+          {openTab === "judgement" && <ElicitationPanel project={project} context={context} busy={busy} apply={apply}/>}
+          {draftTab("uncertainty", <UncertaintyPanel project={project} context={context} busy={busy} apply={apply} onUnapplied={onUnapplied.uncertainty}/>)}
+          {draftTab("outranking", <OutrankingPanel project={project} context={context} busy={busy} apply={apply} onUnapplied={onUnapplied.outranking}/>)}
+          {draftTab("pairwise", <PairwisePanel project={project} context={context} busy={busy} apply={apply} onUnapplied={onUnapplied.pairwise}/>)}
+          {draftTab("requirements", <RequirementsPanel project={project} busy={busy} apply={apply} onUnapplied={onUnapplied.requirements}/>)}
           {evidenceWorkspace}
           <DecisionRecordPanel project={project} fingerprint={context.fingerprint} active={tab === "decision"} methods={meta?.methods}
             onDirty={decisionDirtyChanged}/>
-          {tab === "questions" && <QuestionsPanel project={project} context={context} onOpenTab={setTab} workspaceDossier={evidenceDossier} workspaceProposals={proposalWorkspace} workspaceModels={modelComparison} workspaceProxy={proxyInputs}/>}
-          {tab === "sensitivity" && (trial.active ? <p>{RESET_TRIAL}</p> : <ScopedAnalysis project={project} context={context}>{report =>
+          {openTab === "questions" && <QuestionsPanel project={project} context={context} onOpenTab={setTab} workspaceDossier={evidenceDossier} workspaceProposals={proposalWorkspace} workspaceModels={modelComparison} workspaceProxy={proxyInputs}/>}
+          {openTab === "sensitivity" && (trial.active ? <p>{RESET_TRIAL}</p> : <ScopedAnalysis project={project} context={context}>{report =>
             <SensitivityPanel project={project} context={context} validation={report} onSelectCriterion={id => { setSensitivityDestination(null); setSelectedId(id); }} initialProbe={sensitivityDestination}/>}</ScopedAnalysis>)}
-          {tab === "results" && <ScopedAnalysis project={project} context={context}>{report =>
+          {openTab === "results" && <ScopedAnalysis project={project} context={context}>{report =>
             <ResultsPanel weightTrial={trial} downloadText={downloadText} onExploreMavt={() => store.selectAnalysis({ method: project.sorting ? "mavt_sorting" : "mavt", parameters: null })} onOpenTab={setTab} project={project} context={context} validation={report} onSelectCriterion={setSelectedId} methods={meta?.methods} workspaceDossier={evidenceDossier} studyEvidence={studyEvidence} onParameters={parameters => store.selectAnalysis({ parameters })}/>}</ScopedAnalysis>}
-          {tab === "compare" && <ComparePanel project={project} context={context} onOpenTab={setTab}/>}
-          {tab === "references" && <ReferenceCasesPanel project={project} context={context}/>}
+          {openTab === "compare" && <ComparePanel project={project} context={context} onOpenTab={setTab}/>}
+          {openTab === "references" && <ReferenceCasesPanel project={project} context={context}/>}
           {/* Kept mounted while hidden so an open proxy declaration survives leaving the tab. */}
           <section className="advanced" aria-label="Advanced comparison" hidden={tab !== "compare"}>
             <h2>Advanced</h2>
@@ -650,7 +674,7 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
         />
       )}
     </div>
-    )}/>
+    </>}/>
     </CompanyExplorer>
     </WeightTrialGate>
     </EditorViewContext>

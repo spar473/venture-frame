@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Issue, Operation, PreferenceFunction, Project, PrometheeCriterion, PrometheeModel } from "../api/types";
 import { buildTree, flatten, isLeaf } from "../model/tree";
 import { canonical, type AnalysisContext } from "../state/analysisContext";
+import { useDraft } from "../state/unapplied";
 import { useMethodIssues } from "../state/useMethodIssues";
 import { ConfirmDialog } from "./ui";
 import { IssueText } from "./IssueText";
@@ -68,17 +69,19 @@ function modelOf(rows: DraftRow[], project: Project): PrometheeModel | string {
 }
 
 /** PROMETHEE II's own inputs as a draft, applied as one undoable change. */
-export function OutrankingPanel({ project, context, busy, apply }: {
+export function OutrankingPanel({ project, context, busy, apply, onUnapplied }: {
   project: Project; context: AnalysisContext; busy: boolean; apply: (ops: Operation[]) => Promise<boolean>;
+  onUnapplied?: (unapplied: boolean) => void;
 }) {
   const saved = project.promethee ?? null;
   // A new saved section or a changed tree (apply, undo, reload) restarts the draft from them.
   const key = canonical([saved, leavesOf(project).map((l) => [l.id, l.scale?.labels ?? []])]);
-  return <OutrankingEditor key={key} project={project} context={context} busy={busy} apply={apply} saved={saved}/>;
+  return <OutrankingEditor key={key} project={project} context={context} busy={busy} apply={apply} onUnapplied={onUnapplied} saved={saved}/>;
 }
 
-function OutrankingEditor({ project, context, busy, apply, saved }: {
-  project: Project; context: AnalysisContext; busy: boolean; apply: (ops: Operation[]) => Promise<boolean>; saved: PrometheeModel | null;
+function OutrankingEditor({ project, context, busy, apply, onUnapplied, saved }: {
+  project: Project; context: AnalysisContext; busy: boolean; apply: (ops: Operation[]) => Promise<boolean>;
+  onUnapplied: ((unapplied: boolean) => void) | undefined; saved: PrometheeModel | null;
 }) {
   const [rows, setRows] = useState<DraftRow[]>(() => draftOf(saved, project));
   const [showUnweighted, setShowUnweighted] = useState(false);
@@ -87,9 +90,10 @@ function OutrankingEditor({ project, context, busy, apply, saved }: {
   const leaves = leavesOf(project);
   const model = modelOf(rows, project);
   const changed = typeof model === "string" || canonical(model) !== canonical(saved);
+  const { applying, applyDraft } = useDraft(changed && canonical(rows) !== canonical(draftOf(saved, project)), apply, onUnapplied);
   const set = (i: number, patch: (r: DraftRow) => void) => setRows((all) => { const next = structuredClone(all); const row = next[i]; if (row) patch(row); return next; });
 
-  return <section className="panel outranking-editor" aria-label="Outranking">
+  return <section className="panel outranking-editor" aria-label="Outranking" inert={applying}>
     <h2>Outranking</h2>
     <p className="muted">PROMETHEE II’s own inputs. Each criterion compares every pair of alternatives on its measurements through a
       preference function: a difference up to q counts as no preference, and a difference at or beyond p counts as full preference, however
@@ -129,7 +133,7 @@ function OutrankingEditor({ project, context, busy, apply, saved }: {
     {typeof model === "string" && <p role="alert">{model}</p>}
     <p>
       <button type="button" className="primary" disabled={busy || !changed || typeof model === "string" || leaves.length === 0}
-        onClick={() => { if (typeof model !== "string") void apply([{ op: "set_promethee_model", promethee: model }]); }}>Apply outranking inputs</button>{" "}
+        onClick={() => { if (typeof model !== "string") void applyDraft([{ op: "set_promethee_model", promethee: model }]); }}>Apply outranking inputs</button>{" "}
       <button type="button" disabled={!changed} onClick={() => setRows(draftOf(saved, project))}>Cancel changes</button>{" "}
       <button type="button" disabled={busy || saved === null} onClick={() => setConfirmRemove(true)}>Remove all outranking inputs</button>
     </p>

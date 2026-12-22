@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { errorText } from "../api/client";
 
 export type AnalysisRequest<T> =
   | { status: "loading" }
@@ -20,7 +21,7 @@ export function useAnalysisRequest<T>(key: string, enabled: boolean,
       void load(controller.signal).then((result) => {
         if (current) setDone({ key, result });
       }).catch((error: unknown) => {
-        if (current) setDone({ key, message: error instanceof Error ? error.message : String(error) });
+        if (current) setDone({ key, message: errorText(error) });
       });
     }, debounceMs);
     return () => { current = false; controller.abort(); window.clearTimeout(timer); };

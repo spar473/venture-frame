@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Distribution, Issue, Operation, Project, SmaaModel } from "../api/types";
 import { buildTree, flatten, isLeaf } from "../model/tree";
 import { canonical, type AnalysisContext } from "../state/analysisContext";
+import { useDraft } from "../state/unapplied";
 import { useMethodIssues } from "../state/useMethodIssues";
 import { ConfirmDialog } from "./ui";
 import { IssueText } from "./IssueText";
@@ -95,16 +96,19 @@ function modelOf(draft: Draft, cellName: (c: DraftCell) => string, criterionName
 }
 
 /** State uncertainty for SMAA-2 as a draft and apply it as one undoable change. */
-export function UncertaintyPanel({ project, context, busy, apply }: {
+export function UncertaintyPanel({ project, context, busy, apply, onUnapplied }: {
   project: Project; context: AnalysisContext; busy: boolean; apply: (ops: Operation[]) => Promise<boolean>;
+  onUnapplied?: (unapplied: boolean) => void;
 }) {
   const saved = project.smaa ?? null;
-  // A new saved section (apply, undo, reload) restarts the draft from it.
-  return <UncertaintyEditor key={canonical(saved)} project={project} context={context} busy={busy} apply={apply} saved={saved}/>;
+  // A new saved section or changed groups (apply, undo, reload) restart the draft from them.
+  const key = canonical([saved, siblingGroups(project).map((g) => [g.parent, g.children])]);
+  return <UncertaintyEditor key={key} project={project} context={context} busy={busy} apply={apply} onUnapplied={onUnapplied} saved={saved}/>;
 }
 
-function UncertaintyEditor({ project, context, busy, apply, saved }: {
-  project: Project; context: AnalysisContext; busy: boolean; apply: (ops: Operation[]) => Promise<boolean>; saved: SmaaModel | null;
+function UncertaintyEditor({ project, context, busy, apply, onUnapplied, saved }: {
+  project: Project; context: AnalysisContext; busy: boolean; apply: (ops: Operation[]) => Promise<boolean>;
+  onUnapplied: ((unapplied: boolean) => void) | undefined; saved: SmaaModel | null;
 }) {
   const [draft, setDraft] = useState<Draft>(() => draftOf(saved, project));
   const [adding, setAdding] = useState({ alternative: project.alternatives[0]?.id ?? "", criterion: "" });
@@ -118,11 +122,12 @@ function UncertaintyEditor({ project, context, busy, apply, saved }: {
   const model = modelOf(draft, cellName, criterionName);
   const empty = draftOf(null, project);
   const changed = typeof model === "string" || canonical(model) !== canonical(saved ?? modelOf(empty, cellName, criterionName));
+  const { applying, applyDraft } = useDraft(changed && canonical(draft) !== canonical(draftOf(saved, project)), apply, onUnapplied);
   const set = (patch: (d: Draft) => void) => setDraft((d) => { const next = structuredClone(d); patch(next); return next; });
   const criterion = adding.criterion || leaves[0]?.id || "";
   const taken = draft.cells.some((c) => c.alternative === adding.alternative && c.criterion === criterion);
 
-  return <section className="panel uncertainty-editor" aria-label="Uncertainty">
+  return <section className="panel uncertainty-editor" aria-label="Uncertainty" inert={applying}>
     <h2>Uncertainty</h2>
     <p className="muted">Stated uncertainty for SMAA-2. A distribution replaces a measurement only in SMAA-2 runs; MAVT and sorting keep
       the entered value. A missing measurement stays missing: enter it first. Supports must lie inside the value-function domain and are
@@ -178,8 +183,7 @@ function UncertaintyEditor({ project, context, busy, apply, saved }: {
       stated order, best first. A held child keeps the profile’s weight in every draw (use it for a child the profile rates 0, such as a
       screened-only mandate); the others share the rest. Judgement can propose these for you.</p>
     {draft.groups.map((g, i) => {
-      const group = siblingGroups(project)[i];
-      const name = group?.name ?? "group";
+      const name = siblingGroups(project).find((group) => group.parent === g.parent)?.name ?? "group";
       return <fieldset key={String(g.parent)} aria-label={`Weights under ${name}`}>
         <legend>{name}</legend>
         <select aria-label={`Weight uncertainty under ${name}`} value={g.kind}
@@ -212,7 +216,7 @@ function UncertaintyEditor({ project, context, busy, apply, saved }: {
     {typeof model === "string" && <p role="alert">{model}</p>}
     <p>
       <button type="button" className="primary" disabled={busy || !changed || typeof model === "string"}
-        onClick={() => { if (typeof model !== "string") void apply([{ op: "set_smaa_model", smaa: model }]); }}>Apply uncertainty</button>{" "}
+        onClick={() => { if (typeof model !== "string") void applyDraft([{ op: "set_smaa_model", smaa: model }]); }}>Apply uncertainty</button>{" "}
       <button type="button" disabled={!changed} onClick={() => setDraft(draftOf(saved, project))}>Cancel changes</button>{" "}
       <button type="button" disabled={busy || saved === null} onClick={() => setConfirmRemove(true)}>Remove all uncertainty</button>
     </p>

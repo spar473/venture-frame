@@ -102,10 +102,28 @@ describe("the Judgement panel", () => {
     fireEvent.click(screen.getByRole("button", { name: /Rank the top level, starting from the swing ratings/ }));
     expect(last(apply)).toEqual([{ op: "set_elicitation", profile_id: "p",
       elicitation: { elicited_by: "", note: "", groups: [{ parent_id: null, order: ["team", "market"] }] } }]);
+    await settle(); // the first edit has been answered (this project does not take it in)
     fireEvent.change(screen.getByLabelText("Conviction"), { target: { value: "high" } });
     expect(last(apply)).toEqual([{ op: "set_elicitation", profile_id: "p",
       elicitation: { elicited_by: "", note: "", groups: [], conviction: "high" } }]);
     expect(screen.getByText("Overall: No contradictions found · elicitation not recorded.")).toBeInTheDocument();
+  });
+
+  it("builds an edit on the one still being applied, and stores a date only when it is finished", async () => {
+    const { apply } = setup(null);
+    await settle();
+    const by = screen.getByLabelText("Elicited by"), note = screen.getByLabelText("Note"), date = screen.getByLabelText("Elicited on");
+    fireEvent.change(by, { target: { value: "Partner A" } }); fireEvent.blur(by);
+    fireEvent.change(note, { target: { value: "By phone" } }); fireEvent.blur(note);
+    expect(last(apply)?.[0]).toMatchObject({ elicitation: { elicited_by: "Partner A", note: "By phone" } });
+    fireEvent.change(date, { target: { value: "0002-11-11" } });
+    expect(apply).toHaveBeenCalledTimes(2);
+    fireEvent.blur(date);
+    expect(apply).toHaveBeenCalledTimes(2);
+    expect(screen.getByRole("alert")).toHaveTextContent("Finish or clear the date: it is not stored yet.");
+    fireEvent.change(date, { target: { value: "2026-11-11" } }); fireEvent.blur(date);
+    expect(last(apply)?.[0]).toMatchObject({ elicitation: { elicited_by: "Partner A", note: "By phone", elicited_on: "2026-11-11" } });
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
   it("shows the engine's weights and findings, moves a child, and records reasons and AHP answers", async () => {

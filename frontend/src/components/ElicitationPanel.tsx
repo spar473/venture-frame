@@ -1,10 +1,12 @@
-import { Fragment, useState } from "react";
+import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import type { Elicitation, ElicitationCheck, ElicitationPreview, ElicitationGroupCheck, GroupElicitation, Operation, PairwiseJudgement, Project } from "../api/types";
-import type { AnalysisContext } from "../state/analysisContext";
+import { canonical, type AnalysisContext } from "../state/analysisContext";
 import { useElicitationCheck, useElicitationPreview, useJudgementAids } from "../state/useElicitation";
 import { JudgementAidsView } from "./JudgementAids";
 import { displayFixed } from "./results/numberDisplay";
 import { displayShare } from "./results/RobustnessBands";
+import { LAST_DATE } from "./results/downloadText";
+import { judgementText } from "./results/AhpView";
 import { CommitText, Field } from "./ui";
 
 type Conviction = NonNullable<Elicitation["conviction"]>;
@@ -22,6 +24,24 @@ const emptyRecord = (): Elicitation => ({ elicited_by: "", note: "", groups: [] 
 // JSON serialization can omit empty default strings even when generated types list them.
 const recordedText = (value: string | null | undefined) => (value ?? "").trim();
 const weight = (v: number | null | undefined) => (v === null || v === undefined ? "—" : displayFixed(v, 3));
+
+/** A date stored when the field is left or Enter is pressed: the first typed digit of a year is
+ * already a valid date (year 2), so storing every change would keep that one. */
+function CommitDate({ id, label, value, onCommit }: { id: string; label: string; value: string; onCommit: (value: string) => void }) {
+  const [draft, setDraft] = useState(value);
+  const [seen, setSeen] = useState(value);
+  const [invalid, setInvalid] = useState(false);
+  if (value !== seen) { setSeen(value); setDraft(value); setInvalid(false); }
+  const commit = (input: HTMLInputElement) => {
+    const wrong = draft !== value || input.validity.badInput ? !input.validity.valid : false;
+    setInvalid(wrong);
+    if (!wrong && draft !== value) onCommit(draft);
+  };
+  return <><input id={id} type="date" aria-label={label} min="1900-01-01" max={LAST_DATE} value={draft} aria-invalid={invalid}
+    onChange={(e) => setDraft(e.target.value)} onBlur={(e) => commit(e.currentTarget)}
+    onKeyDown={(e) => { if (e.key === "Enter") commit(e.currentTarget); }}/>
+    {invalid && <span role="alert">Finish or clear the date: it is not stored yet.</span>}</>;
+}
 
 /** A signed strength for the pair (a, b): s > 0 favours a s times, s < 0 favours b |s| times, 0 is not judged. */
 function strengthOf(pairwise: PairwiseJudgement[], a: string, b: string): number {
@@ -48,6 +68,17 @@ export function ElicitationPanel({ project, context, busy, apply }: {
   const [comparing, setComparing] = useState(false);
   const preview = useElicitationPreview(project, context, comparing);
   const aids = useJudgementAids(project, context);
+  // An edit can follow another that is still being applied, so each builds on the latest one sent.
+  const stored = useRef<Elicitation | null>(null);
+  const sent = useRef<{ profile: string; record: Elicitation | null } | null>(null);
+  useLayoutEffect(() => { stored.current = profile?.elicitation ?? null; });
+  // While a new check runs, the groups stay in place without their figures: removing them would take
+  // the field being typed in away.
+  const layout = canonical([profile?.id ?? null, project.criteria]);
+  const [last, setLast] = useState<{ layout: string; result: ElicitationCheck } | null>(null);
+  if (check.status === "ready" && last?.result !== check.result) setLast({ layout, result: check.result });
+  const groups = check.status === "ready" ? check.result.groups
+    : check.status === "loading" && last?.layout === layout ? last.result.groups : [];
   if (!profile) return <section className="panel" aria-label="Judgement"><h2>Judgement</h2><p>Add a weight profile first.</p></section>;
   const record = profile.elicitation ?? null;
   const elicitationRecorded = Boolean(record && (
@@ -57,9 +88,15 @@ export function ElicitationPanel({ project, context, busy, apply }: {
   ));
   const name = (id: string) => project.criteria.find((c) => c.id === id)?.name ?? id;
 
-  const save = (next: Elicitation | null) => apply([{ op: "set_elicitation", profile_id: profile.id, elicitation: next }]);
+  const save = async (next: Elicitation | null) => {
+    const mine = { profile: profile.id, record: next };
+    sent.current = mine;
+    try { await apply([{ op: "set_elicitation", profile_id: profile.id, elicitation: next }]); }
+    finally { if (sent.current === mine) sent.current = null; }
+  };
   const edit = (patch: (r: Elicitation) => void) => {
-    const next = structuredClone(record ?? emptyRecord());
+    const latest = sent.current?.profile === profile.id ? sent.current.record : stored.current;
+    const next = structuredClone(latest ?? emptyRecord());
     patch(next);
     void save(next);
   };
@@ -79,17 +116,17 @@ export function ElicitationPanel({ project, context, busy, apply }: {
 
     <fieldset className="elicitation-record form-narrow" aria-label="Who and how sure">
       <legend>Who and how sure</legend>
-      <Field label="Elicited by"><CommitText label="Elicited by" value={record?.elicited_by ?? ""} disabled={busy}
+      <Field label="Elicited by"><CommitText label="Elicited by" value={record?.elicited_by ?? ""}
         onCommit={(v) => edit((r) => { r.elicited_by = v; })}/></Field>
-      <Field label="Elicited on" htmlFor="elicited-on"><input id="elicited-on" type="date" aria-label="Elicited on" disabled={busy}
-        value={record?.elicited_on ?? ""} onChange={(e) => edit((r) => { r.elicited_on = e.target.value || null; })}/></Field>
+      <Field label="Elicited on" htmlFor="elicited-on"><CommitDate id="elicited-on" label="Elicited on"
+        value={record?.elicited_on ?? ""} onCommit={(v) => edit((r) => { r.elicited_on = v || null; })}/></Field>
       <Field label="Conviction" htmlFor="elicitation-conviction" hint="How far the swing ratings could reasonably move. It becomes rating intervals by a stated rule.">
         <select id="elicitation-conviction" aria-label="Conviction" disabled={busy} value={record?.conviction ?? ""}
           onChange={(e) => edit((r) => { r.conviction = (e.target.value || null) as Conviction | null; })}>
           <option value="">Not stated</option>
           {CONVICTIONS.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
         </select></Field>
-      <Field label="Note"><CommitText label="Note" multiline value={record?.note ?? ""} disabled={busy}
+      <Field label="Note"><CommitText label="Note" multiline value={record?.note ?? ""}
         onCommit={(v) => edit((r) => { r.note = v; })}/></Field>
       {record && <p><button type="button" disabled={busy} onClick={() => void save(null)}>Clear the record</button></p>}
     </fieldset>
@@ -100,10 +137,10 @@ export function ElicitationPanel({ project, context, busy, apply }: {
       <p role="status" className={`elicitation-status ${check.result.status}`}>Overall: {check.result.status === "consistent" && !elicitationRecorded
         ? "No contradictions found · elicitation not recorded"
         : STATUS_TEXT[check.result.status]}.</p>
-      {check.result.groups.map((g) => <GroupEditor key={String(g.parent_id)} group={g} record={groupRecord(g.parent_id ?? null)}
-        busy={busy} name={name} editGroup={editGroup}/>)}
-      <Proposals check={check.result} busy={busy} apply={apply}/>
     </>}
+    {groups.map((g) => <GroupEditor key={`${profile.id}:${String(g.parent_id)}`} group={g} record={groupRecord(g.parent_id ?? null)}
+      checked={check.status === "ready"} busy={busy || check.status !== "ready"} name={name} editGroup={editGroup}/>)}
+    {check.status === "ready" && <Proposals check={check.result} busy={busy} apply={apply}/>}
 
     {check.status === "ready" && check.result.proposals.length > 0 && <section aria-label="Decision confidence by proposal">
       <h3>What each proposal does to the decision</h3>
@@ -120,8 +157,9 @@ export function ElicitationPanel({ project, context, busy, apply }: {
   </section>;
 }
 
-function GroupEditor({ group, record, busy, name, editGroup }: {
-  group: ElicitationGroupCheck; record: GroupElicitation | undefined; busy: boolean; name: (id: string) => string;
+/** `checked` is false while the figures of this group are being worked out again; they are not shown then. */
+function GroupEditor({ group, record, checked, busy, name, editGroup }: {
+  group: ElicitationGroupCheck; record: GroupElicitation | undefined; checked: boolean; busy: boolean; name: (id: string) => string;
   editGroup: (parent: string | null, patch: (g: GroupElicitation) => void) => void;
 }) {
   const parent = group.parent_id ?? null;
@@ -139,8 +177,8 @@ function GroupEditor({ group, record, busy, name, editGroup }: {
     <legend>{title}</legend>
     <p className="muted small">Not varied: this branch is rated 0 in this profile, so its weights carry no value and no proposal varies them.</p>
   </fieldset>;
-  return <fieldset className="elicitation-group" aria-label={`Judgement under ${title}`} data-status={group.status}>
-    <legend>{title} <span className={`elicitation-badge ${group.status}`}>{STATUS_TEXT[group.status]}</span></legend>
+  return <fieldset className="elicitation-group" aria-label={`Judgement under ${title}`} data-status={checked ? group.status : "checking"}>
+    <legend>{title} {checked && <span className={`elicitation-badge ${group.status}`}>{STATUS_TEXT[group.status]}</span>}</legend>
     {order.length === 0 && group.suggested_order.length > 1 && <p>
       <button type="button" disabled={busy} onClick={() => editGroup(parent, (g) => { g.order = group.suggested_order; })}>
         Rank {title.toLowerCase() === "top level" ? "the top level" : `the criteria under ${title}`}, starting from the swing ratings</button>
@@ -158,12 +196,12 @@ function GroupEditor({ group, record, busy, name, editGroup }: {
         return <tr key={id} className={row?.held ? "muted" : undefined}>
           {order.length > 0 && <td>{i >= 0 ? i + 1 : row?.held ? "held" : "—"}</td>}
           <th scope="row">{name(id)}</th>
-          <td className="num">{row?.rating ?? "not supplied"}</td>
-          <td className="num">{weight(row?.swing)}</td>
-          <td className="num">{weight(row?.roc)}</td>
-          <td className="num">{weight(row?.ahp)}</td>
+          <td className="num">{checked ? row?.rating ?? "not supplied" : "…"}</td>
+          <td className="num">{checked ? weight(row?.swing) : "…"}</td>
+          <td className="num">{checked ? weight(row?.roc) : "…"}</td>
+          <td className="num">{checked ? weight(row?.ahp) : "…"}</td>
           <td>{row?.held ? <span className="muted small">Rated 0: held at 0</span>
-            : <CommitText label={`Reason for ${name(id)}`} value={record?.reasons?.[id] ?? ""} disabled={busy}
+            : <CommitText label={`Reason for ${name(id)}`} value={record?.reasons?.[id] ?? ""}
               onCommit={(v) => editGroup(parent, (g) => {
                 g.reasons = Object.fromEntries(Object.entries({ ...(g.reasons ?? {}), [id]: v }).filter(([, text]) => text.trim()));
               })}/>}</td>
@@ -174,22 +212,23 @@ function GroupEditor({ group, record, busy, name, editGroup }: {
         </tr>;
       })}</tbody>
     </table></div>
-    {group.findings.length > 0 && <ul className="elicitation-findings" aria-label={`Findings under ${title}`}>
+    {checked && group.findings.length > 0 && <ul className="elicitation-findings" aria-label={`Findings under ${title}`}>
       {group.findings.map((f, i) => <li key={i}>{f}</li>)}</ul>}
-    {group.ahp?.complete && <p className="small">AHP consistency ratio {displayFixed(group.ahp.consistency_ratio ?? 0, 3)}
+    {checked && group.ahp?.complete && <p className="small">AHP consistency ratio {displayFixed(group.ahp.consistency_ratio ?? 0, 3)}
       {group.ahp.inconsistent ? " (above 0.10: revisit the answers)" : " (within 0.10)"}
       {group.largest_gap != null && <>; largest gap between swing and AHP weights {displayFixed(group.largest_gap, 3)}</>}.</p>}
-    {group.missing_reasons.length > 0 && order.length > 0 && <p className="muted small">No reason yet for {group.missing_reasons.map(name).join(", ")}.</p>}
+    {checked && group.missing_reasons.length > 0 && order.length > 0 && <p className="muted small">No reason yet for {group.missing_reasons.map(name).join(", ")}.</p>}
     {ranked.length >= 2 && <details className="elicitation-ahp">
       <summary>AHP cross-check (optional): {pairs.length} pairs</summary>
       <p className="muted small">Answer each pair the other way: how many times more important is the swing on the left than on the right?
         The engine compares the result with the swing weights.</p>
-      {pairs.map(([a, b]) => <label key={`${a}|${b}`} className="class-row">{name(a)} vs {name(b)}{" "}
-        <select aria-label={`${name(a)} compared with ${name(b)}`} disabled={busy} value={strengthOf(record?.pairwise ?? [], a, b)}
+      {pairs.map(([a, b]) => { const answer = strengthOf(record?.pairwise ?? [], a, b); return <label key={`${a}|${b}`} className="class-row">{name(a)} vs {name(b)}{" "}
+        <select aria-label={`${name(a)} compared with ${name(b)}`} disabled={busy} value={answer}
           onChange={(e) => editGroup(parent, (g) => { g.pairwise = withStrength(g.pairwise ?? [], a, b, Number(e.target.value)); })}>
           <option value={0}>Not answered</option>
           {STRENGTHS.map((s) => <option key={s} value={s}>{s === 1 ? "Equal" : s > 0 ? `${name(a)} ${String(s)}×` : `${name(b)} ${String(-s)}×`}</option>)}
-        </select></label>)}
+          {answer !== 0 && !STRENGTHS.includes(answer) && <option value={answer}>custom: {answer > 0 ? name(a) : name(b)} {judgementText(Math.abs(answer))}×</option>}
+        </select></label>; })}
     </details>}
   </fieldset>;
 }

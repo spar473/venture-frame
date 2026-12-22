@@ -2,6 +2,7 @@ import { Caveat } from "./InfoDisclosure";
 import { useState } from "react";
 import type { Issue, Operation, Project, SortingModel } from "../api/types";
 import { canonical, type AnalysisContext } from "../state/analysisContext";
+import { useDraft } from "../state/unapplied";
 import { useMethodIssues } from "../state/useMethodIssues";
 import { ConfirmDialog } from "./ui";
 import { IssueText } from "./IssueText";
@@ -38,29 +39,32 @@ function modelOf(draft: Draft): SortingModel | string {
   }
   if (!draft.audit.enabled) return { classes, audit: null };
   const size = Number(draft.audit.size), seed = Number(draft.audit.seed);
-  if (!Number.isInteger(size) || !Number.isInteger(seed)) return "The audit sample size and seed must be whole numbers.";
+  if (!draft.audit.size.trim() || !draft.audit.seed.trim() || !Number.isInteger(size) || !Number.isInteger(seed)) return "The audit sample size and seed must be whole numbers.";
   return { classes, audit: { below_class_id: draft.audit.below, sample_size: size, seed } };
 }
 
 const sortingIssue = (i: Issue) => i.path === "sorting" || i.path.startsWith("sorting.");
 
 /** Edit ordered classes as a draft and apply it as one undoable change. Boundaries are never sorted. */
-export function ClassesPanel({ project, context, busy, apply }: {
+export function ClassesPanel({ project, context, busy, apply, onUnapplied }: {
   project: Project; context: AnalysisContext; busy: boolean; apply: (ops: Operation[]) => Promise<boolean>;
+  onUnapplied?: (unapplied: boolean) => void;
 }) {
   const saved = project.sorting ?? null;
   // A new saved section (apply, undo, reload) restarts the draft from it.
-  return <ClassesEditor key={canonical(saved)} project={project} context={context} busy={busy} apply={apply} saved={saved}/>;
+  return <ClassesEditor key={canonical(saved)} project={project} context={context} busy={busy} apply={apply} onUnapplied={onUnapplied} saved={saved}/>;
 }
 
-function ClassesEditor({ project, context, busy, apply, saved }: {
-  project: Project; context: AnalysisContext; busy: boolean; apply: (ops: Operation[]) => Promise<boolean>; saved: SortingModel | null;
+function ClassesEditor({ project, context, busy, apply, onUnapplied, saved }: {
+  project: Project; context: AnalysisContext; busy: boolean; apply: (ops: Operation[]) => Promise<boolean>;
+  onUnapplied: ((unapplied: boolean) => void) | undefined; saved: SortingModel | null;
 }) {
   const [draft, setDraft] = useState<Draft>(() => draftOf(saved));
   const [confirmRemove, setConfirmRemove] = useState(false);
   const issues = useMethodIssues(project, context, SORTING, sortingIssue);
   const model = modelOf(draft);
   const changed = typeof model === "string" || canonical(model) !== canonical(saved ?? { classes: [], audit: null });
+  const { applying, applyDraft } = useDraft(changed && canonical(draft) !== canonical(draftOf(saved)), apply, onUnapplied);
   const set = (patch: (d: Draft) => Draft) => setDraft((d) => patch(structuredClone(d)));
   const lowestIndex = draft.classes.length - 1;
 
@@ -77,7 +81,7 @@ function ClassesEditor({ project, context, busy, apply, saved }: {
     set((d) => { const [c] = d.classes.splice(i, 1); if (c) d.classes.splice(i + by, 0, c); return d; });
   }
 
-  return <section className="panel classes-editor" aria-label="Classes">
+  return <section className="panel classes-editor" aria-label="Classes" inert={applying}>
     <h2>Classes</h2>
     <Caveat id="classes-editor" caption="Ordered classes use fixed preference-value boundaries; not probabilities or predictions.">Ordered classes for value-based sorting, best first. Each class except the lowest has a lower boundary: the overall
       MAVT value needed to enter it. A value within 1e-12 of a boundary goes to the higher class. Boundaries are never reordered for you:
@@ -109,6 +113,7 @@ function ClassesEditor({ project, context, busy, apply, saved }: {
       {draft.audit.enabled && <div className="class-row">
         <label>Below class <select aria-label="Audit cut-off class" value={draft.audit.below}
           onChange={(e) => set((d) => { d.audit.below = e.target.value; return d; })}>
+          {!draft.classes.some((c) => c.id === draft.audit.below) && <option value={draft.audit.below} disabled>Choose…</option>}
           {draft.classes.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
         </select></label>
         <label>Sample size <input aria-label="Audit sample size" inputMode="numeric" value={draft.audit.size}
@@ -120,7 +125,7 @@ function ClassesEditor({ project, context, busy, apply, saved }: {
     {typeof model === "string" && <p role="alert">{model}</p>}
     <p>
       <button type="button" className="primary" disabled={busy || !changed || typeof model === "string"}
-        onClick={() => { if (typeof model !== "string") void apply([{ op: "set_sorting_model", sorting: model }]); }}>Apply classes</button>{" "}
+        onClick={() => { if (typeof model !== "string") void applyDraft([{ op: "set_sorting_model", sorting: model }]); }}>Apply classes</button>{" "}
       <button type="button" disabled={!changed} onClick={() => setDraft(draftOf(saved))}>Cancel changes</button>{" "}
       <button type="button" disabled={busy || saved === null} onClick={() => setConfirmRemove(true)}>Remove all classes</button>
     </p>

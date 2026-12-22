@@ -3,6 +3,7 @@ import { api } from "../api/client";
 import type { CriterionNode, Operation, Project, Requirement } from "../api/types";
 import { buildTree, flatten, isLeaf } from "../model/tree";
 import { canonical } from "../state/analysisContext";
+import { useDraft } from "../state/unapplied";
 import { useAnalysisRequest } from "../state/useAnalysisRequest";
 import { FeasibilityView } from "./results/FeasibilityView";
 import { ConfirmDialog } from "./ui";
@@ -47,15 +48,17 @@ function modelOf(rows: DraftRow[], leaves: CriterionNode[]): Requirement[] | str
 }
 
 /** Mandatory requirements as a draft, applied as one undoable change. No method reads them. */
-export function RequirementsPanel({ project, busy, apply }: {
+export function RequirementsPanel({ project, busy, apply, onUnapplied }: {
   project: Project; busy: boolean; apply: (ops: Operation[]) => Promise<boolean>;
+  onUnapplied?: (unapplied: boolean) => void;
 }) {
   const saved = project.requirements ?? null;
-  return <RequirementsEditor key={canonical(saved)} project={project} busy={busy} apply={apply} saved={saved}/>;
+  return <RequirementsEditor key={canonical(saved)} project={project} busy={busy} apply={apply} onUnapplied={onUnapplied} saved={saved}/>;
 }
 
-function RequirementsEditor({ project, busy, apply, saved }: {
-  project: Project; busy: boolean; apply: (ops: Operation[]) => Promise<boolean>; saved: Requirement[] | null;
+function RequirementsEditor({ project, busy, apply, onUnapplied, saved }: {
+  project: Project; busy: boolean; apply: (ops: Operation[]) => Promise<boolean>;
+  onUnapplied: ((unapplied: boolean) => void) | undefined; saved: Requirement[] | null;
 }) {
   const leaves = flatten(buildTree(project.criteria)).map((e) => e.node).filter((n) => isLeaf(project.criteria, n.id));
   const [rows, setRows] = useState<DraftRow[]>(() => draftOf(saved));
@@ -63,6 +66,7 @@ function RequirementsEditor({ project, busy, apply, saved }: {
   const [confirmRemove, setConfirmRemove] = useState(false);
   const model = modelOf(rows, leaves);
   const changed = typeof model === "string" || canonical(model) !== canonical(saved ?? []);
+  const { applying, applyDraft } = useDraft(changed && canonical(rows) !== canonical(draftOf(saved)), apply, onUnapplied);
   const set = (i: number, patch: (r: DraftRow) => void) => setRows((all) => { const next = structuredClone(all); const row = next[i]; if (row) patch(row); return next; });
   const draft = typeof model === "string" || model.length === 0 ? null : model;
   const key = canonical({ kind: "feasibility-draft", project: project.id, draft, performances: project.performances, criteria: project.criteria, alternatives: project.alternatives });
@@ -78,7 +82,7 @@ function RequirementsEditor({ project, busy, apply, saved }: {
       minimum: "", minimumInclusive: true, maximum: "", maximumInclusive: true, allowed: [] }]);
   }
 
-  return <section className="panel requirements-editor" aria-label="Requirements">
+  return <section className="panel requirements-editor" aria-label="Requirements" inert={applying}>
     <h2>Requirements</h2>
     <p className="muted">Mandatory requirements on individual measurements, such as a price ceiling or a required certification. Each
       alternative passes, fails or is unknown (a missing measurement is unknown, never a failure). No method reads them, no score offsets a
@@ -124,7 +128,7 @@ function RequirementsEditor({ project, busy, apply, saved }: {
     {typeof model === "string" && <p role="alert">{model}</p>}
     <p>
       <button type="button" className="primary" disabled={busy || !changed || typeof model === "string"}
-        onClick={() => { if (typeof model !== "string") void apply([{ op: "set_requirements", requirements: model }]); }}>Apply requirements</button>{" "}
+        onClick={() => { if (typeof model !== "string") void applyDraft([{ op: "set_requirements", requirements: model }]); }}>Apply requirements</button>{" "}
       <button type="button" disabled={!changed} onClick={() => setRows(draftOf(saved))}>Cancel changes</button>{" "}
       <button type="button" disabled={busy || saved === null} onClick={() => setConfirmRemove(true)}>Remove all requirements</button>
     </p>
