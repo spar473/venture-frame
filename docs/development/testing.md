@@ -294,7 +294,10 @@ hosted run until pushed/executed; the installation check record shows what was a
 `windows-python312` job on `windows-latest` runs the Python gate, the frontend gate, a serve
 smoke, both distribution routes and the installed smoke over HTTP and the CLI;
 `byte-identity-across-platforms` then compares the Linux and Windows byte-identity manifests.
-Browser tests and the browser mode of the installed smoke run on Linux only. Both jobs run pytest
+Browser tests and the browser mode of the installed smoke run on Linux only.
+`.github/workflows/numpy-compat.yml` runs the quick Python suite each Monday, and on demand, on the
+oldest NumPy the package accepts (1.26) and on the newest release. It is separate, so a new NumPy
+release never blocks a pull request. Both jobs run pytest
 with `-m "not slow"`. A `slow-tests` job runs the tests marked `slow` (`-m slow`) in full on Linux and on Windows, so that each job fits its time limit. Together, the
 two selections run the whole suite.
 

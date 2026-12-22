@@ -1,0 +1,38 @@
+# The main workflow installs one hash-locked NumPy. The wheel accepts any NumPy from 1.26, so this
+# one runs the quick Python suite, pinned outputs included, on the oldest and the newest release.
+# It needs no approval, blocks no pull request, and changes no lock file.
+name: NumPy compatibility
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '47 8 * * 1'
+permissions:
+  contents: read
+jobs:
+  numpy:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - release: oldest
+            # SciPy is a test dependency only; the locked one needs NumPy 2.
+            install: "'numpy==1.26.*' 'scipy==1.14.*'"
+          - release: newest
+            install: "--upgrade numpy scipy"
+    name: NumPy ${{ matrix.release }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install the pinned tools, then this NumPy
+        run: |
+          python -m pip install --require-hashes -r requirements/build-py312.txt -r requirements/dev-py312.txt
+          python -m pip install --no-deps --no-build-isolation -e '.[dev]'
+          python -m pip install ${{ matrix.install }}
+          python -m pip check
+          python -c "import numpy, scipy; print('NumPy', numpy.__version__, 'SciPy', scipy.__version__)"
+      - name: Quick Python suite
+        run: python -m pytest -q -m "not slow"
