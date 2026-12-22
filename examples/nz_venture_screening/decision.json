@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "digest": "ec79d4f7a070d7fffa31cee9c857b213771ee4a9ab51b1feb97ca1366e98ef05",
+  "digest": "6e8287aadfe0c1b634d5667e91ffe5be6f23f8e6843ce1eddfc594bac62e3d18",
   "previous_digest": null,
   "predecessor": null,
   "decision": {
@@ -81,7 +81,7 @@
     "schema_version": 7,
     "id": "nz_venture_screening_study",
     "title": "Venture screening: NZ startups for due diligence (public information)",
-    "description": "Which early-stage New Zealand startups should a hypothetical generalist seed/Series A fund prioritise for its next due-diligence slots? Eight real companies, public information as of 4 November 2026, rated by the study author against written rubrics. A screening and prioritisation model: not investment advice, not a prediction of success; the companies were not contacted and are not affiliated.",
+    "description": "Which early-stage New Zealand startups should a hypothetical generalist seed/Series A fund prioritise for its next due-diligence slots? Eight real companies, public information as of 4 November 2026, rated by the study author against written rubrics. The ratings were drafted with AI assistance. A screening and prioritisation model: not investment advice, not a prediction of success; the companies were not contacted and are not affiliated.",
     "decision_maker": "Hypothetical fund partners (Technical/IP-led and Commercial/traction-led)",
     "alternatives": [
       {
@@ -3409,7 +3409,7 @@
       }
     ]
   },
-  "project_fingerprint": "eaaa958d39f71d7ed66aa6dc6419a00a8dbc712d561d3744c67ec38d2be3110c",
+  "project_fingerprint": "4abe6cf885ae17533141b4bb4c8451e329fb83c218ca845923c8083689162ee3",
   "analyses": [
     {
       "configuration": {
@@ -3421,7 +3421,7 @@
       "status": "completed",
       "record": {
         "record_version": "2",
-        "record_digest": "45cb236947e2f68a18c3f9dd936130dfd821f2875e54a3867ffb9e788e915468",
+        "record_digest": "1f367e4475c24390abaccd541e16483975c2dfd0cd3e95029ed431123ec50b51",
         "method": "mavt_sorting",
         "method_label": "Value-based sorting (MAVT)",
         "calculation_path": "mavt_sorting.math_fsum.v1",
@@ -4312,7 +4312,7 @@
           "method": "mavt_sorting",
           "schema_version": 7,
           "project_id": "nz_venture_screening_study",
-          "project_fingerprint": "eaaa958d39f71d7ed66aa6dc6419a00a8dbc712d561d3744c67ec38d2be3110c",
+          "project_fingerprint": "4abe6cf885ae17533141b4bb4c8451e329fb83c218ca845923c8083689162ee3",
           "configuration": {
             "method": "mavt_sorting",
             "weight_profile_id": "technical_ip",
@@ -5171,7 +5171,7 @@
       "status": "completed",
       "record": {
         "record_version": "2",
-        "record_digest": "f8e10daf4795971581826cd1e883dc0d68b2936140f292a1ce72f352b012a1da",
+        "record_digest": "c8c3c52ad1498861afcf79b66d9667820d9b4fd4edfbc409386bb68550b1dd69",
         "method": "mavt_sorting",
         "method_label": "Value-based sorting (MAVT)",
         "calculation_path": "mavt_sorting.math_fsum.v1",
@@ -6062,7 +6062,7 @@
           "method": "mavt_sorting",
           "schema_version": 7,
           "project_id": "nz_venture_screening_study",
-          "project_fingerprint": "eaaa958d39f71d7ed66aa6dc6419a00a8dbc712d561d3744c67ec38d2be3110c",
+          "project_fingerprint": "4abe6cf885ae17533141b4bb4c8451e329fb83c218ca845923c8083689162ee3",
           "configuration": {
             "method": "mavt_sorting",
             "weight_profile_id": "commercial_traction",
@@ -6921,7 +6921,7 @@
       "status": "completed",
       "record": {
         "record_version": "1",
-        "record_digest": "4fd49c2df8cb0539b84630a4e56e8333a6d3408ac44f034993b98f102a9057fe",
+        "record_digest": "fbf7b7ee8fae02fab44cc3fa0ae452592189d8aa69180719e3e901b7ba64db42",
         "project_title": "Venture screening: NZ startups for due diligence (public information)",
         "scenario_name": "Linear market size (same fixed range)",
         "resolved_profile_name": "Technical/IP-led",
@@ -7779,7 +7779,7 @@
           "method": "mavt",
           "schema_version": 7,
           "project_id": "nz_venture_screening_study",
-          "project_fingerprint": "eaaa958d39f71d7ed66aa6dc6419a00a8dbc712d561d3744c67ec38d2be3110c",
+          "project_fingerprint": "4abe6cf885ae17533141b4bb4c8451e329fb83c218ca845923c8083689162ee3",
           "configuration": {
             "method": "mavt",
             "weight_profile_id": "technical_ip",
@@ -8508,7 +8508,7 @@
           "dominance": []
         },
         "comparison": {
-          "project_fingerprint": "eaaa958d39f71d7ed66aa6dc6419a00a8dbc712d561d3744c67ec38d2be3110c",
+          "project_fingerprint": "4abe6cf885ae17533141b4bb4c8451e329fb83c218ca845923c8083689162ee3",
           "configuration": {
             "method": "mavt",
             "weight_profile_id": "technical_ip",
@@ -8714,7 +8714,7 @@
       "status": "completed",
       "record": {
         "record_version": "2",
-        "record_digest": "828e31a2c61abff5685f01c8b19f7207bab2d2b083ddb716826d6e1f7059d9ff",
+        "record_digest": "dc10d8cb4a05452d1a08133a638a11758ad02511055e7fa7014cdbb9f0857d94",
         "method": "smaa2",
         "method_label": "SMAA-2 (sampled acceptability)",
         "calculation_path": "smaa2.pcg64.v1",
@@ -8747,7 +8747,7 @@
           "method": "smaa2",
           "schema_version": 7,
           "project_id": "nz_venture_screening_study",
-          "project_fingerprint": "eaaa958d39f71d7ed66aa6dc6419a00a8dbc712d561d3744c67ec38d2be3110c",
+          "project_fingerprint": "4abe6cf885ae17533141b4bb4c8451e329fb83c218ca845923c8083689162ee3",
           "configuration": {
             "method": "smaa2",
             "weight_profile_id": "technical_ip",
@@ -10957,7 +10957,7 @@
       "status": "completed",
       "record": {
         "record_version": "2",
-        "record_digest": "ceb6e585b618e0309f2ed6836b7f85c78fa803b672a1e42efb4170243900e536",
+        "record_digest": "3029622b04bb52f077ba19910c5d52f8f4591cb1d002df32ef1096ebdea280a9",
         "method": "smaa2",
         "method_label": "SMAA-2 (sampled acceptability)",
         "calculation_path": "smaa2.pcg64.v1",
@@ -10990,7 +10990,7 @@
           "method": "smaa2",
           "schema_version": 7,
           "project_id": "nz_venture_screening_study",
-          "project_fingerprint": "eaaa958d39f71d7ed66aa6dc6419a00a8dbc712d561d3744c67ec38d2be3110c",
+          "project_fingerprint": "4abe6cf885ae17533141b4bb4c8451e329fb83c218ca845923c8083689162ee3",
           "configuration": {
             "method": "smaa2",
             "weight_profile_id": "technical_ip",
@@ -13196,7 +13196,7 @@
       "status": "completed",
       "record": {
         "record_version": "2",
-        "record_digest": "7735ff388e36815673f938080c1bab581cfe494879a472fde036a1359dd5ca37",
+        "record_digest": "4cab429f8d1942d6589467af59d57a7ed88cb7dc19b654959dc4d9fbfd85868e",
         "method": "promethee2",
         "method_label": "PROMETHEE II (outranking flows)",
         "calculation_path": "promethee2.v1",
@@ -13225,7 +13225,7 @@
           "method": "promethee2",
           "schema_version": 7,
           "project_id": "nz_venture_screening_study",
-          "project_fingerprint": "eaaa958d39f71d7ed66aa6dc6419a00a8dbc712d561d3744c67ec38d2be3110c",
+          "project_fingerprint": "4abe6cf885ae17533141b4bb4c8451e329fb83c218ca845923c8083689162ee3",
           "configuration": {
             "method": "promethee2",
             "weight_profile_id": "technical_ip",
@@ -14783,7 +14783,7 @@
     "result": {
       "label": "feasibility: each requirement is tested on its own measurement; no score offsets a failure",
       "project_id": "nz_venture_screening_study",
-      "project_fingerprint": "eaaa958d39f71d7ed66aa6dc6419a00a8dbc712d561d3744c67ec38d2be3110c",
+      "project_fingerprint": "4abe6cf885ae17533141b4bb4c8451e329fb83c218ca845923c8083689162ee3",
       "requirements": [
         {
           "kind": "labels",

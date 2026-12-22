@@ -79,6 +79,20 @@ pinned portable-output hash changes.
   `case2-drawer.jpg` is removed. `scripts/capture_readme_screens.mjs` waits for the example list to load
   and runs on Windows.
 
+### Case 2 descriptions and a rebuild that does not depend on the machine (#84)
+
+- The Case 2 project description, printed at the top of its report and memos, now says the ratings
+  were drafted with AI assistance. The claims-haircut description says one of the 25 ratings is already
+  on the lowest level; it had said "the rest".
+- A description is part of a project's fingerprint, so the three Case 2 fingerprints changed. The
+  evidence files, decision record, reports, memos, starter template and test fixtures were
+  regenerated. Only descriptions, fingerprints, digests and file hashes differ in them: no rating,
+  weight, value, rank or class changed. A decision record or evidence file saved against the earlier
+  description no longer matches the current Case 2 project.
+- `examples/nz_venture_screening/build.py` holds the Python version and system recorded in
+  `decision.json` at the values already there (Python 3.12.3 on Linux x86_64), so rebuilding on another
+  computer with the same NumPy version gives the same file. A regression test checks it.
+
 ## 0.1.1 — 20 December 2026
 
 ### Post-release fixes and documentation

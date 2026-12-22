@@ -25,8 +25,10 @@ python examples/nz_venture_screening/build.py
 
 The script builds `project.json`, `evidence.json` and `decision.json` through the public services
 API, and refreshes the gallery card in `examples/starter_templates/venture_screening_study/`.
-Building twice on the same runtime and platform gives identical files; decision metadata records the execution environment. The engine has no venture-specific code: everything in this
-study is data in `build.py`.
+Building again gives identical files on any computer with the same NumPy version. For that,
+`build.py` holds the Python version and system recorded in `decision.json` at Python 3.12.3 on Linux
+x86_64 (the 11 December 2026 rebuild), so they do not say where the file was last rebuilt.
+The engine has no venture-specific code: everything in this study is data in `build.py`.
 
 ## The companies
 

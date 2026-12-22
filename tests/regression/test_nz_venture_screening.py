@@ -11,6 +11,7 @@ import importlib.util
 import itertools
 import json
 import math
+import platform
 import subprocess
 import sys
 from datetime import date
@@ -285,6 +286,32 @@ def test_market_cells_are_the_median_of_the_listed_estimates() -> None:
             if c.alternative_id == alt and c.criterion_id in ("market_size", "market_growth")
         }
         assert (cells["market_size"].lower, cells["market_size"].upper) == (sizes[0], sizes[-1])  # type: ignore[union-attr]
+
+
+def test_the_decision_record_rebuilds_the_same_on_another_machine(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """build.py holds the recorded machine, and leaves this one's description as it found it.
+
+    Only the NumPy version string is set here, as in ``test_portable_outputs.py``: the build
+    records the real one, so another version that draws the same numbers must not fail this test.
+    """
+    committed = (EXAMPLE / "decision.json").read_text(encoding="utf-8")
+    results = [a["record"]["result"] for a in json.loads(committed)["analyses"]]
+    recorded = [r["environment"] for r in results if "environment" in r]
+    assert len(recorded) == 2 and recorded[0] == recorded[1]
+    build = _build_module()
+    monkeypatch.setattr("numpy.__version__", recorded[0]["numpy"])
+    monkeypatch.setattr(platform, "python_version", lambda: "9.9.9")
+    monkeypatch.setattr(platform, "system", lambda: "Elsewhere")
+    monkeypatch.setattr(platform, "machine", lambda: "other")
+    rebuilt = build.build_decision(build.build_project())
+    assert build._canonical(rebuilt.model_dump(mode="json")).decode() == committed
+    assert (platform.python_version(), platform.system(), platform.machine()) == (
+        "9.9.9",
+        "Elsewhere",
+        "other",
+    )
 
 
 def test_the_decision_record_verifies_and_is_marked_illustrative() -> None:

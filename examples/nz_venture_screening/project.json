@@ -2,7 +2,7 @@
   "schema_version": 7,
   "id": "nz_venture_screening_study",
   "title": "Venture screening: NZ startups for due diligence (public information)",
-  "description": "Which early-stage New Zealand startups should a hypothetical generalist seed/Series A fund prioritise for its next due-diligence slots? Eight real companies, public information as of 4 November 2026, rated by the study author against written rubrics. A screening and prioritisation model: not investment advice, not a prediction of success; the companies were not contacted and are not affiliated.",
+  "description": "Which early-stage New Zealand startups should a hypothetical generalist seed/Series A fund prioritise for its next due-diligence slots? Eight real companies, public information as of 4 November 2026, rated by the study author against written rubrics. The ratings were drafted with AI assistance. A screening and prioritisation model: not investment advice, not a prediction of success; the companies were not contacted and are not affiliated.",
   "decision_maker": "Hypothetical fund partners (Technical/IP-led and Commercial/traction-led)",
   "alternatives": [
     {

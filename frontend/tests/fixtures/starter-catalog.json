@@ -208,7 +208,7 @@
         "path": "project.json",
         "reset_policy": "draft",
         "schema_version": 7,
-        "sha256": "d8c30ab3c088f1049815857ba8bef227835004bdbfb3084d3a838b837d2688bb"
+        "sha256": "f48f13eea96163e4253f38cd42e67e89e80fed16727a5fb12812c57fe51e8cd0"
       },
       {
         "for_model": null,
@@ -219,11 +219,11 @@
         "path": "evidence.json",
         "reset_policy": "draft",
         "schema_version": 1,
-        "sha256": "021c1c65c9f3b846ca8a425ccaa0b25635d3d4b42cf0e3d542c2398e7d710c92"
+        "sha256": "e600a18776f34b55f71d55d5571af5f1ffd4f62b230a530fc1d1412f0ca5f93b"
       }
     ],
     "description": "Eight real New Zealand companies; facts come from public sources as of 4 November 2026. The fund mandate, partner profiles and ratings are illustrative and require human review. Not investment advice.",
-    "digest": "5c9aef47e2c8f649a67d1319b0c32df70c5c1aefd6aa41a4d8f276dc940ddc60",
+    "digest": "e63c48218f6d37d8ba486d2559fca334dcd6b9f25ba91197be4bcaaa9c3dd373",
     "id": "venture_screening_study",
     "schema_version": 1,
     "source_example": "examples/nz_venture_screening",

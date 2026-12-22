@@ -10,8 +10,8 @@ in the app, **Venture screening** on the start page.
 [![The top of the screening report](report-preview.png)](https://spar473.github.io/venture-frame/cases/2-venture-screening/screening-report.html)
 
 > Eight real companies, public information read on 4 November 2026, rated by the study author
-> against written rubrics. Not investment advice, not a valuation and not a prediction of success.
-> The companies were not contacted and are not affiliated.
+> against written rubrics. The ratings were drafted with AI assistance. Not investment advice, not a
+> valuation and not a prediction of success. The companies were not contacted and are not affiliated.
 
 ## The companies
 
