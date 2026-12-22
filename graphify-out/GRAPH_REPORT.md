@@ -1,7 +1,7 @@
 # Graph Report - venture-frame  (2026-12-23)
 
 ## Corpus Check
-- 975 files · ~1,396,953 words
+- 975 files · ~1,397,100 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 32 file(s) not represented in the graph (top: .csv 22, (none) 6, .cff 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 1,220,880 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8ea24c15`
+- Built from commit: `160521b1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -398,21 +398,21 @@
 10. `ValidationFailed` - 115 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Scenarios and scoped validation` --references--> `project_fingerprint()`  [INFERRED]
-  docs/api/contract.md → scripts/typed_proposal_runner.py
-- `Response` --references--> `project_fingerprint()`  [INFERRED]
-  docs/design/robustness-bands.md → scripts/typed_proposal_runner.py
-- `2. What the file must satisfy (refused otherwise, with a code)` --references--> `project_fingerprint()`  [INFERRED]
-  docs/design/sampled-weights-in-smaa.md → scripts/typed_proposal_runner.py
-- `Local proposal interchange version 1` --references--> `project_fingerprint()`  [INFERRED]
-  docs/schemas/external-proposals-csv.md → scripts/typed_proposal_runner.py
-- `2. Proposals (outside the application)` --references--> `RatingProposals`  [INFERRED]
-  examples/reference_rating/README.md → src/mcda_studio/domain/rating_proposals.py
+- `5. One-way weight sensitivity` --references--> `SensitivityError`  [INFERRED]
+  docs/mathematics/specification.md → src/mcda_studio/domain/errors.py
+- `Models, data and schema/sidecars` --references--> `DerivedModel`  [INFERRED]
+  docs/archive/market-research-models.md → src/mcda_studio/domain/derived.py
+- `Precise mapping gaps` --references--> `DomainModel`  [INFERRED]
+  experiments/synthetic_nz/LOADER_GAPS.md → src/mcda_studio/domain/common.py
+- `Layers and the dependency rule` --references--> `Method`  [INFERRED]
+  docs/architecture/overview.md → src/mcda_studio/methods/base.py
+- `5. Schema and configuration` --references--> `SmaaParameters`  [INFERRED]
+  docs/design/sampled-weights-in-smaa.md → src/mcda_studio/methods/smaa/validation.py
 
 ## Import Cycles
-- 2-file cycle: `src/mcda_studio/services/factor_analysis_service.py -> src/mcda_studio/services/questions_service.py -> src/mcda_studio/services/factor_analysis_service.py`
 - 2-file cycle: `src/mcda_studio/services/model_comparison_service.py -> src/mcda_studio/services/questions_service.py -> src/mcda_studio/services/model_comparison_service.py`
 - 2-file cycle: `src/mcda_studio/services/conviction_prior_service.py -> src/mcda_studio/services/elicitation_service.py -> src/mcda_studio/services/conviction_prior_service.py`
+- 2-file cycle: `src/mcda_studio/services/factor_analysis_service.py -> src/mcda_studio/services/questions_service.py -> src/mcda_studio/services/factor_analysis_service.py`
 - 2-file cycle: `src/mcda_studio/services/proposal_service.py -> src/mcda_studio/services/questions_service.py -> src/mcda_studio/services/proposal_service.py`
 - 2-file cycle: `src/mcda_studio/services/proxy_criterion_service.py -> src/mcda_studio/services/questions_service.py -> src/mcda_studio/services/proxy_criterion_service.py`
 - 2-file cycle: `src/mcda_studio/methods/smaa/__init__.py -> src/mcda_studio/methods/smaa/engine.py -> src/mcda_studio/methods/smaa/__init__.py`
@@ -1826,7 +1826,7 @@ Nodes (3): 4.1 Layers, 4.2 Projects, sidecars and schema versions, Part 4. How t
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Capability` connect `fixture.ts` to `Project`, `types.ts`?**
-  _High betweenness centrality (0.194) - this node is a cross-community bridge._
+  _High betweenness centrality (0.223) - this node is a cross-community bridge._
 - **Are the 408 inferred relationships involving `Project` (e.g. with `build_project()` and `build()`) actually correct?**
   _`Project` has 408 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `mcda-studio`, `Byte identity of 969 historical outputs`, `Explicit cross-site check (CROSS_ORIGIN_REFUSED)` to the rest of the system?**
@@ -1834,7 +1834,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `types.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.015732546705998034 - nodes in this community are weakly interconnected._
 - **Why does `Project` connect `Project` to `test_feasibility_reference.py`, `write_json`, `datetime`, `test_api_method_seam.py`, `library_backup.py`, `replay_v23.py`, `model_comparison_service.py`, `cli.py`, `comparison_oracle.py`, `smaa/engine.py`, `replay_demo.py`, `DomainModel`, `mavt/sensitivity.py`, `test_promethee.py`, `tiny_project`, `screening_report_service.py`, `judgement_aids_service.py`, `DerivedModel`, `test_api_smaa.py`, `Proxy Criterion Tests`, `sensitivity_probe`, `Library Lock & Windows Support`, `results_service.py`, `calculation_workspace_service.py`, `_router`, `test_ahp.py`, `uncertainty.py`, `test_nz_deeptech_vc_reference.py`, `export_model_test_fixtures.py`, `api/conftest.py`, `test_api_ahp.py`, `test_api_promethee.py`, `operations.py`, `domain/validation.py`, `PairwiseJudgement`, `proposals.py`, `.fingerprint`, `json_repository.py`, `test_feasibility.py`, `starter_template_service.py`, `builders.py`, `explanation.py`, `test_ahp_reference.py`, `ModelEditError`, `test_supplier_selection.py`, `test_promethee_reference.py`, `Oracle`, `cli_models.py`, `test calibration service cluster`, `Context`, `elicitation_service.py`, `nz_first_round_retrospective/build.py`, `math`, `screening_bounds`, `Review`, `McdaError`, `DerivedCompilation`, `fit_decisions`, `flat_project`, `test_storage.py`, `SmaaModel`, `project_service.py`, `test_derived.py`, `NZ deep-tech venture-capital reference study`, `json`, `test api editing cluster`?**
-  _High betweenness centrality (0.105) - this node is a cross-community bridge._
+  _High betweenness centrality (0.116) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `DomainModel` (e.g. with `Precise mapping gaps` and `_export_size()`) actually correct?**
   _`DomainModel` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `fixture.ts` be split into smaller, more focused modules?**
