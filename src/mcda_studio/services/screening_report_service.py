@@ -26,7 +26,12 @@ from mcda_studio.domain.evidence import Claim, EvidenceDossier
 from mcda_studio.domain.preferences import AnalysisConfiguration
 from mcda_studio.domain.project import Project
 from mcda_studio.domain.results import MavtResult
-from mcda_studio.services import analysis_service, comparison_service, evidence_service
+from mcda_studio.services import (
+    analysis_service,
+    comparison_service,
+    evidence_service,
+    feasibility_service,
+)
 from mcda_studio.services.feasibility_service import number
 from mcda_studio.services.questions_service import Question, open_questions
 from mcda_studio.services.screening_robustness_service import (
@@ -172,6 +177,23 @@ def _mandate_text(status: RequirementStatus | None, requirement_names: dict[str,
     ids = status.failed if status.status == "fail" else status.unknown
     label = "Fails" if status.status == "fail" else "Unknown"
     return f"{label}: " + ", ".join(requirement_names.get(i, i) for i in ids)
+
+
+def _unranked_mandates(project: Project, names: dict[str, str]) -> str:
+    """Every alternative that fails or leaves unknown a requirement, when there is no ranking."""
+    requirement_names = {r.id: r.name for r in project.requirements or []}
+    lines = []
+    for a in feasibility_service.check_feasibility(project).alternatives:
+        if a.status != "pass":
+            status = RequirementStatus(status=a.status, failed=a.failed, unknown=a.unknown)
+            text = _mandate_text(status, requirement_names)
+            lines.append(f"<li><strong>{_e(names[a.alternative_id])}</strong>: {_e(text)}</li>")
+    if not lines:
+        return "<p>No alternative fails or leaves unknown a mandatory requirement.</p>"
+    return (
+        "<ul>" + "".join(lines) + '</ul><p class="muted">The ranking is unavailable, so no rank is '
+        "shown. No score offsets a failure.</p>"
+    )
 
 
 def _summary_table(
@@ -579,8 +601,11 @@ def screening_report(
     body.append("<h2>Mandate failures</h2>")
     if not project.requirements:
         body.append("<p>The project states no mandatory requirements.</p>")
+    elif not feasibility_service.validate_requirements(project).ok:
+        body.append("<p>The requirements have errors, so they are not checked.</p>")
     elif primary.status != "available":
-        body.append("<p>The ranking is unavailable, so requirements are not shown beside it.</p>")
+        # The check needs no ranking, so a missing rating never hides a failed requirement.
+        body.append(_unranked_mandates(project, names))
     else:
         requirement_names = {r.id: r.name for r in project.requirements}
         failing = [

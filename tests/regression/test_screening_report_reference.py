@@ -456,6 +456,40 @@ def test_a_model_the_engine_cannot_evaluate_gives_an_unavailable_line_not_a_tabl
     assert "<table>" not in html.split("Partner comparison")[0]
 
 
+@pytest.mark.parametrize("leaf", ["founder_problem_fit", "market_size", "stage"])
+def test_a_missing_rating_never_hides_a_failed_mandate(leaf):
+    """The report used to say only that the ranking was unavailable, while the memo said "Fails"."""
+    project, dossier = study()
+    gap = "hnry" if leaf == "stage" else "captivate"
+    kept = [p for p in project.performances if (p.alternative_id, p.criterion_id) != (gap, leaf)]
+    assert len(kept) == len(project.performances) - 1
+    html = screening_report_service.screening_report(
+        project.model_copy(update={"performances": kept}), None, dossier
+    )
+    section = html.split("<h2>Mandate failures</h2>")[1].split("<h2>")[0].strip()
+    label = "Unknown" if leaf == "stage" else "Fails"
+    line = f"<ul><li><strong>Hnry</strong>: {label}: Stage at most Series A</li></ul>"
+    assert section.startswith(line)
+    assert "The ranking is unavailable, so no rank is shown." in section
+
+
+@pytest.mark.parametrize("rated", [True, False])
+def test_requirements_with_errors_are_never_reported_as_met(rated):
+    project, dossier = study()
+    data = project.model_dump(mode="json")
+    home = next(r for r in data["requirements"] if r["criterion_id"] == "hq_country")
+    home["allowed"] = [*home["allowed"], "Atlantis"]  # not a label of the scale
+    if not rated:
+        data["performances"] = [
+            p for p in data["performances"] if p["criterion_id"] != "market_size"
+        ]
+    html = screening_report_service.screening_report(
+        type(project).model_validate(data), None, dossier
+    )
+    section = html.split("<h2>Mandate failures</h2>")[1].split("<h2>")[0].strip()
+    assert section == "<p>The requirements have errors, so they are not checked.</p>"
+
+
 def percent_cell(count: int, n: int) -> str:
     """A share of draws as the report shows it, by own code: whole percent, "< 1%" and "> 99%"
     for shares that round to 0 or 100 without being so, then the exact 95 % interval from SciPy,

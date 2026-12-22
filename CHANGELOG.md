@@ -170,6 +170,14 @@ pinned portable-output hash changes.
   neither is saved in the project. They stay while the project is open, and a half-typed date is refused
   instead of left out.
 
+### Failed mandates in a report with missing ratings (#94)
+
+- When any rating was unknown, the screening report said only that the ranking was unavailable and left out
+  every failed mandate. It now lists each alternative that fails or leaves unknown a requirement, without a
+  rank, as the memo does since #85. Reports of fully rated projects are unchanged.
+- When a requirement itself has an error, the report says the requirements are not checked. It used to say that
+  no alternative fails.
+
 ## 0.1.1 — 20 December 2026
 
 ### Post-release fixes and documentation
