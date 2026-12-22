@@ -52,7 +52,7 @@ different profile, scenario or revision) discards the trial.
   what later happened to these companies.
 - **Public information only.** Ratings rest on what the public record showed on 4 November 2026,
   much of it company-published; a quiet company scores lower than a loud one with the same
-  substance. 71 of the 112 rubric ratings are the author's judgements.
+  substance. 71 of the 128 scored ratings rest on judgement alone.
 - **Market sizes are contested.** Each is the median of publishers' public estimates for the
   narrowest matching segment; the segment choice is itself a judgement.
 - **One weight at a time.** Sensitivity and the closest change vary a single weight; they are not

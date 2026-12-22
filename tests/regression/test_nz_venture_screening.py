@@ -490,6 +490,29 @@ def test_the_haircut_agrees_with_an_independent_sampler(run: str, profile: str) 
         assert abs(mine - engine) <= bound, (row.alternative_id, mine, engine, bound)
 
 
+@pytest.mark.parametrize(
+    ("run", "profile", "first", "top"),
+    [
+        ("combined", "technical_ip", 0.972, 0.9952),
+        ("combined", "commercial_traction", 0.9787, 0.9966),
+        ("performance", "technical_ip", 0.9394, 0.9569),
+        ("performance", "commercial_traction", 0.9795, 1.0),
+    ],
+)
+def test_the_pinned_shares_the_haircut_is_compared_with(
+    run: str, profile: str, first: float, top: float
+) -> None:
+    """The pinned study's column in the haircut README (10,000 draws, seed 0)."""
+    cfg = AnalysisConfiguration(
+        weight_profile_id=profile, method="smaa2", parameters={"uncertainty": run}
+    )
+    result = svc.evaluate_project(JsonProjectRepository().load(FILE), cfg)
+    assert isinstance(result, SmaaResult)
+    upstock = next(a for a in result.acceptability if a.alternative_id == "upstock")
+    assert round(upstock.ranks[0].frequency, 4) == first
+    assert round(upstock.classes["prioritise_for_diligence"].frequency, 4) == top
+
+
 def test_under_the_haircut_upstock_no_longer_leads_clearly() -> None:
     """The figures the sibling's README and the Case 2 brief quote (10,000 draws, seed 0)."""
     from mcda_studio.services.screening_robustness_service import screening_robustness
@@ -504,7 +527,11 @@ def test_under_the_haircut_upstock_no_longer_leads_clearly() -> None:
         first = {r.alternative_id: r.first.share for r in result.rows}
         assert {alt: first[alt] for alt in shares} == shares, profile
         assert max(first, key=first.__getitem__) == next(iter(shares)), profile
+        row = next(r for r in result.rows if r.alternative_id == "upstock")
+        top = next(c for c in row.classes if c.class_id == "prioritise_for_diligence")
+        assert top.share == {"technical_ip": 0.0995, "commercial_traction": 0.3602}[profile]
     held = {}
+    held_top = {}
     for profile in expected:
         cfg = AnalysisConfiguration(
             weight_profile_id=profile, method="smaa2", parameters={"uncertainty": "performance"}
@@ -513,4 +540,6 @@ def test_under_the_haircut_upstock_no_longer_leads_clearly() -> None:
         assert isinstance(smaa, SmaaResult)
         upstock = next(a for a in smaa.acceptability if a.alternative_id == "upstock")
         held[profile] = round(upstock.ranks[0].frequency, 4)
+        held_top[profile] = round(upstock.classes["prioritise_for_diligence"].frequency, 4)
     assert held == {"technical_ip": 0.3482, "commercial_traction": 0.7602}
+    assert held_top == {"technical_ip": 0.0279, "commercial_traction": 0.6084}

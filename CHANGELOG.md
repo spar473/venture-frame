@@ -31,8 +31,10 @@ pinned portable-output hash changes.
   lowest level).
 - Under Technical/IP-led, Upstock still ranks first but falls from 0.662 to 0.545 (*Monitor*), and in
   the default run Wych is first in 43.53% of draws to Upstock's 40.76%. Under Commercial/traction-led,
-  Upstock keeps *Prioritise for diligence* (0.624) and is first in 81.01% of draws.
-- Regression tests check its values, classes and shares against the independent oracles.
+  Upstock's value (0.624) keeps it in *Prioritise for diligence* on that partner's own weights and it
+  is first in 81.01% of draws, but it is in that class in only 36.02% of draws.
+- Regression tests check its values, classes and first-place shares against the independent oracles,
+  and pin the *Prioritise* shares.
 
 ### Case 2 claims recorded as tool proposals (#79)
 
@@ -60,7 +62,24 @@ pinned portable-output hash changes.
   advances the name's time a microsecond at a time until the name is free. The name format is
   unchanged, so existing deleted copies and backups still work.
 
-## 0.1.1 — 19 December 2026
+### Accuracy fixes in the docs
+
+- The Case 2 docs now say how often Upstock reaches *Prioritise for diligence* under the claims-haircut
+  reading: 36.02% of default draws under Commercial/traction-led (60.84% with that partner's weights
+  held). They had said only that it stays in that class. Regression tests now pin these shares, and the
+  pinned study's shares they are compared with.
+- `v0.1.1` is dated 20 December 2026, the day it was tagged and published, here and in `CITATION.cff`.
+- The platform statements in `known-limitations.md`, `AGENTS.md`, `requirements/README.md`,
+  `frontend/README.md` and the landing page match what CI runs (browser tests run on Linux only) and the
+  Node versions the frontend tests need. The roadmap covers `v0.1.1` and later work, and `SECURITY.md`
+  says private reporting is on.
+- `known-limitations.md` and the demo walkthrough give Case 2's judgement-only count as 71 of the 128
+  scored ratings, as the report and README do.
+- The Velocity walkthrough's Results screenshot shows the *Linked rank ranges* label, and the unused
+  `case2-drawer.jpg` is removed. `scripts/capture_readme_screens.mjs` waits for the example list to load
+  and runs on Windows.
+
+## 0.1.1 — 20 December 2026
 
 ### Post-release fixes and documentation
 

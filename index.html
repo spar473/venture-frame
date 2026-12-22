@@ -315,9 +315,10 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--border); color: var(-
   <p>Python unit, property, integration and regression tests (reference fixtures pin the Case 1
   numbers and the Case 2 golden report byte for byte), Vitest component tests, Playwright browser
   tests with screenshot baselines, a mutation-testing harness with checked anchors, and a
-  byte-identity check that engine outputs match across Linux and native Windows. CI runs all of it
-  on every pull request, on Linux and native Windows (macOS is not tested in CI); the CI runs link
-  below shows the current state.</p>
+  byte-identity check that engine outputs match across Linux and native Windows. On every
+  pull request CI runs the Python and frontend tests and the byte-identity check on Linux and native
+  Windows, and the browser tests and mutation-anchor check on Linux. The full mutation run is done
+  locally, and macOS is not tested in CI. The CI runs link below shows the current state.</p>
   <h3>What is core</h3>
   <p>About twenty services make up the screening path, from the project file to Results, the report,
   the memo and the decision record. Weight aids, cross-check methods and proposal intake sit beside
