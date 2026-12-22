@@ -145,7 +145,10 @@ pinned portable-output hash changes.
 - Saving into a folder that refuses new files now fails at once. On Windows it kept trying for minutes, with
   no message, in the commands, the server and the backup. The API answers `STORAGE_NOT_WRITABLE`.
 - `mcda new` and `mcda duplicate` refuse an output file that already exists. Both used to replace it, so
-  `mcda duplicate p.json -o p.json` lost the original.
+  `mcda duplicate p.json -o p.json` lost the original. `evaluate`, `compare-methods`, `sensitivity` and
+  `feasibility` refuse to write a result over the project it came from.
+- A project file that is read-only or open in another program gives a plain error instead of a traceback, or
+  a bare server error in the app. The stored file is unchanged.
 - An empty title or name is a one-line error instead of a traceback. `mcda serve --store` given a file says so
   before it announces an address, and says when it creates a new library.
 
