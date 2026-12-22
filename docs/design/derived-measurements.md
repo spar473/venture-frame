@@ -50,9 +50,8 @@ is checked against this deterministic engine version; no cross-version migration
 
 The [focused implementation and independent verification plan](../archive/derived-uncertainty-verification-plan.md)
 specifies exact discrete dependency cases and analytic-moment gates. The separate integration now
-implements factor-based MAVT/sorting/SMAA-2 runs with fixed weights; see the
-development record (not included). The remaining paragraphs
-retain the design rationale; formulas are still sidecars, not embedded live project fields.
+implements factor-based MAVT/sorting/SMAA-2 runs with fixed weights; its development record is kept in
+the private development repository. The remaining paragraphs retain the design rationale; formulas are still sidecars, not embedded live project fields.
 
 The existing SMAA-2 shared-draw model uses a common uniform variate through each cell's quantile
 function (`smaa/engine.py`, `_sample`). It expresses the declared quantile coupling between cells;

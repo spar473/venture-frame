@@ -1,8 +1,8 @@
 # Method comparison view: every method's reading of one model, side by side
 
 **Status:** implemented and verified, 31 October 2026, with all six recommended
-[decisions](#decisions) accepted by the owner. See the
-development record (not included).
+[decisions](#decisions) accepted by the owner. The development record is kept in the private
+development repository.
 
 One project can now be read by five methods: MAVT, value-based sorting, SMAA-2, PROMETHEE II and
 AHP. This view shows their readings side by side, one column per method. It marks where they agree

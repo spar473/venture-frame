@@ -1,7 +1,7 @@
 # Feasibility check: mandatory requirements on individual measurements
 
-**Status:** implemented and verified, 31 October 2026 (check
-development record (not included)). The owner decided (open decision 2) that
+**Status:** implemented and verified, 31 October 2026 (the record of the checks is kept in the private
+development repository). The owner decided (open decision 2) that
 requirements live in the project file, and accepted all seven recommended [decisions](#decisions).
 
 A feasibility check tests each alternative's individual measurements against hard limits, such as

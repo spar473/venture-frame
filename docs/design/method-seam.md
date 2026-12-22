@@ -243,8 +243,8 @@ Accepted by the owner on 28 October 2026, as recommended:
 
 ## Implementation notes
 
-Implemented 28 October 2026, MAVT byte-identical (see the
-development record (not included)).
+Implemented 28 October 2026, MAVT byte-identical (a historical check, not re-run here; its
+development record is kept in the private development repository).
 
 **Delivered now (the backend contract):**
 
@@ -278,8 +278,8 @@ mutants) move with them.
 
 
 **Completed with value-based sorting** (29 October 2026; see its
-[design note](value-based-sorting.md) and
-development record (not included)):
+[design note](value-based-sorting.md); the development record is kept in the private development
+repository):
 
 - **§3** `AnalysisResultUnion` (`MavtResult | MavtSortingResult`, tagged by `method`) on
   `/evaluate`. MAVT's fields moved, unchanged and in order, into a shared `ValueModelResult` base,
@@ -306,8 +306,8 @@ development record (not included)):
 - **Also found:** swing-review identity included the whole configuration, so viewing another method
   would have asked for a swing review. It now uses only the scenario and profile.
 
-**Extended with PROMETHEE II** (31 October 2026; see its [design note](promethee-ii.md) and
-development record (not included)), the first method that does not read
+**Extended with PROMETHEE II** (31 October 2026; see its [design note](promethee-ii.md); the
+development record is kept in the private development repository), the first method that does not read
 the MAVT model:
 
 - `validate_measurements` gives the method-independent checks (alternatives, tree, performance
@@ -316,8 +316,8 @@ the MAVT model:
 - The frontend requests the MAVT editors' previews for `mavt`, with the same profile and scenario,
   while a method outside the MAVT family is viewed; the preview routes still refuse that method.
 
-**Extended with AHP** (31 October 2026; see its [design note](ahp.md) and
-development record (not included)), the first method that reads no measurements:
+**Extended with AHP** (31 October 2026; see its [design note](ahp.md); the development record is kept
+in the private development repository), the first method that reads no measurements:
 
 - `validate_structure` gives the alternative and tree checks alone; `validate_measurements` now
   begins with the same helper, and PROMETHEE II's report is unchanged, issue for issue.

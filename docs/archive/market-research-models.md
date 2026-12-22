@@ -260,4 +260,5 @@ check at a boundary reached exactly by the example. Exports retain full precisio
 on screen does not change a stored value. A stale selection returns the existing
 **412 `STALE_REVISION`** response; no new 409 mapping is introduced.
 
-Implementation and actual checks: Market research models development record (not included).
+The development record of the implementation and its actual checks is kept in the private
+development repository.

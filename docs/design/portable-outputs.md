@@ -4,8 +4,8 @@
 in an earlier internal classifier comparison report:
 "let make it compatible for both platforms" (the supplier golden tie) and "across" (byte identity
 should hold across platforms, not only within one). The details below are Claude Code's design
-within that direction, reported for the owner's review in the
-verification development record (not included).
+within that direction, reported for the owner's review in a verification record kept in the private
+development repository.
 
 ## The problem
 

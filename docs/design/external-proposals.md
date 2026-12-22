@@ -233,5 +233,6 @@ keys reject obsolete responses and invalidate acknowledgements. Files and export
 limited to 8 MB; the encoded HTTP wrapper has a separate 24 MB pre-parse bound. Registry limits,
 string/depth limits and the complete interchange contract are documented with the schemas.
 
-See the verification development record (not included) for actual gate
-counts, byte identity, mutation reachability and remaining interface/storage limits.
+The verification record, with the actual gate counts, byte identity, mutation reachability and
+remaining interface/storage limits, is kept in the private development repository. Its figures are
+historical and not re-run here.

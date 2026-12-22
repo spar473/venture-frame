@@ -3,8 +3,8 @@
 ## Status (1 November 2026)
 
 The approved integration (steps 6–8 and release gate 6) is implemented in separate factor-based
-runs; see the verification development record (not included)
-for actual final checks and limits. The isolated evaluator status below records the starting point.
+runs. The verification record with the actual final checks and limits is kept in the private
+development repository. The isolated evaluator status below records the starting point.
 
 Steps 1–5 below are implemented as an **isolated evaluator** that no analysis, endpoint or screen
 uses yet: `domain/factor_uncertainty.py` (a version-1 `FactorUncertaintyModel` bound to the project
@@ -136,7 +136,7 @@ complete result in the recorded environment. Digests are unsigned, identities ar
 The minimal editor provides uniform/triangular/discrete parameters, explicit quantile-group
 membership/rationale, review and import/export. No density plots or distribution-history editor
 is claimed. Inspect can show pending assumptions; Open Questions can also consume a verified run.
-The development record (not included) lists remaining limits.
+The development record that lists the remaining limits is kept in the private development repository.
 
 ## Arithmetic clarification (1 November 2026)
 
