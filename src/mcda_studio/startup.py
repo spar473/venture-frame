@@ -3,12 +3,12 @@
 import os
 import socket
 import sys
-import tempfile
 import threading
 import webbrowser
 from pathlib import Path
 from typing import Any
 
+from mcda_studio.storage import fs_platform
 from mcda_studio.storage.library_backup import ensure_restore_complete
 
 
@@ -19,8 +19,9 @@ def run_server(application: Any, host: str, port: int, open_browser: bool) -> No
     ensure_restore_complete(root)
     try:
         root.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryFile(dir=root):
-            pass
+        fd, probe = fs_platform.temporary_file(root, ".write-check-", ".tmp")
+        os.close(fd)
+        os.unlink(probe)
     except OSError as exc:
         raise ValueError(f"Cannot write project library {root}: {exc}") from exc
     address = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)[0]

@@ -140,6 +140,20 @@ pinned portable-output hash changes.
   63 open questions without the dossier and 100 or 102 with it (65 or 64, and 104 or 105). A regression test
   now checks these against the study.
 
+### Safer file commands (#91)
+
+- Saving into a folder that refuses new files now fails at once. On Windows it kept trying for minutes, with
+  no message, in the commands, the server and the backup. The API answers `STORAGE_NOT_WRITABLE`.
+- `mcda new` and `mcda duplicate` refuse an output file that already exists. Both used to replace it, so
+  `mcda duplicate p.json -o p.json` lost the original. `evaluate`, `compare-methods`, `sensitivity` and
+  `feasibility` refuse to write a result over the project it came from.
+- Saving or deleting a project file that is read-only or open in another program gives a plain error instead
+  of a traceback, or a bare server error in the app. The stored file is unchanged.
+- A screening report asked for over the API for a project with criteria and no alternatives no longer fails
+  with a server error.
+- An empty title or name is a one-line error instead of a traceback. `mcda serve --store` given a file says so
+  before it announces an address, and says when it creates a new library.
+
 ## 0.1.1 — 20 December 2026
 
 ### Post-release fixes and documentation

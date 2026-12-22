@@ -26,8 +26,11 @@ functions keep the same guarantees where Windows can give them and check where i
 
 import errno
 import os
+import secrets
 import stat
 import sys
+import tempfile
+from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -225,6 +228,18 @@ if sys.platform == "win32":
     def link_no_overwrite(source: Path, target: Path, *, follow_symlinks: bool = True) -> None:
         _hard_link(str(source), str(target))
 
+    # ---- temporary files ----------------------------------------------------------------------
+    def temporary_file(directory: Path, prefix: str, suffix: str) -> tuple[int, str]:
+        """``tempfile.mkstemp``, but a folder that refuses new files is an error at once.
+
+        On Windows ``mkstemp`` takes "access denied" for a name already in use and tries again up
+        to ``TMP_MAX`` times, so a write-protected folder looks like a program that has stopped."""
+        for _ in range(100):
+            path = os.path.abspath(directory / f"{prefix}{secrets.token_hex(8)}{suffix}")
+            with suppress(FileExistsError):
+                return os.open(path, os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_BINARY, 0o600), path
+        raise FileExistsError(errno.EEXIST, "No unused temporary file name", str(directory))
+
 else:
     DirHandle = int  # a directory descriptor
 
@@ -301,3 +316,7 @@ else:
             os.link(source, target)
         else:
             os.link(source, target, follow_symlinks=False)
+
+    # ---- temporary files ----------------------------------------------------------------------
+    def temporary_file(directory: Path, prefix: str, suffix: str) -> tuple[int, str]:
+        return tempfile.mkstemp(dir=directory, prefix=prefix, suffix=suffix)

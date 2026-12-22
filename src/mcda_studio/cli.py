@@ -19,7 +19,6 @@ mcda feasibility supplier.json
 
 import json
 import os
-import tempfile
 from collections.abc import Callable
 from pathlib import Path
 from typing import Annotated, Any, Literal, NoReturn
@@ -112,7 +111,12 @@ from mcda_studio.services import questions_service as questions
 from mcda_studio.services import templates
 from mcda_studio.storage import fs_platform
 from mcda_studio.storage import library_backup as backups
-from mcda_studio.storage.json_repository import JsonProjectRepository, save_model, to_json_text
+from mcda_studio.storage.json_repository import (
+    JsonProjectRepository,
+    save_model,
+    save_text,
+    to_json_text,
+)
 from mcda_studio.storage.library_lock import managed_write
 
 app = typer.Typer(
@@ -204,6 +208,9 @@ def main(
 
 FileArg = Annotated[Path, typer.Argument(help="Project JSON file.")]
 OutOpt = Annotated[Path | None, typer.Option("--output", "-o", help="Write here instead.")]
+ResultOpt = Annotated[
+    Path | None, typer.Option("--output", "-o", help="Also write the result to this file.")
+]
 MethodOpt = Annotated[
     str | None,
     typer.Option(help="View another method once; the saved default is unchanged."),
@@ -249,6 +256,10 @@ def _guard[T](fn: Callable[[], T]) -> T:
         _fail(str(exc))
     except McdaError as exc:
         _fail(str(exc))
+    except ValidationError as exc:  # a value typed on the command line that no project may hold
+        first = exc.errors()[0]
+        where = ".".join(str(part) for part in first["loc"]) or "value"
+        _fail(f"{where}: {first['msg']}")
 
 
 def _edit(path: Path, output: Path | None, change: Callable[[Project], Project]) -> None:
@@ -263,19 +274,30 @@ def _edit(path: Path, output: Path | None, change: Callable[[Project], Project])
     console.print(f"saved [bold]{escape(str(target))}[/bold]")
 
 
-def _save_project(project: Project, target: Path) -> Path:
+def _save_new_project(project: Project, target: Path) -> Path:
+    """Save to a new file; an existing one may be the only copy of somebody's work."""
     with managed_write(target):
+        if os.path.lexists(target):
+            _fail(f"{target} already exists; choose a new file name")
         return repo.save(project, target)
 
 
-def _save_result(result: Any, target: Path) -> None:
+def _refuse_the_project(target: Path, project_file: Path) -> None:
+    """A result written over the project it was computed from would destroy the project."""
+    if target.exists() and project_file.exists() and target.samefile(project_file):
+        _fail(f"{target} is the project itself; choose another file for the result")
+
+
+def _save_result(result: Any, target: Path, project_file: Path) -> None:
+    _refuse_the_project(target, project_file)
     with managed_write(target):
         save_model(result, target)
 
 
-def _save_text(text: str, target: Path) -> None:
+def _save_text(text: str, target: Path, project_file: Path) -> None:
+    _refuse_the_project(target, project_file)
     with managed_write(target):
-        target.write_text(text, encoding="utf-8", newline="\n")
+        save_text(text, target)
 
 
 def _load_dossier(path: Path) -> EvidenceDossier:
@@ -288,7 +310,7 @@ def _load_dossier(path: Path) -> EvidenceDossier:
 def _new_file(target: Path, contents: str) -> None:
     """Publish a complete file without replacing an existing path."""
     with managed_write(target):
-        fd, name = tempfile.mkstemp(dir=target.parent, prefix=f".{target.name}.", suffix=".tmp")
+        fd, name = fs_platform.temporary_file(target.parent, f".{target.name}.", ".tmp")
         temporary = Path(name)
         try:
             with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
@@ -403,9 +425,7 @@ def evidence_preview(
 def evidence_compile(
     file: FileArg,
     dossier: Annotated[Path, typer.Argument(help="Evidence dossier JSON.")],
-    output: Annotated[
-        Path, typer.Option("--output", "-o", help="New project file; never overwritten.")
-    ],
+    output: Annotated[Path, typer.Option("--output", "-o", help="New file; never overwritten.")],
     review_digest: Annotated[str, typer.Option(help="Digest from the reviewed preview.")],
 ) -> None:
     """Write a new project from a reviewed preview; existing files are never overwritten."""
@@ -1321,7 +1341,7 @@ def report_brief(
 @app.command()
 def new(
     title: Annotated[str, typer.Argument(help="Project title.")],
-    output: Annotated[Path, typer.Option("--output", "-o", help="Where to write the project.")],
+    output: Annotated[Path, typer.Option("--output", "-o", help="New file; never overwritten.")],
     method: Annotated[str, typer.Option(help="MCDA method.")] = "mavt",
     template: Annotated[str, typer.Option(help="blank or supplier-selection.")] = "blank",
 ) -> None:
@@ -1332,7 +1352,7 @@ def new(
         return p.model_copy(update={"analysis": p.analysis.model_copy(update={"method": method})})
 
     project = _guard(build)
-    _guard(lambda: _save_project(project, output))
+    _guard(lambda: _save_new_project(project, output))
     console.print(f"created [bold]{output}[/bold] ({template} template, method {method})")
 
 
@@ -1400,7 +1420,7 @@ def _print_break_even(report: Any) -> None:
 @app.command()
 def evaluate(
     file: FileArg,
-    output: OutOpt = None,
+    output: ResultOpt = None,
     profile: Annotated[str | None, typer.Option(help="Weight profile id.")] = None,
     scenario: Annotated[str | None, typer.Option(help="Scenario id.")] = None,
     method: MethodOpt = None,
@@ -1472,7 +1492,7 @@ def evaluate(
     with weight_samples.supplied(supplied):
         result = _guard(lambda: svc.evaluate_project(project, cfg))
     if output:
-        _guard(lambda: _save_result(result, output))
+        _guard(lambda: _save_result(result, output, file))
     if break_even:
         _print_break_even(report)
     if as_json:
@@ -1703,7 +1723,7 @@ def compare_methods(
     ] = None,
     profile: Annotated[str | None, typer.Option(help="Weight profile id.")] = None,
     scenario: Annotated[str | None, typer.Option(help="Scenario id.")] = None,
-    output: OutOpt = None,
+    output: ResultOpt = None,
 ) -> None:
     """Every method's own reading of the model, side by side; never a combined score."""
     project = _guard(lambda: repo.load(file))
@@ -1763,7 +1783,7 @@ def compare_methods(
     console.print(f"[dim]{agreement.context}[/dim]")
     _print_feasibility_beside(project)
     if output:
-        _guard(lambda: _save_result(result, output))
+        _guard(lambda: _save_result(result, output, file))
         console.print(f"comparison written to [bold]{output}[/bold]")
 
 
@@ -1774,7 +1794,7 @@ def sensitivity(
     all_nodes: Annotated[bool, typer.Option("--all", help="Analyse every eligible node.")] = False,
     steps: Annotated[int, typer.Option(help="Grid points over [0, 1].")] = 101,
     method: MethodOpt = None,
-    output: OutOpt = None,
+    output: ResultOpt = None,
 ) -> None:
     """One-way weight sensitivity: crossovers, first winner changes and, when sorting, the first
     class changes."""
@@ -1832,10 +1852,10 @@ def sensitivity(
     if output:
         payload: Any = results[0] if not all_nodes else None
         if payload is not None:
-            _guard(lambda: _save_result(payload, output))
+            _guard(lambda: _save_result(payload, output, file))
         else:
             text = json.dumps([r.model_dump(mode="json") for r in results], indent=2) + "\n"
-            _guard(lambda: _save_text(text, output))
+            _guard(lambda: _save_text(text, output, file))
         console.print(f"written to [bold]{output}[/bold]")
 
 
@@ -1863,12 +1883,12 @@ def compare(
 @app.command()
 def duplicate(
     file: FileArg,
-    output: Annotated[Path, typer.Option("--output", "-o", help="New project file.")],
+    output: Annotated[Path, typer.Option("--output", "-o", help="New file; never overwritten.")],
     title: Annotated[str | None, typer.Option(help="Title for the copy.")] = None,
 ) -> None:
     """Copy a project (new id) without touching the original."""
     project = _guard(lambda: repo.load(file))
-    _guard(lambda: _save_project(ps.duplicate_project(project, title), output))
+    _guard(lambda: _save_new_project(ps.duplicate_project(project, title), output))
     console.print(f"duplicated to [bold]{output}[/bold]")
 
 
@@ -2436,7 +2456,7 @@ def requirement_clear(file: FileArg, output: OutOpt = None) -> None:
 
 
 @app.command("feasibility")
-def feasibility_check(file: FileArg, output: OutOpt = None) -> None:
+def feasibility_check(file: FileArg, output: ResultOpt = None) -> None:
     """Pass, fail or unknown per alternative and requirement; rankings are not changed."""
     project = _guard(lambda: repo.load(file))
     result = _guard(lambda: feasibility.check_feasibility(project))
@@ -2454,7 +2474,7 @@ def feasibility_check(file: FileArg, output: OutOpt = None) -> None:
     for d in result.diagnostics:
         console.print(f"[dim]{d.severity.value}: {escape(d.message)}[/dim]")
     if output:
-        _guard(lambda: _save_result(result, output))
+        _guard(lambda: _save_result(result, output, file))
         console.print(f"feasibility written to [bold]{output}[/bold]")
 
 
@@ -2665,9 +2685,15 @@ def serve(
                 )
             err_console.print("[yellow]note:[/yellow] GUI assets missing; serving API only.")
         url_host = f"[{host}]" if ":" in host else host
-        console.print(
-            f"Serving at http://{url_host}:{port} (projects: {application.state.store.root})"
-        )
+        root = application.state.store.root
+        if root.exists() and not root.is_dir():
+            _fail(
+                f"Cannot write project library {root}: it is a file; --store takes the folder "
+                "that holds the project files"
+            )
+        if not root.exists():
+            console.print(f"creating a new project library in {escape(str(root))}")
+        console.print(f"Serving at http://{url_host}:{port} (projects: {root})")
         run_server(application, host, port, open_browser)
     except (OSError, ValueError, McdaError) as exc:
         _fail(str(exc))
