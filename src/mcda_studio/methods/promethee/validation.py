@@ -164,7 +164,7 @@ def check_promethee(project: Project) -> list[Issue]:
             )
             continue
         values = coded_measurements(project, entry)
-        if values is None or function_problem(entry.function):
+        if not values or function_problem(entry.function):  # none measured, or no alternatives
             continue
         q = thresholds(entry.function)[0] or 0.0
         spread = max(values) - min(values)

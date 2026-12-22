@@ -473,6 +473,23 @@ def test_a_missing_rating_never_hides_a_failed_mandate(leaf):
     assert "The ranking is unavailable, so no rank is shown." in section
 
 
+@pytest.mark.parametrize("rated", [True, False])
+def test_requirements_with_errors_are_never_reported_as_met(rated):
+    project, dossier = study()
+    data = project.model_dump(mode="json")
+    home = next(r for r in data["requirements"] if r["criterion_id"] == "hq_country")
+    home["allowed"] = [*home["allowed"], "Atlantis"]  # not a label of the scale
+    if not rated:
+        data["performances"] = [
+            p for p in data["performances"] if p["criterion_id"] != "market_size"
+        ]
+    html = screening_report_service.screening_report(
+        type(project).model_validate(data), None, dossier
+    )
+    section = html.split("<h2>Mandate failures</h2>")[1].split("<h2>")[0].strip()
+    assert section == "<p>The requirements have errors, so they are not checked.</p>"
+
+
 def percent_cell(count: int, n: int) -> str:
     """A share of draws as the report shows it, by own code: whole percent, "< 1%" and "> 99%"
     for shares that round to 0 or 100 without being so, then the exact 95 % interval from SciPy,
