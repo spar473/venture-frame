@@ -118,6 +118,13 @@ pinned portable-output hash changes.
   feasibility and starter materials) now say that it cannot be reached, as saving already did. They had
   shown "Failed to fetch".
 
+### Browser protections and testing notes (#88)
+
+- Pages and API answers now tell the browser not to show the app inside another site's frame, not to
+  guess content types, and not to send the app's address to the sites it links to.
+- `testing.md` and `frontend/README.md` say how to leave out the slow Python tests for a quick run, and that
+  the four screenshot comparisons can pass only on Linux.
+
 ## 0.1.1 — 20 December 2026
 
 ### Post-release fixes and documentation

@@ -528,6 +528,22 @@ def served_client(tmp_path: Path, store_dir: Path) -> Iterator[TestClient]:
         yield c
 
 
+def test_every_answer_carries_the_browser_protections(served_client: TestClient) -> None:
+    for method, path, status in (
+        ("GET", "/", 200),
+        ("GET", "/api/health", 200),
+        ("GET", "/api/nope", 404),
+        ("GET", "/missing.js", 404),
+        ("DELETE", "/api/health", 405),
+        ("POST", "/api/projects/import", 422),
+    ):
+        resp = served_client.request(method, path)
+        assert resp.status_code == status, (method, path)
+        assert resp.headers["x-frame-options"] == "DENY"
+        assert resp.headers["x-content-type-options"] == "nosniff"
+        assert resp.headers["referrer-policy"] == "no-referrer"
+
+
 @pytest.mark.parametrize("serve_frontend", [False, True])
 def test_unknown_api_paths_are_404_in_the_standard_error_shape(
     client: TestClient, served_client: TestClient, serve_frontend: bool

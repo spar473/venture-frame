@@ -16,9 +16,9 @@ A refusal uses the ordinary error envelope: HTTP 403, code ``CROSS_ORIGIN_REFUSE
 
 from urllib.parse import urlsplit
 
-from starlette.datastructures import Headers
+from starlette.datastructures import Headers, MutableHeaders
 from starlette.responses import JSONResponse
-from starlette.types import ASGIApp, Receive, Scope, Send
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from mcda_studio.api.errors import body
 
@@ -73,6 +73,33 @@ def refusal(scope: Scope) -> str | None:
     if origin is not None and not _trusted_origin(origin.strip(), _serving_port(scope, headers)):
         return f"Origin {origin!r} is not this server"
     return None
+
+
+#: Sent with every page, asset and API answer: no other site may show the app in a frame (and so
+#: trick a click on it), a browser never guesses a different content type, and links to sources do
+#: not send this server's address.
+BROWSER_HEADERS = {
+    "X-Frame-Options": "DENY",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+}
+
+
+class BrowserHeaders:
+    """Pure ASGI middleware that adds ``BROWSER_HEADERS`` and changes nothing else."""
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        async def send_with_headers(message: Message) -> None:
+            if message["type"] == "http.response.start":
+                headers = MutableHeaders(scope=message)
+                for name, value in BROWSER_HEADERS.items():
+                    headers[name] = value
+            await send(message)
+
+        await self.app(scope, receive, send_with_headers)
 
 
 class CrossOriginGuard:
