@@ -108,8 +108,8 @@ print them. Domain content belongs in data, never in engine logic.
 3. **Optional notes.** `--note-file FILE` (UTF-8, one statement per line, blank lines skipped) and
    the API's optional `notes` list append statements to the box. At most 20 lines of at most 300
    characters each; an empty note or a longer one is refused (exit code, or HTTP 422), never cut.
-   Every line is HTML-escaped. The application's button sends none, and no project, sidecar or
-   other schema changes. The number of notes is recorded in the footer's generation options.
+   Every line is HTML-escaped. The application sends the lines typed beside its button (since
+   #93), stores none of them, and no project, sidecar or other schema changes. The number of notes is recorded in the footer's generation options.
 4. **The judgement count** is documented as a convention and worded as two figures (above).
 5. **Goldens.** The venture golden is regenerated and a second golden, for the supplier
    qualification example (no dossier), is added, with a test that no venture phrase ("investment",

@@ -303,7 +303,9 @@ overall value is a preference value and never a probability or forecast, and it 
 information recorded in the project and its evidence. With an evidence dossier it also says how many
 ratings rest on judgement alone, as two figures such as "71 of 128 scored ratings (71 of 112
 qualitative or ordinal ratings)"; a claim counts as judgement when its source description begins
-with "Judgement". The report has no date unless you give one. It is blocked during a what-if trial:
+with "Judgement". The report has no date unless you give one: beside the button you can
+type a date, and notes to print in the "Read this first" box. Both are for that file only and are not
+saved in the project. The memo takes a date too. The report is blocked during a what-if trial:
 Reset first. From the command line:
 
 ```sh
@@ -312,7 +314,7 @@ mcda report screening PROJECT --note-file notes.txt --out report.html
 ```
 
 A note file adds your own statements to the box: plain UTF-8 text, one statement per line, at most
-20 lines of 300 characters, shown as written (never as markup). The Download button adds none.
+20 lines of 300 characters, shown as written (never as markup). The notes box beside the Download button takes the same lines.
 
 The closest change in it is one weight at a time, and the report is a snapshot, not a decision
 record. See the [design note](design/screening-report.md).

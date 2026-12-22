@@ -38,6 +38,20 @@ it("downloads the chosen company's memo with the product wording, the dossier an
   expect(save.mock.calls[0]?.[1]).toBe("brief-b.html");
 });
 
+it("sends a memo date only when the user chose one", async () => {
+  const request = vi.spyOn(api, "exportAlternativeBrief").mockImplementation(file);
+  vi.spyOn(downloads, "saveDownload").mockImplementation(() => undefined);
+  render(<MemoButton project={project} context={context} trial={{ active: false, generation: 0 }}/>);
+  const button = screen.getByRole("button", { name: "Download screening memo" });
+  fireEvent.click(button);
+  await waitFor(() => expect(request).toHaveBeenCalledTimes(1)); await waitFor(() => expect(button).toBeEnabled());
+  expect("generated_on" in (request.mock.calls[0]?.[0] ?? {})).toBe(false);
+  fireEvent.change(screen.getByLabelText("Memo date (optional)"), { target: { value: "2026-12-23" } });
+  fireEvent.click(button);
+  await waitFor(() => expect(request).toHaveBeenCalledTimes(2));
+  expect(request.mock.calls[1]?.[0].generated_on).toBe("2026-12-23");
+});
+
 it("sends a chosen decision record file as its own text, for Python to verify", async () => {
   const request = vi.spyOn(api, "exportAlternativeBrief").mockImplementation(file);
   vi.spyOn(downloads, "saveDownload").mockImplementation(() => undefined);
@@ -60,4 +74,15 @@ it("refuses a file that is not JSON and is disabled during a what-if trial", asy
   rerender(<MemoButton project={project} context={context} trial={{ active: true, generation: 1 }}/>);
   const button = screen.getByRole("button", { name: "Download screening memo" });
   expect(button).toBeDisabled(); fireEvent.click(button); expect(request).not.toHaveBeenCalled();
+});
+
+it("asks for a half-typed date to be finished instead of leaving it out", () => {
+  const request = vi.spyOn(api, "exportAlternativeBrief").mockImplementation(file);
+  render(<MemoButton project={project} context={context} trial={{ active: false, generation: 0 }}/>);
+  const field = screen.getByLabelText("Memo date (optional)");
+  // jsdom has no half-typed state; a browser reports it as an empty value with badInput set.
+  Object.defineProperty(field, "validity", { value: { badInput: true } });
+  fireEvent.click(screen.getByRole("button", { name: "Download screening memo" }));
+  expect(screen.getByRole("alert")).toHaveTextContent("Finish or clear the date first.");
+  expect(request).not.toHaveBeenCalled();
 });

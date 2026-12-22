@@ -163,6 +163,13 @@ pinned portable-output hash changes.
 - Messages point to **Model checks**, the panel's real name (they said "Problems panel"), and the two optional
   file inputs in **Open Questions** no longer run into each other.
 
+### Date and notes on the downloaded report (#93)
+
+- Beside **Download screening report** you can type a date and notes, one per line, for that file; the memo
+  takes a date. Before, only the command line could. Both start empty, so the files stay reproducible, and
+  neither is saved in the project. They stay while the project is open, and a half-typed date is refused
+  instead of left out.
+
 ## 0.1.1 — 20 December 2026
 
 ### Post-release fixes and documentation

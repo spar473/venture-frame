@@ -284,7 +284,7 @@ export const api = {
     return { blob: await response.blob(), filename };
   },
   // Read-only: one self-contained HTML screening report. Python writes every number.
-  exportScreeningReport: async (body: { project: Project; configuration: AnalysisConfiguration; dossier?: unknown; include_incomplete_bounds?: boolean }, expectedFingerprint: string, signal?: AbortSignal) => {
+  exportScreeningReport: async (body: { project: Project; configuration: AnalysisConfiguration; dossier?: unknown; include_incomplete_bounds?: boolean; generated_on?: string; notes?: string[] }, expectedFingerprint: string, signal?: AbortSignal) => {
     const response = await reach("/api/screening-report", { method: "POST", signal,
       headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     if (response.headers.get("X-Project-Fingerprint") !== expectedFingerprint)
@@ -297,7 +297,7 @@ export const api = {
   },
   // Read-only: one self-contained HTML brief about one alternative. Python writes every number,
   // and verifies a supplied decision record before showing it.
-  exportAlternativeBrief: async (body: { project: Project; configuration: AnalysisConfiguration; alternative_id: string; dossier?: unknown; decision?: unknown; decision_text?: string; wording?: { title: string; framing: string; not_assessed: string[]; tag_labels?: Record<string, string> } }, expectedFingerprint: string, signal?: AbortSignal) => {
+  exportAlternativeBrief: async (body: { project: Project; configuration: AnalysisConfiguration; alternative_id: string; dossier?: unknown; decision?: unknown; decision_text?: string; generated_on?: string; wording?: { title: string; framing: string; not_assessed: string[]; tag_labels?: Record<string, string> } }, expectedFingerprint: string, signal?: AbortSignal) => {
     const response = await reach("/api/alternative-brief", { method: "POST", signal,
       headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     if (response.headers.get("X-Project-Fingerprint") !== expectedFingerprint)
