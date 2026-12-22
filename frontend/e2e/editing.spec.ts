@@ -105,6 +105,28 @@ test.describe("unsaved changes", () => {
     await expect(saveState(page)).toHaveText("All changes saved");
   });
 
+  for (const exit of ["the browser's Back", "the Projects link"]) {
+    test(`a double click on Save and leave after ${exit} leaves once`, async ({ page, request }) => {
+      const { id } = await freshProject(request);
+      await page.route(`**/api/projects/${id}`, async route => {
+        if (route.request().method() === "PUT") await new Promise(done => setTimeout(done, 300));
+        await route.continue();
+      });
+      await page.goto("/");
+      await page.locator(`a.project-link[href="#/p/${id}"]`).click();
+      await expect(saveState(page)).toHaveText("All changes saved");
+      await renameFirstAlternative(page, "Twice");
+      if (exit === "the Projects link") await page.getByRole("button", { name: "← Projects" }).click();
+      else await page.goBack();
+      await dialog(page, "Unsaved changes").getByRole("button", { name: "Save and leave" }).dblclick();
+      await expect(page.getByRole("heading", { name: "Projects", exact: true })).toBeVisible();
+      await page.waitForTimeout(800); // a second leave would arrive after the second save
+      expect(["", "#/"]).toContain(new URL(page.url()).hash);
+      await expect(page.getByRole("heading", { name: "Projects", exact: true })).toBeVisible();
+      expect((await storedFile(request, id)).toString()).toContain("Twice");
+    });
+  }
+
   test("the start page and method comparison fit a narrow window", async ({ page, request }) => {
     const { id } = await freshProject(request);
     await page.setViewportSize({ width: 390, height: 800 });
