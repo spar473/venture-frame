@@ -182,12 +182,16 @@ def _group_check(
     )  # fmt: skip
     ratings = {c: profile.judgements.get(c) for c in children}
     complete = all(r is not None for r in ratings.values())
-    total = math.fsum(r for r in ratings.values() if r is not None)
     rated = {c: r for c, r in ratings.items() if r is not None}
+    findings: list[str] = []
+    try:
+        total = math.fsum(rated.values())
+    except OverflowError:
+        total = 0.0  # no shares; validation reports the same ratings as INVALID_JUDGEMENT
+        findings.append("The swing ratings are too large to add up.")
     swing = {c: r / total for c, r in rated.items()} if complete and total > 0 else {}
     held = [c for c, r in rated.items() if r == 0.0]
     ranked = [c for c in children if c not in held]
-    findings: list[str] = []
 
     # order
     order = list(record.order)

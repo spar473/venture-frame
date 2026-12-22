@@ -121,7 +121,18 @@ def check_judgements(
                 group_ok = False
                 continue
             ratings.append(float(raw))
-        if group_ok and math.fsum(ratings) <= 0.0:
+        if not group_ok:
+            continue
+        try:
+            total = math.fsum(ratings)
+        except OverflowError:
+            err(
+                "INVALID_JUDGEMENT",
+                f"the swing ratings under {group} are too large to add up",
+                f"{prefix}judgements",
+            )
+            continue
+        if total <= 0.0:
             err(
                 "ZERO_SUM_JUDGEMENTS",
                 f"all swing ratings under {group} are zero",

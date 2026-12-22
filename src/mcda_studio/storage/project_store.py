@@ -286,7 +286,13 @@ class ProjectStore:
             ) from None
         except fs_platform.NotRegularFileError:  # Windows: refused before opening
             raise InvalidTrashEntryError("Deleted entry is not a regular file.") from None
-        except (OSError, UnicodeError, ValueError, ProjectLoadError, ModelStructureError) as exc:
+        except (
+            OSError,
+            ValueError,
+            RecursionError,
+            ProjectLoadError,
+            ModelStructureError,
+        ) as exc:
             raise UnreadableTrashEntryError(
                 f"Cannot read deleted entry; recovery data retained: {exc}"
             ) from exc

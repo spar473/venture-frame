@@ -102,6 +102,14 @@ pinned portable-output hash changes.
 - A company whose own ratings are complete now reads "all rated; others have unknown ratings" instead
   of "0 ratings unknown". Memos of fully rated projects, and the published ones, are unchanged.
 
+### One damaged file no longer hides the whole library (#86)
+
+- Some malformed project files (a list replaced by a number, very deep nesting, an integer thousands of
+  digits long, or text that is not valid Unicode) made the Projects list, Recently deleted, backup or
+  import fail with a server error. Each is now reported as unreadable by name, and the rest still load.
+- Swing ratings too large to add up are reported as an invalid judgement instead of a server error. An
+  import that failed this way had already saved the file.
+
 ## 0.1.1 — 20 December 2026
 
 ### Post-release fixes and documentation
