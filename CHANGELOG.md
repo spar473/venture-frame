@@ -199,7 +199,9 @@ pinned portable-output hash changes.
 - **Present** no longer clears a typed decision or unexported calculation changes.
 - Changes typed in Requirements, Classes, Uncertainty, Outranking or Pairwise but not applied stay when you
   open another tab. The header names the tab, and closing the project asks first. **Save and leave** then opens
-  that tab, because only you can decide to apply or cancel them.
+  that tab, because only you can decide to apply or cancel them. When criteria or alternatives change
+  meanwhile, typed entries about the ones that remain are kept.
+- **Ctrl+S** first stores the field you are typing in.
 - In **Judgement**, Tab moves to the next reason and keeps what you type there. **Elicited on** is stored when the
   date is finished; it used to store the year 0002 after the first digit.
 - After an undo that changes the tree, **Uncertainty** no longer labels a group with another group's name and

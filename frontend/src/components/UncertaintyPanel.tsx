@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { Distribution, Issue, Operation, Project, SmaaModel } from "../api/types";
 import { buildTree, flatten, isLeaf } from "../model/tree";
 import { canonical, type AnalysisContext } from "../state/analysisContext";
-import { useDraft } from "../state/unapplied";
+import { useApply, useDraft } from "../state/unapplied";
 import { useMethodIssues } from "../state/useMethodIssues";
 import { ConfirmDialog } from "./ui";
 import { IssueText } from "./IssueText";
@@ -101,20 +101,27 @@ export function UncertaintyPanel({ project, context, busy, apply, onUnapplied }:
   onUnapplied?: (unapplied: boolean) => void;
 }) {
   const saved = project.smaa ?? null;
-  // A new saved section or changed groups (apply, undo, reload) restart the draft from them.
-  const key = canonical([saved, siblingGroups(project).map((g) => [g.parent, g.children])]);
-  return <UncertaintyEditor key={key} project={project} context={context} busy={busy} apply={apply} onUnapplied={onUnapplied} saved={saved}/>;
+  return <UncertaintyEditor project={project} context={context} busy={busy} apply={apply} onUnapplied={onUnapplied} saved={saved}/>;
 }
 
 function UncertaintyEditor({ project, context, busy, apply, onUnapplied, saved }: {
   project: Project; context: AnalysisContext; busy: boolean; apply: (ops: Operation[]) => Promise<boolean>;
   onUnapplied: ((unapplied: boolean) => void) | undefined; saved: SmaaModel | null;
 }) {
-  const [draft, setDraft] = useState<Draft>(() => draftOf(saved, project));
-  const [adding, setAdding] = useState({ alternative: project.alternatives[0]?.id ?? "", criterion: "" });
+  const leaves = flatten(buildTree(project.criteria)).map((e) => e.node).filter((n) => isLeaf(project.criteria, n.id));
+  const alternatives = project.alternatives.map((a) => a.id);
+  const { draft, setDraft, restart, edited } = useDraft({ saved, basis: project, fresh: (p) => draftOf(saved, p),
+    structure: [siblingGroups(project).map((g) => [g.parent, g.children]), leaves.map((l) => l.id), alternatives],
+    // A cell stays while its alternative and criterion exist, a group while it has the same children.
+    carry: (d, next) => ({
+      cells: d.cells.filter((c) => alternatives.includes(c.alternative) && leaves.some((l) => l.id === c.criterion)),
+      groups: next.groups.map((group) => d.groups.find((g) => g.parent === group.parent &&
+        canonical(Object.keys(g.intervals)) === canonical(Object.keys(group.intervals))) ?? group),
+    }) });
+  const [chosen, setAdding] = useState({ alternative: "", criterion: "" });
+  const adding = { ...chosen, alternative: alternatives.includes(chosen.alternative) ? chosen.alternative : alternatives[0] ?? "" };
   const [confirmRemove, setConfirmRemove] = useState(false);
   const issues = useMethodIssues(project, context, SMAA, smaaIssue);
-  const leaves = flatten(buildTree(project.criteria)).map((e) => e.node).filter((n) => isLeaf(project.criteria, n.id));
   const criterionName = (id: string) => project.criteria.find((c) => c.id === id)?.name ?? id;
   const alternativeName = (id: string) => project.alternatives.find((a) => a.id === id)?.name ?? id;
   const labelled = (id: string) => { const s = project.criteria.find((c) => c.id === id)?.scale; return s?.type === "categorical" || s?.type === "ordinal"; };
@@ -122,9 +129,9 @@ function UncertaintyEditor({ project, context, busy, apply, onUnapplied, saved }
   const model = modelOf(draft, cellName, criterionName);
   const empty = draftOf(null, project);
   const changed = typeof model === "string" || canonical(model) !== canonical(saved ?? modelOf(empty, cellName, criterionName));
-  const { applying, applyDraft } = useDraft(changed && canonical(draft) !== canonical(draftOf(saved, project)), apply, onUnapplied);
+  const { applying, applyDraft } = useApply(changed && edited, apply, onUnapplied);
   const set = (patch: (d: Draft) => void) => setDraft((d) => { const next = structuredClone(d); patch(next); return next; });
-  const criterion = adding.criterion || leaves[0]?.id || "";
+  const criterion = leaves.some((l) => l.id === adding.criterion) ? adding.criterion : leaves[0]?.id ?? "";
   const taken = draft.cells.some((c) => c.alternative === adding.alternative && c.criterion === criterion);
 
   return <section className="panel uncertainty-editor" aria-label="Uncertainty" inert={applying}>
@@ -217,7 +224,7 @@ function UncertaintyEditor({ project, context, busy, apply, onUnapplied, saved }
     <p>
       <button type="button" className="primary" disabled={busy || !changed || typeof model === "string"}
         onClick={() => { if (typeof model !== "string") void applyDraft([{ op: "set_smaa_model", smaa: model }]); }}>Apply uncertainty</button>{" "}
-      <button type="button" disabled={!changed} onClick={() => setDraft(draftOf(saved, project))}>Cancel changes</button>{" "}
+      <button type="button" disabled={!changed} onClick={restart}>Cancel changes</button>{" "}
       <button type="button" disabled={busy || saved === null} onClick={() => setConfirmRemove(true)}>Remove all uncertainty</button>
     </p>
     <h3>Checks on the saved uncertainty</h3>

@@ -116,9 +116,9 @@ export function ElicitationPanel({ project, context, busy, apply }: {
 
     <fieldset className="elicitation-record form-narrow" aria-label="Who and how sure">
       <legend>Who and how sure</legend>
-      <Field label="Elicited by"><CommitText label="Elicited by" value={record?.elicited_by ?? ""}
+      <Field label="Elicited by"><CommitText key={profile.id} label="Elicited by" value={record?.elicited_by ?? ""}
         onCommit={(v) => edit((r) => { r.elicited_by = v; })}/></Field>
-      <Field label="Elicited on" htmlFor="elicited-on"><CommitDate id="elicited-on" label="Elicited on"
+      <Field label="Elicited on" htmlFor="elicited-on"><CommitDate key={profile.id} id="elicited-on" label="Elicited on"
         value={record?.elicited_on ?? ""} onCommit={(v) => edit((r) => { r.elicited_on = v || null; })}/></Field>
       <Field label="Conviction" htmlFor="elicitation-conviction" hint="How far the swing ratings could reasonably move. It becomes rating intervals by a stated rule.">
         <select id="elicitation-conviction" aria-label="Conviction" disabled={busy} value={record?.conviction ?? ""}
@@ -126,7 +126,7 @@ export function ElicitationPanel({ project, context, busy, apply }: {
           <option value="">Not stated</option>
           {CONVICTIONS.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
         </select></Field>
-      <Field label="Note"><CommitText label="Note" multiline value={record?.note ?? ""}
+      <Field label="Note"><CommitText key={profile.id} label="Note" multiline value={record?.note ?? ""}
         onCommit={(v) => edit((r) => { r.note = v; })}/></Field>
       {record && <p><button type="button" disabled={busy} onClick={() => void save(null)}>Clear the record</button></p>}
     </fieldset>

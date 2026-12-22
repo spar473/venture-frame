@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { Issue, Operation, PreferenceFunction, Project, PrometheeCriterion, PrometheeModel } from "../api/types";
 import { buildTree, flatten, isLeaf } from "../model/tree";
 import { canonical, type AnalysisContext } from "../state/analysisContext";
-import { useDraft } from "../state/unapplied";
+import { useApply, useDraft } from "../state/unapplied";
 import { useMethodIssues } from "../state/useMethodIssues";
 import { ConfirmDialog } from "./ui";
 import { IssueText } from "./IssueText";
@@ -74,23 +74,25 @@ export function OutrankingPanel({ project, context, busy, apply, onUnapplied }: 
   onUnapplied?: (unapplied: boolean) => void;
 }) {
   const saved = project.promethee ?? null;
-  // A new saved section or a changed tree (apply, undo, reload) restarts the draft from them.
-  const key = canonical([saved, leavesOf(project).map((l) => [l.id, l.scale?.labels ?? []])]);
-  return <OutrankingEditor key={key} project={project} context={context} busy={busy} apply={apply} onUnapplied={onUnapplied} saved={saved}/>;
+  return <OutrankingEditor project={project} context={context} busy={busy} apply={apply} onUnapplied={onUnapplied} saved={saved}/>;
 }
 
 function OutrankingEditor({ project, context, busy, apply, onUnapplied, saved }: {
   project: Project; context: AnalysisContext; busy: boolean; apply: (ops: Operation[]) => Promise<boolean>;
   onUnapplied: ((unapplied: boolean) => void) | undefined; saved: PrometheeModel | null;
 }) {
-  const [rows, setRows] = useState<DraftRow[]>(() => draftOf(saved, project));
+  const { draft: rows, setDraft: setRows, restart, edited } = useDraft({ saved, basis: project,
+    structure: leavesOf(project).map((l) => [l.id, labelsOf(l.scale)]), fresh: (p) => draftOf(saved, p),
+    // A row keeps its typed entries while its criterion still exists with the same labels.
+    carry: (d, next) => next.map((row) => d.find((r) => r.criterion === row.criterion &&
+      canonical(Object.keys(r.codes)) === canonical(Object.keys(row.codes))) ?? row) });
   const [showUnweighted, setShowUnweighted] = useState(false);
   const [confirmRemove, setConfirmRemove] = useState(false);
   const issues = useMethodIssues(project, context, PROMETHEE, prometheeIssue);
   const leaves = leavesOf(project);
   const model = modelOf(rows, project);
   const changed = typeof model === "string" || canonical(model) !== canonical(saved);
-  const { applying, applyDraft } = useDraft(changed && canonical(rows) !== canonical(draftOf(saved, project)), apply, onUnapplied);
+  const { applying, applyDraft } = useApply(changed && edited, apply, onUnapplied);
   const set = (i: number, patch: (r: DraftRow) => void) => setRows((all) => { const next = structuredClone(all); const row = next[i]; if (row) patch(row); return next; });
 
   return <section className="panel outranking-editor" aria-label="Outranking" inert={applying}>
@@ -134,7 +136,7 @@ function OutrankingEditor({ project, context, busy, apply, onUnapplied, saved }:
     <p>
       <button type="button" className="primary" disabled={busy || !changed || typeof model === "string" || leaves.length === 0}
         onClick={() => { if (typeof model !== "string") void applyDraft([{ op: "set_promethee_model", promethee: model }]); }}>Apply outranking inputs</button>{" "}
-      <button type="button" disabled={!changed} onClick={() => setRows(draftOf(saved, project))}>Cancel changes</button>{" "}
+      <button type="button" disabled={!changed} onClick={restart}>Cancel changes</button>{" "}
       <button type="button" disabled={busy || saved === null} onClick={() => setConfirmRemove(true)}>Remove all outranking inputs</button>
     </p>
     <h3>Checks on the saved inputs</h3>

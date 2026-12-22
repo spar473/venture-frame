@@ -2,7 +2,7 @@ import { Caveat } from "./InfoDisclosure";
 import { useState } from "react";
 import type { Issue, Operation, Project, SortingModel } from "../api/types";
 import { canonical, type AnalysisContext } from "../state/analysisContext";
-import { useDraft } from "../state/unapplied";
+import { useApply, useDraft } from "../state/unapplied";
 import { useMethodIssues } from "../state/useMethodIssues";
 import { ConfirmDialog } from "./ui";
 import { IssueText } from "./IssueText";
@@ -51,20 +51,19 @@ export function ClassesPanel({ project, context, busy, apply, onUnapplied }: {
   onUnapplied?: (unapplied: boolean) => void;
 }) {
   const saved = project.sorting ?? null;
-  // A new saved section (apply, undo, reload) restarts the draft from it.
-  return <ClassesEditor key={canonical(saved)} project={project} context={context} busy={busy} apply={apply} onUnapplied={onUnapplied} saved={saved}/>;
+  return <ClassesEditor project={project} context={context} busy={busy} apply={apply} onUnapplied={onUnapplied} saved={saved}/>;
 }
 
 function ClassesEditor({ project, context, busy, apply, onUnapplied, saved }: {
   project: Project; context: AnalysisContext; busy: boolean; apply: (ops: Operation[]) => Promise<boolean>;
   onUnapplied: ((unapplied: boolean) => void) | undefined; saved: SortingModel | null;
 }) {
-  const [draft, setDraft] = useState<Draft>(() => draftOf(saved));
+  const { draft, setDraft, restart, edited } = useDraft({ saved, structure: null, basis: saved, fresh: draftOf, carry: (d) => d });
   const [confirmRemove, setConfirmRemove] = useState(false);
   const issues = useMethodIssues(project, context, SORTING, sortingIssue);
   const model = modelOf(draft);
   const changed = typeof model === "string" || canonical(model) !== canonical(saved ?? { classes: [], audit: null });
-  const { applying, applyDraft } = useDraft(changed && canonical(draft) !== canonical(draftOf(saved)), apply, onUnapplied);
+  const { applying, applyDraft } = useApply(changed && edited, apply, onUnapplied);
   const set = (patch: (d: Draft) => Draft) => setDraft((d) => patch(structuredClone(d)));
   const lowestIndex = draft.classes.length - 1;
 
@@ -126,7 +125,7 @@ function ClassesEditor({ project, context, busy, apply, onUnapplied, saved }: {
     <p>
       <button type="button" className="primary" disabled={busy || !changed || typeof model === "string"}
         onClick={() => { if (typeof model !== "string") void applyDraft([{ op: "set_sorting_model", sorting: model }]); }}>Apply classes</button>{" "}
-      <button type="button" disabled={!changed} onClick={() => setDraft(draftOf(saved))}>Cancel changes</button>{" "}
+      <button type="button" disabled={!changed} onClick={restart}>Cancel changes</button>{" "}
       <button type="button" disabled={busy || saved === null} onClick={() => setConfirmRemove(true)}>Remove all classes</button>
     </p>
     <h3>Checks on the saved classes</h3>

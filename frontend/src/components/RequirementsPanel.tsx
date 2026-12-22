@@ -3,7 +3,7 @@ import { api } from "../api/client";
 import type { CriterionNode, Operation, Project, Requirement } from "../api/types";
 import { buildTree, flatten, isLeaf } from "../model/tree";
 import { canonical } from "../state/analysisContext";
-import { useDraft } from "../state/unapplied";
+import { useApply, useDraft } from "../state/unapplied";
 import { useAnalysisRequest } from "../state/useAnalysisRequest";
 import { FeasibilityView } from "./results/FeasibilityView";
 import { ConfirmDialog } from "./ui";
@@ -53,7 +53,7 @@ export function RequirementsPanel({ project, busy, apply, onUnapplied }: {
   onUnapplied?: (unapplied: boolean) => void;
 }) {
   const saved = project.requirements ?? null;
-  return <RequirementsEditor key={canonical(saved)} project={project} busy={busy} apply={apply} onUnapplied={onUnapplied} saved={saved}/>;
+  return <RequirementsEditor project={project} busy={busy} apply={apply} onUnapplied={onUnapplied} saved={saved}/>;
 }
 
 function RequirementsEditor({ project, busy, apply, onUnapplied, saved }: {
@@ -61,12 +61,15 @@ function RequirementsEditor({ project, busy, apply, onUnapplied, saved }: {
   onUnapplied: ((unapplied: boolean) => void) | undefined; saved: Requirement[] | null;
 }) {
   const leaves = flatten(buildTree(project.criteria)).map((e) => e.node).filter((n) => isLeaf(project.criteria, n.id));
-  const [rows, setRows] = useState<DraftRow[]>(() => draftOf(saved));
-  const [adding, setAdding] = useState(leaves[0]?.id ?? "");
+  // A draft row goes only with its criterion; applied requirements and other rows stay.
+  const { draft: rows, setDraft: setRows, restart, edited } = useDraft({ saved, structure: leaves.map((l) => l.id), basis: saved, fresh: draftOf,
+    carry: (d) => d.filter((r) => leaves.some((l) => l.id === r.criterion)) });
+  const [chosen, setAdding] = useState("");
+  const adding = leaves.some((l) => l.id === chosen) ? chosen : leaves[0]?.id ?? "";
   const [confirmRemove, setConfirmRemove] = useState(false);
   const model = modelOf(rows, leaves);
   const changed = typeof model === "string" || canonical(model) !== canonical(saved ?? []);
-  const { applying, applyDraft } = useDraft(changed && canonical(rows) !== canonical(draftOf(saved)), apply, onUnapplied);
+  const { applying, applyDraft } = useApply(changed && edited, apply, onUnapplied);
   const set = (i: number, patch: (r: DraftRow) => void) => setRows((all) => { const next = structuredClone(all); const row = next[i]; if (row) patch(row); return next; });
   const draft = typeof model === "string" || model.length === 0 ? null : model;
   const key = canonical({ kind: "feasibility-draft", project: project.id, draft, performances: project.performances, criteria: project.criteria, alternatives: project.alternatives });
@@ -129,7 +132,7 @@ function RequirementsEditor({ project, busy, apply, onUnapplied, saved }: {
     <p>
       <button type="button" className="primary" disabled={busy || !changed || typeof model === "string"}
         onClick={() => { if (typeof model !== "string") void applyDraft([{ op: "set_requirements", requirements: model }]); }}>Apply requirements</button>{" "}
-      <button type="button" disabled={!changed} onClick={() => setRows(draftOf(saved))}>Cancel changes</button>{" "}
+      <button type="button" disabled={!changed} onClick={restart}>Cancel changes</button>{" "}
       <button type="button" disabled={busy || saved === null} onClick={() => setConfirmRemove(true)}>Remove all requirements</button>
     </p>
     <h3>Result of the draft</h3>
