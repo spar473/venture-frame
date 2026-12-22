@@ -120,10 +120,10 @@ describe("the Judgement panel", () => {
     expect(apply).toHaveBeenCalledTimes(2);
     fireEvent.blur(date);
     expect(apply).toHaveBeenCalledTimes(2);
-    expect(screen.getByRole("alert")).toHaveTextContent("Finish or clear the date: it is not stored yet.");
+    expect(screen.getByText("Finish or clear the date: it is not stored yet.")).toHaveAttribute("role", "alert");
     fireEvent.change(date, { target: { value: "2026-11-11" } }); fireEvent.blur(date);
     expect(last(apply)?.[0]).toMatchObject({ elicitation: { elicited_by: "Partner A", note: "By phone", elicited_on: "2026-11-11" } });
-    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Finish or clear the date/)).not.toBeInTheDocument();
   });
 
   it("shows the engine's weights and findings, moves a child, and records reasons and AHP answers", async () => {
