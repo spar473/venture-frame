@@ -267,6 +267,10 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
       const key = e.key.toLowerCase();
       if (key === "s") {
         e.preventDefault();
+        // A field stores its text when it is left. Leave it for a moment, so that what is on the
+        // screen is what gets saved.
+        const field = document.activeElement;
+        if (field instanceof HTMLElement && isTextTarget(field)) { field.blur(); field.focus(); }
         void saveCurrent();
       } else if (key === "z" && !isTextTarget(e.target) && !functionEditor) {
         e.preventDefault();
@@ -650,7 +654,7 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
       {state.conflict && (
         <ConfirmDialog
           title="This project was changed elsewhere"
-          message="The stored project is no longer the version you started from (it was saved by another window or program). Saving now would overwrite that work, so nothing was written."
+          message={`The stored project is no longer the version you started from (it was saved by another window or program). Saving now would overwrite that work, so nothing was written.${notApplied && ` A copy cannot hold what is not applied yet: ${notApplied}.`}`}
           confirmLabel="Reload and discard my changes"
           cancelLabel="Keep editing"
           onCancel={() => store.dismissConflict()}
@@ -659,6 +663,8 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
             <button
               type="button"
               onClick={() => {
+                const first = unappliedRef.current[0]; // the copy would lack it
+                if (first) { store.dismissConflict(); setTab(first); return; }
                 void store.saveCopy().then((id) => {
                   if (id) {
                     store.dismissConflict();
@@ -668,7 +674,7 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
                 });
               }}
             >
-              Save mine as a separate copy
+              {notApplied ? `Apply or cancel ${notApplied} first` : "Save mine as a separate copy"}
             </button>
           }
         />

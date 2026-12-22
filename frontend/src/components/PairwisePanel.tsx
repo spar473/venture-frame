@@ -5,7 +5,7 @@ import type { AhpModel, Issue, Operation, PairwiseJudgement, Project } from "../
 import { buildTree, flatten, isLeaf } from "../model/tree";
 import { canonical, type AnalysisContext } from "../state/analysisContext";
 import { useAnalysisRequest } from "../state/useAnalysisRequest";
-import { useDraft } from "../state/unapplied";
+import { useApply, useDraft } from "../state/unapplied";
 import { useMethodIssues } from "../state/useMethodIssues";
 import { judgementText, triadText } from "./results/AhpView";
 import { ConfirmDialog } from "./ui";
@@ -87,9 +87,7 @@ export function PairwisePanel({ project, context, busy, apply, onUnapplied }: {
 }) {
   const saved = project.ahp ?? null;
   const matrices = matricesOf(project);
-  // A new saved section or a changed tree or alternative set (apply, undo, reload) restarts the draft.
-  const key = canonical([saved, matrices.map((m) => [m.key, m.items])]);
-  return <PairwiseEditor key={key} project={project} context={context} busy={busy} apply={apply} onUnapplied={onUnapplied} saved={saved} matrices={matrices}/>;
+  return <PairwiseEditor project={project} context={context} busy={busy} apply={apply} onUnapplied={onUnapplied} saved={saved} matrices={matrices}/>;
 }
 
 function PairwiseEditor({ project, context, busy, apply, onUnapplied, saved, matrices }: {
@@ -97,12 +95,14 @@ function PairwiseEditor({ project, context, busy, apply, onUnapplied, saved, mat
   onUnapplied: ((unapplied: boolean) => void) | undefined;
   saved: AhpModel | null; matrices: Matrix[];
 }) {
-  const [draft, setDraft] = useState<Draft>(() => draftOf(saved, matrices));
+  const { draft, setDraft, restart, edited } = useDraft({ saved, basis: matrices, structure: matrices.map((m) => [m.key, m.items]),
+    // Answers are kept by the pair they are about, wherever it now stands in the list.
+    fresh: (m) => draftOf(saved, m), carry: (d, _next, before) => draftOf(modelOf(d, before), matrices) });
   const [confirmRemove, setConfirmRemove] = useState(false);
   const issues = useMethodIssues(project, context, AHP, ahpIssue);
   const model = modelOf(draft, matrices);
   const changed = canonical(model) !== canonical(saved ?? { criteria: [], alternatives: [] });
-  const { applying, applyDraft } = useDraft(changed, apply, onUnapplied);
+  const { applying, applyDraft } = useApply(changed && edited, apply, onUnapplied);
   const name = (id: string) => project.alternatives.find((a) => a.id === id)?.name ?? project.criteria.find((c) => c.id === id)?.name ?? id;
   const set = (matrix: string, pair: string, value: number) => setDraft((d) => ({ ...d, [matrix]: { ...d[matrix], [pair]: value } }));
 
@@ -121,7 +121,7 @@ function PairwiseEditor({ project, context, busy, apply, onUnapplied, saved, mat
     <p>
       <button type="button" className="primary" disabled={busy || !changed} onClick={() => void applyDraft([{ op: "set_ahp_model", ahp: model }])}>
         Apply judgements</button>{" "}
-      <button type="button" disabled={!changed} onClick={() => setDraft(draftOf(saved, matrices))}>Cancel changes</button>{" "}
+      <button type="button" disabled={!changed} onClick={restart}>Cancel changes</button>{" "}
       <button type="button" disabled={busy || saved === null} onClick={() => setConfirmRemove(true)}>Remove all judgements</button>
     </p>
     <h3>Checks on the saved judgements</h3>

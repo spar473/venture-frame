@@ -17,6 +17,11 @@ async function openCopy(page: Page, request: APIRequestContext, example: string,
   return id;
 }
 const builderView = (page: Page) => page.getByRole("button", { name: "Builder view", exact: true }).click();
+async function addAlternative(page: Page) {
+  await page.getByLabel("New alternative name").fill("Newco");
+  await page.keyboard.press("Enter");
+  await expect(page.getByLabel("Name of alternative Newco")).toBeVisible();
+}
 const chooseMethod = (page: Page, method: string) => page.getByLabel("Method", { exact: true }).selectOption(method);
 
 test("unapplied classes survive another tab and Present, and closing asks first", async ({ page, request }) => {
@@ -135,4 +140,70 @@ test("an incomplete requirement says what is missing", async ({ page, request })
   await openTab(page, "Requirements");
   await page.getByRole("button", { name: "Add requirement" }).click();
   await expect(page.getByLabel("Requirement problems")).toContainText("a bound needs a minimum, a maximum or both");
+});
+
+test("pairwise answers stay with their pair when an alternative is added or removed", async ({ page, request }) => {
+  await openCopy(page, request, "supplier_selection");
+  await builderView(page);
+  await chooseMethod(page, "ahp");
+  await openTab(page, "Pairwise");
+  const answers = page.locator('[data-matrix="alternatives:unit_price"] select');
+  await answers.nth(2).selectOption({ index: 3 }); // the first alternative against the last one
+  const answer = await answers.nth(2).evaluate((s: HTMLSelectElement) => ({ label: s.getAttribute("aria-label") ?? "", value: s.value }));
+  await openTab(page, "Alternatives");
+  await addAlternative(page);
+  await expect(saveState(page)).toHaveText("● Unsaved changes; not applied yet: Pairwise");
+  await openTab(page, "Pairwise");
+  const same = page.locator('[data-matrix="alternatives:unit_price"]').getByLabel(answer.label, { exact: true });
+  await expect(same).toHaveValue(answer.value);
+  await openTab(page, "Alternatives");
+  await page.getByRole("button", { name: "Remove Brightline Supply" }).click(); // stands between the two
+  await page.getByRole("dialog").getByRole("button", { name: /^(Remove|Delete)/ }).click();
+  await openTab(page, "Pairwise");
+  await expect(same).toHaveValue(answer.value);
+});
+
+test("a stored date and a typed reason are saved by Ctrl+S while the field has focus", async ({ page, request }) => {
+  const id = await openCopy(page, request, "nz_venture_screening");
+  await builderView(page);
+  await openTab(page, "Judgement");
+  await page.getByLabel("Elicited on").fill("2026-11-11");
+  await page.keyboard.press("Control+s");
+  await expect(saveState(page)).toHaveText("All changes saved");
+  await expect.poll(async () => (await storedFile(request, id)).toString()).toContain("2026-11-11");
+  await page.getByLabel(/^Reason for /).first().fill("typed, then Ctrl+S");
+  await page.keyboard.press("Control+s");
+  await expect.poll(async () => (await storedFile(request, id)).toString()).toContain("typed, then Ctrl+S");
+});
+
+test("after a conflict, a separate copy waits for work that is not applied", async ({ page, request }) => {
+  const id = await openCopy(page, request, "nz_venture_screening");
+  await builderView(page);
+  await openTab(page, "Alternatives");
+  await addAlternative(page);
+  await openTab(page, "Classes");
+  await page.getByLabel("Class 1 name").fill("Typed, not applied");
+  const stored = JSON.parse((await storedFile(request, id)).toString()) as Record<string, unknown>;
+  expect((await request.put(`/api/projects/${id}`, { data: { ...stored, title: "Changed elsewhere" } })).ok()).toBe(true);
+  await page.keyboard.press("Control+s");
+  const conflict = page.getByRole("dialog", { name: "This project was changed elsewhere" });
+  await expect(conflict).toContainText("A copy cannot hold what is not applied yet: Classes.");
+  await conflict.getByRole("button", { name: "Apply or cancel Classes first" }).click();
+  await expect(page.getByLabel("Class 1 name")).toHaveValue("Typed, not applied");
+});
+
+test("an uncertainty draft follows a removed alternative", async ({ page, request }) => {
+  await openCopy(page, request, "supplier_selection");
+  await builderView(page);
+  await chooseMethod(page, "smaa2");
+  await openTab(page, "Uncertainty");
+  await page.getByLabel("Weight uncertainty under Top level").selectOption("unknown");
+  await openTab(page, "Alternatives");
+  await page.getByRole("button", { name: "Remove Apex Components" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: /^(Remove|Delete)/ }).click();
+  await openTab(page, "Uncertainty");
+  await expect(page.getByLabel("Weight uncertainty under Top level")).toHaveValue("unknown");
+  const shown = await page.getByLabel("New uncertain alternative").evaluate((s: HTMLSelectElement) => s.selectedOptions[0]?.text ?? "");
+  await page.getByRole("button", { name: "Add distribution", exact: true }).click();
+  await expect(page.getByRole("table", { name: "Uncertain measurements" }).getByRole("rowheader").last()).toContainText(shown);
 });
