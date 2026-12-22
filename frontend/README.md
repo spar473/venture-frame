@@ -71,6 +71,9 @@ export MCDA_PYTHON=/path/to/.venv/bin/python   # Python with mcda-studio install
 npm run build && npm run test:e2e
 ```
 
+The four screenshot comparisons in `partner-view.spec.ts` have Linux baselines only, so they cannot pass
+on Windows or macOS. CI runs the browser tests on Linux.
+
 | Spec | Covers |
 | --- | --- |
 | `case-a-vc-reference.spec.ts` | The NZ deep-tech VC reference project in the GUI: structure, validation, results and weights match the report; the stored file is byte-identical after viewing |

@@ -109,6 +109,7 @@ must equal. A changed digest returns 412; a refused event or changed history ret
 | **Optimistic concurrency** | `PUT` accepts `If-Match: "<fingerprint>"`. If the stored project is no longer that revision, the answer is `412 STALE_REVISION` and nothing is written. Without the header the write is unconditional |
 | **No silent loss** | Delete moves the file to `<library>/.trash/`. Create and import never overwrite. An unreadable project file is listed under `unreadable`, never hidden |
 | **Local only** | The server binds `127.0.0.1` by default. `TrustedHostMiddleware` accepts only `localhost`, `127.0.0.1` and `[::1]` (and the test host). **No CORS is enabled**, so a web page on another origin cannot read the API |
+| **Browser headers** | Every page, asset and API answer sends `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff` and `Referrer-Policy: no-referrer` (not on a refused cross-site request or an unhandled server error, which are answered outside this layer) |
 | **Validation vs evaluation** | `validate` always answers with a report. `evaluate`, `sensitivity` and the analysis-record routes refuse a model with errors: `422 VALIDATION_FAILED` |
 | **Read-only analysis** | Previews, probes, comparisons and records never call the project store and never change an ETag |
 

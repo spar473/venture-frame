@@ -35,6 +35,9 @@ The Python suite now includes independent localhost servers and forced-terminati
 temporary libraries. A sandbox must permit localhost/process execution; do not skip those cases
 and call the full gate passed.
 
+`pytest -q` includes the tests marked `slow`, which take tens of minutes with little output. For a quick
+run, use `-m "not slow"`, and then `-m slow` for the rest; the full gate needs both.
+
 The browser tests take a few minutes; the full mutation check takes much longer. Run them one at
 a time.
 
@@ -66,6 +69,10 @@ $env:PYTHONUTF8 = "1"
 .venv\Scripts\python scripts/byte_identity.py --root . --out $env:TEMP\windows.json --portable
 npm --prefix frontend run check
 ```
+
+The browser tests are not part of this list. Four screenshot comparisons in
+`frontend/e2e/partner-view.spec.ts` have Linux baselines only, so they cannot pass on Windows or macOS;
+do not commit baselines from another platform.
 
 The hash locks include `colorama`, which pip installs only on Windows, behind a
 `sys_platform == "win32"` marker ([dependency locks](../../requirements/README.md)).
