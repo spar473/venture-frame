@@ -28,6 +28,23 @@ it("downloads one report for the displayed revision and sends the project, confi
   expect(save.mock.calls[0]?.[1]).toBe("screening-report.html");
 });
 
+it("sends a date and notes only when the user typed them, one note per filled line", async () => {
+  const request = vi.spyOn(api, "exportScreeningReport").mockImplementation(file);
+  vi.spyOn(downloads, "saveDownload").mockImplementation(() => undefined);
+  render(<ScreeningReportButton project={project} context={context} trial={{ active: false, generation: 0 }}/>);
+  const button = screen.getByRole("button", { name: "Download screening report" });
+  fireEvent.click(button);
+  await waitFor(() => expect(request).toHaveBeenCalledTimes(1)); await waitFor(() => expect(button).toBeEnabled());
+  const bare = request.mock.calls[0]?.[0] ?? {};
+  expect("generated_on" in bare || "notes" in bare).toBe(false);
+  fireEvent.change(screen.getByLabelText("Report date (optional)"), { target: { value: "2026-12-23" } });
+  fireEvent.change(screen.getByLabelText("Notes to print, one per line (optional)"), { target: { value: "For the Monday meeting.\n\n  \nNo company was contacted." } });
+  fireEvent.click(button);
+  await waitFor(() => expect(request).toHaveBeenCalledTimes(2));
+  expect(request.mock.calls[1]?.[0].generated_on).toBe("2026-12-23");
+  expect(request.mock.calls[1]?.[0].notes).toEqual(["For the Monday meeting.", "No company was contacted."]);
+});
+
 it("is disabled with the Reset message during a what-if trial and sends nothing", () => {
   const request = vi.spyOn(api, "exportScreeningReport").mockImplementation(file);
   render(<ScreeningReportButton project={project} context={context} trial={{ active: true, generation: 1 }}/>);

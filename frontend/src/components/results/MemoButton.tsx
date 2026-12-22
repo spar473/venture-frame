@@ -15,6 +15,7 @@ export function MemoButton({ project, context, dossier, trial }: {
 }) {
   const guard = useTrialDownloadGuard(trial);
   const [chosen, setChosen] = useState("");
+  const [date, setDate] = useState("");
   const [record, setRecord] = useState<{ name: string; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -41,7 +42,7 @@ export function MemoButton({ project, context, dossier, trial }: {
       const file = await api.exportAlternativeBrief({
         project: structuredClone(project), configuration: context.configuration, alternative_id: alternative,
         wording: { ...MEMO_WORDING, not_assessed: [...MEMO_WORDING.not_assessed] },
-        ...(dossier ? { dossier } : {}), ...(record ? { decision_text: record.text } : {}),
+        ...(dossier ? { dossier } : {}), ...(record ? { decision_text: record.text } : {}), ...(date ? { generated_on: date } : {}),
       }, context.fingerprint, mine.signal);
       if (mine.signal.aborted || !guard.permits(ticket) || controller.current !== mine) return;
       saveDownload(file.blob, file.filename);
@@ -50,11 +51,12 @@ export function MemoButton({ project, context, dossier, trial }: {
     } finally { if (controller.current === mine) setBusy(false); }
   }
 
-  return <div className="results-controls" aria-label="Screening memo">
+  return <div className="results-controls" role="group" aria-label="Screening memo">
     <label>Memo for <select value={alternative} onChange={event => setChosen(event.target.value)} disabled={project.alternatives.length === 0}>
       {project.alternatives.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}
     </select></label>
     <label className="muted small">Decision record (optional) <input type="file" accept="application/json,.json" onChange={event => void readRecord(event.target.files?.[0])}/></label>
+    <label className="muted small">Memo date (optional) <input type="date" value={date} onChange={event => setDate(event.target.value)}/></label>
     <button type="button" disabled={trial.active || guard.disabled || busy || !alternative} onClick={() => void download()}>Download screening memo</button>
     {record && <span className="muted small">Uses {record.name}; it is verified before it is shown.</span>}
     {trial.active && <span className="muted small">{RESET_DOWNLOAD}</span>}

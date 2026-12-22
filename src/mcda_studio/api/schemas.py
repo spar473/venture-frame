@@ -222,7 +222,7 @@ class ScreeningReportRequest(EvaluateDraftRequest):
     dossier: EvidenceDossier | None = None
     profile_ids: Annotated[list[Id], Field(max_length=50)] | None = None
     generated_on: date | None = None
-    #: Extra statements for "Read this first"; the application's button sends none.
+    #: Extra statements for "Read this first"; the application sends what the user typed.
     notes: (
         Annotated[list[Annotated[str, Field(min_length=1, max_length=300)]], Field(max_length=20)]
         | None

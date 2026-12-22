@@ -29,6 +29,13 @@ test("the Analyst view downloads one self-contained report, is blocked during a 
   expect(first.text).not.toMatch(/<script|<link|<img|\bsrc=|\bhref=|@import|url\(/i);
   expect(first.text).not.toContain("Generated on");
   expect(first.text).toContain(before.body.fingerprint);
+  // A typed date and notes are printed as text in that one file; clearing them restores the bytes.
+  await page.getByLabel("Report date (optional)").fill("2026-12-23");
+  await page.getByLabel("Notes to print, one per line (optional)").fill("For the <b>Monday</b> meeting.\n\nPartners only.");
+  const dated = await report(page);
+  for (const text of ["<strong>Generated on:</strong> 2026-12-23", "<li>For the &lt;b&gt;Monday&lt;/b&gt; meeting.</li><li>Partners only.</li>"]) expect(dated.text).toContain(text);
+  await page.getByLabel("Report date (optional)").fill(""); await page.getByLabel("Notes to print, one per line (optional)").fill("");
+  expect((await report(page)).text).toBe(first.text);
   // With the study's evidence open, the same button carries it into the report.
   await openTab(page, "Evidence"); await page.getByRole("button", { name: "Open the study's evidence", exact: true }).click();
   await expect(page.getByLabel("Evidence claims", { exact: true })).toBeVisible(); await openTab(page, "Results");
