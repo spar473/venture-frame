@@ -3,7 +3,7 @@
 import json
 import os
 import threading
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -228,6 +228,40 @@ class TestDelete:
         second = store.delete("alpha")
         assert first != second
         assert first.exists() and second.exists()
+
+    def test_deletes_in_one_clock_tick_never_overwrite_a_deleted_copy(
+        self, store: ProjectStore, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # The clock is frozen on the last microsecond of a year, so every delete happens "at the
+        # same time" and the next free stamp has to carry into a new date.
+        class FrozenClock(datetime):
+            @classmethod
+            def now(cls, tz=None):  # type: ignore[no-untyped-def,override]
+                return datetime(2026, 12, 31, 23, 59, 59, 999_999, tzinfo=UTC)
+
+        monkeypatch.setattr(project_store, "datetime", FrozenClock)
+        titles = ["first", "second", "third"]
+        targets, contents = [], []
+        for title in titles:
+            store.create(named("alpha", title))
+            contents.append((store.root / "alpha.json").read_bytes())
+            targets.append(store.delete("alpha"))
+
+        assert [t.name for t in targets] == [
+            "alpha.20261231T235959999999Z.json",
+            "alpha.20270101T000000000000Z.json",
+            "alpha.20270101T000000000001Z.json",
+        ]
+        assert [t.read_bytes() for t in targets] == contents
+
+        entries = store.list_trash()  # newest first
+        assert [e.entry for e in entries] == [t.name for t in reversed(targets)]
+        assert [e.title for e in entries] == titles[::-1]
+        assert all(e.readable and e.project_id == "alpha" for e in entries)
+
+        for target, title in zip(targets, titles, strict=True):
+            assert store.restore(target.name).project.title == title
+            (store.root / "alpha.json").unlink()  # make room for the next copy
 
     def test_a_deleted_id_can_be_created_again(self, store: ProjectStore) -> None:
         store.create(named("alpha", "one"))

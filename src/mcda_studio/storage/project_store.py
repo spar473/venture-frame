@@ -9,7 +9,8 @@ projects" rather than a single path). It adds three guarantees on top of ``JsonP
   conditional on the revision (fingerprint) the caller last saw, so two editors cannot silently
   overwrite each other. Lifetime library ownership coordinates cooperating processes; see
   ``docs/api/contract.md`` for external-writer limits.
-* **Recoverable deletion**: ``delete`` moves the file into ``.trash/`` instead of unlinking it.
+* **Recoverable deletion**: ``delete`` moves the file into ``.trash/`` instead of unlinking it,
+  under a name no earlier deleted copy has.
 * **Save order**: each save gives the file a modified time after every other project file's, by at
   least the file system's smallest step, so ``list`` shows the exact order of saves however close
   together they were (two saves in one Windows clock tick used to tie).
@@ -26,7 +27,7 @@ import uuid
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager, suppress
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from pydantic import TypeAdapter, ValidationError
@@ -224,7 +225,11 @@ class ProjectStore:
             return self._read(path)
 
     def delete(self, project_id: str) -> Path:
-        """Move the project file to ``.trash/``; returns where it went."""
+        """Move the project file to ``.trash/``; returns where it went.
+
+        The name carries the deletion time. If a deleted copy already has that name (the same id
+        deleted twice in one clock tick), the time advances a microsecond at a time until the
+        name is free, so an earlier copy is never overwritten."""
         path = self.path_for(project_id)
         with self._mutation():
             if not path.is_file():
@@ -233,8 +238,12 @@ class ProjectStore:
             trash.mkdir(parents=True, exist_ok=True)
             if fs_platform.is_link(trash):
                 raise InvalidTrashEntryError("Trash directory must not be a symlink.")
-            stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
-            target = trash / f"{project_id}.{stamp}.json"
+            deleted = datetime.now(UTC)
+            while True:
+                target = trash / f"{project_id}.{deleted.strftime('%Y%m%dT%H%M%S%fZ')}.json"
+                if not os.path.lexists(target):  # lexists: a dangling link is taken too
+                    break
+                deleted += timedelta(microseconds=1)
             path.replace(target)
             return target
 
