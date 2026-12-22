@@ -215,7 +215,7 @@ pinned portable-output hash changes.
 - The memo and the screening report name the active scenario near the top. They used to print its ranks and
   scores with only an ID in the footer. Base-model documents are unchanged.
 - `mcda evaluate` and `mcda compare-methods` name an active scenario too. `compare-methods` now starts from the
-  project's saved profile and scenario, as `evaluate` and the app do. The help for `report brief` and
+  project's saved profile and scenario, as `evaluate` does; the app always opens on the base model. The help for `report brief` and
   `report screening` says that the saved scenario is the default.
 - A decision record from another project is labelled as such in the memo and in **Decision**, with the names it
   was recorded with. The memo used to show it as this project's decision.
