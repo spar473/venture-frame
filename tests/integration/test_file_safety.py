@@ -10,16 +10,20 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+from fastapi.testclient import TestClient
 from typer.testing import CliRunner
 
+from mcda_studio.api import create_app
 from mcda_studio.cli import app
 from mcda_studio.domain.errors import StorageWriteError
 from mcda_studio.services import templates
 from mcda_studio.startup import run_server
+from mcda_studio.storage import json_repository
 from mcda_studio.storage.json_repository import JsonProjectRepository
 from mcda_studio.storage.library_backup import BackupError, create_backup
 from mcda_studio.storage.project_store import ProjectStore
 
+ROOT = Path(__file__).resolve().parents[2]
 runner = CliRunner()
 repo = JsonProjectRepository()
 
@@ -73,6 +77,63 @@ def test_new_and_duplicate_never_replace_a_file(tmp_path: Path) -> None:
     assert repo.load(copy).id != repo.load(source).id
 
 
+@pytest.mark.parametrize(
+    "command",
+    [
+        ["evaluate"],
+        ["compare-methods"],
+        ["sensitivity", "--criterion", "team"],
+        ["sensitivity", "--all"],
+        ["feasibility"],
+    ],
+)
+def test_a_result_never_replaces_the_project_it_came_from(
+    command: list[str], tmp_path: Path
+) -> None:
+    source = tmp_path / "p.json"
+    source.write_bytes((ROOT / "examples/nz_venture_screening/project.json").read_bytes())
+    before = source.read_bytes()
+    call = [command[0], str(source), *command[1:]]
+    result = runner.invoke(app, [*call, "-o", str(source)])
+    assert result.exit_code == 1, result.output
+    assert "is the project itself" in " ".join(result.output.split())
+    assert source.read_bytes() == before
+    other = tmp_path / "result.json"
+    for _ in range(2):  # an earlier result may be replaced
+        done = runner.invoke(app, [*call, "-o", str(other)])
+        assert done.exit_code == 0, done.output
+
+
+def test_a_file_that_cannot_be_replaced_is_a_plain_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Windows refuses to replace a read-only or open file; other systems are made to refuse."""
+    library = tmp_path / "library"
+    store = ProjectStore(library)
+    stored = store.create(templates.from_template("blank", "P"))
+    file = library / f"{stored.project.id}.json"
+    before = file.read_bytes()
+    if sys.platform == "win32":
+        file.chmod(stat.S_IREAD)
+    else:
+
+        def refuse(*_args: object, **_kwargs: object) -> None:
+            raise PermissionError(13, "Permission denied")
+
+        monkeypatch.setattr(json_repository.os, "replace", refuse)
+    client = TestClient(create_app(library), base_url="http://127.0.0.1")
+    response = client.put(
+        f"/api/projects/{stored.project.id}", json=stored.project.model_dump(mode="json")
+    )
+    assert response.status_code == 500, response.text
+    error = response.json()["error"]
+    assert error["code"] == "STORAGE_NOT_WRITABLE"
+    assert "read-only or open in another program" in error["message"]
+    file.chmod(stat.S_IRUSR | stat.S_IWUSR)
+    assert file.read_bytes() == before
+    assert [p for p in library.iterdir() if p.suffix == ".tmp"] == []
+
+
 def test_an_empty_name_is_one_plain_line(tmp_path: Path) -> None:
     source = tmp_path / "p.json"
     assert runner.invoke(app, ["new", "P", "-o", str(source)]).exit_code == 0
@@ -95,13 +156,12 @@ def test_serve_refuses_a_file_as_the_library(tmp_path: Path) -> None:
     assert runner.invoke(app, ["new", "P", "-o", str(source)]).exit_code == 0
     result = runner.invoke(app, ["serve", "--store", str(source), "--port", "0", "--no-open"])
     assert result.exit_code == 1
+    assert "Cannot write project library" in " ".join(result.output.split())
     assert "is a file" in " ".join(result.output.split())
     assert "Serving at" not in result.output
 
 
 def test_serve_refuses_a_library_it_cannot_write(denied: Path) -> None:
-    from mcda_studio.api import create_app
-
     started = time.monotonic()
     with pytest.raises(ValueError, match="Cannot write project library"):
         run_server(create_app(denied), "127.0.0.1", 0, open_browser=False)
