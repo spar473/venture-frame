@@ -38,7 +38,7 @@ it("sends a date and notes only when the user typed them, one note per filled li
   const bare = request.mock.calls[0]?.[0] ?? {};
   expect("generated_on" in bare || "notes" in bare).toBe(false);
   fireEvent.change(screen.getByLabelText("Report date (optional)"), { target: { value: "2026-12-23" } });
-  fireEvent.change(screen.getByLabelText("Notes to print, one per line (optional)"), { target: { value: "For the Monday meeting.\n\n  \nNo company was contacted." } });
+  fireEvent.change(screen.getByLabelText("Notes to print (optional): up to 20 lines of 300 characters"), { target: { value: "For the Monday meeting.\n\n  \nNo company was contacted." } });
   fireEvent.click(button);
   await waitFor(() => expect(request).toHaveBeenCalledTimes(2));
   expect(request.mock.calls[1]?.[0].generated_on).toBe("2026-12-23");
@@ -76,4 +76,15 @@ it("shows a failure and never saves, and does nothing for a project without alte
   expect(save).not.toHaveBeenCalled();
   rerender(<ScreeningReportButton project={{ ...project, alternatives: [] }} context={context} trial={{ active: false, generation: 0 }}/>);
   expect(screen.getByRole("button", { name: "Download screening report" })).toBeDisabled();
+});
+
+it("asks for a half-typed date to be finished instead of leaving it out", () => {
+  const request = vi.spyOn(api, "exportScreeningReport").mockImplementation(file);
+  render(<ScreeningReportButton project={project} context={context} trial={{ active: false, generation: 0 }}/>);
+  const field = screen.getByLabelText("Report date (optional)");
+  // jsdom has no half-typed state; a browser reports it as an empty value with badInput set.
+  Object.defineProperty(field, "validity", { value: { badInput: true } });
+  fireEvent.click(screen.getByRole("button", { name: "Download screening report" }));
+  expect(screen.getByRole("alert")).toHaveTextContent("Finish or clear the date first.");
+  expect(request).not.toHaveBeenCalled();
 });

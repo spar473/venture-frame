@@ -161,7 +161,8 @@ pinned portable-output hash changes.
 
 - Beside **Download screening report** you can type a date and notes, one per line, for that file; the memo
   takes a date. Before, only the command line could. Both start empty, so the files stay reproducible, and
-  neither is saved in the project.
+  neither is saved in the project. They stay while the project is open, and a half-typed date is refused
+  instead of left out.
 
 ## 0.1.1 — 20 December 2026
 
