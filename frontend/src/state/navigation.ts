@@ -38,6 +38,7 @@ export interface RouterState {
 export function useRoute(): RouterState {
   const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash));
   const routeRef = useRef(route);
+  const asking = useRef(false); // one question allows one leave: a double click must not go back twice
   const [pendingLeave, setPendingLeave] = useState<RouterState["pendingLeave"]>(null);
 
   const go = useCallback((next: Route) => {
@@ -51,7 +52,10 @@ export function useRoute(): RouterState {
       const current = routeRef.current;
       if (hashFor(next) === hashFor(current)) return;
       if (guard?.isDirty()) {
-        window.history.replaceState(null, "", hashFor(current)); // undo the address-bar change
+        // Put the project's address back as a new entry: replacing this one would remove the page
+        // the user was going to, and a later Back would then leave the app.
+        window.history.pushState(null, "", hashFor(current));
+        asking.current = true;
         setPendingLeave({ target: next, title: guard.title });
         return;
       }
@@ -67,10 +71,12 @@ export function useRoute(): RouterState {
 
   const leave = useCallback(
     (target: Route) => {
+      if (!asking.current) return;
+      asking.current = false;
       setPendingLeave(null);
       setLeaveGuard(null);
-      window.history.replaceState(null, "", hashFor(target));
       go(target);
+      window.history.back(); // the entry behind the one onHash put back is always the target
     },
     [go],
   );
@@ -87,6 +93,9 @@ export function useRoute(): RouterState {
     discardAndLeave: () => {
       if (pendingLeave) leave(pendingLeave.target);
     },
-    stay: () => setPendingLeave(null),
+    stay: () => {
+      asking.current = false;
+      setPendingLeave(null);
+    },
   };
 }

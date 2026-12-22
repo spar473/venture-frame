@@ -64,6 +64,7 @@ export function QuestionsPanel({ project, context, onOpenTab, workspaceDossier, 
     {byImpact && impact.status === "loading" && <p role="status">Checking each rated cell…</p>}
     {byImpact && impact.status === "error" && <><p role="alert">{impact.message}</p><button type="button" onClick={impact.retry}>Retry decision impact</button></>}
     {byImpact && impact.status === "ready" && <DecisionImpactList project={project} impact={impact.result}/>}
+    <div className="form-row">
     {!workspaceDossier && <label>Evidence dossier (optional)
       <input type="file" accept=".json,application/json" onChange={event => {
         const file = event.target.files?.[0];
@@ -77,8 +78,6 @@ export function QuestionsPanel({ project, context, onOpenTab, workspaceDossier, 
         }).catch(() => { if (fileSequence.current === sequence) setFileError("Could not read dossier JSON."); });
       }}/>
     </label>}
-    {workspaceProposals && <p>Using the external proposal history from Evidence Workspace.</p>}
-    {workspaceDossier ? <p>Using the reviewed dossier from Evidence Workspace.</p> : dossier !== null && <p className="muted small">Open Evidence to review claims; selecting a dossier does not accept its claims.</p>}
     <label>Factor run record (optional)<input type="file" accept=".json" onChange={event => {
       const file = event.target.files?.[0];
       const sequence = ++fileSequence.current;
@@ -90,6 +89,9 @@ export function QuestionsPanel({ project, context, onOpenTab, workspaceDossier, 
         if (fileSequence.current === sequence) setFactorRecord(value);
       }).catch(() => { if (fileSequence.current === sequence) setFileError("Could not read factor record JSON."); });
     }}/></label>
+    </div>
+    {workspaceProposals && <p>Using the external proposal history from Evidence Workspace.</p>}
+    {workspaceDossier ? <p>Using the reviewed dossier from Evidence Workspace.</p> : dossier !== null && <p className="muted small">Open Evidence to review claims; selecting a dossier does not accept its claims.</p>}
     {fileError && <p role="alert">{fileError}</p>}
     {request.status === "loading" && <p role="status">Finding questions…</p>}
     {request.status === "error" && <><p role="alert">{request.message}</p><button type="button" onClick={request.retry}>Retry questions</button></>}

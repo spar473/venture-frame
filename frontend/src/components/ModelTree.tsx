@@ -109,7 +109,7 @@ export function ModelTree({ project, index, validation, selectedId, presentation
   }
   if (index.errors.length) return <div className="structural-fallback" role="region" aria-label="Structure cannot be drawn safely">
     <h3>Structure cannot be drawn safely</h3>
-    <p>Check the Problems panel and correct the source hierarchy before editing. Every incoming item is listed below; no scores are available from this view.</p>
+    <p>Look at Model checks and correct the source hierarchy before editing. Every incoming item is listed below; no scores are available from this view.</p>
     <ul>{index.errors.map(error => <li key={error}>{error}</li>)}</ul>
     <ol aria-label="Incoming criteria (flat fallback)">{project.criteria.map((node, i) => <li key={i}>
       <strong>{node.name}</strong> · ID {node.id} · Parent {node.parent_id ?? "Goal"}

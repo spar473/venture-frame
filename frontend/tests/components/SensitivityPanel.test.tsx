@@ -144,7 +144,7 @@ describe("sensitivity exploration is read-only and engine-backed", () => {
       validation={{ issues: [{ severity: "error", code: "X", message: "bad", path: "" }] }} />);
     await chooseTeam();
     expect(sweepSpy()).not.toHaveBeenCalled();
-    expect(screen.getByText(/1 validation error/)).toBeVisible();
+    expect(screen.getByText("The model is not complete, so it cannot be evaluated. Model checks lists what is missing or wrong.")).toBeVisible();
   });
 
   it("hiding an alternative is a view change that never renormalises the model", async () => {

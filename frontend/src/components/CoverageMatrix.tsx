@@ -90,7 +90,7 @@ export function CoverageMatrix({ index, selected: incoming, onSelect, onOpen, on
         <ul>{index.preferenceIssues.map((issue, i) => <li key={i}><button type="button" className="link" onClick={() => onIssue(issue)}>{issue.message}</button> <InfoDisclosure label="Details for this message"><code>{issue.code}</code></InfoDisclosure></li>)}</ul>
       </details>
     </div>
-    {index.tree.errors.length > 0 ? <p>Coverage table unavailable: correct the hierarchy using the Problems panel and the incoming criteria list above.</p>
+    {index.tree.errors.length > 0 ? <p>Coverage table unavailable: correct the hierarchy using Model checks and the incoming criteria list above.</p>
       : index.expected > 0 && <>
         <p id="coverage-help" className="muted small">Arrow keys move between cells and pages · Home/End reach the first/last criterion · Enter opens the existing editor. Return to coverage restores cell focus.</p>
         <CoveragePaging rows={rows} columns={columns} alternatives={index.alternatives.length} criteria={index.leaves.length}

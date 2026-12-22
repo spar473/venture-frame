@@ -305,7 +305,7 @@ export function Dashboard({ onOpen }: Props) {
         </div>
       )}
       {list && list.projects.length > 0 && (
-        <table className="grid projects">
+        <div className="table-scroll"><table className="grid projects">
           <thead>
             <tr>
               <th>Title</th>
@@ -383,7 +383,7 @@ export function Dashboard({ onOpen }: Props) {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
 
       <RecentlyDeleted reloadKey={reloadKey} onRestored={() => { void refresh(); }} />

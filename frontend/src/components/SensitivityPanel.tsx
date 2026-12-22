@@ -149,7 +149,7 @@ export function SensitivityPanel({ project, context, validation, onSelectCriteri
     {selectable.length === 0 && <p role="status">No criterion in this model can be varied: every sibling group has a single child.</p>}
 
     {!supported && <p role="status">Choose MAVT or value-based sorting above to explore one-way weight sensitivity.</p>}
-    {supported && errors > 0 && <p role="status">The model has {errors} validation error(s), so it cannot be evaluated. Fix them in the Problems panel first.</p>}
+    {supported && errors > 0 && <p role="status">The model is not complete, so it cannot be evaluated. Model checks lists what is missing or wrong.</p>}
     {blockedReason && <p role="status" className="banner warning">{blockedReason} Choose another criterion.</p>}
     {nodeId && !blockedReason && request.status === "loading" && <p role="status">Calculating sensitivity…</p>}
     {request.status === "error" && <><p role="alert">{request.message}</p>
