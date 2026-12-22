@@ -105,6 +105,23 @@ test.describe("unsaved changes", () => {
     await expect(saveState(page)).toHaveText("All changes saved");
   });
 
+  test("leaving while an edit is still being applied asks first and saves it", async ({ page, request }) => {
+    const { id } = await freshProject(request);
+    await page.route("**/api/edit", async route => {
+      await new Promise(done => setTimeout(done, 1000));
+      await route.continue();
+    });
+    await page.goto("/");
+    await page.locator(`a.project-link[href="#/p/${id}"]`).click();
+    await openTab(page, "Alternatives");
+    const field = page.getByLabel(`Name of alternative ${FIRST_ALT}`);
+    await field.fill("In flight"); await field.press("Enter");
+    await page.getByRole("button", { name: "← Projects" }).click();
+    await dialog(page, "Unsaved changes").getByRole("button", { name: "Save and leave" }).click();
+    await expect(page.getByRole("heading", { name: "Projects", exact: true })).toBeVisible();
+    expect((await storedFile(request, id)).toString()).toContain("In flight");
+  });
+
   for (const exit of ["the browser's Back", "the Projects link"]) {
     test(`a double click on Save and leave after ${exit} leaves once`, async ({ page, request }) => {
       const { id } = await freshProject(request);
