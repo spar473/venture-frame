@@ -132,6 +132,16 @@ it("pairs bundles with their receipts by exact fingerprint and blocks unrelated 
   expect(spy.mock.calls[0]?.[2]).toEqual([{ artifact: bundle, copy_receipt: receipt }]);
 });
 
+it("says when an opened record belongs to another project", async () => {
+  const foreign = { ...record, project: { ...record.project, id: "elsewhere", title: "Another study" } };
+  vi.spyOn(api, "inspectDecision").mockResolvedValue({ record: foreign, current_project_matches: false, predecessor_verified: null });
+  render(<DecisionRecordPanel {...props()}/>);
+  await choose("Decision record file", file("record.json", foreign));
+  await tick();
+  expect(screen.getByLabelText("Opened decision record")).toHaveTextContent("It belongs to another project, Another study (ID elsewhere), and is not a decision about this one.");
+  expect(screen.getByLabelText("Opened decision record")).not.toHaveTextContent("shown historically");
+});
+
 it("opens a record historically and revises it as a new linked record", async () => {
   const inspection: DecisionRecordInspection = { record, current_project_matches: false, predecessor_verified: null };
   const open = vi.spyOn(api, "inspectDecision").mockResolvedValue(inspection);

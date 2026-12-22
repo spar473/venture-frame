@@ -124,6 +124,66 @@ def test_a_recommendation_appears_only_from_a_recorded_decision() -> None:
     assert "No decision recorded." in velocity
 
 
+def test_a_record_from_another_project_is_not_shown_as_this_projects_decision() -> None:
+    """Two projects can use the same alternative IDs for different alternatives."""
+    raw = json.loads((STUDY / "project.json").read_bytes())
+    raw |= {"id": "another-project", "title": "Another <study>"}
+    for alternative in raw["alternatives"]:
+        alternative["name"] = f"Here {alternative['id']}"
+    another = Project.model_validate(raw)
+    html = alternative_brief(another, "upstock", None, None, record())
+    assert "This record belongs to another project:" in html
+    recorded = record().project
+    assert f"{escape(recorded.title)} (ID {recorded.id})" in html
+    assert "Selected: Upstock." in html and "Selected: Here upstock" not in html
+    assert "another revision of the project" not in html
+    own = alternative_brief(repo.load(STUDY / "project.json"), "upstock", None, None, record())
+    assert "belongs to another project" not in own
+
+
+@pytest.mark.parametrize("command", ["brief", "screening"])
+def test_a_document_names_the_scenario_it_was_read_under(command: str, tmp_path: Path) -> None:
+    raw = json.loads((STUDY / "project.json").read_bytes())
+    scenario = raw["scenarios"][0]
+    line = f"<strong>Scenario:</strong> {escape(scenario['name'])} ({scenario['id']})."
+    extra = ["--alternative", "wych"] if command == "brief" else []
+
+    def run(saved: str | None, *options: str) -> str:
+        raw["analysis"]["scenario_id"] = saved
+        file, out = tmp_path / "project.json", tmp_path / "out.html"
+        out.unlink(missing_ok=True)
+        file.write_text(json.dumps(raw), encoding="utf-8")
+        result = CliRunner().invoke(
+            cli_app, ["report", command, str(file), *extra, *options, "--out", str(out)]
+        )
+        assert result.exit_code == 0, result.output
+        return out.read_text(encoding="utf-8")
+
+    assert "<strong>Scenario:</strong>" not in run(None)
+    assert run(None, "--scenario", scenario["id"]).count(line) == 1
+    assert run(scenario["id"]).count(line) == 1  # the saved scenario is the default
+
+
+def test_evaluate_and_compare_methods_start_from_the_same_saved_scenario(tmp_path: Path) -> None:
+    raw = json.loads((STUDY / "project.json").read_bytes())
+    scenario = raw["scenarios"][0]
+    file = tmp_path / "project.json"
+
+    def run(command: str, saved: str | None, *options: str) -> str:
+        raw["analysis"]["scenario_id"] = saved
+        file.write_text(json.dumps(raw), encoding="utf-8")
+        result = CliRunner().invoke(cli_app, [command, str(file), *options])
+        assert result.exit_code == 0, result.output
+        return result.output
+
+    for command in ("evaluate", "compare-methods"):
+        base = run(command, None)
+        asked = run(command, None, "--scenario", scenario["id"])
+        assert "scenario:" not in base
+        assert asked.startswith(f"scenario: {scenario['name']}")
+        assert run(command, scenario["id"]) == asked != base
+
+
 def test_an_altered_decision_record_is_refused_not_shown() -> None:
     project = repo.load(STUDY / "project.json")
     raw = json.loads((STUDY / "decision.json").read_bytes())

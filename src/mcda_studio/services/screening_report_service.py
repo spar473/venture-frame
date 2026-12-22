@@ -23,7 +23,7 @@ from mcda_studio import __version__
 from mcda_studio.domain.common import Severity
 from mcda_studio.domain.errors import McdaError, ModelStructureError
 from mcda_studio.domain.evidence import Claim, EvidenceDossier
-from mcda_studio.domain.preferences import AnalysisConfiguration
+from mcda_studio.domain.preferences import AnalysisConfiguration, Scenario
 from mcda_studio.domain.project import Project
 from mcda_studio.domain.results import MavtResult
 from mcda_studio.services import (
@@ -403,6 +403,14 @@ def _as_of(dossier: EvidenceDossier | None) -> str:
     return max(c.source.date for c in dossier.claims).isoformat()
 
 
+def scenario_line(scenario: Scenario) -> str:
+    """Names the active scenario near the top of a document; the base model needs no line."""
+    return (
+        f"<p><strong>Scenario:</strong> {_e(scenario.name)} ({_e(scenario.id)}). The scores, ranks "
+        "and classes below are read under this scenario, not under the base model.</p>"
+    )
+
+
 def _latest_recorded_review(dossier: EvidenceDossier | None) -> str:
     reviews = (
         [c.review for c in dossier.claims if c.review is not None] if dossier is not None else []
@@ -440,7 +448,8 @@ def screening_report(
     """The report for one project revision. Read-only; the same inputs give the same bytes."""
     extra = clean_notes(notes)
     requested = (configuration or project.analysis).model_copy(deep=True)
-    project.resolve_scenario(requested)  # an unknown scenario is an error, never a fallback
+    # An unknown scenario is an error, never a fallback.
+    scenario = project.resolve_scenario(requested)
     known = {p.id: p.name for p in project.weight_profiles}
     chosen = list(dict.fromkeys(profile_ids)) if profile_ids else list(known)
     if any(p not in known for p in chosen):
@@ -471,13 +480,17 @@ def screening_report(
     ]
     if project.decision_maker:
         body.append(f"<p><strong>Decision maker:</strong> {_e(project.decision_maker)}</p>")
+    unused = dossier is not None and usable is None
+    reviewed = "not available (dossier not used)" if unused else _latest_recorded_review(usable)
     body.append(
         f"<p><strong>Latest source date:</strong> {_e(_as_of(usable))}"
-        f" · <strong>Latest recorded review:</strong> {_e(_latest_recorded_review(usable))}"
+        f" · <strong>Latest recorded review:</strong> {_e(reviewed)}"
     )
     if generated_on is not None:
         body.append(f" · <strong>Generated on:</strong> {_e(generated_on.isoformat())}")
     body.append("</p>")
+    if scenario is not None:
+        body.append(scenario_line(scenario))
 
     # The project's own statement (where its study-specific conditions live), then the fixed
     # statements true for any project, then the caller's notes: one box.
@@ -490,6 +503,11 @@ def screening_report(
             _judgement_line(
                 judged, pending_review=judgement_pending, unreviewed_claims=unreviewed_claims
             )
+        )
+    elif unused:
+        lines.append(
+            "The supplied evidence dossier does not match this project revision and is not used, "
+            "so the share of judgement-only ratings is not shown."
         )
     elif usable is None:
         lines.append(
