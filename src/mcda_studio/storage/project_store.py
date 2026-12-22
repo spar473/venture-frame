@@ -39,6 +39,7 @@ from mcda_studio.domain.errors import (
     ProjectLoadError,
     ProjectNotFoundError,
     StaleRevisionError,
+    StorageWriteError,
 )
 from mcda_studio.domain.project import Project
 from mcda_studio.storage import fs_platform
@@ -93,6 +94,18 @@ class UnreadableFile:
 
 class InvalidProjectIdError(McdaError):
     """The id is not a legal project id (so it can never be a safe file name)."""
+
+
+@contextmanager
+def _plain_trash_errors(path: Path) -> Iterator[None]:
+    """Windows refuses to move a file that another program holds open."""
+    try:
+        yield
+    except OSError as exc:
+        raise StorageWriteError(
+            f"cannot move {path} to the trash: {exc}. If it is open in another program, close it "
+            "and delete again; the project is unchanged"
+        ) from exc
 
 
 class ProjectStore:
@@ -230,7 +243,7 @@ class ProjectStore:
         deleted twice in one clock tick), the time advances a microsecond at a time until the
         name is free, so an earlier copy is never overwritten."""
         path = self.path_for(project_id)
-        with self._mutation():
+        with self._mutation(), _plain_trash_errors(path):
             if not path.is_file():
                 raise ProjectNotFoundError(f"no project with id {project_id!r}")
             trash = self.root / TRASH_DIR

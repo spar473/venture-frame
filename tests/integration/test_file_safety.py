@@ -1,6 +1,7 @@
 """Commands and saves that must fail plainly, not hang, overwrite or print a traceback."""
 
 import getpass
+import json
 import os
 import stat
 import subprocess
@@ -132,6 +133,44 @@ def test_a_file_that_cannot_be_replaced_is_a_plain_error(
     file.chmod(stat.S_IRUSR | stat.S_IWUSR)
     assert file.read_bytes() == before
     assert [p for p in library.iterdir() if p.suffix == ".tmp"] == []
+
+
+def test_a_project_that_cannot_be_moved_to_the_trash_is_a_plain_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Windows refuses to move a file another program holds open."""
+    library = tmp_path / "library"
+    stored = ProjectStore(library).create(templates.from_template("blank", "P"))
+    file = library / f"{stored.project.id}.json"
+    client = TestClient(create_app(library), base_url="http://127.0.0.1")
+    url = f"/api/projects/{stored.project.id}"
+    if sys.platform == "win32":
+        with file.open("rb"):
+            response = client.delete(url)
+    else:
+
+        def refuse(*_args: object) -> None:
+            raise PermissionError(13, "Permission denied")
+
+        with monkeypatch.context() as patch:
+            patch.setattr(Path, "replace", refuse)
+            response = client.delete(url)
+    assert response.status_code == 500, response.text
+    error = response.json()["error"]
+    assert error["code"] == "STORAGE_NOT_WRITABLE"
+    assert "the project is unchanged" in error["message"]
+    assert file.is_file()
+    assert client.delete(url).status_code == 204
+
+
+def test_a_report_without_alternatives_is_not_a_server_error(tmp_path: Path) -> None:
+    source = ROOT / "examples/nz_venture_screening/project.json"
+    project = json.loads(source.read_text(encoding="utf-8"))
+    project.update(alternatives=[], performances=[], smaa=None)
+    client = TestClient(create_app(tmp_path / "library"), base_url="http://127.0.0.1")
+    response = client.post("/api/screening-report", json={"project": project})
+    assert response.status_code == 200, response.text
+    assert "unavailable" in response.text
 
 
 def test_an_empty_name_is_one_plain_line(tmp_path: Path) -> None:
