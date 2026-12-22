@@ -24,6 +24,7 @@ from mcda_studio.domain.errors import (
     ProjectNotFoundError,
     SensitivityError,
     StaleRevisionError,
+    StorageWriteError,
     UnknownReferenceError,
     ValidationFailed,
     WeightError,
@@ -61,6 +62,7 @@ _MAPPING: list[tuple[type[McdaError], int, str]] = [
     (DomainError, 422, "OUT_OF_DOMAIN"),
     (WeightError, 422, "INVALID_WEIGHTS"),
     (ProjectLoadError, 500, "STORED_PROJECT_UNREADABLE"),
+    (StorageWriteError, 500, "STORAGE_NOT_WRITABLE"),
     (McdaError, 400, "MCDA_ERROR"),
 ]
 

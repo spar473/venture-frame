@@ -8,15 +8,15 @@
 
 import json
 import os
-import tempfile
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 from pydantic import BaseModel, ValidationError
 
-from mcda_studio.domain.errors import ProjectLoadError
+from mcda_studio.domain.errors import ProjectLoadError, StorageWriteError
 from mcda_studio.domain.project import SCHEMA_VERSION, Project
+from mcda_studio.storage import fs_platform
 
 
 def _v1_to_v2(raw: dict[str, Any]) -> dict[str, Any]:
@@ -107,8 +107,11 @@ def to_json_text(model: BaseModel) -> str:
 
 def _atomic_write(path: Path, text: str, modified_ns: int | None = None) -> None:
     """With ``modified_ns``, the file is given that modified time before it is published."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp = fs_platform.temporary_file(path.parent, f".{path.name}.", ".tmp")
+    except OSError as exc:
+        raise StorageWriteError(f"cannot create a file in {path.parent}: {exc}") from exc
     try:
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)

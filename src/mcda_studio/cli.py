@@ -19,7 +19,6 @@ mcda feasibility supplier.json
 
 import json
 import os
-import tempfile
 from collections.abc import Callable
 from pathlib import Path
 from typing import Annotated, Any, Literal, NoReturn
@@ -249,6 +248,10 @@ def _guard[T](fn: Callable[[], T]) -> T:
         _fail(str(exc))
     except McdaError as exc:
         _fail(str(exc))
+    except ValidationError as exc:  # a value typed on the command line that no project may hold
+        first = exc.errors()[0]
+        where = ".".join(str(part) for part in first["loc"]) or "value"
+        _fail(f"{where}: {first['msg']}")
 
 
 def _edit(path: Path, output: Path | None, change: Callable[[Project], Project]) -> None:
@@ -263,8 +266,11 @@ def _edit(path: Path, output: Path | None, change: Callable[[Project], Project])
     console.print(f"saved [bold]{escape(str(target))}[/bold]")
 
 
-def _save_project(project: Project, target: Path) -> Path:
+def _save_new_project(project: Project, target: Path) -> Path:
+    """Save to a new file; an existing one may be the only copy of somebody's work."""
     with managed_write(target):
+        if os.path.lexists(target):
+            _fail(f"{target} already exists; choose a new file name")
         return repo.save(project, target)
 
 
@@ -288,7 +294,7 @@ def _load_dossier(path: Path) -> EvidenceDossier:
 def _new_file(target: Path, contents: str) -> None:
     """Publish a complete file without replacing an existing path."""
     with managed_write(target):
-        fd, name = tempfile.mkstemp(dir=target.parent, prefix=f".{target.name}.", suffix=".tmp")
+        fd, name = fs_platform.temporary_file(target.parent, f".{target.name}.", ".tmp")
         temporary = Path(name)
         try:
             with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
@@ -403,9 +409,7 @@ def evidence_preview(
 def evidence_compile(
     file: FileArg,
     dossier: Annotated[Path, typer.Argument(help="Evidence dossier JSON.")],
-    output: Annotated[
-        Path, typer.Option("--output", "-o", help="New project file; never overwritten.")
-    ],
+    output: Annotated[Path, typer.Option("--output", "-o", help="New file; never overwritten.")],
     review_digest: Annotated[str, typer.Option(help="Digest from the reviewed preview.")],
 ) -> None:
     """Write a new project from a reviewed preview; existing files are never overwritten."""
@@ -1321,7 +1325,7 @@ def report_brief(
 @app.command()
 def new(
     title: Annotated[str, typer.Argument(help="Project title.")],
-    output: Annotated[Path, typer.Option("--output", "-o", help="Where to write the project.")],
+    output: Annotated[Path, typer.Option("--output", "-o", help="New file; never overwritten.")],
     method: Annotated[str, typer.Option(help="MCDA method.")] = "mavt",
     template: Annotated[str, typer.Option(help="blank or supplier-selection.")] = "blank",
 ) -> None:
@@ -1332,7 +1336,7 @@ def new(
         return p.model_copy(update={"analysis": p.analysis.model_copy(update={"method": method})})
 
     project = _guard(build)
-    _guard(lambda: _save_project(project, output))
+    _guard(lambda: _save_new_project(project, output))
     console.print(f"created [bold]{output}[/bold] ({template} template, method {method})")
 
 
@@ -1863,12 +1867,12 @@ def compare(
 @app.command()
 def duplicate(
     file: FileArg,
-    output: Annotated[Path, typer.Option("--output", "-o", help="New project file.")],
+    output: Annotated[Path, typer.Option("--output", "-o", help="New file; never overwritten.")],
     title: Annotated[str | None, typer.Option(help="Title for the copy.")] = None,
 ) -> None:
     """Copy a project (new id) without touching the original."""
     project = _guard(lambda: repo.load(file))
-    _guard(lambda: _save_project(ps.duplicate_project(project, title), output))
+    _guard(lambda: _save_new_project(ps.duplicate_project(project, title), output))
     console.print(f"duplicated to [bold]{output}[/bold]")
 
 
@@ -2665,9 +2669,12 @@ def serve(
                 )
             err_console.print("[yellow]note:[/yellow] GUI assets missing; serving API only.")
         url_host = f"[{host}]" if ":" in host else host
-        console.print(
-            f"Serving at http://{url_host}:{port} (projects: {application.state.store.root})"
-        )
+        root = application.state.store.root
+        if root.exists() and not root.is_dir():
+            _fail(f"{root} is a file; --store takes the folder that holds the project files")
+        if not root.exists():
+            console.print(f"creating a new project library in {escape(str(root))}")
+        console.print(f"Serving at http://{url_host}:{port} (projects: {root})")
         run_server(application, host, port, open_browser)
     except (OSError, ValueError, McdaError) as exc:
         _fail(str(exc))

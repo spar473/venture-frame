@@ -20,7 +20,6 @@ import json
 import os
 import re
 import stat
-import tempfile
 import time
 import zipfile
 from collections.abc import Iterator
@@ -267,7 +266,10 @@ def create_backup(store: str | Path, archive: str | Path) -> BackupReport:
         text = json.dumps(manifest, indent=2, sort_keys=True) + "\n"
         if len(text.encode("utf-8")) > MAX_MANIFEST_BYTES:
             raise BackupError(f"the manifest would exceed the {MAX_MANIFEST_BYTES}-byte limit")
-        fd, tmp = tempfile.mkstemp(dir=parent, prefix=f".{target.name}.", suffix=".partial")
+        try:
+            fd, tmp = fs_platform.temporary_file(parent, f".{target.name}.", ".partial")
+        except OSError as exc:
+            raise BackupError(f"cannot create a file in {parent}: {exc}") from exc
         staged = Path(tmp)
         try:
             with os.fdopen(fd, "wb") as stream:

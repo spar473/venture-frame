@@ -20,7 +20,6 @@ import json
 import os
 import re
 import stat
-import tempfile
 import threading
 import time
 import uuid
@@ -342,7 +341,7 @@ class ProjectStore:
                 destination = self.root / f"{project.id}.json"
                 # Atomic publication refuses any existing entry, including a symlink.
                 root_fd = fs_platform.open_directory_nofollow(self.root.resolve())
-                fd, name = tempfile.mkstemp(dir=self.root, prefix=".restore-", suffix=".tmp")
+                fd, name = fs_platform.temporary_file(self.root, ".restore-", ".tmp")
                 staged = Path(name)
                 with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
                     stream.write(to_json_text(project))
