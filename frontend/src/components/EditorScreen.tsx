@@ -220,14 +220,15 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
   const downloadText = useState(NO_DOWNLOAD_TEXT);
   const trial = useWeightTrial(canonical({ fingerprint: context?.fingerprint, configuration: context?.configuration, dossier: evidenceDossier }));
 
-  // Leaving the editor (Close, browser back, a typed address) is confirmed while dirty.
+  // Leaving the editor (Close, browser back, a typed address) is confirmed while dirty, and while an
+  // edit is still on its way to the server: it would be lost without a question.
   useEffect(() => {
     if (!session) return;
     setLeaveGuard({
       title: session.draft.project.title,
       isDirty: () => {
-        const s = store.getState().session;
-        return proxyDirtyRef.current || evidenceDirtyRef.current || decisionDirtyRef.current || calculationDirtyRef.current || (candidateGuard.current?.dirty ?? false) || (s ? isDirty(s) : false);
+        const { session: s, pending } = store.getState();
+        return pending > 0 || proxyDirtyRef.current || evidenceDirtyRef.current || decisionDirtyRef.current || calculationDirtyRef.current || (candidateGuard.current?.dirty ?? false) || (s ? isDirty(s) : false);
       },
       save: saveCurrent,
     });
@@ -235,13 +236,13 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
   }, [store, saveCurrent, session?.draft.project.title]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (!dirty) return;
+    if (!dirty && state.pending === 0) return;
     const handler = (e: BeforeUnloadEvent) => {
       e.preventDefault(); // asks the browser to confirm leaving the page
     };
     window.addEventListener("beforeunload", handler);
     return () => window.removeEventListener("beforeunload", handler);
-  }, [dirty]);
+  }, [dirty, state.pending]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
