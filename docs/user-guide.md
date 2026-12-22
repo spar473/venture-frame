@@ -263,8 +263,8 @@ margin, mandate status, the two largest contributions, the closest change and th
 
 - **Closest change** is the smallest change to one criterion's weight that would move the
   alternative's rank or class. The Analyst view says it in percentage points of the total weight:
-  "Moves to Monitor if Problem severity and willingness to pay gains 6.1 pts of weight". The Builder
-  view keeps "+0.0615 of total weight on … → moves to Monitor". One weight changes at a time.
+  "Moves to Monitor if Problem severity and willingness to pay gains 9.1 pts of weight". The Builder
+  view keeps "+0.0914 of total weight on … → moves to Monitor". One weight changes at a time.
 - **Open questions** says where its counts come from: "model only" (weight and stated-uncertainty
   questions) or "model and evidence dossier" (adding outdated, disputed and unreviewed claims).
   Load the study's evidence from the ⓘ beside the header, or from **Evidence**, to include them.

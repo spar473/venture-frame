@@ -180,7 +180,7 @@ assumptions, not probabilities of success.
 diligence slot, with six analyses, its rationale, unresolved assumptions and review triggers, each
 beginning "Illustrative:".
 
-Without an evidence dossier, Open Questions lists 65 questions under Technical/IP-led and 64
+Without an evidence dossier, Open Questions lists 59 questions under Technical/IP-led and 63
 under Commercial/traction-led in the base scenario. Weight questions exclude the mandate branch
 and its descendants; their zero weight is deliberate. Loading evidence adds its own questions.
 

@@ -32,6 +32,8 @@ from mcda_studio.services import decision_record_service as decisions
 from mcda_studio.services import evidence_service as evidence
 from mcda_studio.services import feasibility_service as feasibility
 from mcda_studio.services import starter_template_service as starters
+from mcda_studio.services.questions_service import open_questions
+from mcda_studio.services.screening_summary_service import screening_summary
 from mcda_studio.storage.json_repository import JsonProjectRepository, to_json_text
 
 ROOT = Path(__file__).parents[2]
@@ -286,6 +288,53 @@ def test_market_cells_are_the_median_of_the_listed_estimates() -> None:
             if c.alternative_id == alt and c.criterion_id in ("market_size", "market_growth")
         }
         assert (cells["market_size"].lower, cells["market_size"].upper) == (sizes[0], sizes[-1])  # type: ignore[union-attr]
+
+
+def test_the_demo_walkthrough_quotes_the_shipped_study() -> None:
+    """The figures a presenter reads out are the ones the app shows (they went stale once)."""
+    text = (ROOT / "docs" / "vc-demo-walkthrough.md").read_text(encoding="utf-8")
+    project = _project()
+    dossier = EvidenceDossier.model_validate_json(
+        (EXAMPLE / "evidence.json").read_text(encoding="utf-8")
+    )
+    summaries, counts = {}, {}
+    for profile in PROFILES:
+        configuration = AnalysisConfiguration(method="mavt_sorting", weight_profile_id=profile)
+        rows = screening_summary(project, configuration).rows
+        summaries[profile] = {r.alternative_id: r for r in rows}
+        counts[profile] = [
+            len(open_questions(project, configuration, d).questions) for d in (None, dossier)
+        ]
+    technical, commercial = (summaries[p] for p in PROFILES)
+
+    closest = technical["upstock"].fragility
+    assert closest is not None and closest.class_after_id == "monitor"
+    points = f"{100 * closest.weight_change:.1f}"  # type: ignore[operator]
+    assert closest.criterion_name == "Problem severity and willingness to pay"
+    assert f"{closest.criterion_name} gains {points} pts of weight*: adding {points} " in text
+    queue = [r for r in technical.values() if 2 <= r.rank <= 6]
+    swaps = [100 * r.fragility.weight_change for r in queue]  # type: ignore[union-attr,operator]
+    assert all(r.fragility.kind == "rank" for r in queue)  # type: ignore[union-attr]
+    assert f"swap for {min(swaps):.1f} to {max(swaps):.1f} points" in text
+    margins = [f"{s['upstock'].margin:.3f}" for s in (technical, commercial)]
+    assert f"margin widens from {margins[0]} to {margins[1]}" in text
+    assert commercial["hectre"].rank == 2
+    assert f"sits {commercial['hectre'].margin:.3f} below *Prioritise*" in text
+    drivers = technical["upstock"].drivers
+    assert f"product readiness {drivers[0].contribution:.3f}, then market size" in text
+    assert f"market size {drivers[1].contribution:.3f})" in text
+
+    without, with_dossier = zip(*(counts[p] for p in PROFILES), strict=True)
+    assert f"has {without[0]} questions under Technical/IP-led or {without[1]} under" in text
+    assert f"with it, {with_dossier[0]} or {with_dossier[1]}." in text
+    readme = (EXAMPLE / "README.md").read_text(encoding="utf-8")
+    assert f"lists {without[0]} questions under Technical/IP-led and {without[1]}\n" in readme
+    outdated = [c.alternative_id for c in dossier.claims if c.outdated]
+    assert f"{len(dossier.claims)} claims; two disputes left open" in text
+    assert (
+        f"{len(outdated)} claims older than a year, {outdated.count('upstock')} of them behind "
+        "Upstock"
+    ) in text
 
 
 def test_the_decision_record_rebuilds_the_same_on_another_machine(

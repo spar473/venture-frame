@@ -132,6 +132,14 @@ pinned portable-output hash changes.
   pinned outputs and the Case 2 tests passed on Windows with NumPy 1.26.4 and 2.5.5, and the quick suite
   with 1.26.4.
 
+### Case 2 demo figures match the app again (#90)
+
+- The six-minute walkthrough quoted figures from before the 11 December ratings update: Upstock moves to
+  *Monitor* when problem severity gains 9.1 points of weight (it said 6.1), its margin widens from 0.062 to
+  0.124 (0.041 to 0.103), the close middle ranks swap for 0.5 to 1.7 points (1 to 4), and there are 59 or
+  63 open questions without the dossier and 100 or 102 with it (65 or 64, and 104 or 105). A regression test
+  now checks these against the study.
+
 ## 0.1.1 — 20 December 2026
 
 ### Post-release fixes and documentation
