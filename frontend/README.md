@@ -13,7 +13,7 @@ replace it.
 ## Commands
 
 ```bash
-npm ci                 # exact dependency versions from package-lock.json (Node 20.19+; tested with 26.12.1)
+npm ci                 # exact dependency versions from package-lock.json (Node 20.19+ to build, 22.22.2+, 24.15+ or 26+ to test; CI uses 26.12.1)
 npm run dev            # Vite dev server; proxies /api to http://127.0.0.1:8765 (MCDA_BACKEND overrides)
 npm run build          # type-check, then build to dist/ (served by `mcda serve`)
 npm run check          # typecheck + eslint (0 warnings) + generated-types check + unit tests + build

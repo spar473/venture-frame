@@ -19,7 +19,7 @@ Never broken:
    `@users.noreply.github.com`.
 10. Report only what was run in the session, and say what was not verified.
 
-Supported platforms: Linux and native Windows, both tested in CI (Python 3.12, Node 20.19+). macOS is expected to work but is not tested in CI.
+Supported platforms: Linux and native Windows, both tested in CI (Python 3.12, Node 26). The app should also build on Node 20.19 or later, but the frontend tests need 22.22.2+, 24.15+ or 26+. macOS is expected to work but is not tested in CI.
 
 ## graphify
 

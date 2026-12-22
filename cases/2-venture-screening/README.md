@@ -82,13 +82,16 @@ The [claims-haircut reading](../../examples/nz_venture_screening_claims_haircut/
 sets each of those claims one level lower instead (24 move; Wellumio's commercial stage is already
 on the lowest level). Upstock still ranks first on each partner's weights. Under Technical/IP-led
 its value falls from 0.662 to 0.545 (*Monitor*, with Captivate second at 0.529). Under
-Commercial/traction-led it falls from 0.724 to 0.624 and stays in *Prioritise*. With the stated
-uncertainty added, Upstock's first-place share is:
+Commercial/traction-led it falls from 0.724 to 0.624, still above the 0.60 *Prioritise* boundary
+on that partner's own weights. That class is not secure: with the stated uncertainty added,
+Upstock is in *Prioritise* in only 36% of the default run's draws. Its shares of draws are:
 
 | Haircut reading | Technical/IP-led | Commercial/traction-led |
 | --- | ---: | ---: |
 | Upstock first, default run | 40.76% (Wych 43.53%) | 81.01% |
 | Upstock first, partner's weights held | 34.82% | 76.02% |
+| Upstock in *Prioritise*, default run | 9.95% | 36.02% |
+| Upstock in *Prioritise*, partner's weights held | 2.79% | 60.84% |
 
 Reproduce with `mcda evaluate examples/nz_venture_screening_claims_haircut/project.json --method
 smaa2 --profile <profile> [--uncertainty performance]`.

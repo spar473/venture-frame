@@ -3,16 +3,9 @@
 //   node scripts/capture_case2_screens.mjs [--out docs/images/readme] [--python .venv/bin/python]
 //
 // Opens the bundled Venture screening study (Case 2) from the start page in a throw-away project
-// folder and saves four screens at 1440x900: the Analyst summary, decision confidence, the
-// leader's company drawer and Open Questions. Nothing in the repository's examples is edited.
-// The rest of this header comes from capture_readme_screens.mjs:
-//
-// Starts `mcda serve` on a throw-away project folder, adds the two bundled Velocity (Case 5)
-// projects (the main project and its evidence-only view), walks the tour and saves each screen at
-// 1440x900 in the light theme. It also saves Case 5's report preview and the top of the December
-// 2026 all-winners report's screening summary. Nothing here edits the
-// repository's examples: every change, including using the ranking-only proposal as the weight
-// uncertainty, happens in the temporary store, which is deleted afterwards.
+// folder and saves three screens at 1440x900: the Analyst summary, decision confidence and Open
+// Questions. Nothing in the repository's examples is edited.
+// The temporary store is deleted afterwards.
 import { chromium } from "../frontend/node_modules/playwright-core/index.mjs";
 import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
@@ -141,15 +134,7 @@ try {
   await settle(page);
   await shot(page, "case2-confidence.jpg");
 
-  // 3 · The leader's drawer: contributions and its closest change.
-  await page.getByRole("table", { name: "Screening summary" }).getByText("Upstock", { exact: true }).click();
-  await page.getByRole("dialog").getByRole("heading", { name: "All scored contributions" }).waitFor();
-  await settle(page);
-  await shot(page, "case2-drawer.jpg");
-  await page.keyboard.press("Escape");
-  await settle(page);
-
-  // 4 · Open Questions: what to check next, never a score.
+  // 3 · Open Questions: what to check next, never a score.
   await openTab(page, "Open Questions");
   await settle(page);
   await shot(page, "case2-open-questions.jpg");

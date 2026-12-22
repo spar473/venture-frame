@@ -2,7 +2,7 @@
 
 ## Reporting a security issue
 
-Venture Frame runs locally on `127.0.0.1` without authentication. Report security issues privately through GitHub private vulnerability reporting (**Security** tab → **Report a vulnerability**) once it is enabled for this repository; until then, or if you cannot use it, open an issue with "security" in the title and leave out exploit details.
+Venture Frame runs locally on `127.0.0.1` without authentication. Report security issues privately through GitHub private vulnerability reporting (**Security** tab → **Report a vulnerability**). If you cannot use it, open an issue with "security" in the title and leave out exploit details.
 
 ## Corrections and removals
 

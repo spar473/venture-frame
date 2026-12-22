@@ -1,9 +1,8 @@
 # Python 3.12 dependency environments
 
-Package B deliberately targets the current macOS arm64 / Python 3.12 environment and one Linux
-x86_64 / Python 3.12 CI job; since 23 November 2026 the locks also install on native Windows
-x86_64 / Python 3.12 (see below). Other Python/platform combinations are not covered by these
-locks. The package's public minimum Python remains 3.12; this is not a tested-platform matrix.
+These locks target Python 3.12. CI installs them on Linux x86_64 and, since 23 November 2026, on
+native Windows x86_64 (see below). They were first generated on macOS arm64, which CI does not
+test. Other Python/platform combinations are not covered by these locks. The package's public minimum Python remains 3.12; this is not a tested-platform matrix.
 
 - `runtime-py312.txt`: hash-pinned transitive dependencies for the `api` extra. It is also the
   install lock for a release wheel: `pip install --require-hashes -r runtime-py312.txt`, then

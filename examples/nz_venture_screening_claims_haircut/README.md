@@ -24,23 +24,29 @@ weights, classes, mandate and SMAA-2 model are the pinned study's.
 | First in SMAA-2's default run, Technical/IP-led | Upstock 97.2% | Wych 43.5%, Upstock 40.8% |
 | First in SMAA-2's default run, Commercial/traction-led | Upstock 97.9% | Upstock 81.0%, Wych 14.3% |
 | Upstock first with the partner's weights held (`--uncertainty performance`) | 93.94% / 97.95% | 34.82% / 76.02% |
+| Upstock in *Prioritise for diligence*, default run | 99.52% / 99.66% | 9.95% / 36.02% |
+| Upstock in *Prioritise for diligence* with the partner's weights held | 95.69% / 100% | 2.79% / 60.84% |
 
-SMAA-2 figures use 10,000 draws and seed 0. A regression test rebuilds this folder and checks
-these figures. Reproduce them with:
+Paired figures are Technical/IP-led / Commercial/traction-led. SMAA-2 figures use 10,000 draws and
+seed 0. Regression tests rebuild this folder and check its values and the SMAA-2 shares in both
+columns. Reproduce them with:
 
 ```sh
 mcda evaluate examples/nz_venture_screening_claims_haircut/project.json --profile technical_ip
 mcda evaluate examples/nz_venture_screening_claims_haircut/project.json --method smaa2 --profile technical_ip
 ```
 
-and the same with `--profile commercial_traction`.
+and the same with `--profile commercial_traction`. Add `--uncertainty performance` to the second
+command for the partner's weights held.
 
 ## How to read it
 
 Upstock still ranks first on each partner's own weights. Under Technical/IP-led it falls out of
 *Prioritise for diligence*. Once the stated uncertainty is added, it no longer leads clearly:
 Wych is first in slightly more draws than Upstock in the default run, and with the partner's
-weights held Upstock is first in about a third of draws. The showcase lead therefore depends on
+weights held Upstock is first in about a third of draws. Under Commercial/traction-led it still
+leads clearly, but its class is not secure: it is in *Prioritise for diligence* in 36% of the default
+run's draws, and in 61% with that partner's weights held. The showcase lead therefore depends on
 Upstock's company claims being right, which is why refreshing that evidence is the first
 diligence task.
 
