@@ -51,6 +51,16 @@ export class ApiError extends Error {
   }
 }
 
+/** One line for the reader: the server's message with its details, never a class name. */
+export const errorText = (error: unknown): string =>
+  error instanceof ApiError
+    ? [error.message, ...error.details.map((detail) => detail.message)].filter(Boolean).join(" ")
+    : error instanceof SyntaxError
+      ? `This is not valid JSON: ${error.message}`
+      : error instanceof Error
+        ? error.message
+        : String(error);
+
 interface ErrorBody {
   error?: { code?: string; message?: string; details?: ErrorDetail[] };
 }
@@ -73,6 +83,23 @@ async function parseError(response: Response): Promise<ApiError> {
   );
 }
 
+/** `fetch`, with an unreachable server and an error answer both turned into an `ApiError`. */
+async function reach(url: string, init: RequestInit): Promise<Response> {
+  let response: Response;
+  try {
+    response = await fetch(url, init);
+  } catch (error) {
+    if (init.signal?.aborted) throw error;
+    throw new ApiError(
+      0,
+      "NETWORK",
+      `Cannot reach the ${PRODUCT_NAME} server. Is \`mcda serve\` still running?`,
+    );
+  }
+  if (!response.ok) throw await parseError(response);
+  return response;
+}
+
 async function request<T>(
   method: string,
   url: string,
@@ -84,21 +111,15 @@ async function request<T>(
     headers["Content-Type"] = "application/json";
     init.body = JSON.stringify(options.body);
   }
-  let response: Response;
-  try {
-    response = await fetch(url, init);
-  } catch (error) {
-    if (options.signal?.aborted) throw error;
-    throw new ApiError(
-      0,
-      "NETWORK",
-      `Cannot reach the ${PRODUCT_NAME} server. Is \`mcda serve\` still running?`,
-    );
-  }
-  if (!response.ok) throw await parseError(response);
+  const response = await reach(url, init);
   if (response.status === 204) return undefined as T;
   if (options.text) return (await response.text()) as T;
-  return (await response.json()) as T;
+  try {
+    return (await response.json()) as T;
+  } catch (error) {
+    if (!(error instanceof SyntaxError)) throw error;
+    throw new ApiError(response.status, "BAD_ANSWER", `The ${PRODUCT_NAME} server sent an answer that is not JSON.`);
+  }
 }
 
 const enc = encodeURIComponent;
@@ -114,8 +135,7 @@ export const api = {
   instantiateStarter: (body: StarterRequest) => request<StarterMaterialization>("POST", "/api/starter-templates/instantiate", { body }),
   verifyStarter: (body: unknown) => request<StarterMaterialization>("POST", "/api/starter-templates/verify", { body }),
   archiveStarter: async (body: StarterMaterialization) => {
-    const response = await fetch("/api/starter-templates/archive", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    if (!response.ok) throw await parseError(response);
+    const response = await reach("/api/starter-templates/archive", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     return response.blob();
   },
   draftModelComparison: (project: Project, comparison: unknown) => request<ModelComparison>("POST", "/api/model-comparisons/draft", { body: { project, comparison } }),
@@ -251,9 +271,8 @@ export const api = {
   analysisRecord: (project: Project, configuration: AnalysisConfiguration, signal?: AbortSignal) =>
     request<AnyAnalysisRecord>("POST", "/api/analysis/record", { body: { project, configuration }, signal }),
   exportAnalysis: async (body: AnalysisExportRequest, signal?: AbortSignal) => {
-    const response = await fetch("/api/analysis/export", { method: "POST", signal,
+    const response = await reach("/api/analysis/export", { method: "POST", signal,
       headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    if (!response.ok) throw await parseError(response);
     if (response.headers.get("X-Analysis-Record-Digest") !== body.expected_record_digest ||
         response.headers.get("X-Project-Fingerprint") !== body.expected_project_fingerprint)
       throw new ApiError(0, "EXPORT_CONTEXT", "Download does not match the completed analysis record.");
@@ -266,9 +285,8 @@ export const api = {
   },
   // Read-only: one self-contained HTML screening report. Python writes every number.
   exportScreeningReport: async (body: { project: Project; configuration: AnalysisConfiguration; dossier?: unknown; include_incomplete_bounds?: boolean }, expectedFingerprint: string, signal?: AbortSignal) => {
-    const response = await fetch("/api/screening-report", { method: "POST", signal,
+    const response = await reach("/api/screening-report", { method: "POST", signal,
       headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    if (!response.ok) throw await parseError(response);
     if (response.headers.get("X-Project-Fingerprint") !== expectedFingerprint)
       throw new ApiError(0, "EXPORT_CONTEXT", "Download does not match the displayed revision.");
     if (!(response.headers.get("Content-Type") ?? "").startsWith("text/html"))
@@ -280,9 +298,8 @@ export const api = {
   // Read-only: one self-contained HTML brief about one alternative. Python writes every number,
   // and verifies a supplied decision record before showing it.
   exportAlternativeBrief: async (body: { project: Project; configuration: AnalysisConfiguration; alternative_id: string; dossier?: unknown; decision?: unknown; decision_text?: string; wording?: { title: string; framing: string; not_assessed: string[]; tag_labels?: Record<string, string> } }, expectedFingerprint: string, signal?: AbortSignal) => {
-    const response = await fetch("/api/alternative-brief", { method: "POST", signal,
+    const response = await reach("/api/alternative-brief", { method: "POST", signal,
       headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    if (!response.ok) throw await parseError(response);
     if (response.headers.get("X-Project-Fingerprint") !== expectedFingerprint)
       throw new ApiError(0, "EXPORT_CONTEXT", "Download does not match the displayed revision.");
     if (!(response.headers.get("Content-Type") ?? "").startsWith("text/html"))
@@ -295,9 +312,8 @@ export const api = {
   compareMethods: (project: Project, configuration: AnalysisConfiguration, signal?: AbortSignal) =>
     request<MethodComparison>("POST", "/api/methods/compare", { body: { project, configuration }, signal }),
   exportComparison: async (body: MethodComparisonExportRequest, signal?: AbortSignal) => {
-    const response = await fetch("/api/methods/compare/export", { method: "POST", signal,
+    const response = await reach("/api/methods/compare/export", { method: "POST", signal,
       headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    if (!response.ok) throw await parseError(response);
     if (response.headers.get("X-Project-Fingerprint") !== body.expected_project_fingerprint)
       throw new ApiError(0, "EXPORT_CONTEXT", "Download does not match the displayed comparison.");
     const media = response.headers.get("Content-Type") ?? "";
@@ -311,9 +327,8 @@ export const api = {
   checkFeasibility: (project: Project, signal?: AbortSignal) =>
     request<FeasibilityResult>("POST", "/api/feasibility", { body: { project }, signal }),
   exportFeasibility: async (body: { project: Project; expected_project_fingerprint: string; format: "json" | "csv" }, signal?: AbortSignal) => {
-    const response = await fetch("/api/feasibility/export", { method: "POST", signal,
+    const response = await reach("/api/feasibility/export", { method: "POST", signal,
       headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    if (!response.ok) throw await parseError(response);
     if (response.headers.get("X-Project-Fingerprint") !== body.expected_project_fingerprint)
       throw new ApiError(0, "EXPORT_CONTEXT", "Download does not match the displayed feasibility check.");
     const filename = /filename="([^"/\\]+)"/.exec(response.headers.get("Content-Disposition") ?? "")?.[1];

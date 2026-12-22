@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { api, ApiError } from "../../src/api/client";
+import { api, ApiError, errorText } from "../../src/api/client";
 
 function respond(status: number, body?: unknown, statusText = ""): void {
   vi.stubGlobal(
@@ -38,11 +38,50 @@ describe("error handling", () => {
     expect(e.message).toContain("502");
   });
 
+  it("a success that is not JSON blames the answer, not the reader's file", async () => {
+    respond(200, "<html>something else on this port</html>");
+    const e = (await api.verifyStarter({}).catch((x: unknown) => x)) as ApiError;
+    expect(e).toMatchObject({ status: 200, code: "BAD_ANSWER" });
+    expect(errorText(e)).toContain("server sent an answer that is not JSON");
+  });
+
   it("an unreachable server is reported as such, not as a crash", async () => {
     vi.stubGlobal("fetch", vi.fn(() => Promise.reject(new TypeError("Failed to fetch"))));
     const e = (await api.health().catch((x: unknown) => x)) as ApiError;
     expect(e).toMatchObject({ status: 0, code: "NETWORK" });
     expect(e.message).toContain("mcda serve");
+  });
+
+  it.each([
+    ["starter archive", () => api.archiveStarter({} as never)],
+    ["analysis", () => api.exportAnalysis({} as never)],
+    ["screening report", () => api.exportScreeningReport({} as never, "f")],
+    ["memo", () => api.exportAlternativeBrief({} as never, "f")],
+    ["method comparison", () => api.exportComparison({} as never)],
+    ["feasibility", () => api.exportFeasibility({} as never)],
+  ])("a %s download from an unreachable server says so too", async (_name, download) => {
+    vi.stubGlobal("fetch", vi.fn(() => Promise.reject(new TypeError("Failed to fetch"))));
+    const e = (await download().catch((x: unknown) => x)) as ApiError;
+    expect(e).toMatchObject({ status: 0, code: "NETWORK" });
+    expect(e.message).toContain("mcda serve");
+  });
+
+  it("a cancelled download stays a cancellation, not a network error", async () => {
+    const controller = new AbortController();
+    controller.abort();
+    const abort = new DOMException("Aborted", "AbortError");
+    vi.stubGlobal("fetch", vi.fn(() => Promise.reject(abort)));
+    expect(await api.exportAnalysis({} as never, controller.signal).catch((x: unknown) => x)).toBe(abort);
+  });
+
+  it("error text gives the message and its details, never a class name", () => {
+    const refused = new ApiError(422, "MODEL", "The model has errors.", [{ message: "Factor A has no value." }, {}]);
+    expect(errorText(refused)).toBe("The model has errors. Factor A has no value.");
+    expect(errorText(new Error("plain"))).toBe("plain");
+    expect(errorText("text")).toBe("text");
+    let parse: unknown;
+    try { JSON.parse("{"); } catch (error) { parse = error; }
+    expect(errorText(parse)).toMatch(/^This is not valid JSON: /);
   });
 });
 

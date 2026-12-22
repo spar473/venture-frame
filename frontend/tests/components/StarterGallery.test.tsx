@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import { api } from "../../src/api/client";
+import { api, ApiError } from "../../src/api/client";
 import type { StarterMaterialization, StarterTemplate } from "../../src/api/types";
 import { StarterGallery } from "../../src/components/StarterGallery";
 import * as downloads from "../../src/components/results/downloads";
@@ -57,4 +57,9 @@ it("opens a worked example in one action, with no download first",async()=>{
   expect(imported).toHaveBeenCalledWith(fresh.project);
   expect(p.onOpen).toHaveBeenCalledWith(fresh.project.id);
   expect(downloads.saveDownload).not.toHaveBeenCalled();
+});
+it("shows a refusal in plain words with its details",async()=>{
+  vi.spyOn(api,"starterTemplates").mockRejectedValue(new ApiError(422,"STARTER","The starter is damaged.",[{message:"project.json does not match its hash."}]));
+  render(<StarterGallery {...props()}/>);
+  expect((await screen.findByRole("alert")).textContent).toBe("The starter is damaged. project.json does not match its hash.");
 });

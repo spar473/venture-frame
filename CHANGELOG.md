@@ -110,6 +110,14 @@ pinned portable-output hash changes.
 - Swing ratings too large to add up are reported as an invalid judgement instead of a server error. An
   import that failed this way had already saved the file.
 
+### Clearer error messages (#87)
+
+- Errors in Model comparisons and the starter gallery show the server's message with its details. They had
+  started with "ApiError:" and left the details out. A file that is not JSON is described as that.
+- When the server has stopped, downloads (analysis, screening report, memo, method comparison,
+  feasibility and starter materials) now say that it cannot be reached, as saving already did. They had
+  shown "Failed to fetch".
+
 ## 0.1.1 — 20 December 2026
 
 ### Post-release fixes and documentation
