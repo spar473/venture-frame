@@ -51,7 +51,9 @@ export function useRoute(): RouterState {
       const current = routeRef.current;
       if (hashFor(next) === hashFor(current)) return;
       if (guard?.isDirty()) {
-        window.history.replaceState(null, "", hashFor(current)); // undo the address-bar change
+        // Put the project's address back as a new entry: replacing this one would remove the page
+        // the user was going to, and a later Back would then leave the app.
+        window.history.pushState(null, "", hashFor(current));
         setPendingLeave({ target: next, title: guard.title });
         return;
       }

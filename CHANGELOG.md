@@ -149,6 +149,14 @@ pinned portable-output hash changes.
 - An empty title or name is a one-line error instead of a traceback. `mcda serve --store` given a file says so
   before it announces an address, and says when it creates a new library.
 
+### Small screens and clearer wording (#92)
+
+- On a narrow window the start page no longer scrolls sideways: the project table scrolls in its own box and
+  keeps readable titles. **Compare** scrolls too, instead of breaking names into fragments.
+- After **Keep editing**, the browser's Back button leads to the project list instead of leaving the app.
+- Messages point to **Model checks**, the panel's real name (they said "Problems panel"), and the two optional
+  file inputs in **Open Questions** no longer run into each other.
+
 ## 0.1.1 — 20 December 2026
 
 ### Post-release fixes and documentation

@@ -66,7 +66,7 @@ export function PresentationView({ project, validation, context, fingerprint, di
       <h3 id="presentation-inputs">Open input problems</h3>
       {errors.length ? <>
         <ul>{errors.slice(0, 12).map((issue, i) => <li key={i}>{issue.message} <code className="muted small">{issue.code}</code></li>)}</ul>
-        {errors.length > 12 && <p className="muted small">and {String(errors.length - 12)} more in the editor’s Problems panel.</p>}
+        {errors.length > 12 && <p className="muted small">and {String(errors.length - 12)} more under Model checks in the editor.</p>}
       </> : <p>The engine reports no errors in the current draft.</p>}
     </section>
     <p className="muted small">Scores express the decision maker’s preferences over the stated ranges; they are not predictions of

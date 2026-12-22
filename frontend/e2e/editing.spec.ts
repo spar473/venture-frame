@@ -75,6 +75,38 @@ test.describe("unsaved changes", () => {
     await expect(page.getByLabel("Name of alternative Renamed twice")).toBeVisible();
   });
 
+  test("after Keep editing, the browser's Back still leads to the project list", async ({ page, request }) => {
+    const { id, title } = await freshProject(request);
+    await page.goto("/");
+    await page.getByRole("link", { name: title, exact: true }).click();
+    await expect(saveState(page)).toHaveText("All changes saved");
+    await renameFirstAlternative(page, "Kept");
+    await page.goBack();
+    await dialog(page, "Unsaved changes").getByRole("button", { name: "Keep editing" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+    expect(new URL(page.url()).hash).toBe(`#/p/${id}`);
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await expect(saveState(page)).toHaveText("All changes saved");
+    await page.goBack();
+    await expect(page.getByRole("heading", { name: "Projects", exact: true })).toBeVisible();
+  });
+
+  test("the start page and method comparison fit a narrow window", async ({ page, request }) => {
+    const { id } = await freshProject(request);
+    await page.setViewportSize({ width: 390, height: 800 });
+    const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    await page.goto("/");
+    await expect(page.locator("table.projects")).toBeVisible();
+    expect(await overflow()).toBeLessThanOrEqual(0);
+    const title = await page.locator("table.projects tbody td").first().boundingBox();
+    expect(title?.width).toBeGreaterThan(200);
+    await open(page, id);
+    await openTab(page, "Compare");
+    const column = await page.getByRole("table", { name: "Methods side by side" }).locator("th").first().boundingBox();
+    expect(column?.width).toBeGreaterThan(90);
+    expect(await overflow()).toBeLessThanOrEqual(0);
+  });
+
   test("closing the tab with unsaved changes asks the browser to confirm", async ({ page, request }) => {
     // Headless Chromium does not surface the real beforeunload prompt to the test, so this checks
     // the application's side of the contract: the handler cancels the event exactly when the

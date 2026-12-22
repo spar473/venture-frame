@@ -140,7 +140,7 @@ table.matrix td { min-width: 110px; }
 td.cell-error { background: var(--danger-soft); }
 td.cell-warn { background: var(--warn-soft); }
 td.cell-unknown { background: var(--accent-soft); }
-.table-scroll { overflow: auto; max-width: 100%; }
+.table-scroll { position: relative; overflow: auto; max-width: 100%; }
 .barcell { width: 30%; }
 .bar { height: 8px; background: var(--accent); border-radius: 2px; min-width: 1px; }
 .stale { opacity: 0.55; transition: opacity 0.15s; }
@@ -606,6 +606,7 @@ table.grid.projects .actions button, table.grid.projects .actions .button { padd
 .results-workspace .results-controls { padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; margin: 8px 0; }
 .results-workspace h3 { font-size: 15px; margin-top: 22px; }
 table.grid.projects td:first-child { width: 36%; max-width: 0; }
+@media (max-width: 767px) { table.grid.projects { min-width: 900px; } table.grid.projects td:first-child { min-width: 240px; } }
 table.grid.projects td:first-child .project-link, table.grid.projects td:first-child .clip { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Stage sidebar: each stage is a titled group with its sections hung from a guide line. */
@@ -638,7 +639,7 @@ table.grid.projects td:first-child .project-link, table.grid.projects td:first-c
 .info-trigger { font-size: .9em; padding: .1rem .25rem; }
 .info-content { display: inline-block; max-width: min(38rem, 90vw); padding: .6rem; border: 1px solid var(--border, #cbd5df); background: var(--panel, white); color: #253341; border-radius: .3rem; white-space: normal; overflow-wrap: anywhere; }
 .caveat { line-height: 1.5; }
-.compare-methods .grid { table-layout: fixed; width: 100%; }
+.compare-methods .grid { table-layout: fixed; width: 100%; min-width: 760px; }
 .compare-methods .grid th, .compare-methods .grid td { white-space: normal; overflow-wrap: anywhere; }
 .editor-header h1 { white-space: normal; overflow-wrap: anywhere; }
 
