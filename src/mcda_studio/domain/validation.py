@@ -542,7 +542,10 @@ def validate_value_model(
     except ModelStructureError as exc:
         c.error("INVALID_TREE", str(exc))
         return ValidationReport(issues=c.issues)
-    view = project.model_copy(deep=True)
+    # Only the criteria are written to below, so only they are copied. Copying every rating too made
+    # each check slow, and one report makes over a thousand checks.
+    view = project.model_copy()
+    view.criteria = [node.model_copy() for node in project.criteria]
     overrides = scenario.value_function_overrides if scenario else {}
     for target, vf in overrides.items():
         if target not in tree or not tree.is_leaf(target):
