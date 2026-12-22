@@ -17,6 +17,7 @@ from mcda_studio.cli import app as cli_app
 from mcda_studio.domain.errors import McdaError
 from mcda_studio.domain.evidence import EvidenceDossier
 from mcda_studio.domain.preferences import AnalysisConfiguration
+from mcda_studio.domain.project import Project
 from mcda_studio.services.brief_service import BriefThesis, BriefWording, alternative_brief
 from mcda_studio.services.decision_record_service import DecisionRecordV2
 from mcda_studio.services.screening_summary_service import screening_summary
@@ -153,6 +154,59 @@ def test_ranged_ratings_show_the_attainable_range_and_unknowns() -> None:
     assert "Rated 3 against 2 for coverage" in html  # the owner's weight reason
     for topic in WORDING.not_assessed:
         assert f"<li>{topic}</li>" in html
+
+
+def _without_a_rating(alternative: str, leaf: str, home: str = "New Zealand") -> Project:
+    """Case 2 with one rating removed, and Captivate's head office moved to ``home``."""
+    data = json.loads((STUDY / "project.json").read_bytes())
+    data["performances"] = [
+        p
+        for p in data["performances"]
+        if (p["alternative_id"], p["criterion_id"]) != (alternative, leaf)
+    ]
+    for p in data["performances"]:
+        if (p["alternative_id"], p["criterion_id"]) == ("captivate", "hq_country"):
+            p["value"] = home
+    return Project.model_validate(data)
+
+
+@pytest.mark.parametrize(
+    ("alternative", "leaf", "home", "status", "gaps"),
+    [
+        # Another company's gap must not hide a failed mandate, nor count against this one.
+        ("hnry", "founder_problem_fit", "Australia", "Fails: Head office in New Zealand", None),
+        ("captivate", "founder_problem_fit", "Australia", "Fails: Head office in New Zealand", 1),
+        ("captivate", "hq_country", "New Zealand", "Unknown: Head office in New Zealand", 1),
+        ("hnry", "founder_problem_fit", "New Zealand", "Meets all", None),
+    ],
+)
+def test_a_missing_rating_never_hides_the_mandate(
+    alternative: str, leaf: str, home: str, status: str, gaps: int | None
+) -> None:
+    project = _without_a_rating(alternative, leaf, home)
+    assert screening_summary(project, AnalysisConfiguration(method="mavt_sorting")).status != (
+        "available"
+    )
+    html = alternative_brief(project, "captivate", generated_on=ON)
+    snapshot = html.split("<h2>Snapshot</h2>")[1].split("</table>")[0]
+    assert snapshot.count(f"<td>{status}</td>") == len(project.weight_profiles)
+    assert "none stated" not in html and "0 ratings unknown" not in html
+    expected = "all rated; others have unknown ratings" if gaps is None else "1 rating unknown"
+    assert snapshot.count(expected) == len(project.weight_profiles)
+    risk = f"<strong>Mandate:</strong> {status}"
+    assert html.count(risk) == (0 if status == "Meets all" else 1)
+
+
+@pytest.mark.parametrize(
+    ("home", "status"),
+    [("Australia", "Fails: Head office in New Zealand"), ("New Zealand", "Meets all")],
+)
+def test_the_mandate_is_stated_when_no_score_range_is_available(home: str, status: str) -> None:
+    project = _without_a_rating("hnry", "market_size", home)  # a number, so no bounds either
+    html = alternative_brief(project, "captivate", generated_on=ON)
+    snapshot = html.split("<h2>Snapshot</h2>")[1].split("<h2>")[0]
+    assert "<table" not in snapshot
+    assert snapshot.count(f"<p><strong>Mandate:</strong> {status}</p>") == 1
 
 
 def test_the_route_returns_the_services_brief(client: TestClient) -> None:

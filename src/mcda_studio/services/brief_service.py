@@ -28,7 +28,7 @@ from mcda_studio.domain.preferences import AnalysisConfiguration, WeightProfile
 from mcda_studio.domain.project import Project
 from mcda_studio.domain.scales import ScaleType
 from mcda_studio.methods.mavt.weighting import compute_weights
-from mcda_studio.services import decision_record_service, evidence_service
+from mcda_studio.services import decision_record_service, evidence_service, feasibility_service
 from mcda_studio.services.decision_record_service import DecisionRecordV2
 from mcda_studio.services.questions_service import open_questions
 from mcda_studio.services.screening_report_service import (
@@ -38,13 +38,18 @@ from mcda_studio.services.screening_report_service import (
     _digest,
     _e,
     _mandate,
+    _mandate_text,
     _n,
     _share_text,
     _table,
     _usable,
 )
 from mcda_studio.services.screening_robustness_service import screening_robustness
-from mcda_studio.services.screening_summary_service import ScreeningSummary, screening_summary
+from mcda_studio.services.screening_summary_service import (
+    RequirementStatus,
+    ScreeningSummary,
+    screening_summary,
+)
 
 BRIEF_VERSION = 1
 #: Open questions listed for the alternative; the total is always stated.
@@ -207,6 +212,19 @@ class BriefThesis(DomainModel):
     recorded_on: date
 
 
+def _requirement_status(project: Project, alternative_id: str) -> RequirementStatus | None:
+    """The alternative's own mandate check, which needs no ranking, so a rating missing anywhere
+    in the project never hides a failed requirement. ``None`` when the requirements have errors."""
+    if not project.requirements or not feasibility_service.validate_requirements(project).ok:
+        return None
+    checked = next(
+        a
+        for a in feasibility_service.check_feasibility(project).alternatives
+        if a.alternative_id == alternative_id
+    )
+    return RequirementStatus(status=checked.status, failed=checked.failed, unknown=checked.unknown)
+
+
 def alternative_brief(
     project: Project,
     alternative_id: str,
@@ -280,6 +298,9 @@ def alternative_brief(
         + "</ul></div>"
     )
 
+    # Used only where the ranking, and so the summary row that carries this, is unavailable.
+    mandate = _requirement_status(project, alternative_id)
+
     # 1. Snapshot: the reading under each profile, then the recorded decision
     body.append("<h2>Snapshot</h2>")
     rows: list[list[str]] = []
@@ -316,15 +337,20 @@ def alternative_brief(
             unavailable.append(f"{profile.name}: {summary.reason}")
             continue
         missing = len(bound.missing_criteria)
+        gaps = f"{missing} rating{'s' if missing != 1 else ''} unknown"
+        if not missing and bounds is not None and any(b.missing_criteria for b in bounds.rows):
+            gaps = "all rated; others have unknown ratings"
         rows.append(
             [
                 _e(profile.name),
                 "no single order",
                 _e(f"{bound.lower:.3f}–{bound.upper:.3f}"),
-                _e(f"{missing} rating{'s' if missing != 1 else ''} unknown"),
+                _e(gaps),
                 "not available",
                 "not available",
-                "none stated",
+                _e(_mandate_text(mandate, requirement_names))
+                if project.requirements
+                else "none stated",
             ]
         )
     if rows:
@@ -349,6 +375,9 @@ def alternative_brief(
             "draws as the screening report.</p>"
         )
     body.extend(f"<p>{_e(line)}</p>" for line in unavailable)
+    if not rows and project.requirements:  # no table, so no Mandate column to carry it
+        text = _mandate_text(mandate, requirement_names)
+        body.append(f"<p><strong>Mandate:</strong> {_e(text)}</p>")
     body.extend(_decision_html(project, alternative_id, decision, names))
 
     # 2. Thesis (only when one is recorded) and main contributions
@@ -469,6 +498,12 @@ def alternative_brief(
         )
         if row.requirements is not None and row.requirements.status != "pass":
             risks.append(f"<strong>Mandate:</strong> {_e(_mandate(row, requirement_names))}")
+    if (
+        mandate is not None
+        and mandate.status != "pass"
+        and all(summary.status != "available" for _, summary in readings)
+    ):
+        risks.append(f"<strong>Mandate:</strong> {_e(_mandate_text(mandate, requirement_names))}")
     unknown = [
         tree.node(n).name
         for n in tree.leaves()

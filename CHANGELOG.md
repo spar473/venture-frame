@@ -93,6 +93,15 @@ pinned portable-output hash changes.
   `decision.json` at the values already there (Python 3.12.3 on Linux x86_64), so rebuilding on another
   computer with the same NumPy version gives the same file. A regression test checks it.
 
+### A missing rating no longer hides a failed mandate in the memo (#85)
+
+- When any company in a project had an unknown rating, every company's Screening memo printed "none
+  stated" under Mandate (or no mandate at all, when the unknown rating was a number), and a failed
+  requirement was left out of its risks. The memo now shows each
+  company's own mandate check (*Fails*, *Unknown* or *Meets all*), which needs no ranking.
+- A company whose own ratings are complete now reads "all rated; others have unknown ratings" instead
+  of "0 ratings unknown". Memos of fully rated projects, and the published ones, are unchanged.
+
 ## 0.1.1 — 20 December 2026
 
 ### Post-release fixes and documentation
