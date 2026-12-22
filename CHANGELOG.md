@@ -158,6 +158,7 @@ pinned portable-output hash changes.
 
 - On a narrow window the start page no longer scrolls sideways: the project table scrolls in its own box and
   keeps readable titles. **Compare** scrolls too, instead of breaking names into fragments.
+- Leaving in the moment before an edit is applied now asks first. It used to leave at once and lose the edit.
 - After **Keep editing**, the browser's Back button leads to the project list instead of leaving the app.
 - Messages point to **Model checks**, the panel's real name (they said "Problems panel"), and the two optional
   file inputs in **Open Questions** no longer run into each other.
