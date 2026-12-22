@@ -771,3 +771,30 @@ table.grid.projects td:first-child .project-link, table.grid.projects td:first-c
 .range-chart figcaption { margin-top: 4px; }
 .example-history { margin-top: 12px; }
 .example-history summary { cursor: pointer; font-weight: 600; }
+
+/* Colours above that were written for the light theme. Light mode does not change. */
+@media (prefers-color-scheme: dark) {
+  button.danger { color: var(--accent-text); }
+  .profile-manager, .swing-card, .weight-tree, .math-help { background: var(--surface-2); border-color: var(--border); }
+  .selected-point, .selected-weight-path { background: var(--accent-soft); }
+  .weight-legend dd, .stability dd { color: var(--muted); }
+  .range-unresolved, .elicitation-badge.check, .elicitation-status.check, .judgement-aids li.disagrees { color: var(--warn); }
+  .elicitation-badge.consistent { color: var(--ok); }
+  .elicitation-badge.incomplete { color: var(--muted); }
+  .function-chart text, .sensitivity-chart .tick { fill: var(--muted); }
+  .plot-grid, .sensitivity-chart .plot-area { stroke: var(--border); }
+  .plot-axis, .sensitivity-chart line { stroke: var(--border-strong); }
+  .preference-curve, .control-handle, .sensitivity-chart .cursor-line { stroke: var(--accent); }
+  .control-handle:focus, .control-handle.selected, .sensitivity-chart .baseline-line { stroke: var(--text); }
+  .label-value { fill: var(--accent); }
+  .control-handle, .sensitivity-chart .class-change { fill: var(--surface); }
+  .sensitivity-chart .class-change { stroke: var(--text); }
+  .sensitivity-chart .plot-area, .sensitivity-chart .class-band.alt { fill: var(--surface-2); }
+  .sensitivity-chart .class-band { fill: var(--ok-soft); }
+  .sensitivity-chart .axis-label { fill: var(--text); }
+  .sensitivity-chart .crossover-line { stroke: var(--danger); }
+  .sensitivity-chart .class-boundary { stroke: var(--ok); }
+}
+
+/* At high zoom the table scrolls; the text being edited stays readable. */
+@media (max-width: 600px) { table.grid input[aria-label^="Name of alternative"], table.grid input[aria-label^="Reason for"] { min-width: 14em; } }

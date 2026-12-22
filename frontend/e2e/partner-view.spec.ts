@@ -187,3 +187,42 @@ for (const [width, height] of VIEWPORTS) {
     }
   });
 }
+
+for (const study of ["Venture screening", "Pre-seed screening: Velocity winners"]) {
+  test(`every tab of ${study} keeps readable contrast in dark mode`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    const faults: string[] = [];
+    const check = async (where: string) => {
+      const { violations } = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
+      faults.push(...violations.flatMap(v => v.nodes.map(n => `${where}: ${n.target.join(" ")} ${n.any[0]?.message ?? ""}`)));
+    };
+    await check("Start page");
+    await starterCard(page, study).click();
+    await page.getByRole("button", { name: "Builder view", exact: true }).click();
+    const names = await page.getByRole("tab").allTextContents();
+    expect(names.length).toBeGreaterThan(10);
+    for (const name of names) {
+      await page.getByRole("tab", { name, exact: true }).click();
+      await page.waitForLoadState("networkidle");
+      await check(name);
+    }
+    expect(faults).toEqual([]);
+  });
+}
+
+test("at 320 px the name and reason being edited stay readable", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await starterCard(page, "Venture screening").click();
+  await page.getByRole("button", { name: "Builder view", exact: true }).click();
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const [name, label] of [["Alternatives", /^Name of alternative/], ["Judgement", /^Reason for/]] as const) {
+    await page.getByRole("tab", { name, exact: true }).click();
+    const width = await page.getByLabel(label).first().evaluate(field => field.clientWidth);
+    expect(width, name).toBeGreaterThan(150);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  }
+});
