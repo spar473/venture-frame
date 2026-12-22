@@ -222,6 +222,15 @@ pinned portable-output hash changes.
 - When a supplied evidence dossier does not match the project, the report's first box says so. It used to say
   that none was supplied.
 
+### A rating that differs from its reviewed claim says so (#99)
+
+- When a person reviews a claim and settles on another value than the rating, the rating is now tagged
+  **Differs from review** in the evidence view, the company detail and the memo. It used to keep the claim's
+  tag, so a rating the review had contradicted could read "Independent source".
+- The memo also lists these ratings under **Risks and what would change the reading**.
+- Among the shipped examples only the two evidence demonstrations (`examples/evidence_demo`) have such a
+  rating, one each. Committed memos and reports are unchanged, and so are the stored schema and all values.
+
 ## 0.1.1 — 20 December 2026
 
 ### Post-release fixes and documentation

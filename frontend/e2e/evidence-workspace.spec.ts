@@ -107,3 +107,27 @@ test("stale dossiers block review after a project edit and recover on undo", asy
   await page.getByRole("button", { name: "Undo", exact: true }).click();
   await expect((await evidenceClaim(panel, "unreviewed_example")).getByRole("button", { name: /^Review / })).toBeEnabled();
 });
+
+test("a rating stops showing its source's label once a review settles on another value", async ({ page, request }, testInfo) => {
+  const project = readJson(resolve(REPO, "examples/nz_venture_screening/project.json")) as Project;
+  project.id = "evidence-workspace-differs";
+  const imported = await request.post("/api/projects/import", { data: project });
+  const { fingerprint } = await imported.json() as { fingerprint: string };
+  const dossier = readJson(resolve(REPO, "examples/nz_venture_screening/evidence.json")) as EvidenceDossier;
+  dossier.project_fingerprint = fingerprint;
+  await page.goto(`/#/p/${project.id}`); await openTab(page, "Evidence");
+  const panel = page.getByRole("region", { name: "Evidence Workspace", exact: true });
+  await panel.getByLabel("Evidence dossier or review workspace").setInputFiles({ name: "dossier.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(dossier)) });
+  const support = panel.getByLabel("Measurement support").getByRole("listitem").filter({ hasText: "Captivate Technology / Product or technology readiness" });
+  await expect(support).toContainText("Independent source");
+  await (await evidenceClaim(panel, "captivate__readiness")).getByRole("button", { name: /^Review / }).click();
+  await panel.getByLabel("Reviewer", { exact: true }).fill("Reviewer");
+  await panel.getByLabel("Review decision", { exact: true }).selectOption("corrected");
+  await panel.getByLabel("Corrected value").fill("Prototype");
+  await panel.getByRole("button", { name: "Preview review", exact: true }).click();
+  await panel.getByRole("button", { name: "Confirm review in workspace" }).click();
+  await expect(support).toContainText("Differs from review");
+  await expect(support).not.toContainText("Independent source");
+  await expect(panel.getByLabel("Measurement support").getByText("Differs from review")).toHaveCount(1);
+  await support.screenshot({ path: testInfo.outputPath("differs.png") });
+});

@@ -46,6 +46,12 @@ def _digest(value: object) -> str:
     return hashlib.sha256(data.encode("utf-8")).hexdigest()
 
 
+def claim_value(claim: Claim) -> Measurement:
+    """The value a claim stands for: the reviewer's correction when there is one."""
+    corrected = claim.review.corrected_value if claim.review is not None else None
+    return claim.value if corrected is None else corrected
+
+
 def preview(project: Project, dossier: EvidenceDossier) -> EvidencePreview:
     """Validate all references and describe the exact changes without modifying either input."""
     issues = list(validate_structure(project).issues)
@@ -83,8 +89,7 @@ def preview(project: Project, dossier: EvidenceDossier) -> EvidencePreview:
         review = claim.review
         if review is None or review.status == "rejected":
             continue
-        value = review.corrected_value if review.status == "corrected" else claim.value
-        assert value is not None
+        value = claim_value(claim)
         if scale.is_numeric:
             if isinstance(value, str) or (scale.type is ScaleType.RATIO and value < 0):
                 error(
@@ -143,13 +148,7 @@ def preview(project: Project, dossier: EvidenceDossier) -> EvidencePreview:
     claims_by_cell: dict[tuple[str, str], set[Measurement]] = defaultdict(set)
     for claim in dossier.claims:
         if claim.review is None or claim.review.status != "rejected":
-            value = (
-                claim.review.corrected_value
-                if claim.review is not None and claim.review.status == "corrected"
-                else claim.value
-            )
-            if value is not None:
-                claims_by_cell[(claim.alternative_id, claim.criterion_id)].add(value)
+            claims_by_cell[(claim.alternative_id, claim.criterion_id)].add(claim_value(claim))
     conflicts = [
         EvidenceCell(alternative_id=alt, criterion_id=criterion)
         for (alt, criterion), values in sorted(claims_by_cell.items())
@@ -201,7 +200,10 @@ JUDGEMENT_PREFIX = "Judgement"
 #: How far a rating's evidence has been checked, derived from stored claims only (no stored tag).
 #: ``independent`` names the source's kind, not a fact-check: a person accepted or corrected a
 #: claim from an independent source. Whoever that person was is in the claim's review.
-EvidenceTag = Literal["independent", "self_reported", "judgement", "unreviewed", "unknown"]
+#: ``differs`` and ``unknown`` describe a rating, never a claim.
+EvidenceTag = Literal[
+    "independent", "self_reported", "judgement", "unreviewed", "differs", "unknown"
+]
 
 #: Weakest first: a cell with several live claims takes the weakest tag among them.
 _TAG_ORDER: tuple[EvidenceTag, ...] = ("unreviewed", "judgement", "self_reported", "independent")
@@ -235,12 +237,20 @@ def cell_tag(
 ) -> EvidenceTag:
     """Tag one rating cell. Missing is unknown, never a low or a judged value.
 
-    ``preferred`` names the claim whose value the cell holds, when one does; otherwise the
-    weakest tag among the cell's live claims is used. A rated cell with no live claim is
-    unreviewed.
+    A rating differs when people reviewed claims for the cell and none of those reviews settled
+    on the rating's value: the claims then support another value, whatever their source.
+    Otherwise ``preferred`` names the claim whose value the cell holds, when one does, and
+    without it the weakest tag among the cell's live claims is used. A rated cell with no live
+    claim is unreviewed.
     """
     if measurement is None:
         return "unknown"
+    claims = list(claims)
+    settled = [
+        claim_value(c) for c in claims if c.review is not None and c.review.status != "rejected"
+    ]
+    if settled and measurement not in settled:
+        return "differs"
     tags = {c.id: tag for c in claims if (tag := claim_tag(c)) is not None}
     if preferred in tags:
         return tags[preferred]

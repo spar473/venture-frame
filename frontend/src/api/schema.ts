@@ -4962,7 +4962,7 @@ export interface components {
         EvidenceInspection: {
             /** Claim Tags */
             claim_tags: {
-                [key: string]: "independent" | "self_reported" | "judgement" | "unreviewed" | "unknown";
+                [key: string]: "independent" | "self_reported" | "judgement" | "unreviewed" | "differs" | "unknown";
             };
             dossier: components["schemas"]["EvidenceDossier-Output"];
             preview: components["schemas"]["EvidencePreview-Output"];
@@ -6318,7 +6318,7 @@ export interface components {
              * Tag
              * @enum {string}
              */
-            tag: "independent" | "self_reported" | "judgement" | "unreviewed" | "unknown";
+            tag: "independent" | "self_reported" | "judgement" | "unreviewed" | "differs" | "unknown";
         };
         /**
          * MeasurementTrace
@@ -8603,7 +8603,7 @@ export interface components {
              * @default {}
              */
             claim_tags: {
-                [key: string]: "independent" | "self_reported" | "judgement" | "unreviewed" | "unknown";
+                [key: string]: "independent" | "self_reported" | "judgement" | "unreviewed" | "differs" | "unknown";
             };
             /** Criterion Id */
             criterion_id: string;
@@ -8614,7 +8614,7 @@ export interface components {
             /** Rubric Text */
             rubric_text: string;
             /** Tag */
-            tag: ("independent" | "self_reported" | "judgement" | "unreviewed" | "unknown") | null;
+            tag: ("independent" | "self_reported" | "judgement" | "unreviewed" | "differs" | "unknown") | null;
         };
         /** Rebind */
         "Rebind-Input": {
