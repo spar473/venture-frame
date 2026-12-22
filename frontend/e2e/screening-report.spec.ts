@@ -31,10 +31,12 @@ test("the Analyst view downloads one self-contained report, is blocked during a 
   expect(first.text).toContain(before.body.fingerprint);
   // A typed date and notes are printed as text in that one file; clearing them restores the bytes.
   await page.getByLabel("Report date (optional)").fill("2026-12-23");
-  await page.getByLabel("Notes to print, one per line (optional)").fill("For the <b>Monday</b> meeting.\n\nPartners only.");
+  await page.getByLabel("Notes to print (optional): up to 20 lines of 300 characters").fill("For the <b>Monday</b> meeting.\n\nPartners only.");
+  await openTab(page, "Sensitivity"); await openTab(page, "Results");  // looking elsewhere keeps what was typed
+  await expect(page.getByLabel("Report date (optional)")).toHaveValue("2026-12-23");
   const dated = await report(page);
   for (const text of ["<strong>Generated on:</strong> 2026-12-23", "<li>For the &lt;b&gt;Monday&lt;/b&gt; meeting.</li><li>Partners only.</li>"]) expect(dated.text).toContain(text);
-  await page.getByLabel("Report date (optional)").fill(""); await page.getByLabel("Notes to print, one per line (optional)").fill("");
+  await page.getByLabel("Report date (optional)").fill(""); await page.getByLabel("Notes to print (optional): up to 20 lines of 300 characters").fill("");
   expect((await report(page)).text).toBe(first.text);
   // With the study's evidence open, the same button carries it into the report.
   await openTab(page, "Evidence"); await page.getByRole("button", { name: "Open the study's evidence", exact: true }).click();

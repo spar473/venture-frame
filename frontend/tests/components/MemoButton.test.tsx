@@ -75,3 +75,14 @@ it("refuses a file that is not JSON and is disabled during a what-if trial", asy
   const button = screen.getByRole("button", { name: "Download screening memo" });
   expect(button).toBeDisabled(); fireEvent.click(button); expect(request).not.toHaveBeenCalled();
 });
+
+it("asks for a half-typed date to be finished instead of leaving it out", () => {
+  const request = vi.spyOn(api, "exportAlternativeBrief").mockImplementation(file);
+  render(<MemoButton project={project} context={context} trial={{ active: false, generation: 0 }}/>);
+  const field = screen.getByLabelText("Memo date (optional)");
+  // jsdom has no half-typed state; a browser reports it as an empty value with badInput set.
+  Object.defineProperty(field, "validity", { value: { badInput: true } });
+  fireEvent.click(screen.getByRole("button", { name: "Download screening memo" }));
+  expect(screen.getByRole("alert")).toHaveTextContent("Finish or clear the date first.");
+  expect(request).not.toHaveBeenCalled();
+});
