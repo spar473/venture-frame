@@ -2,6 +2,57 @@
 
 ## Unreleased
 
+Fixes from a review of `v0.1.1`. No engine maths, value, rank, class or stored schema changes, and no
+pinned portable-output hash changes.
+
+### Case 2 headline wording (#76)
+
+- The README, landing page, Case 2 brief and walkthrough now say what SMAA-2's default run varies: the
+  71 judgement-only ratings, 16 market estimates (size and growth for each company) and the top-level
+  swing ratings. The README had named only the judgement ratings.
+- The user guide explains that groups of rank ranges chain.
+- Upstock's first-place share is given per profile (97.20% under Technical/IP-led, 97.87% under
+  Commercial/traction-led) and with each partner's own weights held (93.94% and 97.95%).
+- The claims-shaken reading is described as built: of its 25 added ratings, 15 can move either way, 9
+  can only fall and 1 can only rise. Under Commercial/traction-led, Upstock's own rank range is 1–1;
+  Wych's 1–4 is what links it to the middle six.
+
+### Portable digest independent of the NumPy version (#77)
+
+- `scripts/byte_identity.py --portable` and the pinned-output test hold the recorded NumPy version
+  string fixed, so a NumPy patch release that draws the same numbers no longer fails the check. The
+  installed NumPy still draws every number, and saved results still record its real version.
+- The README gains a hash-locked install for a release wheel.
+
+### Claims-haircut reading of Case 2 (#78)
+
+- New example `examples/nz_venture_screening_claims_haircut`, built by the Case 2 `build.py`. It sets
+  each of the 25 company-reported or outdated ratings one level lower (24 move; one is already on the
+  lowest level).
+- Under Technical/IP-led, Upstock still ranks first but falls from 0.662 to 0.545 (*Monitor*), and in
+  the default run Wych is first in 43.53% of draws to Upstock's 40.76%. Under Commercial/traction-led,
+  Upstock keeps *Prioritise for diligence* (0.624) and is first in 81.01% of draws.
+- Regression tests check its values, classes and shares against the independent oracles.
+
+### Case 2 claims recorded as tool proposals (#79)
+
+- All 154 claims in the Case 2 evidence file, and in its claims-shaken and starter-template copies, now
+  say `origin.kind = "tool"` ("Study author, drafting with AI assistance offline") instead of
+  `"human"`. Only the `origin` fields changed.
+- The Case 2 screening reports, the eight memos, the starter template's manifest hashes and the
+  starter-catalog fixture were regenerated to match. Each report and memo prints the new evidence
+  digest; the reports, and the Kea Aerospace and Scentian Bio memos, also print the new origin text
+  for their disputed claims.
+
+### Linked rank ranges (#80)
+
+- "Overlapping rank ranges" becomes *linked rank ranges* in the app, the screening report and the docs.
+  A group is a chain: each range shares a rank with at least one other in the group, not necessarily
+  with every other. The grouping rule is unchanged.
+- The two Case 2 HTML reports were regenerated (wording only). Two of the four Linux screenshot
+  baselines (analyst summary and company drawer) and the README hero image were replaced.
+- `scripts/capture_case2_screens.mjs` works again with the one-click Case 2 start card.
+
 ### Deleted copies are never overwritten
 
 - Deleting, recreating and deleting the same project id within one clock tick (about a millisecond on

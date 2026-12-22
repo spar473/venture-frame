@@ -2,16 +2,15 @@
 
 **27 October 2026 — measurement coverage implemented locally.** The canvas now includes indexed
 measurement presence/issues, stable-ID editor destinations and focus return, and explicit 20 × 20
-paging (also at the measurement destination). Executed development record (not included)
-record counts and five timing runs per fixture. Human usability and screen-reader checks remain
-pending. This note supersedes the original coverage-proposal status retained below.
+paging (also at the measurement destination). The record of the executed checks, with counts and five
+timing runs per fixture, is kept in the private development repository; those are historical figures,
+not re-run here. Human usability and screen-reader checks remain pending. This note supersedes the original coverage-proposal status retained below.
 
 Status: D1 Visible model implemented locally, 2026-10-26, then the Canvas was redrawn as a
 left-to-right value-tree diagram with an options column, editor shortcuts, engine weights,
 structuring hints and a presentation view (see [Canvas diagram](#canvas-diagram-implemented-locally-2026-10-26)).
-D2's coverage matrix and the remaining follow-on scope are still proposals. See
-D1 development record (not included) for executed checks and remaining
-human acceptance. The full specification below retains the combined D1/D2 design; measurement
+D2's coverage matrix and the remaining follow-on scope are still proposals. The D1 record of executed
+checks and remaining human acceptance is kept in the private development repository. The full specification below retains the combined D1/D2 design; measurement
 coverage (cells, counts, paging) is **not** part of the current implementation.
 
 ## D1 implementation boundary

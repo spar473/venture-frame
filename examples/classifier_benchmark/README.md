@@ -2,8 +2,8 @@
 
 These are synthetic nominal labels and anonymous reviewer/tool identifiers. No external model
 was run, no real data was used, and no outcome is predicted. The standalone script is outside
-the application. The benchmark is implemented and locally verified; see the
-verification development record (not included).
+the application. The benchmark is implemented and locally verified; the verification record is kept
+in the private development repository.
 
 `build.py` constructs 150 observations: 20 training, 10 development and 120 held-out test items.
 Training labels are four `alpha` and sixteen `beta`; development/test labels alternate. Each

@@ -1,8 +1,8 @@
 # SMAA-2: sampled acceptability under stated uncertainty
 
 **Status:** accepted design, 29 October 2026; **implemented** 30 October 2026 (see the
-[implementation notes](#implementation-notes) and the
-development record (not included)). The owner accepted all six
+[implementation notes](#implementation-notes); the development record is kept in the private
+development repository). The owner accepted all six
 [decisions](#decisions) on 30 October 2026, as recommended.
 
 SMAA-2 (stochastic multicriteria acceptability analysis) asks how often each alternative takes
@@ -261,8 +261,9 @@ Accepted by the owner on 30 October 2026, as recommended ("accept all").
 
 ## Implementation notes
 
-Implemented 30 October 2026 as designed; MAVT and sorting byte-identical (565 outputs; see the
-development record (not included)). Where the code refines the design:
+Implemented 30 October 2026 as designed; MAVT and sorting byte-identical (565 outputs, a historical
+figure from a check not re-run here; the development record is kept in the private development
+repository). Where the code refines the design:
 
 - **Modules:** `domain/uncertainty.py` (the `smaa` section), `methods/smaa/validation.py`
   (parameters and the 20 rules), `methods/smaa/engine.py` (sampling, the exactness rule, exact

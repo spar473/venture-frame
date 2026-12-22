@@ -98,5 +98,5 @@ The first sixteen realizations are displayed; a digest covers every draw. Any in
 with its index and factor/formula IDs. The record retains all input snapshots and versions;
 replaying stochastic results requires the recorded supported environment. Acceptabilities describe
 the stated assumptions, never source accuracy or a real-world outcome probability. The minimal
-editor has no distribution plots or arbitrary correlation controls. See the
-integration development record (not included).
+editor has no distribution plots or arbitrary correlation controls. The integration development
+record is kept in the private development repository.

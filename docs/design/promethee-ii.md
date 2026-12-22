@@ -1,8 +1,8 @@
 # PROMETHEE II: net outranking flows, with an explanation against MAVT
 
 **Status:** implemented and verified, 31 October 2026, with all seven recommended
-[decisions](#decisions) accepted by the owner. See the
-development record (not included).
+[decisions](#decisions) accepted by the owner. The development record is kept in the private
+development repository.
 
 PROMETHEE II ranks alternatives by their net outranking flow. Each flow is built from pairwise
 preference degrees on the raw measurements, so a large advantage on one criterion counts only up
