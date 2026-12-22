@@ -117,6 +117,7 @@ def _dossier_reasons(
     cells: dict[tuple[str, str], list[Claim]] = {}
     for claim in dossier.claims:
         cells.setdefault((claim.alternative_id, claim.criterion_id), []).append(claim)
+    raw = project.performance_index()
     out: dict[tuple[str, str], set[Reason]] = {}
     conflicting = {(c.alternative_id, c.criterion_id) for c in review.conflicting_cells}
     pending = {cell for cell, claims in cells.items() if any(c.review is None for c in claims)}
@@ -126,10 +127,11 @@ def _dossier_reasons(
             reasons: set[Reason] = set()
             # A valid dossier has at most one accepted or corrected claim per cell.
             active = next((c for c in cells.get(cell, []) if _active(c)), None)
-            if active is None:
+            differs = active and evidence_service.cell_tag(raw.get(cell), [active]) == "differs"
+            if active is None or differs:  # no accepted claim supports the rating as it stands
                 reasons.add("missing")
-            else:
-                if active.source.description.startswith(JUDGEMENT_PREFIX):
+            if active is not None:
+                if not differs and active.source.description.startswith(JUDGEMENT_PREFIX):
                     reasons.add("judgement_only")
                 if active.outdated:
                     reasons.add("outdated")
