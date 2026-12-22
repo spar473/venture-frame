@@ -405,10 +405,14 @@ def _as_of(dossier: EvidenceDossier | None) -> str:
 
 def scenario_line(scenario: Scenario) -> str:
     """Names the active scenario near the top of a document; the base model needs no line."""
-    return (
-        f"<p><strong>Scenario:</strong> {_e(scenario.name)} ({_e(scenario.id)}). The scores, ranks "
-        "and classes below are read under this scenario, not under the base model.</p>"
+    effect = (
+        "The scores, ranks and classes below are read under this scenario, not under the base "
+        "model."
+        if scenario.value_function_overrides
+        else "It changes no value function, and each weight profile is shown separately below, so "
+        "the figures are those of the base model."
     )
+    return f"<p><strong>Scenario:</strong> {_e(scenario.name)} ({_e(scenario.id)}). {effect}</p>"
 
 
 def _latest_recorded_review(dossier: EvidenceDossier | None) -> str:

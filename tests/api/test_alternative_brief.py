@@ -137,6 +137,9 @@ def test_a_record_from_another_project_is_not_shown_as_this_projects_decision() 
     assert f"{escape(recorded.title)} (ID {recorded.id})" in html
     assert "Selected: Upstock." in html and "Selected: Here upstock" not in html
     assert "another revision of the project" not in html
+    raw |= {"id": recorded.id, "title": recorded.title}  # the same project, renamed since
+    renamed = alternative_brief(Project.model_validate(raw), "upstock", None, None, record())
+    assert "Selected: Here upstock." in renamed and "another revision of the project" in renamed
     own = alternative_brief(repo.load(STUDY / "project.json"), "upstock", None, None, record())
     assert "belongs to another project" not in own
 
@@ -162,6 +165,31 @@ def test_a_document_names_the_scenario_it_was_read_under(command: str, tmp_path:
     assert "<strong>Scenario:</strong>" not in run(None)
     assert run(None, "--scenario", scenario["id"]).count(line) == 1
     assert run(scenario["id"]).count(line) == 1  # the saved scenario is the default
+
+
+def test_a_scenario_that_only_picks_a_profile_does_not_claim_other_figures() -> None:
+    raw = json.loads((STUDY / "project.json").read_bytes())
+    profile = raw["weight_profiles"][1]["id"]
+    raw["scenarios"].append({"id": "profile_only", "name": "Other", "weight_profile_id": profile})
+    project = Project.model_validate(raw)
+    html = alternative_brief(project, "wych", AnalysisConfiguration(scenario_id="profile_only"))
+    assert "Other (profile_only). It changes no value function" in html
+    assert "not under the base model" not in html
+
+
+@pytest.mark.parametrize("command", ["evaluate", "compare-methods"])
+def test_an_unknown_scenario_is_a_plain_error(command: str, tmp_path: Path) -> None:
+    raw = json.loads((STUDY / "project.json").read_bytes())
+    file = tmp_path / "project.json"
+    asked = CliRunner().invoke(
+        cli_app, [command, str(STUDY / "project.json"), "--scenario", "typo"]
+    )
+    raw["analysis"]["scenario_id"] = "gone"
+    file.write_text(json.dumps(raw), encoding="utf-8")
+    saved = CliRunner().invoke(cli_app, [command, str(file)])
+    for result, name in ((asked, "typo"), (saved, "gone")):
+        assert result.exit_code == 1 and isinstance(result.exception, SystemExit)
+        assert "error:" in result.output and name in result.output
 
 
 def test_evaluate_and_compare_methods_start_from_the_same_saved_scenario(tmp_path: Path) -> None:

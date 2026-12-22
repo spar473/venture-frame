@@ -1743,6 +1743,7 @@ def compare_methods(
     """Every method's own reading of the model, side by side; never a combined score."""
     project = _guard(lambda: repo.load(file))
     cfg = _configuration(project, None, weight_profile_id=profile, scenario_id=scenario)
+    _guard(lambda: project.resolve_scenario(cfg))  # an unknown scenario is an error, not a column
     result = _guard(lambda: comparisons.compare_methods(project, cfg, method))
     _print_scenario(project, cfg)
     table = Table("alternative")

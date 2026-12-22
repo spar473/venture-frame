@@ -157,8 +157,8 @@ def _decision_html(
     inspection = decision_record_service.inspect(project, record)
     recorded = record.project
     another = recorded.id != project.id
-    # The record's own names: the same IDs can stand for other alternatives in another project.
-    names = {a.id: a.name for a in recorded.alternatives}
+    if another:  # the same IDs can stand for other alternatives there, so use the record's names
+        names = {a.id: a.name for a in recorded.alternatives}
     out: list[str] = []
     if another:
         out.append(
