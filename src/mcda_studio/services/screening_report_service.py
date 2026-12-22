@@ -36,6 +36,7 @@ from mcda_studio.services.screening_robustness_service import (
     screening_robustness,
 )
 from mcda_studio.services.screening_summary_service import (
+    RequirementStatus,
     ScreeningSummary,
     SummaryRow,
     screening_summary,
@@ -160,7 +161,10 @@ def _closest_change(row: SummaryRow, names: dict[str, str], classes: dict[str, s
 
 
 def _mandate(row: SummaryRow, requirement_names: dict[str, str]) -> str:
-    status = row.requirements
+    return _mandate_text(row.requirements, requirement_names)
+
+
+def _mandate_text(status: RequirementStatus | None, requirement_names: dict[str, str]) -> str:
     if status is None:
         return "not shown"
     if status.status == "pass":
