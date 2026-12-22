@@ -147,8 +147,10 @@ pinned portable-output hash changes.
 - `mcda new` and `mcda duplicate` refuse an output file that already exists. Both used to replace it, so
   `mcda duplicate p.json -o p.json` lost the original. `evaluate`, `compare-methods`, `sensitivity` and
   `feasibility` refuse to write a result over the project it came from.
-- A project file that is read-only or open in another program gives a plain error instead of a traceback, or
-  a bare server error in the app. The stored file is unchanged.
+- Saving or deleting a project file that is read-only or open in another program gives a plain error instead
+  of a traceback, or a bare server error in the app. The stored file is unchanged.
+- A screening report asked for over the API for a project with criteria and no alternatives no longer fails
+  with a server error.
 - An empty title or name is a one-line error instead of a traceback. `mcda serve --store` given a file says so
   before it announces an address, and says when it creates a new library.
 
