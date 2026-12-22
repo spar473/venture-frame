@@ -71,8 +71,8 @@ export function useRoute(): RouterState {
     (target: Route) => {
       setPendingLeave(null);
       setLeaveGuard(null);
-      window.history.replaceState(null, "", hashFor(target));
       go(target);
+      window.history.back(); // the entry behind the one onHash put back is always the target
     },
     [go],
   );
