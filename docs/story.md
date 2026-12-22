@@ -1113,8 +1113,8 @@ On 4–5 December the owner wanted deeper data and AI engineering tested **witho
 - **Done at freeze and release:** refreshed `graphify-out/` (#67), finalised `CHANGELOG.md` for `0.1.0` (#68), tagged `v0.1.0` on `8515f90`, landed post-freeze housekeeping (#69), cleared frontend `npm audit` findings (#70), published GitHub Release `v0.1.0` with verified wheel and enabled repository protections/security settings, merged the Dependabot `filelock` bump (#71), and applied owner sign-off to all 39 Velocity weight reasons (#72).
 - Owner decision **D10**: skip the intermediate staged user test and showcase directly to external reviewers to gather feedback.
 - **Done since:** the `v0.1.1` patch release (#75) and the review fixes (#76–#80).
-- Remaining from the review fixes: a scheduled CI job on an unpinned NumPy; Case 2's 152 accepted claims still share one review stamp, and the project description in its report header still says "rated by the study author" with no mention of AI; and the claims-haircut project's description says "the rest" where it means one rating. Changing either description changes a project fingerprint, so both wait for the owner.
-- Remaining: update private records and handover packs outside the repository; decide when #76–#80 go into a release.
+- Remaining from the review fixes: a scheduled CI job on an unpinned NumPy; and Case 2's 152 accepted claims still share one review stamp. The two project descriptions that needed the owner's approval (AI drafting in the Case 2 header, and "one" rather than "the rest" in *claims-haircut*) were corrected on 23 December, and `decision.json` now rebuilds to the same file on any computer with the same NumPy version (#84).
+- Remaining: update private records and handover packs outside the repository; decide when #76 onwards go into a release.
 - Planned for January 2027: one session with an outside analyst, and one blind second rater (`scripts/rater_kit.py`).
 - Kept out of scope: read VCBench terms before any Kaggle/leaderboard submission.
 

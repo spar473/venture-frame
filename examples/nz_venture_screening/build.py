@@ -16,11 +16,15 @@ evidence.json and decision.json, and refreshes the starter manifest that opens t
 
 import hashlib
 import json
+import platform
 import statistics
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Literal
+from unittest.mock import patch
 
 from mcda_studio.domain.criteria import (
     ControlPoint,
@@ -2113,8 +2117,9 @@ def build_project(shake_company_claims: bool = False) -> Project:
             "Which early-stage New Zealand startups should a hypothetical generalist seed/Series A "
             "fund prioritise for its next due-diligence slots? Eight real companies, public "
             "information as of 4 November 2026, rated by the study author against written "
-            "rubrics. A screening and prioritisation model: not investment advice, not a "
-            "prediction of success; the companies were not contacted and are not affiliated."
+            "rubrics. The ratings were drafted with AI assistance. A screening and prioritisation "
+            "model: not investment advice, not a prediction of success; the companies were not "
+            "contacted and are not affiliated."
         ),
         decision_maker="Hypothetical fund partners (Technical/IP-led and Commercial/traction-led)",
         method="mavt_sorting",
@@ -2203,6 +2208,7 @@ def build_claims_haircut() -> Project:
     """
     p = build_project()
     lowered = haircut_cells()
+    assert len(company_claim_cells()) - len(lowered) == 1  # the description says "one"
     for alt, leaf_id, _, below in lowered:
         p = ps.set_performance(p, alt, leaf_id, below)
     return p.model_copy(
@@ -2212,7 +2218,7 @@ def build_claims_haircut() -> Project:
             "description": (
                 f"{p.description} This reading lowers each of the {len(lowered)} rubric ratings "
                 "that rest on company-reported or outdated sources by one level (of the "
-                f"{len(company_claim_cells())} such ratings, the rest are already on the lowest "
+                f"{len(company_claim_cells())} such ratings, one is already on the lowest "
                 "level). Everything else is identical to the pinned study."
             ),
         }
@@ -2334,6 +2340,27 @@ def build_dossier(project: Project) -> EvidenceDossier:
     return EvidenceDossier(project_fingerprint=project.fingerprint(), claims=claims)
 
 
+#: The machine decision.json records: Python version, system, processor. SMAA-2 results record it and
+#: the record's digests cover it, while every number is the same on any machine
+#: (docs/design/portable-outputs.md). Held at the machine of the 11 December 2026 rebuild.
+RECORDED_MACHINE = ("3.12.3", "Linux", "x86_64")
+
+
+@contextmanager
+def _recorded_machine() -> Iterator[None]:
+    """Record ``RECORDED_MACHINE`` instead of this machine, so a rebuild anywhere gives the same file.
+
+    The NumPy version is not held: it draws the numbers, so another version should show.
+    """
+    version, system, machine = RECORDED_MACHINE
+    with (
+        patch.object(platform, "python_version", lambda: version),
+        patch.object(platform, "system", lambda: system),
+        patch.object(platform, "machine", lambda: machine),
+    ):
+        yield
+
+
 #: The illustrative selection, read from the built results (see the README).
 SELECTED = "upstock"
 
@@ -2383,7 +2410,8 @@ def build_decision(project: Project) -> object:
             "Illustrative: review when any company announces a regulatory approval or a new priced round.",
         ],
     )
-    return decisions.create(project, details)
+    with _recorded_machine():
+        return decisions.create(project, details)
 
 
 def _canonical(value: object) -> bytes:
