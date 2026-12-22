@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Deleted copies are never overwritten
+
+- Deleting, recreating and deleting the same project id within one clock tick (about a millisecond on
+  Windows) gave both deleted copies the same file name, so the second replaced the first. `delete` now
+  advances the name's time a microsecond at a time until the name is free. The name format is
+  unchanged, so existing deleted copies and backups still work.
+
 ## 0.1.1 — 19 December 2026
 
 ### Post-release fixes and documentation
