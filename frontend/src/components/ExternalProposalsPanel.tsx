@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { api, ApiError } from "../api/client";
+import { api, errorText as message } from "../api/client";
 import type { ExternalProposals, Project, ProposalCompilation, ProposalInspection, ProposalPayload, ProposalReview, ProposalRegistrySupply } from "../api/types";
 import { canonical } from "../state/analysisContext";
 import { useAnalysisRequest } from "../state/useAnalysisRequest";
@@ -8,7 +8,6 @@ import { saveDownload } from "./results/downloads";
 import { IssueText } from "./IssueText";
 
 const download = (value: unknown, filename: string) => saveDownload(new Blob([JSON.stringify(value, null, 2) + "\n"], { type: "application/json" }), filename);
-const message = (e: unknown) => e instanceof ApiError ? [e.message, ...e.details.map(d => d.message)].join(" ") : e instanceof Error ? e.message : String(e);
 const PAGE_SIZE = 20;
 const normaliseEvents = (events: ProposalReview[]) => events.map(e => ({ ...e, review: { ...e.review, reviewed_at: new Date(e.review.reviewed_at).toISOString() } }));
 

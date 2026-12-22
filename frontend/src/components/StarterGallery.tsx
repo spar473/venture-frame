@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { rememberWorkedEntry } from "../state/viewMode";
-import { api } from "../api/client";
+import { api, errorText } from "../api/client";
 import type { StarterMaterialization, StarterTemplate } from "../api/types";
 import { download } from "./CalculationWorkspaceView";
 import { saveDownload } from "./results/downloads";
@@ -19,7 +19,7 @@ export function StarterGallery({ title, description, decisionMaker, onOpen, focu
   const sequence = useRef(0);
   useEffect(() => {
     let alive = true;
-    void api.starterTemplates().then(value => { if (alive) setTemplates(value); }).catch((error: unknown) => { if (alive) setError(String(error)); });
+    void api.starterTemplates().then(value => { if (alive) setTemplates(value); }).catch((error: unknown) => { if (alive) setError(errorText(error)); });
     return () => { alive = false; };
   }, []);
   const focused = useRef<HTMLElement>(null);
@@ -33,7 +33,7 @@ export function StarterGallery({ title, description, decisionMaker, onOpen, focu
       setMaterials(value);
       // A worked example can be prepared again, identically, at any time: it opens in one action.
       if (mode === "worked_example") await open(value);
-    } catch (error) { if (current === sequence.current) setError(String(error)); }
+    } catch (error) { if (current === sequence.current) setError(errorText(error)); }
     finally { if (current === sequence.current) setBusy(false); }
   }
   async function open(prepared: StarterMaterialization | null = materials) {
@@ -48,7 +48,7 @@ export function StarterGallery({ title, description, decisionMaker, onOpen, focu
       } else await api.importProject(prepared.project);
       rememberWorkedEntry(prepared);
       onOpen(prepared.project.id);
-    } catch (error) { setError(String(error)); setBusy(false); }
+    } catch (error) { setError(errorText(error)); setBusy(false); }
   }
   return <section aria-label="Starter gallery">
     <h3>Starter gallery</h3>
@@ -68,7 +68,7 @@ export function StarterGallery({ title, description, decisionMaker, onOpen, focu
       if (!file) return;
       if (file.size > 8_000_000) { setError("Starter materials exceed the 8 MB limit."); return; }
       setBusy(true);
-      void file.text().then(text => api.verifyStarter(JSON.parse(text))).then(value => { if (current === sequence.current) setMaterials(value); }).catch((error: unknown) => { if (current === sequence.current) setError(String(error)); }).finally(() => { if (current === sequence.current) setBusy(false); });
+      void file.text().then(text => api.verifyStarter(JSON.parse(text))).then(value => { if (current === sequence.current) setMaterials(value); }).catch((error: unknown) => { if (current === sequence.current) setError(errorText(error)); }).finally(() => { if (current === sequence.current) setBusy(false); });
     }}/></label>
     {busy && <p role="status">Preparing local materials…</p>}
     {error && <p role="alert">{error}</p>}
@@ -84,7 +84,7 @@ export function StarterGallery({ title, description, decisionMaker, onOpen, focu
         <button type="button" onClick={() => { download(materials, "starter-materials.json"); setExported(true); }}>Download materials and lineage</button>{" "}
         <button type="button" disabled={busy} onClick={() => {
           setBusy(true); setError(null);
-          void api.archiveStarter(materials).then(blob => { saveDownload(blob, "starter-materials.zip"); setExported(true); }).catch((error: unknown) => setError(String(error))).finally(() => setBusy(false));
+          void api.archiveStarter(materials).then(blob => { saveDownload(blob, "starter-materials.zip"); setExported(true); }).catch((error: unknown) => setError(errorText(error))).finally(() => setBusy(false));
         }}>Download all files as ZIP</button>{" "}
         <button type="button" onClick={() => download(materials.receipt, "starter-lineage.json")}>Download lineage receipt</button>
         <ul>{Object.entries(materials.artifacts).map(([id, item]) => <li key={id}>{item.label} ({item.kind}) <button type="button" onClick={() => download(item.value, `${id}.json`)}>Download {item.label}</button></li>)}</ul>

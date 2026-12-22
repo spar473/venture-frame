@@ -1,6 +1,6 @@
 import { RESET_DOWNLOAD, useTrialDownloadGuard } from "./WeightTrialGate";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { api, ApiError } from "../api/client";
+import { api, errorText } from "../api/client";
 import type { AnalysisConfiguration, DecisionDetails, FactorRunParameters, FactorRunRecord, FactorUncertaintyModel, Project } from "../api/types";
 import { canonical } from "../state/analysisContext";
 import { useAnalysisRequest } from "../state/useAnalysisRequest";
@@ -11,7 +11,6 @@ const RUN_LABELS = { mavt: "MAVT draws", mavt_sorting: "Value-based sorting draw
 const FEASIBILITY_LABELS = { checked: "Checked", no_requirements: "No requirements stated", unavailable: "Unavailable" };
 
 type Marginal = FactorUncertaintyModel["distributions"][number]["distribution"];
-const errorText = (error: unknown) => error instanceof ApiError ? [error.message, ...error.details.map(d => d.message)].join(" ") : error instanceof Error ? error.message : String(error);
 
 /** A minimal local editor. Python validates distributions, dependence and every calculation. */
 export function FactorUncertaintyPanel({ project, fingerprint, document, onDirty, configuration = project.analysis }: {

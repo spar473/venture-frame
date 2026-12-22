@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { api } from "../api/client";
+import { api, errorText } from "../api/client";
 import type { AnalysisConfiguration, CheckedFactorRun, ModelComparison, ModelComparisonCompilation, ModelComparisonInspection, ModelOutputSpec, ModelTargetSelection, Project } from "../api/types";
 import { canonical } from "../state/analysisContext";
 import { useAnalysisRequest } from "../state/useAnalysisRequest";
@@ -58,7 +58,7 @@ export function ModelComparisonsPanel({ project, fingerprint, configuration, onD
   async function mutate(action: () => Promise<ModelComparisonInspection>) {
     const captured = actionKey; setBusy(true); setError(null);
     try { const result = await action(); if (captured === liveAction.current) { setDocument(result.comparison); setPending(previous => ({ ...previous, comparison: true })); } }
-    catch (error) { if (captured === liveAction.current) setError(String(error)); }
+    catch (error) { if (captured === liveAction.current) setError(errorText(error)); }
     finally { setBusy(false); }
   }
   const ready = current && !current.stale && !busy && reviewer.trim() !== "" && note.trim() !== "";
@@ -76,7 +76,7 @@ export function ModelComparisonsPanel({ project, fingerprint, configuration, onD
           const verified = await api.verifyModels(value);
           if (token === sequence.current) { setDocument(verified.inspection.comparison); setOriginal(value); }
         } else if (token === sequence.current) { setDocument(value); setOriginal(value); }
-      }).catch((error: unknown) => { if (token === sequence.current) setError(String(error)); });
+      }).catch((error: unknown) => { if (token === sequence.current) setError(errorText(error)); });
     }}/></label>
     {dirty && <p role="status">Model review or run changes are not exported. Export the current files before saving or leaving.</p>}
     {error && <p role="alert">{error}</p>}
@@ -112,7 +112,7 @@ export function ModelComparisonsPanel({ project, fingerprint, configuration, onD
         const captured = actionKey;
         const selection: ModelTargetSelection = { side, alternative_id: alternative, criterion_id: criterion, target_scope: selected.scope, review: { ...review(), status: "accepted" } };
         setBusy(true); setError(null);
-        void api.compileModels(project, current.comparison, selection, current.review_digest).then(value => { if (captured === liveAction.current) { setBundle({ key: selectionKey, value }); setPending(previous => ({ ...previous, bundle: true })); } }).catch((error: unknown) => { if (captured === liveAction.current) setError(String(error)); }).finally(() => setBusy(false));
+        void api.compileModels(project, current.comparison, selection, current.review_digest).then(value => { if (captured === liveAction.current) { setBundle({ key: selectionKey, value }); setPending(previous => ({ ...previous, bundle: true })); } }).catch((error: unknown) => { if (captured === liveAction.current) setError(errorText(error)); }).finally(() => setBusy(false));
       }}>Compile selected output into a separate copy</button>
       {bundle?.key === selectionKey && <section aria-label="Model selection result"><p>Compiled only {bundle.value.selection.side}; all model declarations, ranges and questions remain in the bundle.</p><button type="button" onClick={() => { download(bundle.value, "model-comparison-bundle.json"); setPending(previous => ({ ...previous, comparison: false, bundle: false })); }}>Download model comparison bundle</button>{" "}<button type="button" onClick={() => download(bundle.value.calculation.project, "selected-model-project.json")}>Download compiled project copy</button></section>}
       <h4>Checked fundamental-factor run</h4>
@@ -123,12 +123,12 @@ export function ModelComparisonsPanel({ project, fingerprint, configuration, onD
       <button type="button" disabled={!selected?.checks || !selected.uncertainty || current.stale || busy} onClick={() => {
         if (!selected) return;
         const captured = actionKey; setBusy(true); setError(null);
-        void api.runCheckedFactors({ project, model: selected.model, uncertainty: selected.uncertainty, checks: selected.checks, parameters: { run: runKind, draws: Number(draws), seed: Number(seed), configuration: configuration ?? project.analysis } }).then(value => { if (captured === liveAction.current) { setChecked({ key: checkedKey, value }); setPending(previous => ({ ...previous, checked: true })); } }).catch((error: unknown) => { if (captured === liveAction.current) setError(String(error)); }).finally(() => setBusy(false));
+        void api.runCheckedFactors({ project, model: selected.model, uncertainty: selected.uncertainty, checks: selected.checks, parameters: { run: runKind, draws: Number(draws), seed: Number(seed), configuration: configuration ?? project.analysis } }).then(value => { if (captured === liveAction.current) { setChecked({ key: checkedKey, value }); setPending(previous => ({ ...previous, checked: true })); } }).catch((error: unknown) => { if (captured === liveAction.current) setError(errorText(error)); }).finally(() => setBusy(false));
       }}>Run selected model with quantity checks</button>
       {checked?.key === checkedKey && <><p>Completed {checked.value.record.result.draw_count} checked draws. Checks digest: <code className="digest">{checked.value.checks_digest}</code></p><details><summary>Checked results and shared-factor traces</summary><pre>{JSON.stringify(checked.value.record.result, null, 2)}</pre></details><button type="button" onClick={() => { download(checked.value, "checked-factor-run.json"); setPending(previous => ({ ...previous, checked: false })); }}>Download checked factor run</button></>}
       <details><summary>Edit new comparison declarations</summary><p>Start from the exact JSON below. Editing creates a new unreviewed comparison; model, uncertainty and check bindings still must match. Original files remain readable and downloadable.</p><button type="button" onClick={() => setEditor(JSON.stringify(current.comparison, null, 2))}>Copy displayed declarations into editor</button><label>New comparison JSON<textarea rows={14} value={editor} onChange={event => setEditor(event.target.value)}/></label><button type="button" disabled={busy || current.stale || !editor} onClick={() => {
         const captured = key; setBusy(true); setError(null);
-        void Promise.resolve().then(() => api.draftModelComparison(project, JSON.parse(editor))).then(value => { if (captured === liveKey.current) { setDocument(value); setPending(previous => ({ ...previous, comparison: true })); } }).catch((error: unknown) => setError(String(error))).finally(() => setBusy(false));
+        void Promise.resolve().then(() => api.draftModelComparison(project, JSON.parse(editor))).then(value => { if (captured === liveKey.current) { setDocument(value); setPending(previous => ({ ...previous, comparison: true })); } }).catch((error: unknown) => setError(errorText(error))).finally(() => setBusy(false));
       }}>Create new comparison draft</button></details>
       <ul>{current.limitations.map(value => <li key={value}>{value}</li>)}</ul>
       <button type="button" onClick={() => { download(current.comparison, "model-comparison.json"); setPending(previous => ({ ...previous, comparison: false })); }}>Export current model comparison</button>{" "}<button type="button" onClick={() => download(current, "model-comparison-inspection.json")}>Export both model runs and questions</button>{" "}<button type="button" onClick={() => download(original, "original-model-comparison.json")}>Download original opened artifact</button>{" "}<button type="button" onClick={() => { setDocument(original && typeof original === "object" && "inspection" in original ? (original as ModelComparisonCompilation).inspection.comparison : original); setPending({ comparison: false, bundle: false, checked: false }); }}>Discard changes since opening</button>

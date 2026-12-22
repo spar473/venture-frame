@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { api, ApiError } from "../api/client";
+import { api, errorText } from "../api/client";
 import type { ExternalProposals, Project, ProxyComparisonBundle, ProxyInputs, ProxyInspection, ProxyOperation, ProxyPlanState } from "../api/types";
 import { canonical, type AnalysisContext } from "../state/analysisContext";
 import { ExternalProposalsPanel } from "./ExternalProposalsPanel";
@@ -8,7 +8,6 @@ import { FeasibilityView, StatusBadge } from "./results/FeasibilityView";
 import { IssueText } from "./IssueText";
 
 const download = (value: unknown, name: string) => saveDownload(new Blob([JSON.stringify(value, null, 2) + "\n"], { type: "application/json" }), name);
-const errorText = (error: unknown) => error instanceof ApiError ? [error.message, ...error.details.map(i => i.message)].join(" ") : error instanceof Error ? error.message : String(error);
 
 /** A retained, off-by-default local workspace. Every analysis runs both copies on the server. */
 export function ProxyCriterionPanel({ project, context, onDirty, onInputs }: {
