@@ -163,6 +163,12 @@ pinned portable-output hash changes.
   takes a date. Before, only the command line could. Both start empty, so the files stay reproducible, and
   neither is saved in the project.
 
+### Failed mandates in a report with missing ratings (#94)
+
+- When any rating was unknown, the screening report said only that the ranking was unavailable and left out
+  every failed mandate. It now lists each alternative that fails or leaves unknown a requirement, without a
+  rank, as the memo does since #85. Reports of fully rated projects are unchanged.
+
 ## 0.1.1 — 20 December 2026
 
 ### Post-release fixes and documentation
