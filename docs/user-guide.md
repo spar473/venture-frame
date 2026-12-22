@@ -43,8 +43,8 @@ exact rules behind each screen.
 
 ## 2. Create or open a project
 
-- **New project:** the start page shows three starters (Blank, Venture screening and the
-  venture evidence-and-model workflows). **New project…** (also linked as "More starters" under the
+- **New project:** the start page shows a few starters, among them a blank project and a venture
+  screening study. **New project…** (also linked as "More starters" under the
   cards) opens the full starter gallery, including Supplier selection and Infrastructure
   procurement, and offers a blank project or a template.
 - **Examples:** import a bundled example. The `nz_deeptech_vc` example is a complete,
@@ -549,8 +549,8 @@ version it needed before. Details: [feasibility check](design/feasibility-check.
 
 **Saving:**
 
-- **Format.** **Save** writes JSON at schema version 1, 2 when the project has classes, or 3 when
-  it states uncertainty. The
+- **Format.** **Save** writes JSON at the lowest schema version that holds what the project uses:
+  1 for a plain value model, and up to 8 as later features are added. The
   dashboard download is the stored project file.
 - **Conflicts.** If the file changed since you opened it, you choose: keep editing, reload, or save
   a separate copy. Never force an overwrite just to dismiss the dialog.
@@ -682,8 +682,8 @@ than declaring a derived check exactly at a boundary your example reaches.
 
 ### Starter gallery and lineage
 
-New project includes a four-item gallery: Blank, Supplier selection, Infrastructure procurement
-and Venture screening. Every item states the tasks and local files it actually contains. Optional
+New project opens a gallery with a blank project, supplier selection, infrastructure procurement
+and the venture studies. Every item states the tasks and local files it actually contains. Optional
 materials start unchecked. **Create my project** creates a new ID, keeps illustrative input values
 and structural IDs, clears human reviews and saved run snapshots, and marks the project as needing
 your review. **Open worked example** retains its exact invented reviews and fingerprint.

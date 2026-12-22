@@ -490,6 +490,16 @@ def test_requirements_with_errors_are_never_reported_as_met(rated):
     assert section == "<p>The requirements have errors, so they are not checked.</p>"
 
 
+def test_a_dossier_that_does_not_match_is_not_called_missing():
+    _, dossier = study()
+    stale = dossier.model_copy(update={"project_fingerprint": "0" * 64})
+    html = render(dossier=stale)
+    assert "No evidence dossier was supplied" not in html
+    assert "supplied evidence dossier does not match this project revision and is not used" in html
+    assert "review:</strong> not available (dossier not used)" in html
+    assert "No evidence dossier was supplied" in render(dossier=None)
+
+
 def percent_cell(count: int, n: int) -> str:
     """A share of draws as the report shows it, by own code: whole percent, "< 1%" and "> 99%"
     for shares that round to 0 or 100 without being so, then the exact 95 % interval from SciPy,

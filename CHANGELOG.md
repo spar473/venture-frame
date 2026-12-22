@@ -210,6 +210,18 @@ pinned portable-output hash changes.
 - An empty audit seed or a removed audit cut-off class is asked for instead of replaced without a word, and an
   imported AHP answer between two steps is shown instead of "Not answered".
 
+### Documents say what they were read under (#98)
+
+- The memo and the screening report name the active scenario near the top. They used to print its ranks and
+  scores with only an ID in the footer. Base-model documents are unchanged.
+- `mcda evaluate` and `mcda compare-methods` name an active scenario too. `compare-methods` now starts from the
+  project's saved profile and scenario, as `evaluate` does; the app always opens on the base model. The help for `report brief` and
+  `report screening` says that the saved scenario is the default.
+- A decision record from another project is labelled as such in the memo and in **Decision**, with the names it
+  was recorded with. The memo used to show it as this project's decision.
+- When a supplied evidence dossier does not match the project, the report's first box says so. It used to say
+  that none was supplied.
+
 ## 0.1.1 — 20 December 2026
 
 ### Post-release fixes and documentation

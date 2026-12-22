@@ -43,6 +43,7 @@ from mcda_studio.services.screening_report_service import (
     _share_text,
     _table,
     _usable,
+    scenario_line,
 )
 from mcda_studio.services.screening_robustness_service import screening_robustness
 from mcda_studio.services.screening_summary_service import (
@@ -154,7 +155,16 @@ def _decision_html(
             "recommendation appears here only when a person records a decision.</p>"
         ]
     inspection = decision_record_service.inspect(project, record)
+    recorded = record.project
+    another = recorded.id != project.id
+    if another:  # the same IDs can stand for other alternatives there, so use the record's names
+        names = {a.id: a.name for a in recorded.alternatives}
     out: list[str] = []
+    if another:
+        out.append(
+            f"<p><strong>This record belongs to another project:</strong> {_e(recorded.title)} "
+            f"(ID {_e(recorded.id)}). It is not a decision about the project on this page.</p>"
+        )
     if isinstance(record, DecisionRecordV2):
         details = record.decision
         owner, when, rationale = details.owner, details.date, details.rationale
@@ -162,7 +172,7 @@ def _decision_html(
         if details.outcome == "deferred":
             outcome = "Deferred: no alternative was selected."
         elif details.selected_alternative_id == alternative_id:
-            outcome = f"Selected: {names[alternative_id]}."
+            outcome = f"Selected: {names.get(alternative_id, alternative_id)}."
         else:
             chosen = details.selected_alternative_id or ""
             outcome = f"Another alternative was selected: {names.get(chosen, chosen)}."
@@ -174,7 +184,7 @@ def _decision_html(
         owner, when, rationale = draft.owner, draft.date, draft.rationale
         chosen = draft.chosen_alternative_id
         outcome = (
-            f"Selected: {names[alternative_id]}."
+            f"Selected: {names.get(alternative_id, alternative_id)}."
             if chosen == alternative_id
             else f"Another alternative was selected: {names.get(chosen, chosen)}."
         )
@@ -196,7 +206,7 @@ def _decision_html(
             + "".join(f"<li>{_e(t)}</li>" for t in triggers)
             + "</ul>"
         )
-    if not inspection.current_project_matches:
+    if not inspection.current_project_matches and not another:
         out.append(
             '<p class="muted">The decision was recorded against another revision of the project; '
             "the readings above are from the current revision.</p>"
@@ -246,7 +256,7 @@ def alternative_brief(
     if alternative_id not in names:
         raise ModelStructureError(f"Unknown alternative: {alternative_id}")
     requested = (configuration or project.analysis).model_copy(deep=True)
-    project.resolve_scenario(requested)
+    scenario = project.resolve_scenario(requested)
     known = {p.id: p for p in project.weight_profiles}
     chosen = list(dict.fromkeys(profile_ids)) if profile_ids else list(known)
     if any(p not in known for p in chosen):
@@ -283,6 +293,8 @@ def alternative_brief(
     if generated_on is not None:
         meta.append(f"<strong>Generated on:</strong> {_e(generated_on.isoformat())}")
     body.append("<p>" + " · ".join(meta) + "</p>")
+    if scenario is not None:
+        body.append(scenario_line(scenario))
     lines = [words.framing] if words.framing else []
     lines += [
         "Every number on this page comes from the project's own analyses; nothing is estimated "

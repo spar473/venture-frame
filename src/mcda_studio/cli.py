@@ -228,6 +228,13 @@ def _configuration(
     return project.analysis.model_copy(update=update)
 
 
+def _print_scenario(project: Project, configuration: AnalysisConfiguration) -> None:
+    """Name the scenario a table was calculated under; the base model needs no line."""
+    scenario = project.resolve_scenario(configuration)
+    if scenario is not None:
+        console.print(f"scenario: {escape(scenario.name)} ({escape(scenario.id)})")
+
+
 def _fail(message: str) -> NoReturn:
     err_console.print(f"[red]error:[/red] {escape(message)}")
     raise typer.Exit(1)
@@ -1184,7 +1191,10 @@ def report_screening(
         list[str] | None,
         typer.Option("--profile", help="A weight profile ID; repeat for several (default: all)."),
     ] = None,
-    scenario: Annotated[str | None, typer.Option(help="A scenario ID (default: the base).")] = None,
+    scenario: Annotated[
+        str | None,
+        typer.Option(help="A scenario ID (default: the project's saved scenario, or the base)."),
+    ] = None,
     generated_on: Annotated[
         str | None,
         typer.Option(
@@ -1255,7 +1265,10 @@ def report_brief(
         list[str] | None,
         typer.Option("--profile", help="A weight profile ID; repeat for several (default: all)."),
     ] = None,
-    scenario: Annotated[str | None, typer.Option(help="A scenario ID (default: the base).")] = None,
+    scenario: Annotated[
+        str | None,
+        typer.Option(help="A scenario ID (default: the project's saved scenario, or the base)."),
+    ] = None,
     generated_on: Annotated[
         str | None,
         typer.Option("--generated-on", help="YYYY-MM-DD. The brief has no date unless given."),
@@ -1493,6 +1506,8 @@ def evaluate(
         result = _guard(lambda: svc.evaluate_project(project, cfg))
     if output:
         _guard(lambda: _save_result(result, output, file))
+    if not as_json and not isinstance(result, PrometheeResult | AhpResult):  # these read none
+        _print_scenario(project, cfg)
     if break_even:
         _print_break_even(report)
     if as_json:
@@ -1727,10 +1742,10 @@ def compare_methods(
 ) -> None:
     """Every method's own reading of the model, side by side; never a combined score."""
     project = _guard(lambda: repo.load(file))
-    cfg = project.analysis.model_copy(
-        update={"weight_profile_id": profile, "scenario_id": scenario}
-    )
+    cfg = _configuration(project, None, weight_profile_id=profile, scenario_id=scenario)
+    _guard(lambda: project.resolve_scenario(cfg))  # an unknown scenario is an error, not a column
     result = _guard(lambda: comparisons.compare_methods(project, cfg, method))
+    _print_scenario(project, cfg)
     table = Table("alternative")
     for column in result.columns:
         table.add_column(

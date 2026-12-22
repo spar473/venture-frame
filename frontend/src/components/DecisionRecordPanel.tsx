@@ -201,7 +201,9 @@ export function DecisionRecordPanel({ project, fingerprint, active, methods, onD
     {opened && inspection.status === "loading" && <p role="status">Verifying record…</p>}
     {inspection.status === "error" && <><p role="alert">{inspection.message}</p><button type="button" onClick={inspection.retry}>Retry verification</button></>}
     {opened && inspection.status === "ready" && <section aria-label="Opened decision record">
-      <p role="status">Verified in Python: the digest matches{inspection.result.record.version === 2 ? ", the cited artifacts verify and the anchors, measurement provenance, feasibility and notices reproduce" : ""}. {inspection.result.current_project_matches ? "It records exactly the current project." : "It records a different project revision; it is shown historically."}{inspection.result.predecessor_verified === true ? " The selected predecessor is the record it revises." : ""}</p>
+      <p role="status">Verified in Python: the digest matches{inspection.result.record.version === 2 ? ", the cited artifacts verify and the anchors, measurement provenance, feasibility and notices reproduce" : ""}. {inspection.result.current_project_matches ? "It records exactly the current project."
+        : inspection.result.record.project.id !== project.id ? `It belongs to another project, ${inspection.result.record.project.title} (ID ${inspection.result.record.project.id}), and is not a decision about this one.`
+          : "It records a different project revision; it is shown historically."}{inspection.result.predecessor_verified === true ? " The selected predecessor is the record it revises." : ""}</p>
       <DecisionRecordView record={inspection.result.record} label="Opened record"/>
       <button type="button" onClick={() => revise(opened, inspection.result.record)}>Revise this record</button>
     </section>}
