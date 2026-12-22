@@ -1,13 +1,17 @@
 """Scenario round trips preserve base state and engine results under random raw preferences."""
 
+from pathlib import Path
+
 import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from mcda_studio.domain.criteria import Direction, LinearValueFunction
 from mcda_studio.domain.preferences import AnalysisConfiguration
+from mcda_studio.domain.validation import validate_value_model
 from mcda_studio.services import analysis_service as svc
 from mcda_studio.services import project_service as ps
+from mcda_studio.storage.json_repository import JsonProjectRepository
 
 from builders import tiny_project
 
@@ -42,3 +46,19 @@ def test_sparse_scenario_roundtrip_and_comparison_match_an_independent_affine_or
     )
     q = ps.remove_scenario(ps.remove_scenario(q, "copy"), "s")
     assert q.fingerprint() == before and p.fingerprint() == before
+
+
+def test_checking_a_scenario_never_writes_to_the_project() -> None:
+    """The check works on copied criteria; ratings and everything else are shared, so untouched."""
+    root = Path(__file__).resolve().parents[2] / "examples"
+    checked = 0
+    for file in sorted(root.rglob("project.json")):
+        project = JsonProjectRepository().load(file)
+        before = project.model_dump_json()
+        nodes = list(project.criteria)
+        for scenario in [None, *(s.id for s in project.scenarios)]:
+            validate_value_model(project, AnalysisConfiguration(scenario_id=scenario))
+            checked += scenario is not None
+        assert project.model_dump_json() == before
+        assert all(a is b for a, b in zip(project.criteria, nodes, strict=True))
+    assert checked > 0

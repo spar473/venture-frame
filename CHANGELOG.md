@@ -169,6 +169,13 @@ pinned portable-output hash changes.
   every failed mandate. It now lists each alternative that fails or leaves unknown a requirement, without a
   rank, as the memo does since #85. Reports of fully rated projects are unchanged.
 
+### Faster analysis of large projects (#95)
+
+- Checking the value model copied every rating each time, over a thousand times for one report. It now copies
+  only the criteria it changes. On one Windows machine a generated project of 100 companies went from about
+  13 to 6 seconds for the summary and from 86 to 48 for the report. Results are unchanged: 878 outputs of
+  the example and test projects are byte-identical before and after.
+
 ## 0.1.1 — 20 December 2026
 
 ### Post-release fixes and documentation
