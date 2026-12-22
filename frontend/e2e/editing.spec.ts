@@ -89,6 +89,20 @@ test.describe("unsaved changes", () => {
     await expect(saveState(page)).toHaveText("All changes saved");
     await page.goBack();
     await expect(page.getByRole("heading", { name: "Projects", exact: true })).toBeVisible();
+
+    // Saving and leaving adds no entry: one Back from the project list returns to the project.
+    await page.goForward();
+    await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+    await openTab(page, "Alternatives");
+    const field = page.getByLabel("Name of alternative Kept");
+    await field.fill("Kept again"); await field.press("Enter");
+    await page.getByRole("button", { name: "← Projects" }).click();
+    await dialog(page, "Unsaved changes").getByRole("button", { name: "Save and leave" }).click();
+    await expect(page.getByRole("heading", { name: "Projects", exact: true })).toBeVisible();
+    await expect.poll(() => new URL(page.url()).hash).toBe("#/");
+    await page.goBack();
+    await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+    await expect(saveState(page)).toHaveText("All changes saved");
   });
 
   test("the start page and method comparison fit a narrow window", async ({ page, request }) => {

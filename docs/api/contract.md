@@ -148,7 +148,7 @@ Every error has this body (`details` may be empty):
 | 422 | `EXPORT_UNAVAILABLE` | Unknown visibility IDs, a comparison export that is not available, or a CSV table the method does not declare (for example `classes` for MAVT) |
 | 422 | `METHOD_NOT_SUPPORTED` | The configured method does not offer what the request needs: a capability (sensitivity, probes, scenario comparison, previews), an analysis record or export (version 1 for MAVT, version 2 for methods that have one), or an API result model. One `details` entry names `method`, the `requirement` and the method's declared `capabilities`. An unregistered method is not refused here; it fails validation with `UNKNOWN_METHOD` |
 | 500 | `STORED_PROJECT_UNREADABLE` | The stored file exists but cannot be read |
-| 500 | `STORAGE_NOT_WRITABLE` | A file cannot be created in the library folder; nothing was changed |
+| 500 | `STORAGE_NOT_WRITABLE` | A project file cannot be created or replaced (a folder or file that refuses writing); nothing was changed |
 
 The generated OpenAPI document declares only FastAPI's `422` for most endpoints. This table is the
 complete list of runtime errors.

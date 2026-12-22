@@ -111,7 +111,12 @@ from mcda_studio.services import questions_service as questions
 from mcda_studio.services import templates
 from mcda_studio.storage import fs_platform
 from mcda_studio.storage import library_backup as backups
-from mcda_studio.storage.json_repository import JsonProjectRepository, save_model, to_json_text
+from mcda_studio.storage.json_repository import (
+    JsonProjectRepository,
+    save_model,
+    save_text,
+    to_json_text,
+)
 from mcda_studio.storage.library_lock import managed_write
 
 app = typer.Typer(
@@ -203,6 +208,9 @@ def main(
 
 FileArg = Annotated[Path, typer.Argument(help="Project JSON file.")]
 OutOpt = Annotated[Path | None, typer.Option("--output", "-o", help="Write here instead.")]
+ResultOpt = Annotated[
+    Path | None, typer.Option("--output", "-o", help="Also write the result to this file.")
+]
 MethodOpt = Annotated[
     str | None,
     typer.Option(help="View another method once; the saved default is unchanged."),
@@ -274,14 +282,22 @@ def _save_new_project(project: Project, target: Path) -> Path:
         return repo.save(project, target)
 
 
-def _save_result(result: Any, target: Path) -> None:
+def _refuse_the_project(target: Path, project_file: Path) -> None:
+    """A result written over the project it was computed from would destroy the project."""
+    if target.exists() and project_file.exists() and target.samefile(project_file):
+        _fail(f"{target} is the project itself; choose another file for the result")
+
+
+def _save_result(result: Any, target: Path, project_file: Path) -> None:
+    _refuse_the_project(target, project_file)
     with managed_write(target):
         save_model(result, target)
 
 
-def _save_text(text: str, target: Path) -> None:
+def _save_text(text: str, target: Path, project_file: Path) -> None:
+    _refuse_the_project(target, project_file)
     with managed_write(target):
-        target.write_text(text, encoding="utf-8", newline="\n")
+        save_text(text, target)
 
 
 def _load_dossier(path: Path) -> EvidenceDossier:
@@ -1404,7 +1420,7 @@ def _print_break_even(report: Any) -> None:
 @app.command()
 def evaluate(
     file: FileArg,
-    output: OutOpt = None,
+    output: ResultOpt = None,
     profile: Annotated[str | None, typer.Option(help="Weight profile id.")] = None,
     scenario: Annotated[str | None, typer.Option(help="Scenario id.")] = None,
     method: MethodOpt = None,
@@ -1476,7 +1492,7 @@ def evaluate(
     with weight_samples.supplied(supplied):
         result = _guard(lambda: svc.evaluate_project(project, cfg))
     if output:
-        _guard(lambda: _save_result(result, output))
+        _guard(lambda: _save_result(result, output, file))
     if break_even:
         _print_break_even(report)
     if as_json:
@@ -1707,7 +1723,7 @@ def compare_methods(
     ] = None,
     profile: Annotated[str | None, typer.Option(help="Weight profile id.")] = None,
     scenario: Annotated[str | None, typer.Option(help="Scenario id.")] = None,
-    output: OutOpt = None,
+    output: ResultOpt = None,
 ) -> None:
     """Every method's own reading of the model, side by side; never a combined score."""
     project = _guard(lambda: repo.load(file))
@@ -1767,7 +1783,7 @@ def compare_methods(
     console.print(f"[dim]{agreement.context}[/dim]")
     _print_feasibility_beside(project)
     if output:
-        _guard(lambda: _save_result(result, output))
+        _guard(lambda: _save_result(result, output, file))
         console.print(f"comparison written to [bold]{output}[/bold]")
 
 
@@ -1778,7 +1794,7 @@ def sensitivity(
     all_nodes: Annotated[bool, typer.Option("--all", help="Analyse every eligible node.")] = False,
     steps: Annotated[int, typer.Option(help="Grid points over [0, 1].")] = 101,
     method: MethodOpt = None,
-    output: OutOpt = None,
+    output: ResultOpt = None,
 ) -> None:
     """One-way weight sensitivity: crossovers, first winner changes and, when sorting, the first
     class changes."""
@@ -1836,10 +1852,10 @@ def sensitivity(
     if output:
         payload: Any = results[0] if not all_nodes else None
         if payload is not None:
-            _guard(lambda: _save_result(payload, output))
+            _guard(lambda: _save_result(payload, output, file))
         else:
             text = json.dumps([r.model_dump(mode="json") for r in results], indent=2) + "\n"
-            _guard(lambda: _save_text(text, output))
+            _guard(lambda: _save_text(text, output, file))
         console.print(f"written to [bold]{output}[/bold]")
 
 
@@ -2440,7 +2456,7 @@ def requirement_clear(file: FileArg, output: OutOpt = None) -> None:
 
 
 @app.command("feasibility")
-def feasibility_check(file: FileArg, output: OutOpt = None) -> None:
+def feasibility_check(file: FileArg, output: ResultOpt = None) -> None:
     """Pass, fail or unknown per alternative and requirement; rankings are not changed."""
     project = _guard(lambda: repo.load(file))
     result = _guard(lambda: feasibility.check_feasibility(project))
@@ -2458,7 +2474,7 @@ def feasibility_check(file: FileArg, output: OutOpt = None) -> None:
     for d in result.diagnostics:
         console.print(f"[dim]{d.severity.value}: {escape(d.message)}[/dim]")
     if output:
-        _guard(lambda: _save_result(result, output))
+        _guard(lambda: _save_result(result, output, file))
         console.print(f"feasibility written to [bold]{output}[/bold]")
 
 
@@ -2671,7 +2687,10 @@ def serve(
         url_host = f"[{host}]" if ":" in host else host
         root = application.state.store.root
         if root.exists() and not root.is_dir():
-            _fail(f"{root} is a file; --store takes the folder that holds the project files")
+            _fail(
+                f"Cannot write project library {root}: it is a file; --store takes the folder "
+                "that holds the project files"
+            )
         if not root.exists():
             console.print(f"creating a new project library in {escape(str(root))}")
         console.print(f"Serving at http://{url_host}:{port} (projects: {root})")
