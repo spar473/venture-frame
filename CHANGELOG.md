@@ -295,6 +295,14 @@ portable-output hash changes. Sensitivity results change when alternatives tie (
 - All 14 published memos are regenerated: only those three names change. No rating, tag or number
   changes.
 
+### Memos and app: what "Unreviewed draft" means (#107)
+
+- The memo legend explained this tag as "no person has reviewed the claim yet". A rating takes its
+  weakest claim's tag, and all 9 published ratings with this tag had one reviewed claim and one draft.
+  The legend now says "at least one claim for this rating has not been reviewed by a person yet, or it
+  has none". The app's tooltip and the user guide agree.
+- All 14 published memos are regenerated: only that explanation changes.
+
 ## 0.1.1 — 20 December 2026
 
 ### Post-release fixes and documentation

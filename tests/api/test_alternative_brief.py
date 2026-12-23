@@ -29,6 +29,7 @@ from mcda_studio.services.brief_service import (
     alternative_brief,
 )
 from mcda_studio.services.decision_record_service import DecisionRecordV2
+from mcda_studio.services.evidence_service import cell_tag
 from mcda_studio.services.screening_summary_service import screening_summary
 
 ROOT = EXAMPLES.parent
@@ -386,6 +387,35 @@ def test_the_evidence_legend_uses_the_names_on_the_tags() -> None:
         "Unreviewed draft",
         "Unknown",
     ]
+
+
+def test_the_legend_explains_an_unreviewed_tag_truly_for_every_showcase_rating() -> None:
+    """A rating takes its weakest claim's tag: here each has a reviewed claim beside a draft."""
+    seen = 0
+    for folder in (STUDY, VELOCITY):
+        project, evidence = repo.load(folder / "project.json"), dossier(folder)
+        for (alternative, leaf), value in project.performance_index().items():
+            claims = [
+                c
+                for c in evidence.claims
+                if (c.alternative_id, c.criterion_id) == (alternative, leaf)
+            ]
+            if not claims or cell_tag(value, claims) != "unreviewed":
+                continue
+            seen += 1
+            assert any(c.review is None for c in claims)
+            assert any(c.review is not None and c.review.status != "rejected" for c in claims)
+    assert seen == 10  # one, Kea Aerospace's stage, only feeds the mandate and is in no memo
+    shown = sum(
+        path.read_text(encoding="utf-8").count('<span class="tag unreviewed">')
+        for path in MEMOS.glob("*/*.html")
+    )
+    assert shown == 9
+    html = alternative_brief(repo.load(STUDY / "project.json"), "scentian_bio", wording=WORDING)
+    assert (
+        "Unreviewed draft (at least one claim for this rating has not been reviewed by a person "
+        "yet, or it has none)"
+    ) in html
 
 
 def test_a_products_own_tag_names_reach_the_legend_escaped() -> None:

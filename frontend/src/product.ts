@@ -40,7 +40,7 @@ export const EVIDENCE_TAG_TEXT: Readonly<Record<"independent" | "self_reported" 
   independent: { label: "Independent source", help: "From a source independent of the company; a person reviewed the claim. Not an independent fact-check.", tone: "verified" },
   self_reported: { label: "Company-reported", help: "The company's own claim; a person reviewed it.", tone: "warn" },
   judgement: { label: "Judgement", help: "A reviewed rating that rests on the rater's judgement; no source settles it.", tone: "option" },
-  unreviewed: { label: "Unreviewed draft", help: "No person has accepted or corrected this claim yet, or no claim is attached.", tone: "bad" },
+  unreviewed: { label: "Unreviewed draft", help: "At least one claim here has not been reviewed by a person yet, or no claim is attached.", tone: "bad" },
   differs: { label: "Differs from review", help: "A person reviewed the evidence for this rating and settled on another value.", tone: "bad" },
   unknown: { label: "Unknown", help: "No rating yet: an open question, not a low score.", tone: "unknown" },
 };
