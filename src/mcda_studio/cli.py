@@ -1419,9 +1419,18 @@ def _print_break_even(report: Any) -> None:
         if c.rises_above:
             parts.append(f"above {c.rises_above.share:.1%} ({escape(c.rises_above.new_leader)})")
         table.add_row(escape(c.name), f"{c.share:.1%}", "; ".join(parts) or "never")
-    console.print(f"[bold]Break-even weights[/bold]: {escape(report.leader_name)} leads")
+    if report.tied_with:
+        joint = {c.alternative_id: c.name for c in report.challengers}
+        names = [report.leader_name, *(joint.get(a, a) for a in report.tied_with)]
+        listed = f"{', '.join(names[:-1])} and {names[-1]}"
+        lead = f"{escape(listed)} share first place; followed here: {escape(report.leader_name)}"
+    else:
+        lead = f"{escape(report.leader_name)} leads"
+    console.print(f"[bold]Break-even weights[/bold]: {lead}")
     console.print(table)
-    if report.nearest is not None:
+    if report.tied_with or report.nearest is None:
+        console.print(f"Nearest change: {escape(report.nearest_sentence)}")
+    else:
         n = report.nearest
         moves = ", ".join(f"{escape(m.name)} {m.stated:.1%} -> {m.changed:.1%}" for m in n.changes)
         console.print(
@@ -1822,7 +1831,7 @@ def sensitivity(
         if all_nodes
         else [_guard(lambda: svc.sensitivity(project, str(criterion), cfg, steps=steps))]
     )
-    table = Table("criterion", "base weight", "winner up", "winner down", "ranking stable on")
+    table = Table("criterion", "base weight", "winner up", "winner down", "ranking stable between")
     for r in results:
         up = (
             f"{r.first_winner_change_up.to_winner} @ {r.first_winner_change_up.weight:.4f}"
@@ -1835,7 +1844,7 @@ def sensitivity(
             else "-"
         )
         lo, hi = r.ranking_stable_range
-        table.add_row(r.node_id, f"{r.base_weight:.4f}", up, dn, f"[{lo:.4f}, {hi:.4f}]")
+        table.add_row(r.node_id, f"{r.base_weight:.4f}", up, dn, f"{lo:.4f} and {hi:.4f}")
     console.print(table)
     for r in results:
         for d in r.diagnostics:

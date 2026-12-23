@@ -199,7 +199,10 @@ describe("sensitivity exploration is read-only and engine-backed", () => {
     const chart = screen.getByTestId("sensitivity-chart");
     expect(chart).toHaveTextContent(/Local weight of TEAM/);
     expect(chart).toHaveTextContent("Overall MAVT value");
-    expect(screen.getByLabelText("Stability intervals")).toHaveTextContent("0.375");
+    const intervals = screen.getByLabelText("Stability intervals");
+    expect(intervals).toHaveTextContent("Winner unchanged between0.375 and 1.000");
+    expect(intervals).toHaveTextContent("Full ranking unchanged between0.375 and 1.000");
+    expect(screen.getByText(/A tie that forms exactly at 0 or 1 is not counted as a change/)).toBeVisible();
   });
 
 

@@ -67,10 +67,10 @@ sequence can stay the same while a tie forms.
 
 ## 4. Stability intervals
 
-* *Winner unchanged over* — the range around the baseline in which the top alternative holds.
+* *Winner unchanged between* — the range around the baseline in which the top alternative holds.
   When several share first place at the baseline, all of them must keep it, as in the probe; if their
   tie breaks as soon as the weight moves, this is a single point too.
-* *Full ranking unchanged over* — the range in which the complete order holds. If the baseline sits
+* *Full ranking unchanged between* — the range in which the complete order holds. If the baseline sits
   exactly on a crossover this is a single point, and the view says so rather than printing an empty
   interval. The same holds at a baseline of 0 when alternatives tied there separate at any higher
   weight: nobody swaps places, so there is no crossover, but the ranks change
@@ -80,6 +80,10 @@ sequence can stay the same while a tie forms.
   leader changes, or "none in this direction". With joint leaders this names one that drops out and
   who leads after. Break-even weights and Open Questions follow one named leader instead, so there a
   tie that leader wins is not a change.
+
+The ranges are stated as "between" two weights because alternatives can be tied at an end point itself.
+A tie that forms exactly at 0 or 1 is no crossover (specification §5), so it is not counted as a change;
+the view says so under the intervals.
 
 "None in this direction" means no different winner appears along **this one weight** over [0, 1].
 It is not evidence of robustness to changing several weights at once, and the view does not claim

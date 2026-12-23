@@ -155,7 +155,11 @@ All seeds derive from the base seed 2026112811, unused before DD11, fixed before
   and gains `d_j - d_i` with `d = v(challenger) - v(leader)`, so the optimum gives everything to the
   leaf with the largest `d` and takes from the smallest `d` first: exact, no solver. Leaves rated 0
   (a screened-only mandate) never move. The distance is reported in L1; the sentence also gives
-  half of it, the weight that moves.
+  half of it, the weight that moves. When no such vector exists and some leaf has no weight, the
+  sentence says it holds only while those stay at 0.
+- **Joint leaders**: `tied_with` lists who shares first place now (the ranking's tie rule). The
+  nearest-change sentence then says so instead of describing a move of 0%, and the command names
+  every leader and which one its table follows.
 - **Class boundaries** (MAVT sorting): per alternative, the nearest weight vector that takes it to
   the boundary of the class above and of the class below (`w . v - b = w . (v - b)` on the simplex).
 - Tests: the analytic two-alternative case; a brute-force simplex grid and a fine line search on

@@ -23,7 +23,12 @@ from mcda_studio.domain.common import DomainModel
 from mcda_studio.domain.errors import McdaError, SensitivityError
 from mcda_studio.domain.preferences import AnalysisConfiguration
 from mcda_studio.domain.project import Project
-from mcda_studio.methods.mavt.aggregation import ordered_indices, overall_values, prepare_mavt
+from mcda_studio.methods.mavt.aggregation import (
+    ordered_indices,
+    overall_values,
+    prepare_mavt,
+    rank_values,
+)
 from mcda_studio.methods.mavt.break_even import nearest_shift
 from mcda_studio.methods.mavt.sensitivity import first_place_lost, weight_sensitivity
 from mcda_studio.methods.mavt.weighting import path_shares
@@ -74,8 +79,9 @@ class BreakEven(DomainModel):
     project_fingerprint: str
     weight_profile_id: str
     scenario_id: str | None
-    leader: str
+    leader: str  # the one followed below; with joint leaders, the first listed in the ranking
     leader_name: str
+    tied_with: list[str] = []  # who shares first place with it now
     criteria: list[CriterionBreakEven]
     nearest: NearestChange | None
     nearest_sentence: str
@@ -90,6 +96,10 @@ class BreakEven(DomainModel):
 
 def _pct(x: float) -> str:
     return f"{100.0 * x:.0f}%" if x >= 0.0995 else f"{100.0 * x:.1f}%"
+
+
+def _and(names: list[str]) -> str:
+    return " and ".join([", ".join(names[:-1]), names[-1]] if len(names) > 1 else names)
 
 
 def break_even(project: Project, configuration: AnalysisConfiguration | None = None) -> BreakEven:
@@ -109,6 +119,8 @@ def break_even(project: Project, configuration: AnalysisConfiguration | None = N
     order = ordered_indices(values)
     lead = order[0]
     leader = alts[lead]
+    ranks = rank_values(values)
+    tied = [i for i in order if ranks[i] == 1 and i != lead]
     shares = path_shares(prep.tree, prep.local)
 
     criteria: list[CriterionBreakEven] = []
@@ -203,8 +215,16 @@ def break_even(project: Project, configuration: AnalysisConfiguration | None = N
                 ClassMove(alternative_id=alt, name=alt_names[alt], class_id=ids[k], up=raise_to,
                           down=drop_to)
             )  # fmt: skip
-    if nearest is None:
-        nearest_sentence = f"No change of weights makes another alternative tie {alt_names[leader]}"
+    if tied:
+        nearest_sentence = (
+            f"{_and([alt_names[alts[i]] for i in tied])} already "
+            f"{'ties' if len(tied) == 1 else 'tie'} {alt_names[leader]} for first place"
+        )
+    elif nearest is None:
+        nearest_sentence = (
+            f"{'No' if eligible.all() else 'While criteria with no weight stay at 0, no'} "
+            f"change of weights makes another alternative tie {alt_names[leader]}"
+        )
     else:
         moves = ", ".join(
             f"{c.name} {_pct(c.stated)} to {_pct(c.changed)}" for c in nearest.changes
@@ -220,6 +240,7 @@ def break_even(project: Project, configuration: AnalysisConfiguration | None = N
         scenario_id=prep.scenario.id if prep.scenario else None,
         leader=leader,
         leader_name=alt_names[leader],
+        tied_with=[alts[i] for i in tied],
         criteria=criteria,
         nearest=nearest,
         nearest_sentence=nearest_sentence,
