@@ -17,9 +17,12 @@ from hypothesis import strategies as st
 
 from mcda_studio.domain.preferences import AnalysisConfiguration
 from mcda_studio.domain.project import Project
+from mcda_studio.methods.mavt import sensitivity as one_way
 from mcda_studio.services import project_service as ps
 from mcda_studio.services import questions_service as questions
 from mcda_studio.services import screening_summary_service as summary
+from mcda_studio.services.brief_service import alternative_brief
+from mcda_studio.services.screening_report_service import screening_report
 from mcda_studio.storage.json_repository import JsonProjectRepository
 
 from builders import flat_project, tiny_project, with_classes
@@ -261,6 +264,68 @@ def test_moving_the_reported_weight_past_the_closest_change_changes_rank_or_clas
             assert reading(f.local_weight - step) == here
         if 0.0 <= f.local_weight + step <= 1.0:
             assert reading(f.local_weight + step) != here
+
+
+def _end_point_tie(c2: float = 1.0) -> Project:
+    """a0 leads a1 at every weight inside (0, 1); lowering c0 to exactly 0 ties them."""
+    return flat_project([[1.0, 0.5, 0.5], [0.0, 0.5, 0.5]], [1.0, 1.0, c2])
+
+
+def test_a_tie_formed_only_at_an_end_point_is_not_reported_and_the_text_says_so() -> None:
+    project = _end_point_tie()
+    for row in _engine(project, None, None).rows:
+        assert row.fragility is not None and row.fragility.status == "none"
+    # The tie is real: at exactly 0, the second alternative's competition rank does change.
+    at_zero = one_way.sensitivity_probe(project, project.analysis, "c0", 0.0)
+    assert [a.rank for a in at_zero.alternatives] == [1, 1]
+    text = "no one-way change strictly between 0 and 1"
+    report = screening_report(project)
+    assert report.count(f"<td>{text}</td>") == 2
+    assert "change in [0, 1]" not in report
+    assert f"{text}</li>" in alternative_brief(project, "a1")
+
+
+def test_no_one_way_change_says_when_zero_weight_criteria_were_not_varied() -> None:
+    """Raising an unweighted criterion can reorder them, and the summary never tries it."""
+    project = ps.set_performance(_end_point_tie(c2=0.0), "a1", "c2", 1.0)
+    got = _engine(project, None, None)
+    assert got.excluded_criteria == ["c2"]
+    assert {r.fragility.status for r in got.rows if r.fragility} == {"none"}
+    raised = one_way.sensitivity_probe(project, project.analysis, "c2", 0.9)
+    assert {a.alternative_id: a.rank for a in raised.alternatives} == {"a0": 2, "a1": 1}
+    text = "no one-way change strictly between 0 and 1 (criteria weighted zero are not varied)"
+    assert screening_report(project).count(f"<td>{text}</td>") == 2
+    assert f"{text}</li>" in alternative_brief(project, "a1")
+
+
+@settings(max_examples=60, deadline=None)
+@given(
+    st.lists(st.lists(st.integers(0, 4), min_size=3, max_size=3), min_size=2, max_size=3),
+    st.lists(st.integers(1, 9), min_size=3, max_size=3),
+    st.sampled_from([1e-6, 0.01, 0.3, 0.5, 0.8, 0.99, 1 - 1e-6]),
+)
+def test_no_one_way_change_holds_at_every_weight_strictly_between_the_ends(
+    values: list[list[int]], ratings: list[int], t: float
+) -> None:
+    project = with_classes(
+        flat_project([[v / 4 for v in row] for row in values], [float(r) for r in ratings]),
+        [("High", 0.6), ("Low", None)],
+    )
+    raw = project.model_dump(mode="json")
+    base = oracle.values_oracle.local_weights(raw, oracle.values_oracle._profile(raw, None, None))
+
+    def reading(alt: str, local: dict[str, float]) -> tuple[int, str]:
+        vals = oracle.values_oracle.overall_values(raw, local=local)
+        ahead = sum(v > vals[alt] + 1e-12 for v in vals.values())
+        return ahead, oracle.values_oracle.class_of(vals[alt], raw)
+
+    for row in _engine(project, None, None).rows:
+        if row.fragility is None or row.fragility.status != "none":
+            continue
+        for node in base:
+            rest = math.fsum(w for other, w in base.items() if other != node)
+            moved = {o: t if o == node else (1 - t) * w / rest for o, w in base.items()}
+            assert reading(row.alternative_id, moved) == reading(row.alternative_id, base)
 
 
 @pytest.mark.parametrize(("path", "profile", "scenario"), CONTEXTS)

@@ -45,6 +45,19 @@ function mounted(ctx = context, loaded: EvidenceDossier | null = dossier) {
 }
 
 describe("read-only company exploration", () => {
+  it("says a missing one-way change is judged strictly between the ends, and what is not counted", async () => {
+    const none = details();
+    if (!none.alternative) throw new Error("the fixture has a company");
+    none.alternative.row.fragility = { status: "none", kind: null, criterion_id: null, criterion_name: null, direction: null, base_local_weight: null,
+      local_weight: null, weight_change: null, other_alternative_id: null, class_after_id: null, tied_with: [] };
+    vi.spyOn(api, "screeningDetails").mockResolvedValue(none);
+    mounted(); await tick();
+    const change = screen.getByRole("region", { name: "Company closest change" });
+    expect(change).toHaveTextContent("No one-way change strictly between 0 and 1.");
+    fireEvent.click(within(change).getByRole("button", { name: /Closest change details/ }));
+    expect(change).toHaveTextContent("Criteria weighted zero are not varied, and a tie that forms only when a weight reaches exactly 0 or 1 is not counted.");
+    expect(within(change).queryByRole("button", { name: "Show in Sensitivity" })).toBeNull();
+  });
   it("joins every returned contribution, complete rubric and source date, traps links, and returns focus without editing", async () => {
     const before = structuredClone(project), originalDossier = structuredClone(dossier), edit = vi.spyOn(api, "edit"), save = vi.spyOn(api, "saveProject");
     const view = mounted(); await tick();

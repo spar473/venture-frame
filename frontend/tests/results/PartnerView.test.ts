@@ -31,7 +31,7 @@ describe("closest change in plain language (Analyst view)", () => {
     const none = change({ status: "none", kind: null, direction: null, weight_change: null });
     for (const text of [closestChangePlain, closestChangeExact]) {
       expect(text(tied, names)).toBe("Tied now with Alpha, Beta");
-      expect(text(none, names)).toBe("No one-way change in range");
+      expect(text(none, names)).toBe("No one-way change strictly between 0 and 1");
     }
   });
   it("leaves the Builder view's exact wording unchanged", () => {

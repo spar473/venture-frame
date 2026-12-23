@@ -265,6 +265,8 @@ margin, mandate status, the two largest contributions, the closest change and th
   alternative's rank or class. The Analyst view says it in percentage points of the total weight:
   "Moves to Monitor if Problem severity and willingness to pay gains 9.1 pts of weight". The Builder
   view keeps "+0.0914 of total weight on … → moves to Monitor". One weight changes at a time.
+  "No one-way change strictly between 0 and 1" means no such move was found. A tie that forms only
+  when a weight reaches exactly 0 or 1 is not counted, and criteria weighted zero are not varied.
 - **Open questions** says where its counts come from: "model only" (weight and stated-uncertainty
   questions) or "model and evidence dossier" (adding outdated, disputed and unreviewed claims).
   Load the study's evidence from the ⓘ beside the header, or from **Evidence**, to include them.

@@ -9,7 +9,7 @@ import { RatingHint } from "./RatingHint";
 import { EvidenceTagBadge } from "./EvidenceTagBadge";
 import { MessageText } from "./IssueText";
 import { displayCompact, displayNumber } from "./results/numberDisplay";
-import { closestChangePlain, type ChangeNames } from "./results/closestChange";
+import { NO_CHANGE, closestChangePlain, type ChangeNames } from "./results/closestChange";
 import { ValueText } from "./results/ValueText";
 import { useIsAnalystView } from "../state/editorViewContext";
 import { requirementReason, STATUS_TEXT } from "./results/FeasibilityView";
@@ -116,7 +116,9 @@ function DetailSections({ result, project, context, dossier, studyEvidence, onSe
         ? <><p>{analyst ? `${closestChangePlain(fragility, changeNames)}.` : <>{fragility.criterion_name}: {fragility.direction === "raise" ? "raise" : "lower"} by {displayNumber(fragility.weight_change ?? 0)} of total weight to {fragility.kind === "rank" ? `exchange rank with ${project.alternatives.find(a => a.id === fragility.other_alternative_id)?.name ?? "another alternative"}` : `reach ${project.sorting?.classes.find(c => c.id === fragility.class_after_id)?.name ?? "another class"}`}.</>}</p>
           <button type="button" onClick={() => onSensitivity({ criterionId: probeCriterion, weight: probeWeight, context })}>Show in Sensitivity</button>
           <InfoDisclosure label="Closest change details">Exact local weight {String(fragility.local_weight)}; baseline {String(fragility.base_local_weight)}. One weight varies at a time; its siblings retain their relative proportions.</InfoDisclosure></>
-        : <p>{fragility?.status === "tied" ? `Tied now with ${fragility.tied_with.map(id => project.alternatives.find(a => a.id === id)?.name ?? id).join(", ")}` : fragility?.status === "none" ? "No one-way change in range." : "Closest change detail is unavailable."}</p>}
+        : fragility?.status === "none" ? <><p>{NO_CHANGE}.</p>
+          <InfoDisclosure label="Closest change details">One weight varies at a time. Criteria weighted zero are not varied, and a tie that forms only when a weight reaches exactly 0 or 1 is not counted.</InfoDisclosure></>
+        : <p>{fragility?.status === "tied" ? `Tied now with ${fragility.tied_with.map(id => project.alternatives.find(a => a.id === id)?.name ?? id).join(", ")}` : "Closest change detail is unavailable."}</p>}
     </section>
     <section aria-label="Company ratings and sources"><h3>Ratings and sources</h3>
       {!boundDossier && <p>No verified evidence dossier is loaded. {studyEvidence && <button type="button" onClick={studyEvidence.load}>Load the study's evidence</button>}</p>}
