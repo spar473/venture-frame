@@ -215,7 +215,7 @@ test("a tie that a zero-weight criterion breaks is not shown as an unchanged ran
   await pick(page, leaf.id);
   await expect(page.getByText("alternatives are tied at the baseline weight of 0 and separate at any higher weight")).toBeVisible();
   const intervals = page.getByLabel("Stability intervals");
-  await expect(intervals).toContainText("a single point (0.000): alternatives tied at the baseline weight separate at any other");
+  await expect(intervals).toContainText("Full ranking unchangedonly at 0.000: alternatives tied there separate at any other weight");
   await intervals.screenshot({ path: testInfo.outputPath("tie.png") });
 });
 
@@ -230,7 +230,7 @@ test("joint leaders whose tie breaks are not shown as an unchanged winner", asyn
   await page.goto(`/#/p/${p.id}`); await openTab(page, "Sensitivity");
   await pick(page, "c0");
   const intervals = page.getByLabel("Stability intervals");
-  await expect(intervals).toContainText(`a single point (${sweep.base_weight.toFixed(3)}): joint leaders at the baseline weight separate at any other`);
+  await expect(intervals).toContainText(`Winner unchangedonly at ${sweep.base_weight.toFixed(3)}: joint leaders there separate at any other weight`);
   await expect(intervals).not.toContainText("none in this direction");
   await intervals.screenshot({ path: testInfo.outputPath("joint.png") });
 });

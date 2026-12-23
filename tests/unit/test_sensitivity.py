@@ -228,7 +228,7 @@ def test_the_cli_says_why_the_range_is_a_single_point(tmp_path: Path) -> None:
     file = tmp_path / "project.json"
     file.write_text(to_json_text(p), encoding="utf-8")
     out = CliRunner().invoke(cli_app, ["sensitivity", str(file), "--criterion", "c0"])
-    assert out.exit_code == 0 and "[0.0000, 0.0000]" in out.output
+    assert out.exit_code == 0 and "only at 0.0000" in out.output
     text = " ".join(out.output.split())
     assert "crit 0: alternatives are tied at the baseline weight of 0 and separate at any" in text
 
@@ -335,6 +335,15 @@ def test_a_chain_of_near_ties_names_the_alternative_that_takes_the_lead() -> Non
     p = flat_project(rows, [50.0, 50.0])
     up = weight_sensitivity(p, None, "c0").first_winner_change_up
     assert up is not None and (up.from_winner, up.to_winner) == ("a1", "a2")
+
+
+def test_the_command_states_a_range_or_a_single_point(tmp_path: Path) -> None:
+    tie = flat_project([[0.8, 0.2], [0.2, 0.8]], [50.0, 50.0])
+    for project, shown in ((tiny_project(), "0.4286 to 1.0000"), (tie, "only at 0.5000")):
+        path = JsonProjectRepository().save(project, tmp_path / "p.json")
+        node = project.criteria[0].id
+        out = CliRunner().invoke(cli_app, ["sensitivity", str(path), "--criterion", node])
+        assert out.exit_code == 0 and shown in out.stdout, out.output
 
 
 def test_a_gap_of_exactly_the_tolerance_is_a_tie_when_the_ranking_says_so() -> None:

@@ -168,6 +168,55 @@ def test_a_leaf_rated_zero_never_moves_on_case_2() -> None:
     assert not any(c.criterion_id in mandate | {"mandate"} for c in result.criteria)
 
 
+def test_joint_leaders_are_named_instead_of_a_change_that_is_not_needed() -> None:
+    pair = be.break_even(flat_project([[0.8, 0.2], [0.2, 0.8], [0.1, 0.1]], [50.0, 50.0]))
+    assert (pair.leader, pair.tied_with) == ("a0", ["a1"])
+    assert pair.nearest_sentence == "alt 1 already ties alt 0 for first place"
+    # Near-identical scores: rounding leaves a gap of about 1e-16, which is still a tie.
+    rows = [[0.702074, 0.731718], [0.702038, 0.731736], [0.702074, 0.731718]]
+    three = be.break_even(flat_project(rows, [30.0, 60.0]))
+    assert len(three.tied_with) == 2 and three.leader not in three.tied_with
+    assert three.nearest_sentence.count(" already tie ") == 1
+    alone = be.break_even(flat_project([[1.0, 0.0], [0.0, 1.0]], [60.0, 40.0]))
+    assert alone.tied_with == [] and "draws level" in alone.nearest_sentence
+
+
+def test_no_change_is_claimed_only_for_the_weights_that_may_move() -> None:
+    """a1 is better on c2 alone, so giving c2 weight would let it tie; c2 has none now."""
+    ahead = [[0.9, 0.8, 0.1], [0.3, 0.2, 0.9]]
+    held = be.break_even(flat_project(ahead, [50.0, 50.0, 0.0]))
+    assert held.nearest is None
+    assert held.nearest_sentence == (
+        "While criteria with no weight stay at 0, no change of weights makes another alternative "
+        "tie alt 0"
+    )
+    free = be.break_even(flat_project([row[:2] for row in ahead], [50.0, 50.0]))
+    assert free.nearest_sentence == "No change of weights makes another alternative tie alt 0"
+
+
+@pytest.mark.parametrize(
+    ("rows", "ratings", "expected"),
+    [
+        (
+            [[0.8, 0.2], [0.2, 0.8]],
+            [50.0, 50.0],
+            ["alt 0 and alt 1 share first place", "followed here: alt 0", "alt 1 already ties"],
+        ),
+        ([[0.9, 0.1], [0.3, 0.9]], [50.0, 0.0], ["alt 0 leads", "no weight stay at 0"]),
+        # One criterion has weight and the two scores differ by 1e-16: no challenger is listed.
+        ([[0.1 + 0.2, 0.1], [0.3, 0.9]], [50.0, 0.0], ["alt 0 and alt 1 share first place"]),
+    ],
+)
+def test_the_command_says_who_leads_and_why_nothing_changes(
+    tmp_path: Path, rows: list[list[float]], ratings: list[float], expected: list[str]
+) -> None:
+    path = JsonProjectRepository().save(flat_project(rows, ratings), tmp_path / "p.json")
+    shown = CliRunner().invoke(app, ["evaluate", str(path), "--break-even"])
+    assert shown.exit_code == 0, shown.output
+    text = " ".join(shown.stdout.split())
+    assert all(part in text for part in expected), text
+
+
 def test_break_even_refuses_a_method_without_the_value_model() -> None:
     project = flat_project([[1.0, 0.0], [0.0, 1.0]], [60.0, 40.0])
     with pytest.raises(McdaError, match="additive value model"):

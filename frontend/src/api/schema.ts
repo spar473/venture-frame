@@ -3047,6 +3047,11 @@ export interface components {
             rule: string;
             /** Scenario Id */
             scenario_id: string | null;
+            /**
+             * Tied With
+             * @default []
+             */
+            tied_with: string[];
             /** Weight Profile Id */
             weight_profile_id: string;
         };

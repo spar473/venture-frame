@@ -260,6 +260,16 @@ portable-output hash changes. Sensitivity results change when alternatives tie (
 - This changes a reported result, with the owner's approval; the specification (§5) states the rule.
   No shipped example is affected.
 
+### Sensitivity and break-even: wording (#103)
+
+- "Winner unchanged over 0.2 – 0.7" now reads "Winner unchanged between 0.2 and 0.7", or "only at" one
+  weight. A note says that alternatives can be tied at an end point, and that these intervals do not
+  count a tie formed exactly at 0 or 1, though a probe there shows it. The CLI column follows.
+- When criteria have no weight, "No change of weights makes another alternative tie…" now says that it
+  holds while those stay at 0.
+- With joint leaders, the nearest-change sentence names who already ties for first place, and
+  `mcda evaluate --break-even` names every leader. `BreakEven` gains `tied_with`. No other number changes.
+
 ## 0.1.1 — 20 December 2026
 
 ### Post-release fixes and documentation

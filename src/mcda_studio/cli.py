@@ -1410,7 +1410,7 @@ def validate(file: FileArg) -> None:
     console.print(f"[green]valid[/green] with {len(report.warnings)} warning(s)")
 
 
-def _print_break_even(report: Any) -> None:
+def _print_break_even(report: Any, alternatives: dict[str, str]) -> None:
     table = Table("criterion", "share now", "leader changes if")
     for c in report.criteria:
         parts = []
@@ -1419,9 +1419,17 @@ def _print_break_even(report: Any) -> None:
         if c.rises_above:
             parts.append(f"above {c.rises_above.share:.1%} ({escape(c.rises_above.new_leader)})")
         table.add_row(escape(c.name), f"{c.share:.1%}", "; ".join(parts) or "never")
-    console.print(f"[bold]Break-even weights[/bold]: {escape(report.leader_name)} leads")
+    if report.tied_with:
+        names = [report.leader_name, *(alternatives[a] for a in report.tied_with)]
+        listed = f"{', '.join(names[:-1])} and {names[-1]}"
+        lead = f"{escape(listed)} share first place; followed here: {escape(report.leader_name)}"
+    else:
+        lead = f"{escape(report.leader_name)} leads"
+    console.print(f"[bold]Break-even weights[/bold]: {lead}")
     console.print(table)
-    if report.nearest is not None:
+    if report.tied_with or report.nearest is None:
+        console.print(f"Nearest change: {escape(report.nearest_sentence)}")
+    else:
         n = report.nearest
         moves = ", ".join(f"{escape(m.name)} {m.stated:.1%} -> {m.changed:.1%}" for m in n.changes)
         console.print(
@@ -1509,7 +1517,7 @@ def evaluate(
     if not as_json and not isinstance(result, PrometheeResult | AhpResult):  # these read none
         _print_scenario(project, cfg)
     if break_even:
-        _print_break_even(report)
+        _print_break_even(report, {a.id: a.name for a in project.alternatives})
     if as_json:
         typer.echo(to_json_text(result), nl=False)
         return
@@ -1822,7 +1830,7 @@ def sensitivity(
         if all_nodes
         else [_guard(lambda: svc.sensitivity(project, str(criterion), cfg, steps=steps))]
     )
-    table = Table("criterion", "base weight", "winner up", "winner down", "ranking stable on")
+    table = Table("criterion", "base weight", "winner up", "winner down", "ranking stable")
     for r in results:
         up = (
             f"{r.first_winner_change_up.to_winner} @ {r.first_winner_change_up.weight:.4f}"
@@ -1835,7 +1843,8 @@ def sensitivity(
             else "-"
         )
         lo, hi = r.ranking_stable_range
-        table.add_row(r.node_id, f"{r.base_weight:.4f}", up, dn, f"[{lo:.4f}, {hi:.4f}]")
+        stable = f"{lo:.4f} to {hi:.4f}" if hi - lo > 1e-12 else f"only at {lo:.4f}"
+        table.add_row(r.node_id, f"{r.base_weight:.4f}", up, dn, stable)
     console.print(table)
     for r in results:
         for d in r.diagnostics:

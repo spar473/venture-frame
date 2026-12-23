@@ -3118,6 +3118,14 @@
             ],
             "title": "Scenario Id"
           },
+          "tied_with": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Tied With",
+            "type": "array"
+          },
           "weight_profile_id": {
             "title": "Weight Profile Id",
             "type": "string"
@@ -3129,6 +3137,7 @@
           "scenario_id",
           "leader",
           "leader_name",
+          "tied_with",
           "criteria",
           "nearest",
           "nearest_sentence",
