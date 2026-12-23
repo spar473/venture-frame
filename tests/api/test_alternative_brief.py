@@ -3,9 +3,11 @@ showcase memos are current, every number is the screening summary's own, a recom
 only from a verified decision record, and the route and command return the service's bytes."""
 
 import json
+from collections.abc import Callable
 from datetime import date
 from html import escape
 from pathlib import Path
+from typing import Any
 
 import pytest
 from conftest import EXAMPLES, dump, repo
@@ -18,7 +20,11 @@ from mcda_studio.domain.errors import McdaError
 from mcda_studio.domain.evidence import EvidenceDossier
 from mcda_studio.domain.preferences import AnalysisConfiguration
 from mcda_studio.domain.project import Project
-from mcda_studio.services.brief_service import BriefThesis, BriefWording, alternative_brief
+from mcda_studio.services.brief_service import (
+    BriefThesis,
+    BriefWording,
+    alternative_brief,
+)
 from mcda_studio.services.decision_record_service import DecisionRecordV2
 from mcda_studio.services.screening_summary_service import screening_summary
 
@@ -283,6 +289,63 @@ def test_a_missing_rating_never_hides_the_mandate(
     assert snapshot.count(expected) == len(project.weight_profiles)
     risk = f"<strong>Mandate:</strong> {status}"
     assert html.count(risk) == (0 if status == "Meets all" else 1)
+    assert _contributions(html) == (
+        "<p>Largest contributions are not shown: they need a full ranking, and some ratings in "
+        "this project are unknown.</p>"
+    )
+
+
+def _contributions(html: str) -> str:
+    """The contributions section, without its heading."""
+    return html.split("ain contributions</h2>")[1].split("<h2>")[0].strip()
+
+
+def _edited_study(edit: Callable[[dict[str, Any]], None]) -> Project:
+    data = json.loads((STUDY / "project.json").read_bytes())
+    edit(data)
+    return Project.model_validate(data)
+
+
+def test_contributions_are_shown_for_every_profile_that_can_be_read() -> None:
+    project = repo.load(STUDY / "project.json")
+    shown = _contributions(alternative_brief(project, "upstock"))
+    assert shown.count("<ol>") == len(project.weight_profiles) and "not shown" not in shown
+
+    def break_the_second_profile(data: dict[str, Any]) -> None:
+        data["weight_profiles"][1]["name"] = "Growth <b>&"
+        data["weight_profiles"][1]["method"] = "unsupported"
+
+    partly = _contributions(alternative_brief(_edited_study(break_the_second_profile), "upstock"))
+    assert partly.count("<ol>") == 1
+    assert (
+        "<p>Largest contributions are not shown under Growth &lt;b&gt;&amp;: they need a full "
+        "ranking, and it is unavailable (see Snapshot).</p>"
+    ) in partly
+
+
+def test_an_unknown_rating_is_not_given_as_the_only_reason_when_there_is_another() -> None:
+    def drop_one_and_spoil_another(data: dict[str, Any]) -> None:
+        cells = {(p["alternative_id"], p["criterion_id"]): p for p in data["performances"]}
+        data["performances"].remove(cells["captivate", "founder_problem_fit"])
+        cells["hnry", "founder_problem_fit"]["value"] = "no such level"
+
+    html = alternative_brief(_edited_study(drop_one_and_spoil_another), "captivate")
+    assert _contributions(html) == (
+        "<p>Largest contributions are not shown: they need a full ranking, and it is unavailable "
+        "(see Snapshot).</p>"
+    )
+    snapshot = html.split("<h2>Snapshot</h2>")[1].split("<h2>")[0]
+    assert "Ranking unavailable: " in snapshot
+
+
+def test_a_value_of_zero_says_that_nothing_contributes() -> None:
+    folder = EXAMPLES / "velocity_100k_winners_evidence_only"
+    data = json.loads((folder / "project.json").read_bytes())
+    data["weight_profiles"][0]["name"] = "Early <b>&"
+    zero = _contributions(alternative_brief(Project.model_validate(data), "tango"))
+    for name in ("Early &lt;b&gt;&amp;", data["weight_profiles"][1]["name"]):
+        assert f"<p>No criterion adds to the value under {name}: the total is 0.</p>" in zero
+    assert "<ol>" not in zero
 
 
 @pytest.mark.parametrize(

@@ -12,8 +12,9 @@ evidence quality, and the topics the project does not assess.
   is shown; its memos name the selected company. The Velocity case has none, so its memos say
   "No decision recorded".
 - **Nothing is estimated for the page.** Every number comes from the engine's own analyses, the
-  same as the screening reports. Financials, terms, exit scenarios and portfolio fit are listed as
-  **Not assessed**: Venture Frame screens before a term sheet.
+  same as the screening reports. Some Velocity ratings are unknown, so those memos have no ranking
+  or main contributions and say so. Financials, terms, exit scenarios and portfolio fit are listed
+  as **Not assessed**: Venture Frame screens before a term sheet.
 - **Wording:** the engine writes a domain-neutral "alternative brief"; Venture Frame's words
   (title, framing, Not assessed topics) are in [`wording.json`](wording.json) and in the app's
   product configuration, which a test keeps equal.
