@@ -36,7 +36,8 @@ Numbers follow the display rules: no scientific notation, four significant digit
 **Judgement-only.** The evidence dossier has no "kind" field. By a documented convention
 ([evidence design note](evidence-foundation.md#judgement-claims)) a claim whose source description
 begins with the word "Judgement" is a judgement claim. A scored rating is judgement-only when it has
-at least one accepted claim and all its accepted claims are judgement claims. "Scored" means a leaf
+at least one accepted claim, all its accepted claims are judgement claims and the rating holds the
+value the review settled on. "Scored" means a leaf
 with positive weight under the first profile and an entered measurement (128 of them in the venture
 study, 71 of which are judgement). The count is worded as two figures: "X of Y scored ratings rest
 on judgement alone (X of Z qualitative or ordinal ratings)", where Z counts the scored ratings on a

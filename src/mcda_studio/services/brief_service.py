@@ -63,6 +63,7 @@ TAG_TEXT = {
     "self_reported": "Self-reported",
     "judgement": "Judgement",
     "unreviewed": "Unreviewed draft",
+    "differs": "Differs from review",
     "unknown": "Unknown",
 }
 #: The analyst assessment fields a project may keep in ``alternative.metadata["screening"]``.
@@ -492,7 +493,13 @@ def alternative_brief(
         '<p class="muted">Weights are shares of the total under each profile. Evidence: Verified '
         "(a person accepted an independent source), Self-reported (a person accepted the "
         "company's own statement), Judgement (the rater's reading where public evidence is "
-        "thin), Unreviewed (no person has reviewed the claim yet), Unknown (no rating).</p>"
+        "thin), Unreviewed (no person has reviewed the claim yet), Unknown (no rating)"
+        + (
+            f", {_e(words.tag_text('differs'))} (a person's review settled on another value)"
+            if "differs" in tags
+            else ""
+        )
+        + ".</p>"
     )
 
     # 4. Risks and what would change the reading
@@ -538,6 +545,11 @@ def alternative_brief(
             == tag
         ]
 
+    if differing := rated_with("differs"):
+        risks.append(
+            "<strong>Rated differently from the reviewed evidence:</strong> "
+            f"{_e(', '.join(differing))}"
+        )
     if judged := rated_with("judgement"):
         risks.append(f"<strong>Resting on judgement:</strong> {_e(', '.join(judged))}")
     if drafts := rated_with("unreviewed"):

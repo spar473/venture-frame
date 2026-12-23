@@ -33,8 +33,8 @@ label of that scale is tried, one cell at a time, with everything else fixed**:
 - Cells are ordered: leader or class change first, then rank change only, then none; inside a tier
   by criterion order and then alternative order.
 - Each cell carries reasons from existing sources: **judgement only** (every accepted claim's source
-  description starts "Judgement"), **disputed** (conflicting or unreviewed claims on the cell),
-  **outdated**, **missing** (no accepted claim), and from an optional proposals workspace
+  description starts "Judgement", and the rating holds its value), **disputed** (conflicting or unreviewed claims on the cell),
+  **outdated**, **missing** (no accepted claim for the rating's value), and from an optional proposals workspace
   **pending**, **rejected** and **tool and human disagree**. A cell with no reason is still analysed
   and shown as having no open reason. A dossier that is not valid for this project revision gives no
   reasons.

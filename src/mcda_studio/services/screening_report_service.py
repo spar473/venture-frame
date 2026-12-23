@@ -360,10 +360,13 @@ def _judgement_count(
     for claim in dossier.claims:
         if _active(claim):
             by_cell.setdefault((claim.alternative_id, claim.criterion_id), []).append(claim)
+    raw = project.performance_index()
     judged_cells = {
         cell
         for cell in scored
         if by_cell.get(cell)
+        # A review that settled on another value does not support this rating.
+        and evidence_service.cell_tag(raw.get(cell), by_cell[cell]) != "differs"
         and all(c.source.description.startswith(JUDGEMENT_PREFIX) for c in by_cell[cell])
     }
     judged = len(judged_cells)

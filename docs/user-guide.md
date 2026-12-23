@@ -620,9 +620,10 @@ tag, derived in Python from the stored claims:
 | Judgement | A reviewed rating that rests on the rater's judgement; its source description starts with "Judgement". |
 | Independent source | A reviewed claim from a source independent of the company. It names the kind of source, not an independent fact-check: the claim's review says who reviewed it. |
 | Company-reported | A reviewed claim from the company's own material. |
+| Differs from review | A person accepted or corrected a claim for this rating, but to another value than the rating now has. The claim no longer supports the rating, whatever its source. Review the claim again, or compile the reviewed evidence into a separate copy that takes the claim's value. Changing the rating by hand makes a new project revision, which the loaded dossier no longer matches. |
 | Unknown | No rating: an open question, never a low score. |
 
-A cell with several live claims takes the weakest tag among them. A rejected claim has no tag.
+A cell with several live claims takes the weakest tag among them, unless it differs from review. A rejected claim has no tag.
 
 To record a decision, open **Decision**. State the owner, date, outcome (select an alternative
 or defer), alternatives considered, rationale, unresolved assumptions and review triggers, and
