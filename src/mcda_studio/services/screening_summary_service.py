@@ -64,7 +64,8 @@ class Fragility(DomainModel):
 
     ``status`` is ``change`` (a rank or class change was found), ``tied`` (already tied with
     another alternative, so any separating change alters its rank) or ``none`` (no eligible
-    criterion changes its rank or class anywhere in [0, 1]).
+    criterion changes its rank or class at a weight strictly between 0 and 1). A tie that forms only
+    when a weight reaches exactly 0 or 1 is not counted.
     """
 
     status: Literal["change", "tied", "none"]

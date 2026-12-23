@@ -180,7 +180,7 @@ def test_every_summary_number_in_the_report_equals_the_independent_oracle(name):
         elif kind == "tied":
             assert change.startswith("tied now with")
         else:
-            assert change == "no one-way change in [0, 1]"
+            assert change == "no one-way change strictly between 0 and 1"
     assert any(r["Mandate"].startswith("Fails: ") for r in parsed.values())
     assert {n for n in requirement_names.values()} >= {"Stage at most Series A"}
 

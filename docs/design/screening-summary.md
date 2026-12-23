@@ -86,7 +86,13 @@ The change is measured as the change in *k*'s **global** weight, `|t − λ_k| �
 depths comparable as shares of the total weight. Fragility is the smallest such change over all
 *k*. The row reports that amount, the node *k*, the direction (raise or lower), the local weight
 `t` at which it happens, and what happens: "swaps with *b*" or "moves to class *C*". If no node
-changes *a*'s rank or class anywhere in [0, 1], fragility is "no one-way change in [0, 1]".
+changes *a*'s rank or class at a weight strictly between 0 and 1, fragility is "no one-way change
+strictly between 0 and 1".
+
+**End points.** Crossovers are counted strictly inside (0, 1). When two alternatives become tied only
+as a weight reaches exactly 0 or 1, the lower one's competition rank does change there, but the
+summary does not report it, so a reported change can also be farther away than such a tie. The
+Sensitivity probe shows the tie at that weight.
 
 **Ties.** An alternative currently tied with another (within 1e-12) reports fragility "tied now"
 with the tied alternatives, because any change to a weight that separates them changes the rank.

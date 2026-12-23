@@ -147,14 +147,22 @@ def _table(headers: list[tuple[str, bool]], rows: list[list[str]]) -> str:
     return f"<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>"
 
 
-def _closest_change(row: SummaryRow, names: dict[str, str], classes: dict[str, str]) -> str:
+def _closest_change(
+    row: SummaryRow,
+    names: dict[str, str],
+    classes: dict[str, str],
+    zero_weight_criteria: bool,
+) -> str:
+    """``zero_weight_criteria``: some criteria carry no weight, so the summary never varied them."""
     fragility = row.fragility
     if fragility is None:
         return "not shown"
     if fragility.status == "tied":
         return "tied now with " + ", ".join(names.get(a, a) for a in fragility.tied_with)
     if fragility.status == "none":
-        return "no one-way change in [0, 1]"
+        # The summary counts crossings strictly inside the range: a tie can still form at 0 or 1.
+        text = "no one-way change strictly between 0 and 1"
+        return f"{text} (criteria weighted zero are not varied)" if zero_weight_criteria else text
     assert fragility.weight_change is not None
     sign = "+" if fragility.direction == "raise" else "−"
     amount = f"{sign}{_n(fragility.weight_change)} weight on {fragility.criterion_name}"
@@ -250,7 +258,7 @@ def _summary_table(
             )
         cells.append(_e("; ".join(f"{d.name} {_n(d.contribution)}" for d in row.drivers) or "none"))
         if use_fragility:
-            cells.append(_e(_closest_change(row, names, classes)))
+            cells.append(_e(_closest_change(row, names, classes, bool(summary.excluded_criteria))))
         if use_questions:
             cells.append(_e(row.open_questions))
         rows.append(cells)

@@ -270,6 +270,15 @@ portable-output hash changes. Sensitivity results change when alternatives tie (
 - With joint leaders, the nearest-change sentence names who already ties for first place, and
   `mcda evaluate --break-even` names every leader. `BreakEven` gains `tied_with`. No other number changes.
 
+### Closest change: "no one-way change" (#104)
+
+- "No one-way change in range" in the app, and "no one-way change in [0, 1]" in reports and memos, now
+  read "no one-way change strictly between 0 and 1". The summary never counted a tie that forms only
+  when a weight reaches exactly 0 or 1. Reports and memos also say when criteria weighted zero were not
+  varied. No number changes.
+- The published Velocity all-winners evidence report is regenerated: only Pollsport's two "Closest
+  change" cells differ.
+
 ## 0.1.1 — 20 December 2026
 
 ### Post-release fixes and documentation

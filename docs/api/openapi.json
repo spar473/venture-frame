@@ -10680,7 +10680,7 @@
       },
       "Fragility": {
         "additionalProperties": false,
-        "description": "The closest one-way change for one alternative.\n\n``status`` is ``change`` (a rank or class change was found), ``tied`` (already tied with\nanother alternative, so any separating change alters its rank) or ``none`` (no eligible\ncriterion changes its rank or class anywhere in [0, 1]).",
+        "description": "The closest one-way change for one alternative.\n\n``status`` is ``change`` (a rank or class change was found), ``tied`` (already tied with\nanother alternative, so any separating change alters its rank) or ``none`` (no eligible\ncriterion changes its rank or class at a weight strictly between 0 and 1). A tie that forms only\nwhen a weight reaches exactly 0 or 1 is not counted.",
         "properties": {
           "base_local_weight": {
             "anyOf": [

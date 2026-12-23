@@ -513,7 +513,7 @@ def alternative_brief(
         row = next(r for r in summary.rows if r.alternative_id == alternative_id)
         risks.append(
             f"<strong>Closest change under {_e(profile.name)}:</strong> "
-            f"{_e(_closest_change(row, names, classes))}"
+            f"{_e(_closest_change(row, names, classes, bool(summary.excluded_criteria)))}"
         )
         if row.requirements is not None and row.requirements.status != "pass":
             risks.append(f"<strong>Mandate:</strong> {_e(_mandate(row, requirement_names))}")

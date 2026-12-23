@@ -100,7 +100,7 @@ describe("the screening summary table", () => {
     ] };
     render(<ScreeningSummaryView summary={changed} project={project}/>);
     expect(cells(first.name)[5]).toBe(`Tied now with ${second.name}`);
-    expect(cells(second.name)[5]).toBe("No one-way change in range");
+    expect(cells(second.name)[5]).toBe("No one-way change strictly between 0 and 1");
   });
 
   it("in the Analyst view shows three decimals with the full value in title, and plain closest changes", () => {
