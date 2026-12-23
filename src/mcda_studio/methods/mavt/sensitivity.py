@@ -178,7 +178,7 @@ def weight_sensitivity(
     below = [b for b in breakpoints if b < base - _EPS]
     above = [b for b in breakpoints if b > base + _EPS]
     # At a baseline of 0 a tie can separate without a crossover: nobody led on the other side.
-    # At any other baseline, a tie that separates is a crossover there.
+    # At a larger baseline, a tie that separates is a crossover there.
     tie_separates = base <= _EPS and any(
         abs(v0[i] - v0[k]) <= _EPS < abs(v1[i] - v1[k]) for i in range(n) for k in range(i)
     )

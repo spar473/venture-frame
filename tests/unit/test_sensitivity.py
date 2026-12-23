@@ -6,7 +6,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 from scipy.optimize import brentq
+from typer.testing import CliRunner
 
+from mcda_studio.cli import app as cli_app
 from mcda_studio.domain.errors import SensitivityError
 from mcda_studio.domain.preferences import Scenario
 from mcda_studio.domain.project import Project
@@ -19,7 +21,7 @@ from mcda_studio.methods.mavt.sensitivity import (
 )
 from mcda_studio.services import analysis_service as svc
 from mcda_studio.services import project_service as ps
-from mcda_studio.storage.json_repository import JsonProjectRepository
+from mcda_studio.storage.json_repository import JsonProjectRepository, to_json_text
 
 from builders import flat_project, tiny_project
 
@@ -217,6 +219,16 @@ def test_a_tie_at_weight_zero_that_any_weight_breaks_is_not_a_stable_ranking() -
     assert res.crossovers == [] and res.rank_change_points == []  # nobody swaps places
     assert res.ranking_stable_range == (0.0, 0.0)
     assert [d.code for d in res.diagnostics] == ["BASELINE_TIE_SEPARATES"]
+
+
+def test_the_cli_says_why_the_range_is_a_single_point(tmp_path: Path) -> None:
+    p = flat_project([[0.2, 0.5], [0.8, 0.5]], [0.0, 100.0])
+    file = tmp_path / "project.json"
+    file.write_text(to_json_text(p), encoding="utf-8")
+    out = CliRunner().invoke(cli_app, ["sensitivity", str(file), "--criterion", "c0"])
+    assert out.exit_code == 0 and "[0.0000, 0.0000]" in out.output
+    text = " ".join(out.output.split())
+    assert "crit 0: alternatives are tied at the baseline weight of 0 and separate at any" in text
 
 
 def test_a_tie_at_weight_zero_that_lasts_or_no_tie_keeps_the_whole_range() -> None:
