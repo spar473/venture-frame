@@ -236,6 +236,30 @@ def _requirement_status(project: Project, alternative_id: str) -> RequirementSta
     return RequirementStatus(status=checked.status, failed=checked.failed, unknown=checked.unknown)
 
 
+def _contributions_not_shown(
+    readings: list[tuple[WeightProfile, ScreeningSummary]],
+) -> list[str]:
+    """Why the largest contributions are absent, once per reason; profiles are named only when
+    the reason does not hold for all of them."""
+    by_reason: dict[str, list[str]] = {}
+    for profile, summary in readings:
+        if summary.status == "available":
+            continue
+        codes = set(summary.issue_codes)
+        reason = (
+            "they need a full ranking, and some ratings in this project are unknown."
+            if codes == {"MISSING_MEASUREMENT"}
+            else summary.reason
+        )
+        by_reason.setdefault(reason, []).append(profile.name)
+    return [
+        "Largest contributions are not shown"
+        + ("" if len(profiles) == len(readings) else f" under {', '.join(profiles)}")
+        + f": {reason}"
+        for reason, profiles in by_reason.items()
+    ]
+
+
 def alternative_brief(
     project: Project,
     alternative_id: str,
@@ -404,6 +428,7 @@ def alternative_brief(
         body.append(f"<p><strong>Thesis:</strong> {_e(stored)}</p>")
     else:
         body.append("<h2>Main contributions</h2>")
+    body.extend(f"<p>{_e(line)}</p>" for line in _contributions_not_shown(readings))
     for profile, summary in readings:
         if summary.status != "available":
             continue
@@ -418,6 +443,10 @@ def alternative_brief(
                     for d in top
                 )
                 + "</ol>"
+            )
+        else:  # only positive contributions are listed, so none means a total of 0
+            body.append(
+                f"<p>No criterion adds to the value under {_e(profile.name)}: the total is 0.</p>"
             )
     if isinstance(analyst.get("evidence"), str):
         body.append(f"<p><strong>Published evidence:</strong> {_e(analyst['evidence'])}</p>")

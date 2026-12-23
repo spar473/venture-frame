@@ -279,6 +279,13 @@ portable-output hash changes. Sensitivity results change when alternatives tie (
 - The published Velocity all-winners evidence report is regenerated: only Pollsport's two "Closest
   change" cells differ.
 
+### Memos: missing contributions explained (#105)
+
+- When a ranking is unavailable, a memo's "Main contributions" section now says that the largest
+  contributions are not shown, and why. It used to leave them out without a word. When a value is 0,
+  it says that no criterion adds to it.
+- The six published Velocity memos are regenerated: each gains that one sentence. No number changes.
+
 ## 0.1.1 — 20 December 2026
 
 ### Post-release fixes and documentation

@@ -18,7 +18,12 @@ from mcda_studio.domain.errors import McdaError
 from mcda_studio.domain.evidence import EvidenceDossier
 from mcda_studio.domain.preferences import AnalysisConfiguration
 from mcda_studio.domain.project import Project
-from mcda_studio.services.brief_service import BriefThesis, BriefWording, alternative_brief
+from mcda_studio.services.brief_service import (
+    BriefThesis,
+    BriefWording,
+    _contributions_not_shown,
+    alternative_brief,
+)
 from mcda_studio.services.decision_record_service import DecisionRecordV2
 from mcda_studio.services.screening_summary_service import screening_summary
 
@@ -283,6 +288,45 @@ def test_a_missing_rating_never_hides_the_mandate(
     assert snapshot.count(expected) == len(project.weight_profiles)
     risk = f"<strong>Mandate:</strong> {status}"
     assert html.count(risk) == (0 if status == "Meets all" else 1)
+    assert _contributions(html) == (
+        "<p>Largest contributions are not shown: they need a full ranking, and some ratings in "
+        "this project are unknown.</p>"
+    )
+
+
+def _contributions(html: str) -> str:
+    """The contributions section, without its heading."""
+    return html.split("ain contributions</h2>")[1].split("<h2>")[0].strip()
+
+
+def test_contributions_are_shown_or_their_absence_is_explained() -> None:
+    project = repo.load(STUDY / "project.json")
+    shown = _contributions(alternative_brief(project, "upstock"))
+    assert shown.count("<ol>") == len(project.weight_profiles) and "not shown" not in shown
+
+    # One profile that cannot be read is named with its own reason; the other is still shown.
+    first, second = project.weight_profiles
+    readings = [
+        (p, screening_summary(project, AnalysisConfiguration(weight_profile_id=p.id)))
+        for p in (first, second)
+    ]
+    broken = readings[1][1].model_copy(
+        update={"status": "unavailable", "reason": "Ranking unavailable: a stated reason."}
+    )
+    assert _contributions_not_shown(readings) == []
+    assert _contributions_not_shown([readings[0], (second, broken)]) == [
+        f"Largest contributions are not shown under {second.name}: "
+        "Ranking unavailable: a stated reason."
+    ]
+
+
+def test_a_value_of_zero_says_that_nothing_contributes() -> None:
+    project = repo.load(EXAMPLES / "velocity_100k_winners_evidence_only" / "project.json")
+    zero = _contributions(alternative_brief(project, "tango"))
+    for profile in project.weight_profiles:
+        line = f"<p>No criterion adds to the value under {profile.name}: the total is 0.</p>"
+        assert line in zero
+    assert "<ol>" not in zero
 
 
 @pytest.mark.parametrize(
