@@ -97,10 +97,12 @@ the interval there on each side where it separates. When `λ_k = 0` and alternat
 separate as `t` rises (`D_ab(0) = 0`, `D_ab(1) ≠ 0`), there is no crossover, but the ranks change at
 once, so the interval for the full ranking is the single point 0.
 
-**Winner change** is found by evaluating who is at rank one on each interval between consecutive
-crossovers (rankings are constant inside an interval), then walking away from the baseline. The winner
-is everyone at rank one: when several share first place at the baseline, the winner changes as soon as
-any of them drops out, whatever order the project lists them in.
+**Winner change** is the nearest weight in each direction at which another alternative gets ahead of
+one at rank one at the baseline: the baseline itself if the two are tied there and separate on that
+side, otherwise their crossover. Where several get ahead at one point, the one named is the first to
+lead by more than the `1e‑12` tolerance as the weight moves on. The winner is everyone at rank one:
+when several share first place at the baseline, the winner changes as soon as any of them drops out,
+whatever order the project lists them in.
 
 ## 6. Scenarios
 

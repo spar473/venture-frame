@@ -18,6 +18,7 @@ from mcda_studio.methods.mavt.sensitivity import (
     compare_scenarios,
     first_place_lost,
     sensitivity_all,
+    sensitivity_probe,
     weight_sensitivity,
 )
 from mcda_studio.services import analysis_service as svc
@@ -314,6 +315,34 @@ def test_near_identical_scores_that_meet_away_from_the_baseline_name_the_real_le
     down = res.first_winner_change_down
     assert down is not None and down.weight == pytest.approx(0.25, abs=1e-9)
     assert (down.from_winner, down.to_winner) == ("a1", "a2")
+
+
+def test_a_steep_line_is_named_over_a_nearly_parallel_one_meeting_the_leader_with_it() -> None:
+    """All three meet exactly at 1/2. Just below it a2 leads; a1 is ahead of a0 only by a hair."""
+    rows = [[0.5, 0.5], [0.499995, 0.500005], [0.3, 0.7]]
+    p = flat_project(rows, [75.0, 25.0])
+    down = weight_sensitivity(p, None, "c0").first_winner_change_down
+    assert down is not None and down.weight == pytest.approx(0.5, abs=1e-10)
+    assert (down.from_winner, down.to_winner) == ("a0", "a2")
+    just_past = sensitivity_probe(p, None, "c0", down.weight - 1e-9)
+    assert [a.alternative_id for a in just_past.alternatives if a.rank == 1] == ["a2"]
+
+
+def test_a_chain_of_near_ties_names_the_alternative_that_takes_the_lead() -> None:
+    """a1 ties a0 and a0 ties a2 within the tolerance, but a1 does not tie a2. The steep a2 leads
+    just above the baseline; a0 is only a hair ahead of a1 there."""
+    rows = [[0.5, 0.5], [0.5 - 1e-6, 0.5 + 1e-6 + 1e-12], [0.7, 0.3 - 1.2e-12]]
+    p = flat_project(rows, [50.0, 50.0])
+    up = weight_sensitivity(p, None, "c0").first_winner_change_up
+    assert up is not None and (up.from_winner, up.to_winner) == ("a1", "a2")
+
+
+def test_a_gap_of_exactly_the_tolerance_is_a_tie_when_the_ranking_says_so() -> None:
+    p = flat_project([[0.152, 0.102], [0.052, 0.102000000001]], [0.0, 100.0])
+    assert [a.rank for a in sensitivity_probe(p, None, "c0", 0.0).alternatives] == [1, 1]
+    res = weight_sensitivity(p, None, "c0")
+    assert res.winner_stable_range == res.ranking_stable_range == (0.0, 0.0)
+    assert [d.code for d in res.diagnostics] == ["BASELINE_TIE_SEPARATES"]
 
 
 @pytest.mark.parametrize(

@@ -93,6 +93,15 @@ def _dedupe(points: list[float]) -> list[float]:
     return out
 
 
+def _above(x: float, y: float) -> bool:
+    """The ranking's own test (``rank_values``), so the two agree at the edge of the tolerance."""
+    return x > y + _EPS
+
+
+def _tie(x: float, y: float) -> bool:
+    return not (_above(x, y) or _above(y, x))
+
+
 @dataclass(frozen=True)
 class _Lines:
     """Every alternative's value line: its values at t = 0, at the baseline and at t = 1.
@@ -110,16 +119,13 @@ class _Lines:
     crossovers: list[Crossover]
 
     def tied(self, a: str, b: str) -> bool:
-        return abs(self.at_base[a] - self.at_base[b]) <= _EPS
-
-    def at(self, a: str, weight: float) -> float:
-        return self.at_zero[a] + weight * (self.at_one[a] - self.at_zero[a])
+        return _tie(self.at_base[a], self.at_base[b])
 
     def passed(self, a: str, upward: bool) -> WinnerChange | None:
         """Where another alternative first gets ahead of ``a`` as the weight moves one way, and
-        which one is then highest."""
+        which one takes over there."""
         end = self.at_one if upward else self.at_zero
-        passing = [(self.base, b) for b in self.order if self.tied(a, b) and end[b] > end[a] + _EPS]
+        passing = [(self.base, b) for b in self.order if self.tied(a, b) and _above(end[b], end[a])]
         if not passing:
             passing = [
                 (c.weight, c.leader_after if upward else c.leader_before)
@@ -130,15 +136,22 @@ class _Lines:
         if not passing:
             return None
         weight = (min if upward else max)(w for w, _ in passing)
-        # Several can pass at one point. They meet there, so beyond it they stand in the order of
-        # their end values; as at the baseline, their values say who meets, not calculated weights.
-        there = {b for w, b in passing if w == weight} | {
+
+        # Several can pass at one point, where rounding may shuffle their calculated weights. The
+        # one that takes over is the first to be clear of ``a`` by more than a tie.
+        def clear(b: str) -> float:
+            """How far from the baseline (0) to the end of the range (1) that is."""
+            lead = self.at_base[b] - self.at_base[a]
+            short = _EPS - lead
+            return short / max(end[b] - end[a] - lead, short) if short > 0.0 else 0.0
+
+        ahead = [
             b
             for b in self.order
-            if end[b] > end[a] + _EPS and abs(self.at(b, weight) - self.at(a, weight)) <= _EPS
-        }
-        best = max(end[b] for b in there)
-        to = next(b for b in self.order if b in there and end[b] >= best - _EPS)
+            if _above(end[b], end[a]) and not _above(self.at_base[b], self.at_base[a])
+        ]
+        first = min(ahead, key=clear)
+        to = next(b for b in ahead if self.tied(b, first) and _tie(end[b], end[first]))
         return WinnerChange(weight=weight, from_winner=a, to_winner=to)
 
     def winner_change(self, upward: bool) -> WinnerChange | None:
@@ -214,15 +227,14 @@ def weight_sensitivity(
         for k in range(i + 1, n):
             d0 = float(v0[i] - v0[k])
             d1 = float(v1[i] - v1[k])
-            tied = abs(v_base[i] - v_base[k]) <= _EPS
-            crosses = (d0 > _EPS and d1 < -_EPS) or (d0 < -_EPS and d1 > _EPS)
+            tied = _tie(v_base[i], v_base[k])
+            apart0, apart1 = not _tie(v0[i], v0[k]), not _tie(v1[i], v1[k])
+            crosses = apart0 and apart1 and (d0 > 0.0) != (d1 > 0.0)
             if tied:
-                breaks_below |= abs(d0) > _EPS
-                breaks_above |= abs(d1) > _EPS
-                if not crosses and abs(d0) > _EPS:
-                    one_way.add("lower")
-                if not crosses and abs(d1) > _EPS:
-                    one_way.add("higher")
+                breaks_below |= apart0
+                breaks_above |= apart1
+                if not crosses:
+                    one_way |= {s for s, apart in (("lower", apart0), ("higher", apart1)) if apart}
             if crosses:
                 t_star = d0 / (d0 - d1)
                 if tied:  # they meet here; rounding may put the calculated root elsewhere
