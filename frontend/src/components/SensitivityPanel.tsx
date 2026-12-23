@@ -44,14 +44,14 @@ function Stability({ result, names }: { result: SensitivityResult; names: Map<st
   const [wlo, whi] = result.winner_stable_range;
   const zero = rhi - rlo < 1e-12;
   return <><dl className="stability" aria-label="Stability intervals">
-    <dt>Winner unchanged between</dt>
+    <dt>Winner unchanged</dt>
     <dd>{whi - wlo < 1e-12
-      ? <>a single point ({fmt(wlo, 3)}): joint leaders at the baseline weight separate at any other</>
-      : <>{fmt(wlo, 3)} and {fmt(whi, 3)}{wlo <= 0 && whi >= 1 && " (the whole range)"}</>}</dd>
-    <dt>Full ranking unchanged between</dt>
+      ? <>only at {fmt(wlo, 3)}: joint leaders there separate at any other weight</>
+      : <>between {fmt(wlo, 3)} and {fmt(whi, 3)}{wlo <= 0 && whi >= 1 && " (the whole range)"}</>}</dd>
+    <dt>Full ranking unchanged</dt>
     <dd>{zero
-      ? <>a single point ({fmt(rlo, 3)}): alternatives tied at the baseline weight separate at any other</>
-      : <>{fmt(rlo, 3)} and {fmt(rhi, 3)}</>}</dd>
+      ? <>only at {fmt(rlo, 3)}: alternatives tied there separate at any other weight</>
+      : <>between {fmt(rlo, 3)} and {fmt(rhi, 3)}</>}</dd>
     <dt>First winner change below baseline</dt>
     <dd>{result.first_winner_change_down
       ? <>at {fmt(result.first_winner_change_down.weight, 4)} → {names.get(result.first_winner_change_down.to_winner) ?? result.first_winner_change_down.to_winner}</>
@@ -61,7 +61,7 @@ function Stability({ result, names }: { result: SensitivityResult; names: Map<st
       ? <>at {fmt(result.first_winner_change_up.weight, 4)} → {names.get(result.first_winner_change_up.to_winner) ?? result.first_winner_change_up.to_winner}</>
       : "none in this direction"}</dd>
   </dl>
-  <p className="muted small">Alternatives can be tied at an end point itself. A tie that forms exactly at 0 or 1 is not counted as a change.</p></>;
+  <p className="muted small">Alternatives can be tied at an end point itself. These intervals do not count a tie that forms exactly at 0 or 1; the probe does.</p></>;
 }
 
 /** First class change either way, per alternative, from the engine's exact roots. */

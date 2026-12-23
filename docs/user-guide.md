@@ -220,7 +220,7 @@ rescaled to fill the rest.
 - **Ties share a rank** (1, 1, 3). A tie forming or dissolving at the top counts as a change of
   winner set.
 - **Stability ranges** tell you how far the weight can move before the winner or the full ranking
-  changes.
+  changes. They do not count a tie that forms exactly at weight 0 or 1; a probe there shows it.
 - **Some criteria cannot be varied.** Only children, and criteria already at weight 1, are disabled
   with an explanation.
 

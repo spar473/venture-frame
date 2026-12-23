@@ -203,6 +203,8 @@ def test_no_change_is_claimed_only_for_the_weights_that_may_move() -> None:
             ["alt 0 and alt 1 share first place", "followed here: alt 0", "alt 1 already ties"],
         ),
         ([[0.9, 0.1], [0.3, 0.9]], [50.0, 0.0], ["alt 0 leads", "no weight stay at 0"]),
+        # One criterion has weight and the two scores differ by 1e-16: no challenger is listed.
+        ([[0.1 + 0.2, 0.1], [0.3, 0.9]], [50.0, 0.0], ["alt 0 and alt 1 share first place"]),
     ],
 )
 def test_the_command_says_who_leads_and_why_nothing_changes(

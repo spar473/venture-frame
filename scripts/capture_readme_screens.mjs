@@ -174,7 +174,7 @@ try {
   await page.getByRole("button", { name: /Compare decision confidence/ }).first().click();
   await settle(page);
   await bringToTop(page.getByText("What each proposal does to the decision", { exact: true }));
-  // End the image above Break-even weights: with an exact tie its last sentence is incomplete.
+  // End the image above Break-even weights, so it shows the proposals alone.
   const breakEven = await page.getByText("Break-even weights", { exact: true }).first().boundingBox();
   await shot(page, "step-07-judgement.jpg", {
     x: 0, y: 0, width: VIEWPORT.width, height: Math.min(VIEWPORT.height, Math.floor(breakEven.y) - 12),
