@@ -82,7 +82,9 @@ Undefined (raises `SensitivityError`) when `k` has no siblings or `λ_k = 1`.
 `D_ab(t) = V_a(t) − V_b(t)`. Its root is therefore closed-form from the endpoints:
 
 `t* = D_ab(0) / (D_ab(0) − D_ab(1))`, reported when `D_ab(0)` and `D_ab(1)` have strictly opposite
-signs and `0 < t* < 1`.
+signs and `0 < t* < 1`. A pair that §4 ties at the baseline (`|V_a(λ_k) − V_b(λ_k)| ≤ 1e‑12`) crosses
+at `λ_k` itself: for nearly parallel lines, rounding moves the calculated root much further than it
+moves the values, so the values decide.
 
 No grid search or iteration is involved; tests cross-check against `scipy.optimize.brentq` on an
 independent evaluation path. The sweep grid (default 101 points, always including the baseline
@@ -90,9 +92,10 @@ weight) is only for plotting.
 
 **Reported:** values and rankings per grid point; all crossovers (with who leads before and after);
 rank-change points; first winner change when raising and when lowering the weight; the weight
-interval over which the full ranking, and the winner, are unchanged. When `λ_k = 0` and alternatives
-tied there separate as `t` rises (`D_ab(0) = 0`, `D_ab(1) ≠ 0`), there is no crossover, but the ranks
-change at once, so the interval for the full ranking is the single point 0.
+interval over which the full ranking, and the winner, are unchanged. A pair tied at the baseline ends
+the interval there on each side where it separates. When `λ_k = 0` and alternatives tied there
+separate as `t` rises (`D_ab(0) = 0`, `D_ab(1) ≠ 0`), there is no crossover, but the ranks change at
+once, so the interval for the full ranking is the single point 0.
 
 **Winner change** is found by evaluating who is at rank one on each interval between consecutive
 crossovers (rankings are constant inside an interval), then walking away from the baseline. The winner

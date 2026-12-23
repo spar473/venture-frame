@@ -3,7 +3,7 @@
 ## Unreleased
 
 Fixes from a review of `v0.1.1`. No value, rank, class or stored schema changes, and no pinned
-portable-output hash changes. Two sensitivity results change when alternatives tie (#100, #101).
+portable-output hash changes. Sensitivity results change when alternatives tie (#100, #101, #102).
 
 ### Case 2 headline wording (#76)
 
@@ -249,6 +249,16 @@ portable-output hash changes. Two sensitivity results change when alternatives t
 - This changes a reported result, with the owner's approval; the specification (§5) states the rule.
   Results with a single leader are the same, and no shipped example is affected. Break-even weights and
   Open Questions ask when one named leader stops being first, and are unchanged.
+
+### Sensitivity: near-identical scores (#102)
+
+- When two alternatives tie at the current weight and their scores stay almost equal as it changes,
+  rounding could place their swap just beside the current weight. "Unchanged over" then reached past a
+  swap, and break-even weights and Open Questions could miss that the leader is beaten. Ties at the
+  current weight are now read from the scores, and such a pair is reported as crossing exactly there.
+- A tie at one end of the range that breaks from a weight just inside that end is now caught too.
+- This changes a reported result, with the owner's approval; the specification (§5) states the rule.
+  No shipped example is affected.
 
 ## 0.1.1 — 20 December 2026
 

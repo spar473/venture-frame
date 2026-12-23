@@ -348,8 +348,8 @@ B4_BACKEND = [
     Mutation(
         "S4 a pairwise swap below the leader is reported as a winner change",
         "src/mcda_studio/methods/mavt/sensitivity.py",
-        "        if lo >= base - _EPS and not unchanged(who):",
-        "        if lo >= base - _EPS:",
+        "            if self.tied(a, self.order[0]) and (change := self.passed(a, upward))",
+        "            if (change := self.passed(a, upward))",
     ),
     Mutation(
         "S5 the probe ranks by array position instead of competition rank",

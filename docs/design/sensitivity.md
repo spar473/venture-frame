@@ -74,7 +74,8 @@ sequence can stay the same while a tie forms.
   exactly on a crossover this is a single point, and the view says so rather than printing an empty
   interval. The same holds at a baseline of 0 when alternatives tied there separate at any higher
   weight: nobody swaps places, so there is no crossover, but the ranks change
-  (`BASELINE_TIE_SEPARATES`).
+  (`BASELINE_TIE_SEPARATES`). Whether alternatives are tied at the baseline is read from their
+  scores, not from where a crossover was calculated, so near-identical scores are not missed.
 * *First winner change above / below baseline* — the nearest weight in each direction at which the
   leader changes, or "none in this direction". With joint leaders this names one that drops out and
   who leads after. Break-even weights and Open Questions follow one named leader instead, so there a

@@ -12,7 +12,7 @@ endpoints t=0 and t=1; no grid search or iteration is needed (tests cross-check 
 """
 
 import math
-from collections.abc import Callable
+from dataclasses import dataclass
 
 import numpy as np
 from numpy.typing import NDArray
@@ -93,38 +93,63 @@ def _dedupe(points: list[float]) -> list[float]:
     return out
 
 
-#: An interval of the varied weight and who shares first place inside it, in baseline order.
-_Lead = tuple[float, float, list[str]]
+@dataclass(frozen=True)
+class _Lines:
+    """Every alternative's value line: its values at t = 0, at the baseline and at t = 1.
 
+    Ties at the baseline are read from the values there, never from where a crossing was calculated:
+    for two nearly parallel lines, rounding moves the calculated crossing much further than it moves
+    the values.
+    """
 
-def _lead_intervals(
-    ids: list[str], v0: NDArray[np.float64], v1: NDArray[np.float64], breakpoints: list[float]
-) -> list[_Lead]:
-    """First place on each interval between breakpoints (rankings are constant inside one)."""
-    edges = [0.0, *breakpoints, 1.0]
-    out: list[_Lead] = []
-    for lo, hi in zip(edges[:-1], edges[1:], strict=True):
-        v = v0 + (lo + hi) / 2 * (v1 - v0)
-        best = max(v)
-        out.append((lo, hi, [a for a, x in zip(ids, v, strict=True) if x >= best - _EPS]))
-    return out
+    order: list[str]  # baseline ranking
+    base: float
+    at_zero: dict[str, float]
+    at_base: dict[str, float]
+    at_one: dict[str, float]
+    crossovers: list[Crossover]
 
+    def tied(self, a: str, b: str) -> bool:
+        return abs(self.at_base[a] - self.at_base[b]) <= _EPS
 
-def _first_changes(
-    leads: list[_Lead], base: float, unchanged: Callable[[list[str]], bool]
-) -> tuple[tuple[float, list[str]] | None, tuple[float, list[str]] | None]:
-    """Nearest weight below and above the baseline past which ``unchanged`` fails, and who leads
-    there."""
-    down = up = None
-    for lo, _hi, who in leads:
-        if lo >= base - _EPS and not unchanged(who):
-            up = (lo, who)
-            break
-    for _lo, hi, who in reversed(leads):
-        if hi <= base + _EPS and not unchanged(who):
-            down = (hi, who)
-            break
-    return down, up
+    def at(self, a: str, weight: float) -> float:
+        return self.at_zero[a] + weight * (self.at_one[a] - self.at_zero[a])
+
+    def passed(self, a: str, upward: bool) -> WinnerChange | None:
+        """Where another alternative first gets ahead of ``a`` as the weight moves one way, and
+        which one is then highest."""
+        end = self.at_one if upward else self.at_zero
+        passing = [(self.base, b) for b in self.order if self.tied(a, b) and end[b] > end[a] + _EPS]
+        if not passing:
+            passing = [
+                (c.weight, c.leader_after if upward else c.leader_before)
+                for c in self.crossovers
+                if a == (c.leader_before if upward else c.leader_after)
+                and (c.weight > self.base if upward else c.weight < self.base)
+            ]
+        if not passing:
+            return None
+        weight = (min if upward else max)(w for w, _ in passing)
+        # Several can pass at one point. They meet there, so beyond it they stand in the order of
+        # their end values; as at the baseline, their values say who meets, not calculated weights.
+        there = {b for w, b in passing if w == weight} | {
+            b
+            for b in self.order
+            if end[b] > end[a] + _EPS and abs(self.at(b, weight) - self.at(a, weight)) <= _EPS
+        }
+        best = max(end[b] for b in there)
+        to = next(b for b in self.order if b in there and end[b] >= best - _EPS)
+        return WinnerChange(weight=weight, from_winner=a, to_winner=to)
+
+    def winner_change(self, upward: bool) -> WinnerChange | None:
+        """The first of the baseline winners to be passed. The winner is everyone at rank one, so a
+        tie for first place that breaks is a winner change."""
+        lost = [
+            change
+            for a in self.order
+            if self.tied(a, self.order[0]) and (change := self.passed(a, upward))
+        ]
+        return (min if upward else max)(lost, key=lambda c: c.weight, default=None)
 
 
 def first_place_lost(
@@ -135,14 +160,15 @@ def first_place_lost(
     With a single leader these are the result's first winner changes. With joint leaders those
     also count the tie between them breaking, while this follows ``alternative_id`` alone.
     """
-    ids = result.baseline_ranking
-    v0, v1 = (np.array([result.values[a][end] for a in ids], dtype=float) for end in (0, -1))
-    leads = _lead_intervals(ids, v0, v1, result.rank_change_points)
-    down, up = (
-        found and WinnerChange(weight=found[0], from_winner=alternative_id, to_winner=found[1][0])
-        for found in _first_changes(leads, result.base_weight, lambda who: alternative_id in who)
+    lines = _Lines(
+        order=result.baseline_ranking,
+        base=result.base_weight,
+        at_zero={a: v[0] for a, v in result.values.items()},
+        at_base=result.baseline_values,
+        at_one={a: v[-1] for a, v in result.values.items()},
+        crossovers=result.crossovers,
     )
-    return down, up
+    return lines.passed(alternative_id, upward=False), lines.passed(alternative_id, upward=True)
 
 
 def weight_sensitivity(
@@ -182,12 +208,25 @@ def weight_sensitivity(
     v0, v1 = endpoint_values(prep, node_id)
 
     crossovers: list[Crossover] = []
+    breaks_below = breaks_above = False  # a tie at the baseline that separates on that side
+    one_way: set[str] = set()  # ... on that side only, so without a crossover
     for i in range(n):
         for k in range(i + 1, n):
             d0 = float(v0[i] - v0[k])
             d1 = float(v1[i] - v1[k])
-            if (d0 > _EPS and d1 < -_EPS) or (d0 < -_EPS and d1 > _EPS):
+            tied = abs(v_base[i] - v_base[k]) <= _EPS
+            crosses = (d0 > _EPS and d1 < -_EPS) or (d0 < -_EPS and d1 > _EPS)
+            if tied:
+                breaks_below |= abs(d0) > _EPS
+                breaks_above |= abs(d1) > _EPS
+                if not crosses and abs(d0) > _EPS:
+                    one_way.add("lower")
+                if not crosses and abs(d1) > _EPS:
+                    one_way.add("higher")
+            if crosses:
                 t_star = d0 / (d0 - d1)
+                if tied:  # they meet here; rounding may put the calculated root elsewhere
+                    t_star = base
                 if _EPS < t_star < 1.0 - _EPS:
                     before, after = (alts[i], alts[k]) if d0 > 0 else (alts[k], alts[i])
                     crossovers.append(
@@ -202,36 +241,26 @@ def weight_sensitivity(
     crossovers.sort(key=lambda c: c.weight)
     breakpoints = _dedupe([c.weight for c in crossovers])
 
-    # The winner is everyone at rank one: a tie for first place that breaks is a winner change.
-    winners = [alts[i] for i in baseline_order if v_base[i] >= v_base[baseline_order[0]] - _EPS]
-    leads = _lead_intervals(baseline_ranking, v0[baseline_order], v1[baseline_order], breakpoints)
-
-    def winner_change(found: tuple[float, list[str]] | None) -> WinnerChange | None:
-        if found is None:
-            return None
-        weight, who = found
-        dropped = [a for a in winners if a not in who]
-        return WinnerChange(weight=weight, from_winner=(dropped or winners)[0], to_winner=who[0])
-
-    down, up = map(winner_change, _first_changes(leads, base, lambda who: who == winners))
-
-    on_breakpoint = any(abs(b - base) <= _EPS for b in breakpoints)
-    below = [b for b in breakpoints if b < base - _EPS]
-    above = [b for b in breakpoints if b > base + _EPS]
-    # At a baseline of 0 a tie can separate without a crossover: nobody led on the other side.
-    # At a larger baseline, a tie that separates is a crossover there.
-    tie_separates = base <= _EPS and any(
-        abs(v0[i] - v0[k]) <= _EPS < abs(v1[i] - v1[k]) for i in range(n) for k in range(i)
+    lines = _Lines(
+        order=baseline_ranking,
+        base=base,
+        at_zero={a: float(v0[i]) for i, a in enumerate(alts)},
+        at_base={a: v_base[i] for i, a in enumerate(alts)},
+        at_one={a: float(v1[i]) for i, a in enumerate(alts)},
+        crossovers=crossovers,
     )
+    down, up = lines.winner_change(upward=False), lines.winner_change(upward=True)
+
+    below = [c.weight for c in crossovers if c.weight < base]
+    above = [c.weight for c in crossovers if c.weight > base]
     stable = (
-        (base, base)
-        if on_breakpoint or tie_separates
-        else (max(below, default=0.0), min(above, default=1.0))
+        base if breaks_below else max(below, default=0.0),
+        base if breaks_above else min(above, default=1.0),
     )
     winner_stable = (down.weight if down else 0.0, up.weight if up else 1.0)
 
     diagnostics: list[Issue] = []
-    if on_breakpoint:
+    if any(c.weight == base for c in crossovers):
         diagnostics.append(
             Issue(
                 severity=Severity.WARNING,
@@ -239,13 +268,13 @@ def weight_sensitivity(
                 message="baseline weight is exactly at a crossover: alternatives are tied there",
             )
         )
-    if tie_separates:
+    for side in sorted(one_way):
+        where = "the baseline weight of 0" if base <= _EPS else "the baseline weight"
         diagnostics.append(
             Issue(
                 severity=Severity.WARNING,
                 code="BASELINE_TIE_SEPARATES",
-                message="alternatives are tied at the baseline weight of 0 and separate at any "
-                "higher weight",
+                message=f"alternatives are tied at {where} and separate at any {side} weight",
             )
         )
     return SensitivityResult(
@@ -253,7 +282,7 @@ def weight_sensitivity(
         node_name=prep.tree.node(node_id).name,
         base_weight=base,
         baseline_ranking=baseline_ranking,
-        baseline_values={a: v_base[i] for i, a in enumerate(alts)},
+        baseline_values=lines.at_base,
         grid=grid,
         values={a: [float(x) for x in values[i]] for i, a in enumerate(alts)},
         rankings=rankings,
