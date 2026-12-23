@@ -1,17 +1,17 @@
 # Graph Report - venture-frame  (2026-12-23)
 
 ## Corpus Check
-- 977 files · ~1,405,732 words
+- 977 files · ~1,405,871 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 32 file(s) not represented in the graph (top: .csv 22, (none) 6, .cff 1)
 
 ## Summary
-- 12514 nodes · 38415 edges · 378 communities (345 shown, 33 thin omitted)
-- Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 4346 edges (avg confidence: 0.92)
+- 12516 nodes · 38420 edges · 376 communities (334 shown, 42 thin omitted)
+- Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 4379 edges (avg confidence: 0.92)
 - Token cost: 1,220,880 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2df2e8cb`
+- Built from commit: `c4495386`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,33 +19,33 @@
 - types.ts
 - Live model canvas: first implementation specification
 - builders.py
-- ComparePanel.tsx
-- explanation.py
+- ProxyCriterionPanel.test.tsx
+- fixture.ts
 - library_backup.py
 - replay_v23.py
-- numpy
+- vcbench/evaluate.py
 - ResultsPanel.tsx
-- analysisContext.ts
-- synthetic.py
+- IssueText
+- SamplerSettings
 - cli.py
-- Dashboard.tsx
-- evidence.py
+- Dashboard
+- StaleRevisionError
 - replay_demo.py
 - EditorScreen.tsx
-- Market research models and starter templates
+- replay_v22.py
 - test_choices_reference.py
 - DomainModel
-- screening_report_service.py
+- EvidenceDossier
 - helpers.ts
 - domain/validation.py
 - docs/README.md
 - test_promethee.py
 - run_ladder.py
-- model_comparison_service.py
-- _edit
+- read_local
+- _matrix_judgements
 - MeasurementEditor.tsx
 - checks.py
-- Issue
+- .fingerprint
 - test_factor_analysis_reference.py
 - Project Store Persistence
 - rater_kit.py
@@ -61,22 +61,22 @@
 - Deterministic derived measurements foundation
 - test_classifier_agreement_benchmark.py
 - Library Lock & Windows Support
-- reference_rating_service.py
-- ModelEditError
+- methods/tradeoff.py
+- calculation_workspace_service.py
 - _router
 - VC Screening Study & Proposals
 - Cross-Platform File Locking
-- api
+- vitest
 - test_ahp.py
 - test_factor_uncertainty_reference.py
 - test_nz_deeptech_vc_reference.py
-- LinearValueFunction
+- replay_cohort.py
 - mutation check cluster
 - test_api_projects.py
-- ChoiceData
+- choices.py
 - screening report cluster
 - test library backup cluster
-- sensitivity.md
+- EvidenceWorkspacePanel.tsx
 - Venture Frame README
 - encode
 - testing.md
@@ -85,135 +85,135 @@
 - classifier_agreement_benchmark.py
 - Acknowledgements, credits and licence scope
 - tradeoff elicitation cluster
-- Array
-- external_proposals.py
+- synthetic.py
+- test_decision_impact_reference.py
 - test_smaa_samples.py
 - test_smaa.py
 - test_feasibility.py
 - test_calculation_workspace.py
 - Logistic choice model P(accept)=sigma(alpha+beta(s-s_ref))
-- starter_template_service.py
-- NZ deep-tech VC reference study README
+- step4.py
+- 5-velocity-100k-winners/README.md
 - test screening report reference cluster
-- proposal_service.py
+- ModelEditError
 - Panel v2: design revision beside the unchanged v1 record
 - test external proposals cluster
 - structured judgement cluster
 - ElicitationPanel.tsx
 - test reference rating cluster
-- argparse
+- write_json
 - properties
 - test_tradeoff.py
-- model_comparisons.py
-- User guide
-- typed_proposal_runner.py
+- starter_template_service.py
+- user-guide.md
+- require
 - test calibration service cluster
 - test rater kit cluster
 - test reference outcomes cluster
-- judgement_aids_service.py
-- MavtSortingMethod (mavt_sorting)
+- load_reference_profiles
+- weighting-and-profiles.md
 - test_typed_proposal_runner.py
-- .save
+- test_alternative_brief.py
 - contract.md
 - .load
 - properties
-- Project
+- .tree
 - SidecarModel
 - Velocity winners: December 2026 snapshot — research notes
-- Analysis context and request safety
-- Blind rater kit and frozen benchmark protocol
+- MCDA Studio frontend README
+- docs/typed-proposal-runner.md
 - test_api_promethee.py
 - Project
 - reference_cases_v2.py
-- typer_testing
+- every_section
 - test_decision_record_v2.py
 - json
 - test_elicitation_service.py
-- test_screening_summary_reference.py
+- screening_bounds
 - numpy
 - properties
 - pilot.py
 - CHANGELOG cluster
 - test_calibration_choices.py
 - test_conviction_prior.py
-- methods/tradeoff.py
+- Context
 - test_portable_math.py
 - test_nz_first_round_retrospective.py
-- SmaaModel
-- exports_v21.py
-- test_velocity_evidence_only.py
+- _stored_document
+- hashlib
+- create_app
 - company-details.spec.ts
 - test api editing cluster
-- test_feasibility_reference.py
+- feasibility_oracle.py
 - test robustness reference cluster
 - test nz venture screening cluster
-- hashlib
+- test_starter_templates.py
 - test_api_method_seam.py
 - test_velocity_december.py
 - storedFile
 - properties
 - test_file_safety.py
-- test_decision_confidence_reference.py
-- test_portable_outputs.py
-- cli_tradeoff.py
+- settings
+- features.py
+- tradeoff_fit
 - comparison_oracle.py
-- decision_impact_service.py
-- diagnostics.py
+- measurement_range.py
+- numpy
 - test_analysis_records.py
 - test_api_sorting.py
 - library backup and restore cluster
-- ahp_oracle.py
+- require
 - test reference cases reference cluster
 - dev py312 cluster
 - flat_project
-- services/__init__.py
-- promethee_oracle.py
-- date_bounds
+- ValidationFailed
+- test_promethee_reference.py
+- Bounded
 - test_ahp_reference.py
-- test_api_smaa.py
-- _TextExtractor
+- body
+- typed_proposal_runner.py
 - test_api_reference_cases.py
-- test_library_coordination.py
+- scripts/typed_proposal_runner.py
 - Part 8. The evidence-backed weighting programme (deep dives 1 to 12)
 - case-b-new-project.spec.ts
 - test_api_feasibility.py
-- test_vee_bridge.py
-- test_workflow.py
+- test_supplier_qualification.py
+- Path
 - properties
 - external proposals cluster
-- AnalysisConfiguration
+- Project
 - files
-- test_smaa_samples_reference.py
+- Blind rater kit and frozen benchmark protocol
 - tsconfig cluster
 - invented_study
-- build_dossier
+- test_storage.py
 - test typed proposal runner cluster
-- test_runtime.py
+- test_browser_opens_only_after_server_readiness
 - AHP: priorities from pairwise judgements
 - Historical award-day walkthrough
 - test typed proposal runner cluster
 - story.md
 - observations.schema.json
 - Rubric
-- set_requirements
+- test_experiments_boundary.py
 - outcomes.schema.json
-- test_calibration_diagnostics.py
+- test_malformed_project_files.py
 - test_evidence_tags.py
 - NZ venture screening study README
 - investors.schema.json
 - test_api_screening_report.py
-- test_api_ahp.py
+- origin.py
 - Method seam
 - Design
 - package.json
-- origin.py
+- CrossOriginGuard
 - Testing and quality gates
 - Sampled weights in SMAA-2
 - Reference cases
 - smaa_oracle.py
 - test typed proposal runner cluster
 - Showcase polish: investor exploration without diagnostic noise
-- Case 3: First-round retrospective
+- JevBackend
 - deciders.schema.json
 - analyst summary linux cluster
 - with
@@ -223,9 +223,9 @@
 - Fetcher
 - 5-velocity-100k-winners/build.py
 - test_utf8_encoding.py
-- GroupUncertainty
-- Any
-- proposals.py
+- factor_uncertainty_oracle.py
+- LocalHfBackend
+- ProposalInspectRequest
 - manifest cluster
 - manifest cluster
 - manifest cluster
@@ -234,10 +234,10 @@
 - Typed-proposal runner (external; the application is unchanged)
 - Design
 - ExportCharts.tsx
-- comparison_from_results
-- test_api_judgement_aids.py
-- test_calculation_workspace_reference.py
-- log
+- proposal_import_service.py
+- test_api_previews.py
+- argparse
+- portable.py
 - test typed proposal runner cluster
 - Case 5: Velocity $100k Challenge winners
 - manifest cluster
@@ -245,10 +245,10 @@
 - manifest cluster
 - manifest cluster
 - test_evidence_compilation.py
-- test_supplier_qualification.py
-- LayaBackend
+- test_reference_rating_pilot.py
+- Any
 - report preview cluster
-- McdaError
+- service.py
 - WeightSamples
 - saveState
 - tradeoff elicitation cluster
@@ -256,11 +256,11 @@
 - manifest cluster
 - manifest cluster
 - manifest cluster
-- MCDA Studio frontend README
+- Venture Frame agent rules
 - Reference rating: reviewed ratings for reference cases (deep dive 6)
 - Results from the fixed-seed synthetic experiment
 - Panel schema v1
-- set_promethee_model
+- Design
 - Venture screening: Velocity winners, 2025-2026
 - test_api_questions.py
 - ProjectLoadError
@@ -269,49 +269,49 @@
 - test_derived.py
 - subprocess
 - test_tradeoff_oracles.py
-- test_api_screening_robustness.py
-- proposal_oracle.py
+- Robustness bands: which ranks are too close to separate
+- checkpoint
 - test_api_decision_impact.py
-- fastapi_testclient
+- install_handlers
 - capture_case2_screens.mjs
 - .passed
 - calibration cluster
-- first round study cluster
+- test_decision_record.py
 - rank_range_from_probabilities
-- CellUncertainty
+- _evaluate
 - Part 5. The core mathematics, explained from scratch
-- PairwiseJudgement
+- Looking back: five first rounds (design note)
 - Part 17. Where things stand on 22 December 2026
 - Part 7. The five case studies
-- screening_summary_oracle.py
+- Existing-format loader exercise: 2022 H1
 - ref_node_fs
 - manifest cluster
 - manifest cluster
-- export_model_test_fixtures.py
+- copy_fixture
 - import_file
-- model_validator
+- log1p
 - Panel v2 design gate (registered before v2 generation)
 - Data
 - Portable outputs: the same bytes on every platform
-- laya_finetune.py
+- test_the_cli_states_runs_and_clears_uncertainty
 - Design
 - sorting_oracle.py
-- Mathematical specification: additive MAVT
+- compare
 - pytest
 - capture_readme_screens.mjs
 - manifest cluster
 - manifest cluster
-- fit_noisy
+- dataclasses
 - io
 - test_synthetic_nz_boundary.py
-- QualitativeValueFunction
+- LinearValueFunction
 - VCBench findings (in progress)
 - calibration cluster
 - manifest cluster
 - manifest cluster
 - scripts
 - Hierarchical swing weighting and preference profiles
-- smaa/engine.py
+- math
 - tiny_project
 - manifest
 - _Floats
@@ -322,35 +322,34 @@
 - pyproject cluster
 - audit_model.py
 - test_api_weight_profiles.py
-- main
+- report_v21.py
 - Panel v2.3: synthetic-only oracle check, then rating uncertainty in SMAA-2. Design before code
 - Panel v2.2 gate log
 - Panel v2.3 gate log
 - Classifier benchmark README
-- Velocity winners: December 2026 snapshot
+- test_decreasing_criterion_matches_hand_calculated_two_alternative_oracle
 - Part 11. The Velocity case in depth (the second showcase: pre-seed with unknowns)
 - experiments/
 - Pre-registered generative story
-- editorStore.ts
+- test_a_project_with_classes_is_version_2_and_clearing_them_restores_version_1_bytes
 - Part 16. What has been shown, what has not, and honest limitations
 - Parameters (registered before generator code)
 - test_api_analysis.py
 - Aggregate research register
-- test_break_even.py
+- _print_acceptability
 - V2.1 design, registered before generation
 - Part 3. The problem, the stance and the rules
 - VCBench experiment protocol (frozen before any model run)
 - Part 6. Evidence: how a rating is tied to a dated source
-- DerivedModel
-- test_api_factor_uncertainty.py
+- pathlib
+- inputs
 - Design
-- ProposalBodyLimit
-- test_later_edits_to_the_copy_or_other_projects_never_bind
+- test_tampered_receipts_are_refused
 - Part 9. How the work is verified
 - External fixture recipe
-- Calculation workspace: authoring and applying reviewed formulas
-- Scenarios and comparison
-- supplier_qualification/build.py
+- Decision impact for qualitative and ordinal cells
+- _promethee
+- _DefaultRunGroup
 - GATE3_AMENDMENT_2026-12-06.md
 - REPLAY_DESIGN.md
 - measurement-coverage.spec.ts
@@ -359,49 +358,49 @@
 - results_workspace.spec.ts
 - FakeHub
 - Security and corrections
-- elicitation_service.py
+- domain/errors.py
 - test_api_value_editor.py
 - decision_impact_oracle.py
-- Value-function editor
+- test_the_cli_states_a_ranking_group_with_a_held_child_and_prints_the_check
 - sensitivity.spec.ts
 - view-mode.spec.ts
-- Reference rating: reviewed ratings for the VEE cohort
+- local
 - Part 12. Experiments beside the product
 - Part 4. How the software is built
 - Venture Frame: agent rules
 - SMAA-2: sampled acceptability under stated uncertainty
-- on
-- .__init__
-- SortingClass
+- wide_tables
+- test_occupied_port_never_opens_browser
+- _print_flows
 - main
 - smaa_sampling_oracle.py
-- indices
+- decimal_json
 - _record_kind
-- test_a_rating_that_differs_from_a_judgement_does_not_rest_on_it
-- evaluate
+- test_serve_command_refuses_politely_without_the_api_dependencies
+- _print_priorities
 - maximumProject
 - playwright.config.ts
-- test_v2.py
-- Spy
-- results_service.py
+- test_panel.py
+- test_harness.py
+- app.py
 
 ## God Nodes (most connected - your core abstractions)
 1. `Project` - 500 edges
 2. `DomainModel` - 383 edges
 3. `AnalysisConfiguration` - 299 edges
-4. `tiny_project()` - 227 edges
+4. `tiny_project()` - 228 edges
 5. `Issue` - 158 edges
-6. `JsonProjectRepository` - 157 edges
+6. `JsonProjectRepository` - 158 edges
 7. `ModelEditError` - 142 edges
 8. `Project` - 140 edges
 9. `McdaError` - 126 edges
 10. `ValidationFailed` - 112 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `5. One-way weight sensitivity` --references--> `SensitivityError`  [INFERRED]
+  docs/mathematics/specification.md → src/mcda_studio/domain/errors.py
 - `Layers and the dependency rule` --references--> `Method`  [INFERRED]
   docs/architecture/overview.md → src/mcda_studio/methods/base.py
-- `5. Schema and configuration` --references--> `SmaaParameters`  [INFERRED]
-  docs/design/sampled-weights-in-smaa.md → src/mcda_studio/methods/smaa/validation.py
 - `Precise mapping gaps` --references--> `DomainModel`  [INFERRED]
   experiments/synthetic_nz/LOADER_GAPS.md → src/mcda_studio/domain/common.py
 - `4. Evidence class` --references--> `Claim`  [INFERRED]
@@ -447,7 +446,7 @@
 - **VEE cohort to reviewed reference ratings pipeline** — examples_vee_bridge_convert, examples_vee_bridge_readme_reference_set_v2, examples_reference_rating_readme_pilot_py, examples_reference_rating_readme_rating_proposals, examples_reference_rating_readme_review_sheet [INFERRED 0.85]
 - **Weight-samples sidecar producers and consumers** — docs_design_sampled_weights_in_smaa_weight_samples_sidecar, docs_design_sampled_weights_in_smaa_conviction_prior, docs_design_sampled_weights_in_smaa_weight_source_samples, docs_design_revealed_preference_weight_samples_revealed_basis [INFERRED 0.85]
 
-## Communities (378 total, 33 thin omitted)
+## Communities (376 total, 42 thin omitted)
 
 ### Community 0 - "types.ts"
 Cohesion: 0.01
@@ -459,131 +458,131 @@ Nodes (15): Acceptance criteria and meaningful tests, Accessibility and visual c
 
 ### Community 2 - "builders.py"
 Cohesion: 0.04
-Nodes (64): ControlPoint, LinearPreferenceFunction, scored_project(), with_classes(), outcome(), test_arbitrary_depth_weights_match_independent_chain_products_with_missing_measurements(), test_duplicate_edit_and_delete_preserve_independent_profiles_and_reference_closure(), contact() (+56 more)
+Nodes (54): change(), SortingAudit, with_classes(), test_classes_and_the_audit_sample_do_not_depend_on_alternative_order(), outcome(), test_arbitrary_depth_weights_match_independent_chain_products_with_missing_measurements(), test_duplicate_edit_and_delete_preserve_independent_profiles_and_reference_closure(), _compare() (+46 more)
 
-### Community 3 - "ComparePanel.tsx"
-Cohesion: 0.03
-Nodes (94): errorText(), ComparisonColumn, FactorRunParameters, FactorRunRecord, FactorUncertaintyModel, FeasibilityResult, MethodComparison, ProxyComparisonBundle (+86 more)
-
-### Community 4 - "explanation.py"
+### Community 3 - "ProxyCriterionPanel.test.tsx"
 Cohesion: 0.04
-Nodes (46): thresholds(), UShapeFunction, UsualFunction, AlternativeFlows, CriterionExplanation, OutrankingExplanation, PairExplanation, PartialOrderPair (+38 more)
+Nodes (53): errorText(), ProxyComparisonBundle, ProxyInspection, StarterMaterialization, StarterTemplate, ExternalProposalsPanel(), acceptsResponse(), compile() (+45 more)
+
+### Community 4 - "fixture.ts"
+Cohesion: 0.04
+Nodes (51): AhpAnalysisRecord, AnalysisRecord, AnyAnalysisRecord, Capability, ProfileComparison, ScreeningWhatIf, SmaaAnalysisRecord, SortingAnalysisRecord (+43 more)
 
 ### Community 5 - "library_backup.py"
-Cohesion: 0.07
-Nodes (29): package_version(), BackupReport, _Budget, _check_content(), _check_manifest(), _check_members(), _collect(), create_backup() (+21 more)
+Cohesion: 0.10
+Nodes (22): BackupReport, _Budget, _check_content(), _check_manifest(), _check_members(), _collect(), create_backup(), _describe() (+14 more)
 
 ### Community 6 - "replay_v23.py"
-Cohesion: 0.04
-Nodes (90): cell_distributions(), half_width(), numeric_bounds(), ordinal_probabilities(), spec_digest(), with_intervals(), funding_propensity(), true_events() (+82 more)
+Cohesion: 0.06
+Nodes (55): 2.1 Oracle outcomes (item 4), cell_distributions(), half_width(), numeric_bounds(), ordinal_probabilities(), spec_digest(), with_intervals(), funding_propensity() (+47 more)
 
-### Community 7 - "numpy"
-Cohesion: 0.05
-Nodes (80): best_threshold(), Candidate, child(), ece(), f_beta(), fit_temperature(), loss(), fold_metrics() (+72 more)
+### Community 7 - "vcbench/evaluate.py"
+Cohesion: 0.07
+Nodes (35): best_threshold(), child(), ece(), f_beta(), fit_temperature(), loss(), fold_metrics(), inner_seed() (+27 more)
 
 ### Community 8 - "ResultsPanel.tsx"
-Cohesion: 0.02
-Nodes (185): AnalysisPresentation, BoundsRow, ClassBand, EvidenceCompilation, EvidenceDossier, EvidenceInspection, ScenarioComparison, ScreeningDetails (+177 more)
-
-### Community 9 - "analysisContext.ts"
 Cohesion: 0.03
-Nodes (146): State, actions and components to reuse, Request identity and stale responses, AnalysisConfiguration, AnySensitivityProbe, AnySensitivityResult, isAhpRecord(), isPrometheeRecord(), isSmaaRecord() (+138 more)
+Nodes (179): CriterionExplanation, FeasibilityResult, PairExplanation, PartialOrderPair, PrometheeAnalysisRecord, ScreeningDetails, ScreeningRobustness, ScreeningSummary (+171 more)
 
-### Community 10 - "synthetic.py"
-Cohesion: 0.05
-Nodes (49): parameter_summaries(), diagnose(), Diagnostics, _finite(), _interval(), leaf_summaries(), LeafSummary, parameter_summaries() (+41 more)
+### Community 9 - "IssueText"
+Cohesion: 0.03
+Nodes (124): State, actions and components to reuse, AnySensitivityResult, CriterionNode, Distribution, Meta, Operation, PreferenceFunction, PrometheeCriterion (+116 more)
+
+### Community 10 - "SamplerSettings"
+Cohesion: 0.07
+Nodes (34): leaf_summaries(), alpha_of(), alpha_prior_mean(), Chains, log_posterior(), _normal_logpdf(), Problem, run() (+26 more)
 
 ### Community 11 - "cli.py"
-Cohesion: 0.05
-Nodes (72): ahp_check(), calibrate_choices_synthetic_check(), calibrate_fit(), calibrate_prior(), calibrate_synthetic_check(), classes_audit(), classes_set(), compare() (+64 more)
+Cohesion: 0.03
+Nodes (104): ahp_check(), ahp_clear(), ahp_judge(), ahp_remove(), alternative_add(), alternative_remove(), calibrate_choices_synthetic_check(), calibrate_fit() (+96 more)
 
-### Community 12 - "Dashboard.tsx"
-Cohesion: 0.05
-Nodes (45): ProjectList, ProjectSummary, StarterTemplate, TemplateInfo, App(), Dashboard(), addExample(), duplicate() (+37 more)
+### Community 12 - "Dashboard"
+Cohesion: 0.11
+Nodes (21): App(), Dashboard(), addExample(), duplicate(), fail(), importAgain(), importFile(), openExample() (+13 more)
 
-### Community 13 - "evidence.py"
-Cohesion: 0.04
-Nodes (46): artifacts(), build_inputs(), main(), main(), memos(), bind_artifact(), screening_profiles_draft(), EvidenceDossier (+38 more)
+### Community 13 - "StaleRevisionError"
+Cohesion: 0.33
+Nodes (5): StaleRevisionError, bundle_digest(), compilation_bundle(), EvidenceCompilation, verify()
 
 ### Community 14 - "replay_demo.py"
-Cohesion: 0.06
-Nodes (73): rubric(), 1. Generative model, 2. Independence from deciders, 3. Noise levels (pre-registered; both run, both reported), 4. Evidence class, 5. Work cap and the 2020 sub-cohort, 6. Circularity warning, 7. Metrics, controls and pass criteria (fixed now) (+65 more)
+Cohesion: 0.08
+Nodes (36): rubric(), 1. Generative model, 2. Independence from deciders, 3. Noise levels (pre-registered; both run, both reported), 4. Evidence class, 5. Work cap and the 2020 sub-cohort, 6. Circularity warning, 7. Metrics, controls and pass criteria (fixed now) (+28 more)
 
 ### Community 15 - "EditorScreen.tsx"
-Cohesion: 0.06
-Nodes (67): Issue, Measurement, StarterMaterialization, AlternativesPanel(), CoverageMatrix(), key(), CoveragePaging(), Props (+59 more)
+Cohesion: 0.04
+Nodes (106): Issue, Measurement, ValidationReport, WeightPreview, CoverageMatrix(), key(), CoveragePaging(), Props (+98 more)
 
-### Community 16 - "Market research models and starter templates"
-Cohesion: 0.06
-Nodes (29): Arithmetic and frozen numeric conventions, Classifier agreement benchmark, CLI, API and UI, Data model and schema/sidecar impact, Exact protocol and edge cases, Excluded, Open owner decisions, Owner decisions (+21 more)
+### Community 16 - "replay_v22.py"
+Cohesion: 0.07
+Nodes (40): rung(), CheckFailedError, control_rule(), fmt(), grid_project(), load_inputs(), loader_check(), main() (+32 more)
 
 ### Community 17 - "test_choices_reference.py"
-Cohesion: 0.14
-Nodes (16): thin_indices(), censored_fits(), fit(), stream(), test_censoring_aware_likelihood_recovers_beta_where_naive_treatments_do_not(), test_ninety_percent_intervals_cover_truths_drawn_from_the_prior(), test_recovery_error_falls_with_the_number_of_cases(), test_simulation_based_calibration_ranks_are_uniform() (+8 more)
+Cohesion: 0.28
+Nodes (8): fit(), noise_fits(), stream(), test_label_noise_attenuates_beta(), test_ninety_percent_intervals_cover_truths_drawn_from_the_prior(), test_ninety_percent_weight_intervals_cover_under_label_noise(), test_recovery_error_falls_with_the_number_of_decisions(), test_simulation_based_calibration_ranks_are_uniform()
 
 ### Community 18 - "DomainModel"
 Cohesion: 0.03
-Nodes (123): health(), list_projects(), list_templates(), list_trash(), meta(), _summary(), AddAlternative, AddCriterion (+115 more)
+Nodes (112): _elicitation(), list_projects(), meta(), _summary(), AddAlternative, AddCriterion, ClearAhpModel, ClearCriterionPerformances (+104 more)
 
-### Community 19 - "screening_report_service.py"
-Cohesion: 0.03
-Nodes (86): artifacts(), build(), judgement_reading(), main(), screening_details_draft(), screening_robustness_draft(), screening_robustness_stored(), screening_summary_draft() (+78 more)
+### Community 19 - "EvidenceDossier"
+Cohesion: 0.02
+Nodes (110): Design rules, The document, ModelStructureError, EvidenceDossier, ClaimReview, EvidenceWorkspace, AlternativeFeasibility, FeasibilityResult (+102 more)
 
 ### Community 20 - "helpers.ts"
 Cohesion: 0.10
 Nodes (31): openCalculations(), compiledCopy(), pairedProject(), addChild(), addTopLevel(), at(), buildTwoOptionModel(), enterNumber() (+23 more)
 
 ### Community 21 - "domain/validation.py"
-Cohesion: 0.07
-Nodes (27): Extending with another method, Implementation notes, 3. Validation, 8. Gates and stop rules, Panel v2.2 screener layer — 2026-12-08, effective_domain(), check_configuration_ids(), _check_leaf() (+19 more)
+Cohesion: 0.06
+Nodes (29): 3. Validation, 8. Gates and stop rules, Panel v2.2 screener layer — 2026-12-08, main(), _unknown_only(), effective_domain(), check_configuration_ids(), _check_leaf() (+21 more)
 
 ### Community 22 - "docs/README.md"
-Cohesion: 0.04
-Nodes (64): Sensitivity probe (POST /api/sensitivity/probe), Method seam, Brans and Mareschal, PROMETHEE methods (2005), Method seam (flows capability), Net outranking flow (Phi = Phi+ - Phi-), Preference functions (usual, U-shape, V-shape, linear), PROMETHEE I partial order, promethee project section (schema version 4) (+56 more)
+Cohesion: 0.03
+Nodes (67): How it works, Name-swap check, Purpose, Verification, What is committed and what is not, Method seam, Calibration design (DD5), Sampled weights in SMAA-2 proposal (+59 more)
 
 ### Community 23 - "test_promethee.py"
-Cohesion: 0.10
-Nodes (41): stated_promethee(), PrometheeCriterion, PrometheeModel, VShapeFunction, c(), build(), capped_case(), codes() (+33 more)
+Cohesion: 0.12
+Nodes (37): PrometheeModel, VShapeFunction, capped_case(), codes(), config(), entry(), flat(), labelled() (+29 more)
 
 ### Community 24 - "run_ladder.py"
-Cohesion: 0.08
-Nodes (39): _json_default(), pooled_reliability(), summarise(), write_folds(), write_json(), write_scores(), load_agent(), score_states() (+31 more)
+Cohesion: 0.14
+Nodes (31): _json_default(), pooled_reliability(), summarise(), write_folds(), write_json(), write_scores(), load_public(), write_meta() (+23 more)
 
-### Community 25 - "model_comparison_service.py"
-Cohesion: 0.13
-Nodes (37): archive_starter(), action(), _call(), compile_models(), inspect_models(), instantiate_starter(), list_starters(), review_models() (+29 more)
+### Community 25 - "read_local"
+Cohesion: 0.24
+Nodes (21): archive_starter(), action(), _call(), compile_models(), inspect_models(), instantiate_starter(), list_starters(), review_models() (+13 more)
 
-### Community 26 - "_edit"
-Cohesion: 0.05
-Nodes (30): _ahp(), ahp_clear(), ahp_judge(), change(), ahp_remove(), change(), alternative_add(), alternative_remove() (+22 more)
+### Community 26 - "_matrix_judgements"
+Cohesion: 0.38
+Nodes (4): _ahp(), change(), change(), _matrix_judgements()
 
 ### Community 27 - "MeasurementEditor.tsx"
-Cohesion: 0.05
-Nodes (74): AnchorMode, ControlPoint, Direction, PiecewiseVF, QualitativeVF, Scale, ScaleType, ValueFunction (+66 more)
+Cohesion: 0.07
+Nodes (59): AnchorMode, ControlPoint, Direction, PiecewiseVF, QualitativeVF, Scale, ScaleType, ValueFunction (+51 more)
 
 ### Community 28 - "checks.py"
-Cohesion: 0.06
-Nodes (39): ablate_row(), ablate_text(), apply_swap(), exits_profile(), _group_stats(), industry_table(), _job_key(), join_items() (+31 more)
+Cohesion: 0.09
+Nodes (26): ablate_row(), ablate_text(), apply_swap(), exits_profile(), _group_stats(), industry_table(), _job_key(), join_items() (+18 more)
 
-### Community 29 - "Issue"
-Cohesion: 0.07
-Nodes (46): Issue, DecisionDetails, DecisionDraft, DecisionRecord, EvidenceSnapshot, err(), ProjectCopyReceipt, add() (+38 more)
+### Community 29 - ".fingerprint"
+Cohesion: 0.06
+Nodes (42): Endpoints, DecisionDetails, DecisionDraft, DecisionRecord, EvidenceSnapshot, ProjectCopyReceipt, _analysis(), _analysis_digest_ok() (+34 more)
 
 ### Community 30 - "test_factor_analysis_reference.py"
-Cohesion: 0.12
-Nodes (24): DiscreteDistribution, acceptabilities(), evaluate(), case(), params(), test_bad_arithmetic_draw_is_not_discarded_by_the_integration(), marginal(), quantile() (+16 more)
+Cohesion: 0.13
+Nodes (23): acceptabilities(), evaluate(), case(), params(), test_bad_arithmetic_draw_is_not_discarded_by_the_integration(), marginal(), quantile(), test_bad_value_function_draw_aborts_with_typed_index_and_target() (+15 more)
 
 ### Community 31 - "Project Store Persistence"
-Cohesion: 0.08
-Nodes (18): get_store(), InvalidTrashEntryError, ProjectStore, StoredProject, TrashEntry, UnreadableFile, test_interrupted_restore_retains_recoverable_data_and_releases_owner(), test_round_trip_preserves_bytes_fingerprints_times_and_recently_deleted() (+10 more)
+Cohesion: 0.09
+Nodes (16): get_store(), _plain_trash_errors(), ProjectStore, StoredProject, UnreadableFile, test_interrupted_restore_retains_recoverable_data_and_releases_owner(), named(), store() (+8 more)
 
 ### Community 32 - "rater_kit.py"
-Cohesion: 0.06
-Nodes (47): build_kit(), build_protocol(), canonical(), command_author_labels(), command_convert(), command_finalize(), command_make(), command_manifest() (+39 more)
+Cohesion: 0.13
+Nodes (30): build_kit(), build_protocol(), canonical(), command_author_labels(), command_convert(), command_finalize(), command_make(), command_manifest() (+22 more)
 
 ### Community 33 - "overview.md"
-Cohesion: 0.07
-Nodes (30): AHP method (ahp), EditorStore (frontend queued draft, undo/redo), Feasibility check (feasibility_service), Value-based sorting method (mavt_sorting), Method protocol and registry (methods/base.py), Extending with another method (method seam contract), PROMETHEE II method (promethee2), SMAA-2 method (smaa2) (+22 more)
+Cohesion: 0.03
+Nodes (64): Sensitivity probe (POST /api/sensitivity/probe), AHP method (ahp), Analysis records and exports, Application integration, Architecture overview, EditorStore (frontend queued draft, undo/redo), Feasibility check (feasibility_service), Frontend state (+56 more)
 
 ### Community 34 - "Proxy Criterion Tests"
 Cohesion: 0.07
@@ -594,20 +593,20 @@ Cohesion: 0.10
 Nodes (23): data_dir(), InsideRepositoryError, _is_same_or_under(), load_private(), output_dir(), output_path(), outside_repo(), read_rows() (+15 more)
 
 ### Community 36 - "test_recovery.py"
-Cohesion: 0.18
-Nodes (11): UnreadableTrashEntryError, deleted(), test_delete_list_restore_reopens_identical_project_and_retains_recovery(), test_existing_destination_symlink_is_not_followed_or_replaced(), test_failure_preserves_original_recovery_and_active_projects(), test_non_regular_recovery_file_cannot_block_listing(), test_owner_reentrancy_and_failed_acquire_cannot_bypass_lock(), test_restore_conflict_never_overwrites_and_copy_gets_new_identity() (+3 more)
+Cohesion: 0.16
+Nodes (13): InvalidTrashEntryError, UnreadableTrashEntryError, deleted(), test_delete_list_restore_reopens_identical_project_and_retains_recovery(), test_existing_destination_symlink_is_not_followed_or_replaced(), test_failure_preserves_original_recovery_and_active_projects(), test_non_regular_recovery_file_cannot_block_listing(), test_owner_reentrancy_and_failed_acquire_cannot_bypass_lock() (+5 more)
 
 ### Community 37 - "inputs"
-Cohesion: 0.06
-Nodes (42): PopulationSegment, SampledRange, SegmentAggregation, test_checked_run_and_output_verify_retain_unmodified_inner_record(), test_keyed_starter_api_cli_and_service_are_identical_and_do_not_save(), test_model_selection_http_cli_and_questions_reproduce_without_project_mutation(), inputs(), test_declaration_order_preserves_each_seeded_factor_draw_and_source_relationship() (+34 more)
+Cohesion: 0.07
+Nodes (40): build(), build(), anonymize(), write_json(), DerivedFormula, SourceFactor, QuantityCheck, _replace() (+32 more)
 
 ### Community 38 - "test_properties.py"
-Cohesion: 0.11
-Nodes (16): piecewise_linear(), exact_interp(), flat_case(), random_tree(), test_alternative_order_does_not_change_scores(), test_fixed_anchors_make_scores_independent_of_other_alternatives(), test_linear_is_in_unit_interval_and_monotone(), test_overall_value_is_a_convex_combination_and_ranking_is_sorted() (+8 more)
+Cohesion: 0.17
+Nodes (11): exact_interp(), flat_case(), random_tree(), test_alternative_order_does_not_change_scores(), test_fixed_anchors_make_scores_independent_of_other_alternatives(), test_linear_is_in_unit_interval_and_monotone(), test_overall_value_is_a_convex_combination_and_ranking_is_sorted(), test_piecewise_increasing_is_monotone_and_interpolates_control_points() (+3 more)
 
 ### Community 39 - "nz_venture_screening/build.py"
-Cohesion: 0.14
-Nodes (12): build_project(), _elicitation(), haircut_cells(), _labelled(), Leaf, market_cells(), measurements(), _numeric() (+4 more)
+Cohesion: 0.05
+Nodes (30): What already exists, and what is reused, _accepted(), _as_claims_shaken(), build_claims_haircut(), build_decision(), build_dossier(), build_project(), build_rubrics() (+22 more)
 
 ### Community 40 - "test_api_sensitivity_probe.py"
 Cohesion: 0.16
@@ -615,59 +614,59 @@ Nodes (11): test_an_unknown_node_is_a_structured_error_not_a_crash(), test_an_un
 
 ### Community 41 - "DecisionRecordPanel.tsx"
 Cohesion: 0.11
-Nodes (23): DecisionDetails, DecisionRecordInspection, DecisionRecordV1, DecisionRecordV2, AnyRecord, Context, DecisionRecordPanel(), preview() (+15 more)
+Nodes (22): DecisionRecordInspection, DecisionRecordV1, DecisionRecordV2, AnyRecord, Context, DecisionRecordPanel(), preview(), revise() (+14 more)
 
 ### Community 42 - "Deterministic derived measurements foundation"
-Cohesion: 0.05
-Nodes (50): Approved integration contract, Arithmetic clarification (1 November 2026), Fundamental-factor uncertainty — implementation and mathematical gates, Independent oracles and acceptance cases, Model and execution boundary, Plan, Status (1 November 2026), Apply as one set_performance batch (+42 more)
+Cohesion: 0.04
+Nodes (52): Arithmetic and frozen numeric conventions, Classifier agreement benchmark, CLI, API and UI, Data model and schema/sidecar impact, Exact protocol and edge cases, Excluded, Open owner decisions, Owner decisions (+44 more)
 
 ### Community 43 - "test_classifier_agreement_benchmark.py"
-Cohesion: 0.05
-Nodes (32): conforms(), copy_fixture(), exact_percentile(), inputs(), load_tables(), oracle_bootstrap(), oracle_cohen(), oracle_confusion() (+24 more)
+Cohesion: 0.06
+Nodes (27): conforms(), exact_percentile(), inputs(), load_tables(), oracle_bootstrap(), oracle_cohen(), oracle_confusion(), oracle_fleiss() (+19 more)
 
 ### Community 44 - "Library Lock & Windows Support"
-Cohesion: 0.08
-Nodes (28): Native Windows (PowerShell), LibraryOwnership, deleted(), directory_link(), file_symlink_or_skip(), junction(), test_a_backslash_member_name_is_refused_on_windows(), test_a_directory_in_place_of_a_trash_entry_cannot_block_listing() (+20 more)
+Cohesion: 0.07
+Nodes (31): Native Windows (PowerShell), ProjectExistsError, LibraryBusyError, LibraryOwnership, RestoreError, deleted(), directory_link(), file_symlink_or_skip() (+23 more)
 
-### Community 45 - "reference_rating_service.py"
-Cohesion: 0.09
-Nodes (24): RatingProposal, RatingProposals, ReferenceCasesV2, check_proposals(), decode_sheet(), dump_packets(), dump_reference_set(), import_reviews() (+16 more)
+### Community 45 - "methods/tradeoff.py"
+Cohesion: 0.07
+Nodes (8): DirichletGroup, ConstrainedPrior, LatentGroup, ordered_nested_prior(), pair_infeasible(), smc_fit(), SmcResult, SmcState
 
-### Community 46 - "ModelEditError"
+### Community 46 - "calculation_workspace_service.py"
 Cohesion: 0.09
-Nodes (31): ApplyCalculation, CalculationWorkspace, DefineFormula, DefineUnit, Rebind, _Recorded, RemoveEntry, ModelEditError (+23 more)
+Nodes (30): ApplyCalculation, CalculationWorkspace, DefineUnit, Rebind, _Recorded, RemoveEntry, apply(), Assignment (+22 more)
 
 ### Community 47 - "_router"
-Cohesion: 0.03
-Nodes (74): create_app(), unknown_api_route(), _decision_record(), _document(), _evaluate(), _file_details(), _record_input(), _require_sound_structure() (+66 more)
+Cohesion: 0.04
+Nodes (55): _router(), apply_calculation(), bind_artifact(), compare_draft(), compare_methods_draft(), compare_methods_stored(), compare_stored(), compile_derived() (+47 more)
 
 ### Community 48 - "VC Screening Study & Proposals"
-Cohesion: 0.04
-Nodes (46): export subcommand (proposals.csv, model-card.json, run-report.json), External Proposals contract, Extractor version 2 (reextract), jev backend (TypeSafe System One), LayaBackend (laya 0.4.32, chunk-mean scoring), local-hf backend (Qwen2.5-1.5B-Instruct, first-token letter log-likelihood), Second reading: most confident chunk, mcda proposals import (+38 more)
+Cohesion: 0.06
+Nodes (32): AHP, Cells without public evidence, Companies, Decision record, Decisions, Eight proposed companies (Captivate, Wellumio, Scentian Bio, Hectre, Wych, Upstock, Kea Aerospace, Hnry), Evidence dossier, Mandate (screened, not scored) (+24 more)
 
 ### Community 49 - "Cross-Platform File Locking"
-Cohesion: 0.08
-Nodes (30): acquire_exclusive(), _checked(), _child(), close_directory(), create_exclusive(), DirHandle, fsync_directory(), _hard_link() (+22 more)
+Cohesion: 0.07
+Nodes (32): ProjectNotFoundError, acquire_exclusive(), _checked(), _child(), close_directory(), create_exclusive(), DirHandle, fsync_directory() (+24 more)
 
-### Community 50 - "api"
+### Community 50 - "vitest"
 Cohesion: 0.02
-Nodes (136): api, AnalysisRecord, AnalysisValidation, AnyAnalysisRecord, Capability, MethodInfo, ScreeningSummary, SensitivityProbe (+128 more)
+Nodes (120): AhpMatrixPreview, AhpModel, AnalysisValidation, PairwiseJudgement, Requirement, SensitivityProbe, SortingSensitivityProbe, SortingSensitivityResult (+112 more)
 
 ### Community 51 - "test_ahp.py"
-Cohesion: 0.14
-Nodes (28): AhpModel, AlternativeJudgements, CriteriaJudgements, ahp(), base(), codes(), config(), copy_case() (+20 more)
+Cohesion: 0.06
+Nodes (48): stated_ahp(), consistent(), AlternativeJudgements, CriteriaJudgements, body(), csv_table(), flat(), test_a_version_2_record_round_trips_through_the_json_export() (+40 more)
 
 ### Community 52 - "test_factor_uncertainty_reference.py"
-Cohesion: 0.14
-Nodes (30): comonotone(), distribution(), joint(), moments(), product_central_moments(), triangular_cdf(), triangular_moments(), uniform_raw_moment() (+22 more)
+Cohesion: 0.20
+Nodes (25): distribution(), moments(), triangular_cdf(), build(), discrete(), exact(), produced(), product_case() (+17 more)
 
 ### Community 53 - "test_nz_deeptech_vc_reference.py"
 Cohesion: 0.06
 Nodes (34): Files, Known limitation: rounded control points, NZ deep-tech venture-capital reference study, Reference results, What the tests check, What was transcribed, and from where, base_result(), _builder_module() (+26 more)
 
-### Community 54 - "LinearValueFunction"
-Cohesion: 0.11
-Nodes (21): build_project(), main(), _q(), _qual_kwargs(), _qualitative_scale(), LinearValueFunction, scenario_project(), test_bad_definitions_and_group_overrides_are_refused_but_local_data_are_not_imputed() (+13 more)
+### Community 54 - "replay_cohort.py"
+Cohesion: 0.14
+Nodes (32): bounds(), check_cohort(), check_dates(), check_no_fill(), CheckFailedError, cohort_project(), cohorts(), cutoff_for() (+24 more)
 
 ### Community 55 - "mutation check cluster"
 Cohesion: 0.08
@@ -677,21 +676,21 @@ Nodes (41): anchor_failures(), check_anchors(), copy_repo(), main(), Mutation, n
 Cohesion: 0.10
 Nodes (45): create(), served_client(), test_an_incomplete_but_well_formed_draft_can_be_saved(), test_create_blank_project_is_stored_under_its_id(), test_create_from_template_has_structure_but_no_judgements(), test_create_rejects_invalid_requests(), test_create_with_unknown_template_is_rejected_and_stores_nothing(), test_cross_origin_requests_get_no_cors_permission() (+37 more)
 
-### Community 57 - "ChoiceData"
-Cohesion: 0.11
-Nodes (13): 2. Score, 3. Model, 4. Sampler and the convergence gate, 5. What it cannot identify, 6. Output and verification, Revealed preference: weights that fit a log of accept/decline decisions (Layer 2, DD8), Verification history, What this is, and what it is not (+5 more)
+### Community 57 - "choices.py"
+Cohesion: 0.07
+Nodes (25): 4. Sampler and the convergence gate, alpha_prior_mean(), case_log_likelihood(), choice_problem(), ChoiceData, ChoiceFit, ChoiceProblem, ChoiceReport (+17 more)
 
 ### Community 58 - "screening report cluster"
-Cohesion: 0.07
-Nodes (24): Amendment: domain-neutral wording and optional notes, comparison_service.compare_methods, Download screening report button, evidence_service.preview, Golden screening reports (venture and supplier), Limits, mcda report screening CLI, Optional notes (--note-file / notes list) (+16 more)
+Cohesion: 0.04
+Nodes (44): Amendment: domain-neutral wording and optional notes, comparison_service.compare_methods, Download screening report button, evidence_service.preview, Golden screening reports (venture and supplier), Limits, mcda report screening CLI, Optional notes (--note-file / notes list) (+36 more)
 
 ### Community 59 - "test library backup cluster"
 Cohesion: 0.08
-Nodes (39): BackupError, IncompleteRestoreError, backup(), files(), first_active(), make_library(), mark_encrypted(), members() (+31 more)
+Nodes (40): BackupError, IncompleteRestoreError, backup(), files(), first_active(), make_library(), mark_encrypted(), members() (+32 more)
 
-### Community 60 - "sensitivity.md"
-Cohesion: 0.06
-Nodes (28): scripts/byte_identity.py --portable, Cross-platform byte identity (969 historical outputs), environment machine record, weight-samples basis 'revealed' (proposed), Conviction prior (mcda calibrate prior, Dirichlet kappa*w0), weight-samples sidecar v1 (basis prior/calibrated), weight_source 'samples' SMAA-2 parameter, Weight-samples staleness check (WEIGHT_SAMPLES_STALE) (+20 more)
+### Community 60 - "EvidenceWorkspacePanel.tsx"
+Cohesion: 0.08
+Nodes (25): ArtifactBinding, ClaimReview, EvidenceCompilation, EvidenceInspection, EvidenceTag, EvidenceClaims(), number(), download() (+17 more)
 
 ### Community 61 - "Venture Frame README"
 Cohesion: 0.05
@@ -699,83 +698,83 @@ Nodes (59): Captivate Technology, Case 2: Venture screening, Commercial/traction
 
 ### Community 62 - "encode"
 Cohesion: 0.09
-Nodes (26): case_log_likelihood(), _clip(), encode(), log1mexp(), log_likelihood(), Observation, OutcomeData, RatedValues (+18 more)
+Nodes (27): case_log_likelihood(), _clip(), encode(), log1mexp(), log_likelihood(), Observation, OutcomeData, RatedValues (+19 more)
 
 ### Community 63 - "testing.md"
 Cohesion: 0.03
 Nodes (61): openapi.json (generated machine-readable contract), Artifact binding, Binding relationships (compiled/source/verified_copy/different), Copy receipt (version 1), import?on_conflict=new_id, Limits, Project.fingerprint(), ProjectCopyReceipt (version 1) (+53 more)
 
 ### Community 64 - "run"
-Cohesion: 0.08
-Nodes (28): compare(), confident_in_some_chunks(), questions(), replay_file(), run(), second_run(), test_a_run_inside_the_repository_is_refused(), test_a_run_needs_a_new_directory_its_recording_and_an_intact_question_file() (+20 more)
+Cohesion: 0.09
+Nodes (23): confident_in_some_chunks(), questions(), replay_file(), run(), test_a_run_inside_the_repository_is_refused(), test_a_run_needs_a_new_directory_its_recording_and_an_intact_question_file(), test_a_snapshot_changed_on_disk_is_refused(), test_a_swap_file_needs_its_header_and_unique_names() (+15 more)
 
 ### Community 65 - "test reference cases cluster"
 Cohesion: 0.14
 Nodes (38): case(), load(), _ordinal(), reference_set(), source(), _ids(), issues(), run() (+30 more)
 
 ### Community 66 - "classifier_agreement_benchmark.py"
-Cohesion: 0.12
-Nodes (36): agreement(), agreement_counts(), BenchmarkError, bootstrap(), calibration(), canonical(), decode(), digest() (+28 more)
+Cohesion: 0.14
+Nodes (21): agreement(), agreement_counts(), bootstrap(), calibration(), canonical(), csv_text(), digest(), evaluate() (+13 more)
 
 ### Community 67 - "Acknowledgements, credits and licence scope"
-Cohesion: 0.05
-Nodes (45): Acknowledgements, credits and licence scope, AI assistance, Belton & Stewart 2002, MCDA: An Integrated Approach, DECERNS, Keeney & Raiffa 1976, Decisions with Multiple Objectives, Market data providers (Fortune Business Insights, GMI, Grand View Research), Methods background, MIT licence scope (+37 more)
+Cohesion: 0.04
+Nodes (57): Acknowledgements, credits and licence scope, AI assistance, Belton & Stewart 2002, MCDA: An Integrated Approach, DECERNS, Keeney & Raiffa 1976, Decisions with Multiple Objectives, Market data providers (Fortune Business Insights, GMI, Grand View Research), Methods background, MIT licence scope (+49 more)
 
 ### Community 68 - "tradeoff elicitation cluster"
 Cohesion: 0.05
 Nodes (41): Additive log-ratio (ALR) parametrisation, mcda_studio.calibration module, reference_case_service.compared_criteria, Convergence gate (R-hat < 1.01, bulk ESS >= 400), elicitation_service.CONVICTION_HALF_WIDTH, Kappa moment-matched to conviction (555/136/47), mcda calibrate CLI group (fit, synthetic-check), Nested Dirichlet prior centred on stated weights (+33 more)
 
-### Community 69 - "Array"
-Cohesion: 0.10
-Nodes (8): alr(), alr_inverse(), dirichlet_log_density(), group_log_density(), log_jacobian(), log_simplex(), _with_reference(), OrderedNestedPrior
+### Community 69 - "synthetic.py"
+Cohesion: 0.05
+Nodes (30): weight-samples basis 'revealed' (proposed), Conviction prior (mcda calibrate prior, Dirichlet kappa*w0), weight-samples sidecar v1 (basis prior/calibrated), Weight-samples staleness check (WEIGHT_SAMPLES_STALE), bench_prior(), choices_synthetic_check(), ChoicesSyntheticCheck, DecisionSet (+22 more)
 
-### Community 70 - "external_proposals.py"
-Cohesion: 0.13
-Nodes (15): build(), proposal(), AlternativeTag, CategoricalProposal, ConfidenceBounds, ExternalProposal, LocalModelCard, NumericProposal (+7 more)
+### Community 70 - "test_decision_impact_reference.py"
+Cohesion: 0.09
+Nodes (20): categorical_workspace(), check_against_oracle(), compare(), ps_sorting(), random_project(), raw(), test_a_dossier_for_another_revision_gives_no_reasons(), test_a_dossier_with_two_accepted_claims_on_one_cell_gives_no_reasons() (+12 more)
 
 ### Community 71 - "test_smaa_samples.py"
 Cohesion: 0.15
 Nodes (26): configuration(), conflict(), refused(), run(), test_a_performance_run_ignores_the_file(), test_a_resampled_preference_run_bases_its_intervals_on_n(), test_a_samples_run_records_its_source(), test_a_saved_samples_configuration_is_version_8() (+18 more)
 
 ### Community 72 - "test_smaa.py"
-Cohesion: 0.10
-Nodes (36): 1.1 Engine check (item 1), 1.2 Interval rule (item 2), 1.3 What is reported (item 3), Part 1: rating uncertainty in SMAA-2, Concrete artifacts and checks, Exclusions, not schema gaps, Existing-format loader exercise: 2022 H1, Kevin's amended Gate 3 — post-result deviation, 2026-12-06 (+28 more)
+Cohesion: 0.16
+Nodes (26): CellRef, SharedDraw, UniformDistribution, cell(), cfg(), codes(), smaa(), stated() (+18 more)
 
 ### Community 73 - "test_feasibility.py"
 Cohesion: 0.14
 Nodes (18): LabelsRequirement, statuses(), supplier(), test_a_failing_alternative_keeps_its_place_in_every_method(), test_a_missing_measurement_is_unknown_and_never_outranks_a_failure(), test_a_project_without_requirements_has_no_feasibility_result(), test_an_allow_everything_requirement_warns_but_still_checks(), test_an_empty_list_is_never_written() (+10 more)
 
 ### Community 74 - "test_calculation_workspace.py"
-Cohesion: 0.21
-Nodes (25): DefineSource, ReviewEntry, blank(), build_market(), factor(), formula(), review(), run() (+17 more)
+Cohesion: 0.22
+Nodes (25): DefineFormula, DefineSource, ReviewEntry, blank(), build_market(), factor(), formula(), review() (+17 more)
 
 ### Community 75 - "Logistic choice model P(accept)=sigma(alpha+beta(s-s_ref))"
-Cohesion: 0.07
-Nodes (23): Calibration design (DD5), Sampled weights in SMAA-2 proposal, exclude_same_id leave-one-out option, mcda reference-cases outcomes summary, reference-cases sidecar (version 1), Reference case similarity (exact-fraction gaps, k nearest), reference-cases version 2: observation-aware outcomes, import-reviews (accept/edit/reject/skip) (+15 more)
+Cohesion: 0.14
+Nodes (11): exclude_same_id leave-one-out option, reference-cases sidecar (version 1), Reference case similarity (exact-fraction gaps, k nearest), reference-cases version 2: observation-aware outcomes, import-reviews (accept/edit/reject/skip), rating-proposals sidecar (version 1), Review sheet (UTF-8 BOM CSV + review.html), Stated base accept rate p0 (+3 more)
 
-### Community 76 - "starter_template_service.py"
-Cohesion: 0.19
-Nodes (18): StarterArtifact, StarterArtifactData, StarterInstantiationRequest, StarterLineageReceipt, StarterMaterialization, StarterTemplate, asset_directory(), archive() (+10 more)
+### Community 76 - "step4.py"
+Cohesion: 0.13
+Nodes (23): fold_table(), ablation(), cached_embeddings(), cached_nli(), calibrated(), calibration(), check_reproduces_main(), check_seed() (+15 more)
 
-### Community 77 - "NZ deep-tech VC reference study README"
+### Community 77 - "5-velocity-100k-winners/README.md"
 Cohesion: 0.05
-Nodes (45): commercial profile, Reproduce, technical profile, thin_evidence profile, Velocity model audit, What deleting criteria does to weights, Crosswalk, Two screening frameworks: pre-seed and seed to Series A (+37 more)
+Nodes (41): commercial profile, Reproduce, technical profile, thin_evidence profile, Velocity model audit, What deleting criteria does to weights, Crosswalk, Two screening frameworks: pre-seed and seed to Series A (+33 more)
 
 ### Community 78 - "test screening report reference cluster"
 Cohesion: 0.10
 Nodes (34): _drivers(), expected_ranges(), percent_cell(), rank_of(), render(), render_plain(), rows_of(), sig4() (+26 more)
 
-### Community 79 - "proposal_service.py"
-Cohesion: 0.17
-Nodes (32): ExternalProposals, ProposalReviewDetails, SuggestedSourceClaim, _adapt(), _annotations(), _check_event(), _comparisons(), compile_bundle() (+24 more)
+### Community 79 - "ModelEditError"
+Cohesion: 0.07
+Nodes (65): build(), proposal(), main(), import_proposals(), ModelEditError, AlternativeTag, CategoricalProposal, ConfidenceBounds (+57 more)
 
 ### Community 80 - "Panel v2: design revision beside the unchanged v1 record"
 Cohesion: 0.04
 Nodes (46): Acceptance summary, Actual latent-trait spread (not an empirical NZ estimate), Block 4: deterministic replay, blocked SMAA-2 screens, proposal notes, Choice recovery: headline across eight generator seeds, Choice with capacity and same-selection control, Counts per table, DD11: original truths, ten SMC seeds each, controls, DD11 unchanged bar and prior controls (+38 more)
 
 ### Community 81 - "test external proposals cluster"
-Cohesion: 0.17
-Nodes (27): test_cli_import_review_confirmation_compile_verify_and_exclusive_output(), test_http_csv_parity_stale_ack_and_invalid_numeric_types(), test_http_import_review_compile_verify_and_open_questions_without_library_changes(), test_bulk_equals_individual_review_byte_for_byte(), test_interchange_order_and_confidence_metadata_are_preserved(), apply(), compile_(), event() (+19 more)
+Cohesion: 0.12
+Nodes (35): test_cli_import_review_confirmation_compile_verify_and_exclusive_output(), test_http_csv_parity_stale_ack_and_invalid_numeric_types(), test_http_import_review_compile_verify_and_open_questions_without_library_changes(), test_bulk_equals_individual_review_byte_for_byte(), test_interchange_order_and_confidence_metadata_are_preserved(), apply(), compile_(), event() (+27 more)
 
 ### Community 82 - "structured judgement cluster"
 Cohesion: 0.08
@@ -783,39 +782,39 @@ Nodes (34): Class acceptability, Clopper-Pearson intervals, Exact enumeration be
 
 ### Community 83 - "ElicitationPanel.tsx"
 Cohesion: 0.06
-Nodes (35): Elicitation, ElicitationCheck, ElicitationGroupCheck, ElicitationPreview, GroupElicitation, JudgementAids, PairwiseJudgement, ReferenceComparison (+27 more)
+Nodes (35): Elicitation, ElicitationCheck, ElicitationGroupCheck, ElicitationPreview, GroupElicitation, JudgementAids, ReferenceComparison, CommitDate() (+27 more)
 
 ### Community 84 - "test reference rating cluster"
 Cohesion: 0.19
 Nodes (30): _cli(), _files(), keys(), load_proposals(), load_set(), proposal(), proposals(), ratings_of() (+22 more)
 
-### Community 85 - "argparse"
-Cohesion: 0.06
-Nodes (72): add_months(), build(), iso(), main(), panel(), pick(), rung(), simulate() (+64 more)
+### Community 85 - "write_json"
+Cohesion: 0.08
+Nodes (44): add_months(), load_truth(), main(), observations(), probability(), digest_manifest(), read_csv(), read_json() (+36 more)
 
 ### Community 86 - "properties"
 Cohesion: 0.05
 Nodes (36): additionalProperties, pattern, type, $comment, type, minLength, type, enum (+28 more)
 
 ### Community 87 - "test_tradeoff.py"
-Cohesion: 0.13
-Nodes (22): answers_for(), flat3(), good_answers(), lp_infeasible(), noisy_with(), test_a_contradiction_is_reported_and_auto_falls_back_to_noisy_mode(), test_a_fit_becomes_a_tradeoff_weight_samples_sidecar(), test_an_implied_answer_is_never_asked_and_the_even_split_comes_first() (+14 more)
+Cohesion: 0.14
+Nodes (20): answers_for(), flat3(), good_answers(), lp_infeasible(), noisy_with(), test_a_contradiction_is_reported_and_auto_falls_back_to_noisy_mode(), test_a_fit_becomes_a_tradeoff_weight_samples_sidecar(), test_an_implied_answer_is_never_asked_and_the_even_split_comes_first() (+12 more)
 
-### Community 88 - "model_comparisons.py"
-Cohesion: 0.12
-Nodes (21): archive_starter(), checked_run(), CheckedFactorRequest, ComparisonRequest, ComparisonReviewRequest, compile_comparison(), draft_model_comparison(), inspect_comparison() (+13 more)
-
-### Community 89 - "User guide"
+### Community 88 - "starter_template_service.py"
 Cohesion: 0.07
-Nodes (29): 11. Value-based sorting, 12. SMAA-2: acceptability under uncertainty, 13. PROMETHEE II: outranking flows, 14. AHP: priorities from pairwise judgements, 16. Feasibility check: mandatory requirements, 17. Save, export and recover, 18. Evidence and calculated measurements, 19. Interpreting the numbers (+21 more)
+Nodes (40): archive_starter(), checked_run(), CheckedFactorRequest, ComparisonRequest, ComparisonReviewRequest, compile_comparison(), draft_model_comparison(), inspect_comparison() (+32 more)
 
-### Community 90 - "typed_proposal_runner.py"
-Cohesion: 0.12
-Nodes (34): all_references(), apply_redaction(), apply_swap(), build_questions(), chosen_reading(), command_compare_runs(), command_export(), command_fetch_model() (+26 more)
+### Community 89 - "user-guide.md"
+Cohesion: 0.05
+Nodes (47): First-round retrospective thin record limitation, Rank ranges reflect only stated uncertainty, 10. Results, 11. Value-based sorting, 12. SMAA-2: acceptability under uncertainty, 13. PROMETHEE II: outranking flows, 14. AHP: priorities from pairwise judgements, 15. Compare methods (+39 more)
+
+### Community 90 - "require"
+Cohesion: 0.15
+Nodes (28): all_references(), build_questions(), command_compare_runs(), command_export(), command_fetch_model(), command_questions(), command_reextract(), command_run() (+20 more)
 
 ### Community 91 - "test calibration service cluster"
-Cohesion: 0.15
-Nodes (32): SamplerSettings, project(), test_children_held_in_the_projects_smaa_section_stay_at_their_stated_weight(), test_pooling_two_deciders_is_a_stated_choice(), case(), _cli(), converged(), outcome() (+24 more)
+Cohesion: 0.16
+Nodes (29): project(), case(), _cli(), converged(), outcome(), raw_bytes(), reference_set(), _sidecar() (+21 more)
 
 ### Community 92 - "test rater kit cluster"
 Cohesion: 0.12
@@ -825,69 +824,69 @@ Nodes (29): answers_json(), author(), convert(), fake_repo(), freeze(), invented
 Cohesion: 0.18
 Nodes (25): case(), _days(), issues(), load(), outcome(), reference_set(), test_a_coarse_source_date_counts_as_late_as_it_can_be(), test_a_definition_is_recorded_once_per_case() (+17 more)
 
-### Community 94 - "judgement_aids_service.py"
-Cohesion: 0.14
-Nodes (18): judgement_aids_draft(), judgement_aids_stored(), reference_profiles(), Anchor, AnchorEnd, anchors(), end(), compare_reference() (+10 more)
+### Community 94 - "load_reference_profiles"
+Cohesion: 0.33
+Nodes (4): judgement_aids_draft(), judgement_aids_stored(), reference_profiles(), load_reference_profiles()
 
-### Community 95 - "MavtSortingMethod (mavt_sorting)"
-Cohesion: 0.06
-Nodes (25): AnalysisResultUnion (discriminated by method), scripts/byte_identity.py (MAVT byte identity manifest), Exact class-change points in sensitivity (SortingSensitivityResult), Classes panel and Classes editor, MavtResult, MavtSortingMethod (mavt_sorting), MavtSortingResult, mcda classes set/audit/clear CLI (+17 more)
+### Community 95 - "weighting-and-profiles.md"
+Cohesion: 0.03
+Nodes (52): Value-function preview (POST /api/value-functions/preview), Weight preview (POST /api/weights/preview), Bounds and scope, CSV text policy, Dominance on partial-value edges, Numerical and chart downloads, Results, dominance and reproducible exports, Results workspace bounds (+44 more)
 
 ### Community 96 - "test_typed_proposal_runner.py"
-Cohesion: 0.06
-Nodes (28): checkpoint(), export(), fake_local(), lines(), _manifest_tables(), test_a_laya_run_exports_exact_probabilities_refusals_and_a_card_per_checkpoint(), test_a_line_of_four_words_is_never_dropped_and_one_of_three_words_is(), test_a_probability_exactly_at_the_threshold_still_proposes() (+20 more)
+Cohesion: 0.08
+Nodes (20): export(), fake_local(), lines(), _manifest_tables(), test_a_line_of_four_words_is_never_dropped_and_one_of_three_words_is(), test_a_probability_exactly_at_the_threshold_still_proposes(), test_a_short_line_only_this_page_has_is_kept_and_a_page_with_no_repeats_is_unchanged(), test_cannot_tell_ties_and_low_confidence_make_no_proposal_and_are_listed() (+12 more)
 
-### Community 97 - ".save"
-Cohesion: 0.12
-Nodes (13): _refuse_the_project(), _save_result(), _save_text(), _atomic_write(), save_model(), save_text(), managed_write(), inputs() (+5 more)
+### Community 97 - "test_alternative_brief.py"
+Cohesion: 0.10
+Nodes (15): dossier(), record(), test_a_document_names_the_scenario_it_was_read_under(), test_a_recommendation_appears_only_from_a_recorded_decision(), test_a_record_from_another_project_is_not_shown_as_this_projects_decision(), test_a_signed_thesis_is_shown_without_changing_the_project(), test_an_altered_decision_record_is_refused_not_shown(), test_an_unknown_scenario_is_a_plain_error() (+7 more)
 
 ### Community 98 - "contract.md"
-Cohesion: 0.05
-Nodes (34): Analysis records (version 1 MAVT, version 2 other methods), Analysis records and downloads, GET /api/meta (engine rules; UI reads instead of re-implementing), C1 library ownership and recovery, Calculation workspace endpoints (inspect/propose/apply), Contents, Decision record endpoints (preview/inspect), Design rules (+26 more)
+Cohesion: 0.07
+Nodes (27): Analysis records (version 1 MAVT, version 2 other methods), GET /api/meta (engine rules; UI reads instead of re-implementing), C1 library ownership and recovery, Calculation workspace endpoints (inspect/propose/apply), Contents, Decision record endpoints (preview/inspect), Distribution build identity, Error envelope and runtime error codes (+19 more)
 
 ### Community 99 - ".load"
 Cohesion: 0.03
-Nodes (75): texts(), JsonProjectRepository, to_json_text(), test_compilation_is_stateless_digest_guarded_and_bundle_can_be_reopened(), test_derived_preview_matches_service_without_editing_project(), test_malformed_evidence_never_calls_review(), every_section(), consistent() (+67 more)
+Nodes (76): main(), main(), build(), build_project(), main(), artifacts(), main(), step() (+68 more)
 
 ### Community 100 - "properties"
 Cohesion: 0.05
 Nodes (36): additionalProperties, $comment, minLength, type, minLength, type, minLength, type (+28 more)
 
-### Community 101 - "Project"
+### Community 101 - ".tree"
 Cohesion: 0.03
-Nodes (86): assessment(), score_bounds(), artifacts(), build_project(), build_view(), description(), evidence_bar(), load_inputs() (+78 more)
+Nodes (87): assessment(), score_bounds(), build_view(), build(), strict_orders(), CriterionNode, CriterionTree, check_judgements() (+79 more)
 
 ### Community 102 - "SidecarModel"
-Cohesion: 0.10
-Nodes (28): inspect(), ProxyRevisionRequest, revise(), run(), start(), verify(), ProxyAcknowledgements, ProxyCardFact (+20 more)
+Cohesion: 0.09
+Nodes (30): main(), LocalArtifactRequest, inspect(), ProxyRevisionRequest, revise(), run(), start(), verify() (+22 more)
 
 ### Community 103 - "Velocity winners: December 2026 snapshot — research notes"
 Cohesion: 0.12
 Nodes (16): Automated Breast MRI Reporting — radiology AI for breast MRI, Deployable Space Optics — deployable optics for small satellites; space-debris monitoring, Five weakest sources, IVF Decision Support Tool — AI decision support for IVF clinics, Not found, Phase B update, Pollsport (NextPlay) — live-sports fan engagement, free to play, sponsor funded, R1. Sector conditions (+8 more)
 
-### Community 104 - "Analysis context and request safety"
-Cohesion: 0.10
-Nodes (21): Additive MAVT model, Analysis context (EditorStore.analysis), Analysis context and request safety, analysisKey request identity, Local anchors and swing review reminder, Local anchors and swing review, Looking never edits, Profile precedence (+13 more)
+### Community 104 - "MCDA Studio frontend README"
+Cohesion: 0.07
+Nodes (29): Main engine regression test, Additive MAVT model, Analysis context (EditorStore.analysis), Analysis context and request safety, analysisKey request identity, Local anchors and swing review reminder, Local anchors and swing review, Looking never edits (+21 more)
 
-### Community 105 - "Blind rater kit and frozen benchmark protocol"
-Cohesion: 0.06
-Nodes (31): Blind rater kit and a frozen benchmark protocol, Blind rater kit and frozen benchmark protocol, Leakage rules, Out of scope, Privacy and refusal, Problem, Rater packet (rater-packet.html), rubrics.json (nz_venture_screening build) (+23 more)
+### Community 105 - "docs/typed-proposal-runner.md"
+Cohesion: 0.09
+Nodes (16): Typed-proposal runner first model run unevaluated, External proposals CSV header and rules, Local proposal interchange version 1, Local registry JSON (sources, model cards, human dossier), Model-card digest canonical encoding, Cleaner page text (`reextract`), jev backend (TypeSafe System One), Laya backend (+8 more)
 
 ### Community 106 - "test_api_promethee.py"
-Cohesion: 0.18
-Nodes (15): body(), csv_table(), flat(), rows(), stated(), test_a_version_2_record_round_trips_through_the_json_export(), test_analysis_validation_reports_the_section_rules(), test_edit_operations_move_a_project_between_schema_versions() (+7 more)
+Cohesion: 0.17
+Nodes (16): body(), csv_table(), flat(), rows(), stated(), c(), test_a_version_2_record_round_trips_through_the_json_export(), test_analysis_validation_reports_the_section_rules() (+8 more)
 
 ### Community 107 - "Project"
 Cohesion: 0.06
-Nodes (72): CriterionNode, Meta, Operation, Project, ValidationReport, Props, Props, Props (+64 more)
+Nodes (94): Request identity and stale responses, api, AnalysisConfiguration, EvidenceDossier, ExternalProposals, isAhpRecord(), isPrometheeRecord(), isSmaaRecord() (+86 more)
 
 ### Community 108 - "reference_cases_v2.py"
-Cohesion: 0.11
-Nodes (10): ContextRow, ReferenceClaim, ReferenceSource, add_months(), OutcomeDefinition, OutcomeObservation, _partial_date(), ReferenceCaseV2 (+2 more)
+Cohesion: 0.08
+Nodes (21): build(), Case, convert_source(), main(), _outcome(), partial(), _rateable(), _rating() (+13 more)
 
-### Community 109 - "typer_testing"
-Cohesion: 0.07
-Nodes (14): test_every_documented_endpoint_has_a_description_of_its_error_shape(), test_serve_command_refuses_politely_without_the_api_dependencies(), test_an_unknown_profile_is_a_structured_error(), test_check_and_preview_routes_equal_the_service(), test_the_cli_states_a_ranking_group_with_a_held_child_and_prints_the_check(), test_the_edit_operation_records_and_stored_routes_read_without_writing(), body(), export() (+6 more)
+### Community 109 - "every_section"
+Cohesion: 0.09
+Nodes (24): body(), export(), test_a_failed_method_has_one_csv_row_with_its_error(), test_an_unregistered_method_is_a_422(), test_the_cli_command(), test_the_comparison_route(), test_the_json_and_long_csv_downloads(), test_the_stored_route_and_a_subset() (+16 more)
 
 ### Community 110 - "test_decision_record_v2.py"
 Cohesion: 0.25
@@ -895,15 +894,15 @@ Nodes (21): cite(), codes(), details(), evidence_bundle(), supplier(), test_calc
 
 ### Community 111 - "json"
 Cohesion: 0.04
-Nodes (53): build(), write(), name, permissions, contents, main(), step(), main() (+45 more)
+Nodes (66): build(), write(), canonical(), build_project(), main(), main(), assert_fixture_matches(), compare() (+58 more)
 
 ### Community 112 - "test_elicitation_service.py"
 Cohesion: 0.21
 Nodes (17): recorded(), study(), test_a_consistent_record_checks_clean_with_swing_roc_and_ahp_on_one_footing(), test_a_large_swing_ahp_gap_asks_for_a_second_look(), test_an_order_the_ratings_contradict_is_named(), test_conviction_intervals_rule(), test_conviction_proposal_bands_every_scored_group_and_holds_zero_ratings(), test_inconsistent_or_incomplete_pairwise_answers_are_flagged() (+9 more)
 
-### Community 113 - "test_screening_summary_reference.py"
-Cohesion: 0.11
-Nodes (19): _compare(), _engine(), test_a_class_change_closer_than_any_crossover_wins(), test_a_missing_measurement_makes_the_summary_unavailable_never_zero(), test_absent_sections_are_noted_per_column(), test_equal_closest_changes_go_to_the_first_criterion_in_tree_order(), test_every_column_matches_the_oracle(), test_looking_never_changes_the_project() (+11 more)
+### Community 113 - "screening_bounds"
+Cohesion: 0.10
+Nodes (22): complete_case(), description(), framing(), _join(), not_ranked(), notes(), ranking_only_shares(), 3. Screening with incomplete evidence (+14 more)
 
 ### Community 114 - "numpy"
 Cohesion: 0.08
@@ -918,40 +917,40 @@ Cohesion: 0.23
 Nodes (11): entry_sources(), main(), outside_repo(), PilotError, _pointer(), read_json(), rubric_text(), sample() (+3 more)
 
 ### Community 117 - "CHANGELOG cluster"
-Cohesion: 0.11
+Cohesion: 0.10
 Nodes (28): Too close to separate group (six middle companies), 0.1.0 — 17 November 2026, Byte identity of 969 historical outputs, Calibration on synthetic data (deep dive 5), Changelog, True conviction prior (Dirichlet, mcda calibrate prior), Explicit cross-site check (CROSS_ORIGIN_REFUSED), Decision confidence (+20 more)
 
 ### Community 118 - "test_calibration_choices.py"
 Cohesion: 0.09
-Nodes (19): column(), decisions(), prior_only(), project_fit(), test_a_fifty_iteration_run_is_labelled_not_converged(), test_a_prior_only_run_converges_and_is_prior_dominated(), test_accept_and_decline_are_complements(), test_beta_enters_the_posterior_positive_and_the_priors_are_the_stated_ones() (+11 more)
+Nodes (20): column(), decisions(), prior_only(), project_fit(), test_a_fifty_iteration_run_is_labelled_not_converged(), test_a_prior_only_run_converges_and_is_prior_dominated(), test_accept_and_decline_are_complements(), test_children_held_in_the_projects_smaa_section_stay_at_their_stated_weight() (+12 more)
 
 ### Community 119 - "test_conviction_prior.py"
 Cohesion: 0.15
 Nodes (12): draws(), project(), test_a_listed_held_child_keeps_its_weight_and_the_rest_share_what_is_left(), test_a_stated_kappa_applies_to_every_varying_group(), test_draws_repeat_for_a_seed_and_never_change_the_project(), test_every_component_has_its_exact_beta_marginal(), test_global_means_are_the_stated_weights(), test_held_and_zero_weight_children_stay_put() (+4 more)
 
-### Community 120 - "methods/tradeoff.py"
-Cohesion: 0.04
-Nodes (41): Proposal: decision-focused trade-off questions, TradeoffAnswer, TradeoffAnswers, dirichlet_log_normaliser(), DirichletGroup, answer_probabilities(), ConstrainedPrior, first_probabilities() (+33 more)
+### Community 120 - "Context"
+Cohesion: 0.07
+Nodes (32): Proposal: decision-focused trade-off questions, TradeoffAnswer, TradeoffAnswers, answer_probabilities(), first_probabilities(), select_question(), should_stop(), SmcSettings (+24 more)
 
 ### Community 121 - "test_portable_math.py"
 Cohesion: 0.12
 Nodes (9): _digest(), grid(), pinned_values(), test_lgamma_at_integers_and_half_integers_against_exact_factorials(), test_log_log1p_and_exp_are_within_two_ulps_of_the_exact_value(), test_refusals(), test_the_bits_match_the_pinned_digests(), test_the_intervals_call_no_platform_maths_function() (+1 more)
 
 ### Community 122 - "test_nz_first_round_retrospective.py"
-Cohesion: 0.06
-Nodes (35): Looking back: five first rounds (design note), Leave-one-out reference cases (exclude_same_id), build(), build_dossier(), build_project(), build_reference_set(), canonical(), check_date() (+27 more)
+Cohesion: 0.11
+Nodes (21): medians(), module(), test_both_profiles_rank_every_company_without_mutating(), test_build_accepts_both_source_window_boundaries(), test_build_refuses_a_gap_rule_cell_that_overwrites_a_drafted_rating(), test_build_refuses_a_rating_outside_window_before_writing(), test_build_refuses_to_write_while_any_cell_is_missing(), test_each_market_row_in_the_readme_names_its_own_company() (+13 more)
 
-### Community 123 - "SmaaModel"
-Cohesion: 0.17
-Nodes (15): SmaaModel, cell(), qualification_with_discrete_uncertainty(), smaa(), test_exact_enumeration_matches_the_oracle_exactly(), test_intervals_for_large_samples_match_scipy(), test_intervals_match_exact_binomial_tails_and_scipy(), test_sampled_ties_take_competition_ranks_through_the_fsum_path() (+7 more)
+### Community 123 - "_stored_document"
+Cohesion: 0.11
+Nodes (16): _document(), _require_sound_structure(), create_project(), duplicate_project(), edit(), get_project(), import_project(), restore_project() (+8 more)
 
-### Community 124 - "exports_v21.py"
-Cohesion: 0.30
-Nodes (10): manifest(), v2_output(), commit_fixture(), fixture_digests(), fixture_directory(), main(), parquet_copies(), public_csvs() (+2 more)
+### Community 124 - "hashlib"
+Cohesion: 0.15
+Nodes (15): build(), main(), manifest(), v2_output(), commit_fixture(), fixture_digests(), fixture_directory(), main() (+7 more)
 
-### Community 125 - "test_velocity_evidence_only.py"
-Cohesion: 0.25
-Nodes (13): _load(), _rows(), test_every_rating_is_the_source_rating_and_no_cell_is_added(), test_kept_criteria_are_those_rated_for_every_venture_and_all_six_ventures_stay(), test_kept_swing_judgements_equal_the_source(), test_ranking_only_shares_follow_the_strictly_ordered_groups(), test_recorded_orders_follow_strict_swing_ratings_only(), test_the_build_is_deterministic() (+5 more)
+### Community 125 - "create_app"
+Cohesion: 0.12
+Nodes (14): create_app(), unknown_api_route(), _decision_record(), _file_details(), _record_input(), alternative_brief_draft(), example_dirs(), example_evidence() (+6 more)
 
 ### Community 126 - "company-details.spec.ts"
 Cohesion: 0.07
@@ -961,29 +960,29 @@ Nodes (29): analystTabs, check(), primaryState(), settled(), dossier, intact(), 
 Cohesion: 0.17
 Nodes (21): base(), edit(), edited(), test_a_criterion_cannot_move_into_itself_or_its_own_subtree(), test_a_refused_operation_returns_no_partial_result_and_names_its_index(), test_adding_a_child_to_a_measured_leaf_needs_explicit_confirmation(), test_an_empty_operation_list_is_rejected(), test_an_incompatible_scale_and_value_function_is_flagged_by_validation() (+13 more)
 
-### Community 128 - "test_feasibility_reference.py"
-Cohesion: 0.16
-Nodes (12): check(), evaluate(), issues(), _leaves(), cases(), reason_class(), requirements_for(), spoil() (+4 more)
+### Community 128 - "feasibility_oracle.py"
+Cohesion: 0.15
+Nodes (11): check(), evaluate(), issues(), _leaves(), cases(), reason_class(), requirements_for(), spoil() (+3 more)
 
 ### Community 129 - "test robustness reference cluster"
-Cohesion: 0.13
-Nodes (16): groups(), rank_range(), _range(), _study(), test_a_one_hot_matrix_separates_every_alternative(), test_a_uniform_matrix_needs_every_rank_and_joins_everyone(), test_case_2_bands_match_the_oracle_on_real_smaa_output(), test_case_2_reads_as_the_design_note_says() (+8 more)
+Cohesion: 0.09
+Nodes (24): mcda reference-cases outcomes summary, evaluate_project (services/analysis_service), Verified downloads (re-evaluate, check fingerprint and digest), Basis sentence (what varied, what was fixed), Decision confidence (first, top_ranks, classes shares), Overlap groups (interval-graph components, 'too close to separate'), Rank range (shortest run with 0.80 coverage), screening_robustness_service / ScreeningRobustness (+16 more)
 
 ### Community 130 - "test nz venture screening cluster"
 Cohesion: 0.08
-Nodes (26): load(), _build_module(), _project(), _smaa(), _sorting(), test_each_claim_records_its_kind_and_judgements_drive_the_stated_uncertainty(), test_market_cells_are_the_median_of_the_listed_estimates(), test_promethee_flows_match_the_exact_oracle() (+18 more)
+Nodes (22): _build_module(), _project(), _smaa(), _sorting(), test_each_claim_records_its_kind_and_judgements_drive_the_stated_uncertainty(), test_market_cells_are_the_median_of_the_listed_estimates(), test_promethee_flows_match_the_exact_oracle(), test_requirements_match_the_oracle_and_only_hnry_fails() (+14 more)
 
-### Community 131 - "hashlib"
-Cohesion: 0.08
-Nodes (24): write_starter(), ReleaseAssetsHook, starter_assets(), inspect_wheel(), main(), run(), digest(), draft() (+16 more)
+### Community 131 - "test_starter_templates.py"
+Cohesion: 0.24
+Nodes (10): request(), reviews(), test_browser_integer_rendering_round_trip_keeps_typed_sidecar_digests_and_detects_changes(), browser(), test_fresh_inputs_clear_reviews_and_snapshots_while_worked_example_is_intact(), test_loader_never_dispatches_on_template_id_or_description(), test_manifest_and_artifact_hashes_versions_and_paths_are_verified_before_materialization(), test_optional_arithmetic_is_unattached_off_by_default_and_requires_explicit_dependencies() (+2 more)
 
 ### Community 132 - "test_api_method_seam.py"
 Cohesion: 0.19
 Nodes (17): unregister(), config(), fake(), post(), refusal(), test_a_gated_route_refuses_a_method_without_its_capability(), test_a_gated_route_serves_a_method_that_declares_its_capability(), test_a_method_without_an_api_result_model_is_refused_not_a_server_error() (+9 more)
 
 ### Community 133 - "test_velocity_december.py"
-Cohesion: 0.25
-Nodes (14): _inputs(), _load(), _rows(), test_award_day_ratings_carry_forward_except_the_stated_change(), test_every_sector_cell_is_rated_or_open_with_a_reason(), test_every_sector_claim_is_dated_by_the_snapshot(), test_growth_is_open_for_scentsation_and_two_sourced_for_four_others(), test_ranking_only_shares_follow_the_strictly_ordered_groups() (+6 more)
+Cohesion: 0.23
+Nodes (15): _inputs(), _load(), _rows(), test_award_day_ratings_carry_forward_except_the_stated_change(), test_every_sector_cell_is_rated_or_open_with_a_reason(), test_every_sector_claim_is_dated_by_the_snapshot(), test_growth_is_open_for_scentsation_and_two_sourced_for_four_others(), test_ranking_only_shares_follow_the_strictly_ordered_groups() (+7 more)
 
 ### Community 134 - "storedFile"
 Cohesion: 0.08
@@ -994,36 +993,36 @@ Cohesion: 0.07
 Nodes (29): additionalProperties, $comment, enum, format, type, format, type, const (+21 more)
 
 ### Community 136 - "test_file_safety.py"
-Cohesion: 0.07
+Cohesion: 0.08
 Nodes (14): lifespan(), run_server(), ensure_restore_complete(), denied(), test_a_file_that_cannot_be_replaced_is_a_plain_error(), refuse(), test_a_project_that_cannot_be_moved_to_the_trash_is_a_plain_error(), test_a_report_without_alternatives_is_not_a_server_error() (+6 more)
 
-### Community 137 - "test_decision_confidence_reference.py"
-Cohesion: 0.19
-Nodes (9): scipy_clopper_pearson(), _smaa(), _study(), test_case_2_confidence_is_recounted_from_smaa_counts(), test_case_2_reads_as_the_design_note_says(), test_fewer_alternatives_than_top_k_count_every_rank(), test_first_counts_tied_first_places(), test_looking_changes_nothing() (+1 more)
+### Community 137 - "settings"
+Cohesion: 0.31
+Nodes (6): SampledRange, test_declaration_order_preserves_each_seeded_factor_draw_and_source_relationship(), test_explicit_point_mass_reduces_to_the_same_deterministic_formula(), test_shared_factor_has_one_realization_in_every_formula_and_checked_analysis(), settings(), test_top_k_counts_add_the_first_k_ranks()
 
-### Community 138 - "test_portable_outputs.py"
-Cohesion: 0.18
-Nodes (6): fixed_machine(), _sha(), _smaa_body(), test_byte_identity_portable_mode_reports_the_same_environment(), test_the_numpy_version_string_enters_only_the_environment_record(), test_the_output_has_the_pinned_bits()
+### Community 138 - "features.py"
+Cohesion: 0.17
+Nodes (13): feature_matrix(), founder_features(), industries(), _nan_if(), qs_value(), size_ordinal(), row(), test_blank_fields_give_nan_and_a_zero_presence_flag() (+5 more)
 
-### Community 139 - "cli_tradeoff.py"
+### Community 139 - "tradeoff_fit"
 Cohesion: 0.12
 Nodes (9): _answers(), _call(), _context(), _fail(), tradeoff_fit(), _settings(), tradeoff_next(), tradeoff_sheet() (+1 more)
 
 ### Community 140 - "comparison_oracle.py"
-Cohesion: 0.21
-Nodes (6): Method comparison view (comparison_service), agreement(), cells(), competition(), leaders(), test_every_column_is_its_own_method()
+Cohesion: 0.16
+Nodes (7): agreement(), cells(), competition(), leaders(), client(), projects(), test_every_column_is_its_own_method()
 
-### Community 141 - "decision_impact_service.py"
+### Community 141 - "measurement_range.py"
 Cohesion: 0.04
-Nodes (48): The analysis, What exists today, Proposal: open-cell decision impact, decision_impact_draft(), change(), AuditSample, ClassAssignment, ClassBand (+40 more)
+Nodes (52): The analysis, What exists today, Proposal: open-cell decision impact, decision_impact_draft(), AlternativeClassChanges, AuditSample, ClassAssignment, ClassBand (+44 more)
 
-### Community 142 - "diagnostics.py"
-Cohesion: 0.17
-Nodes (9): _autocovariance(), _average_ranks(), converged(), ess(), ess_bulk(), rank_normalise(), _rhat(), split_chains() (+1 more)
+### Community 142 - "numpy"
+Cohesion: 0.06
+Nodes (31): _autocovariance(), _average_ranks(), ess(), ess_bulk(), rank_normalise(), _rhat(), split_chains(), split_rhat() (+23 more)
 
 ### Community 143 - "test_analysis_records.py"
 Cohesion: 0.19
-Nodes (18): exported(), reference(), rows(), test_adversarial_csv_text_has_a_durable_literal_prefix_and_no_control_characters(), test_all_csv_tables_preserve_ids_context_and_full_precision(), test_csv_quoting_does_not_split_attack_strings_and_does_not_change_source_data(), test_csv_retains_validation_warnings_without_repeating_every_dominance_info_message(), test_dominance_uses_partial_values_and_engine_edges_with_existing_tolerance() (+10 more)
+Nodes (19): AnalysisPresentation, exported(), reference(), rows(), test_adversarial_csv_text_has_a_durable_literal_prefix_and_no_control_characters(), test_all_csv_tables_preserve_ids_context_and_full_precision(), test_csv_quoting_does_not_split_attack_strings_and_does_not_change_source_data(), test_csv_retains_validation_warnings_without_repeating_every_dominance_info_message() (+11 more)
 
 ### Community 144 - "test_api_sorting.py"
 Cohesion: 0.17
@@ -1033,9 +1032,9 @@ Nodes (16): body(), canonical_digest(), export_csv(), flat(), test_a_stored_sort
 Cohesion: 0.11
 Nodes (19): Acceptance, Archive safety and integrity checks, Library backup manifest (format_version 1), Backup procedure, Commands, Decisions, Exit status 0 / 3 / 1, Failure behaviour (+11 more)
 
-### Community 146 - "ahp_oracle.py"
-Cohesion: 0.13
-Nodes (10): consistency(), consistent_priorities(), evaluate(), is_consistent(), matrix(), most_inconsistent_triad(), ranks(), _tree() (+2 more)
+### Community 146 - "require"
+Cohesion: 0.27
+Nodes (16): BenchmarkError, decode(), exact(), fields(), hex_digest(), integer(), load(), _pairs() (+8 more)
 
 ### Community 147 - "test reference cases reference cluster"
 Cohesion: 0.17
@@ -1046,40 +1045,40 @@ Cohesion: 0.12
 Nodes (21): Baseline constraints (py312), Build lock (py312), hatchling==1.32.4, pip-tools==7.6.2, pipx==1.18.4, Dev lock (py312), hypothesis==6.170.9, mypy==2.4.0 (+13 more)
 
 ### Community 149 - "flat_project"
-Cohesion: 0.04
-Nodes (67): 4. Fragility, 5. One-way weight sensitivity, SensitivityError, _check_variable(), _dedupe(), endpoint_values(), first_place_lost(), _global_with() (+59 more)
-
-### Community 150 - "services/__init__.py"
 Cohesion: 0.03
-Nodes (84): The document, What exists today, preview_derived(), Severity, DomainError, StaleRevisionError, ValidationFailed, FeasibilityResult (+76 more)
+Nodes (77): _dedupe(), endpoint_values(), _global_with(), sensitivity_all(), sensitivity_probe(), _values_at(), weight_sensitivity(), flat_project() (+69 more)
 
-### Community 151 - "promethee_oracle.py"
-Cohesion: 0.16
-Nodes (11): Flachs and De Smet (2026), arXiv:2610.34481, Podvezko and Podviezko (2010), TEDE 16(1), degree(), exact(), flows(), leaves(), measurements(), ranks() (+3 more)
+### Community 150 - "ValidationFailed"
+Cohesion: 0.04
+Nodes (97): What exists today, inputs(), DerivedModel, ValidationFailed, FactorUncertaintyModel, EnclosureRange, ExactRange, ModelChecks (+89 more)
 
-### Community 152 - "date_bounds"
-Cohesion: 0.25
-Nodes (10): build(), Case, convert_source(), main(), _outcome(), partial(), _rateable(), _rating() (+2 more)
+### Community 151 - "test_promethee_reference.py"
+Cohesion: 0.10
+Nodes (24): Flachs and De Smet (2026), arXiv:2610.34481, Podvezko and Podviezko (2010), TEDE 16(1), degree(), exact(), flows(), leaves(), measurements(), ranks() (+16 more)
+
+### Community 152 - "Bounded"
+Cohesion: 0.17
+Nodes (7): descend(), Bounded, evaluate(), visit(), test_exact_decimal_market_formulas_and_shared_draws_satisfy_independent_forward_bounds(), test_addition_subtraction_product_and_denominator_errors_are_propagated(), test_forward_bound_covers_binary64_rounding_but_excludes_one_percent_error()
 
 ### Community 153 - "test_ahp_reference.py"
-Cohesion: 0.17
-Nodes (13): ahp(), consistent(), exact_priorities(), hierarchy(), judgements_of(), lapack(), random_matrix(), test_consistent_hierarchies_agree_with_the_exact_oracle() (+5 more)
+Cohesion: 0.12
+Nodes (16): consistency(), most_inconsistent_triad(), ranks(), triad_index(), ahp(), consistent(), exact_priorities(), hierarchy() (+8 more)
 
-### Community 154 - "test_api_smaa.py"
-Cohesion: 0.19
-Nodes (13): body(), csv_table(), flat(), test_a_version_2_record_round_trips_through_the_json_export(), test_edit_operations_move_a_project_between_schema_versions(), test_evaluate_returns_acceptabilities_with_the_label(), test_previews_stay_available(), test_routes_smaa_does_not_support_are_refused_with_422() (+5 more)
+### Community 154 - "body"
+Cohesion: 0.35
+Nodes (8): body(), csv_table(), test_a_version_2_record_round_trips_through_the_json_export(), test_evaluate_returns_acceptabilities_with_the_label(), test_previews_stay_available(), test_routes_smaa_does_not_support_are_refused_with_422(), test_tables_the_run_cannot_fill_are_refused(), test_the_three_smaa_tables()
 
-### Community 155 - "_TextExtractor"
-Cohesion: 0.18
-Nodes (4): decode_page(), extract_text(), rebuild_text(), _TextExtractor
+### Community 155 - "typed_proposal_runner.py"
+Cohesion: 0.08
+Nodes (13): apply_redaction(), apply_swap(), choose_device(), decode_page(), extract_text(), filter_lines(), laya_model_card(), main() (+5 more)
 
 ### Community 156 - "test_api_reference_cases.py"
 Cohesion: 0.30
 Nodes (9): raw_set(), run(), test_an_invalid_set_is_refused_with_paths_and_validate_reports_them(), test_bad_options_and_formats_are_refused(), test_exclude_same_id_over_http_and_from_the_command_line(), test_looking_leaves_a_stored_project_and_its_etag_unchanged(), test_the_commands_print_the_services_json(), test_the_commands_reject_bad_inputs() (+1 more)
 
-### Community 157 - "test_library_coordination.py"
-Cohesion: 0.29
-Nodes (10): free_port(), mcda(), request(), running(), server_pid(), test_a_stopped_server_restarts_on_the_same_port(), test_independent_servers_and_cli_writers_respect_lifetime_owner(), test_library_backup_tool_respects_a_running_server_and_round_trips_through_one() (+2 more)
+### Community 157 - "scripts/typed_proposal_runner.py"
+Cohesion: 0.12
+Nodes (13): export subcommand (proposals.csv, model-card.json, run-report.json), External Proposals contract, Extractor version 2 (reextract), jev backend (TypeSafe System One), LayaBackend (laya 0.4.32, chunk-mean scoring), local-hf backend (Qwen2.5-1.5B-Instruct, first-token letter log-likelihood), Second reading: most confident chunk, mcda proposals import (+5 more)
 
 ### Community 158 - "Part 8. The evidence-backed weighting programme (deep dives 1 to 12)"
 Cohesion: 0.15
@@ -1093,13 +1092,13 @@ Nodes (23): expectedTree, expectResultsMatchOracle(), expectWeightsMatchOracle()
 Cohesion: 0.20
 Nodes (10): flat(), stated(), test_a_ranking_is_unchanged_by_requirements(), test_duplicate_measurement_is_unknown_through_api(), test_edit_operations_move_a_project_between_schema_versions(), test_errors_are_422_with_their_codes(), test_the_cli_states_checks_prints_beside_and_clears(), run() (+2 more)
 
-### Community 161 - "test_vee_bridge.py"
-Cohesion: 0.25
-Nodes (13): audit(), convert(), day(), entry(), event(), month(), project(), review() (+5 more)
-
-### Community 162 - "test_workflow.py"
+### Community 161 - "test_supplier_qualification.py"
 Cohesion: 0.11
-Nodes (13): build_by_api(), flat(), test_a_completely_different_problem_needs_no_code_changes(), test_cli_builds_a_model_from_scratch(), test_cli_prints_bracketed_paths_and_messages_literally(), test_cli_result_outputs_respect_library_ownership(), test_cli_templates_and_error_reporting(), test_create_modify_save_load_evaluate() (+5 more)
+Nodes (21): build_project(), main(), _supplier_selection(), _build_module(), engine(), test_mavt_values_are_untouched_by_the_classes(), test_the_documented_classes_hold(), test_the_shipped_file_matches_its_build_script() (+13 more)
+
+### Community 162 - "Path"
+Cohesion: 0.16
+Nodes (7): flat(), test_cli_builds_a_model_from_scratch(), test_cli_prints_bracketed_paths_and_messages_literally(), test_cli_result_outputs_respect_library_ownership(), test_cli_templates_and_error_reporting(), test_fresh_process_reproduces_identical_results(), test_sensitivity_all_says_which_nodes_it_could_not_vary()
 
 ### Community 163 - "properties"
 Cohesion: 0.07
@@ -1109,17 +1108,17 @@ Nodes (27): additionalProperties, $comment, enum, const, properties, criterion_i
 Cohesion: 0.13
 Nodes (17): API, CLI and UI, Demonstrations and verification plan, Edge cases and refusals, Excluded, External proposals, external-proposals-v1.schema.json, ExternalProposals workspace sidecar v1, Filtered bulk review (Amendment A) (+9 more)
 
-### Community 165 - "AnalysisConfiguration"
+### Community 165 - "Project"
 Cohesion: 0.02
-Nodes (92): 1. Methods declare capabilities and own their validation, What exists today, preview_ahp_matrix(), sensitivity_probe_draft(), sensitivity_probe_stored(), Alternative, Performance, AnalysisConfiguration (+84 more)
+Nodes (119): Analysis records and downloads, Extending with another method, 1. Methods declare capabilities and own their validation, Implementation notes, What exists today, _promethee(), stated_promethee(), Issue (+111 more)
 
 ### Community 166 - "files"
 Cohesion: 0.08
 Nodes (23): files, panel-v21-info08/deciders.csv, panel-v21-info08/decisions.csv, panel-v21-info08/events.csv, panel-v21-info08/evidence.csv, panel-v21-info08/founders.csv, panel-v21-info08/investors.csv, panel-v21-info08/observations.csv (+15 more)
 
-### Community 167 - "test_smaa_samples_reference.py"
-Cohesion: 0.21
-Nodes (11): agree(), case_2_top(), case_2_values(), compare(), global_rows(), sidecar_from_rows(), smaa(), test_conviction_samples_agree_with_a_numpy_replica() (+3 more)
+### Community 167 - "Blind rater kit and frozen benchmark protocol"
+Cohesion: 0.13
+Nodes (15): Blind rater kit and a frozen benchmark protocol, Blind rater kit and frozen benchmark protocol, Leakage rules, Out of scope, Privacy and refusal, Problem, Rater packet (rater-packet.html), rubrics.json (nz_venture_screening build) (+7 more)
 
 ### Community 168 - "tsconfig cluster"
 Cohesion: 0.11
@@ -1129,17 +1128,13 @@ Nodes (18): compilerOptions, isolatedModules, jsx, lib, module, moduleResolution
 Cohesion: 0.13
 Nodes (12): invented_study(), labels_of(), page_url(), jev_questions(), menu_pipeline(), only_localhost(), pipeline(), snapshot() (+4 more)
 
-### Community 170 - "build_dossier"
-Cohesion: 0.20
-Nodes (8): _accepted(), _as_claims_shaken(), build_claims_haircut(), build_dossier(), company_claim_cells(), _market_source(), _outdated(), _source()
+### Community 170 - "test_storage.py"
+Cohesion: 0.19
+Nodes (10): test_json_schema_can_be_generated(), test_malformed_files_fail_clearly(), test_migrations_are_applied_in_order(), test_missing_file_and_directory(), test_overwrite_is_atomic_when_serialisation_fails(), test_result_models_can_be_saved(), test_round_trip_preserves_everything(), test_save_creates_missing_directories() (+2 more)
 
 ### Community 171 - "test typed proposal runner cluster"
 Cohesion: 0.12
 Nodes (12): checkpoint_path(), fake_build_head(), fake_laya(), load(), fake_state_room(), FakeAgent, FakeTokenizer, test_an_over_long_paragraph_splits_on_sentences_then_by_tokens() (+4 more)
-
-### Community 172 - "test_runtime.py"
-Cohesion: 0.09
-Nodes (7): frontend(), test_browser_opens_only_after_server_readiness(), test_checkout_assets_precede_bundle_and_explicit_examples_precede_environment(), test_explicit_and_environment_frontends_override_checkout(), test_missing_checkout_falls_back_to_bundled_assets(), test_occupied_port_never_opens_browser(), test_port_reuse_never_shares_a_port_with_a_live_listener()
 
 ### Community 173 - "AHP: priorities from pairwise judgements"
 Cohesion: 0.15
@@ -1165,25 +1160,25 @@ Nodes (22): additionalProperties, format, type, $comment, enum, enum, const, pro
 Cohesion: 0.11
 Nodes (19): Buyer and route to market, Commercial evidence scenario, Comparative solution advantage, Domain and delivery expertise, Explicit unknowns, External customer commitment, Generalist pre-seed / seed, Judgement reading (+11 more)
 
-### Community 179 - "set_requirements"
-Cohesion: 0.12
-Nodes (15): 1. Requirements, in their own section, 2. Evaluation, 3. The result, 4. Where it appears, 5. Storage and schema, 6. Validation, Acceptance, Decisions (+7 more)
+### Community 179 - "test_experiments_boundary.py"
+Cohesion: 0.19
+Nodes (9): _python_imports(), _requirement_name(), test_pinned_requirement_files_gain_no_experiment_package(), test_pyproject_gains_no_experiment_package(), test_the_api_never_loads_experiments(), test_the_engine_never_imports_experiments(), test_the_experiments_have_their_own_requirements(), test_the_vcbench_loader_refuses_paths_inside_the_checkout() (+1 more)
 
 ### Community 180 - "outcomes.schema.json"
 Cohesion: 0.09
 Nodes (22): additionalProperties, format, type, $comment, enum, pattern, type, const (+14 more)
 
-### Community 181 - "test_calibration_diagnostics.py"
-Cohesion: 0.15
-Nodes (9): ar1(), test_a_scale_difference_is_caught_by_the_folded_rhat(), test_a_trend_within_chains_is_caught_by_splitting(), test_chains_in_different_places_have_a_large_rhat(), test_ess_of_an_ar1_process_matches_its_autocorrelation_time(), test_independent_chains_have_rhat_near_one_and_ess_near_the_draw_count(), test_ranks_average_ties_and_normal_scores_are_symmetric(), test_split_chains_cut_each_chain_into_halves() (+1 more)
+### Community 181 - "test_malformed_project_files.py"
+Cohesion: 0.24
+Nodes (6): _changed(), test_import_refuses_it_and_stores_nothing(), test_ratings_too_large_to_add_up_are_reported_not_raised(), test_recently_deleted_and_backup_survive_it(), test_the_list_names_the_bad_file_and_keeps_the_rest(), _with_metadata()
 
 ### Community 182 - "test_evidence_tags.py"
 Cohesion: 0.12
 Nodes (15): rated_with(), cell_tag(), claim_tag(), claim_value(), claim(), test_a_rating_no_review_settled_on_differs_whatever_its_source(), test_case2_claim_tags_match_the_shipped_dossier(), test_cell_tag_missing_is_unknown_even_with_claims() (+7 more)
 
 ### Community 183 - "NZ venture screening study README"
-Cohesion: 0.05
-Nodes (40): Vertus Energy, Croptide, RosterLab, Argo Navis Aerospace, Helico, Coverage and the basis of each rating, NZ first-round retrospective README, Looking back: five New Zealand first rounds, Market estimates, Open it and reproduce, reference-cases.json (exclude-same-id comparison), Results beside what happened next (+32 more)
+Cohesion: 0.04
+Nodes (58): Argo Navis Aerospace, Case 3: First-round retrospective, Croptide, Helico, Draft ratings made with hindsight, How it was built, Limits, Lowest 'nothing public' label absence rule (+50 more)
 
 ### Community 184 - "investors.schema.json"
 Cohesion: 0.10
@@ -1193,9 +1188,9 @@ Nodes (20): additionalProperties, $comment, minLength, type, const, minLength, t
 Cohesion: 0.23
 Nodes (11): dossier(), run(), test_a_chosen_profile_and_scenario_reach_the_report(), test_a_report_for_a_stored_project_leaves_it_untouched(), test_an_unknown_scenario_or_bad_date_is_an_error_and_nothing_is_stored(), test_notes_reach_the_report_through_the_route_and_the_limits_are_422s(), test_the_command_reads_a_note_file_one_statement_per_line(), test_the_command_rejects_a_bad_date_profile_or_evidence_file() (+3 more)
 
-### Community 186 - "test_api_ahp.py"
-Cohesion: 0.16
-Nodes (14): body(), csv_table(), flat(), j(), judged(), test_a_version_2_record_round_trips_through_the_json_export(), test_edit_operations_move_a_project_between_schema_versions(), test_evaluate_returns_priorities_under_the_label() (+6 more)
+### Community 186 - "origin.py"
+Cohesion: 0.19
+Nodes (4): refusal(), _serving_port(), _trusted_origin(), test_refusal_reads_the_serving_port_from_the_host_header_without_a_server_address()
 
 ### Community 187 - "Method seam"
 Cohesion: 0.07
@@ -1209,9 +1204,9 @@ Nodes (10): 1. What is uncertain, and how it is stated, 2. Runs and parameters, 
 Cohesion: 0.06
 Nodes (45): dependencies, react@^19.3.1, react-dom@^19.3.1, description, devDependencies, eslint@^10.17.0, @eslint/js@^10.0.1, eslint-plugin-react-hooks@^7.1.1 (+37 more)
 
-### Community 190 - "origin.py"
-Cohesion: 0.07
-Nodes (16): Case 2 (venture study), default run, Decision confidence, Definitions, Limits, Purpose, Response, Robustness bands: which ranks are too close to separate, Surfaces (+8 more)
+### Community 190 - "CrossOriginGuard"
+Cohesion: 0.18
+Nodes (3): Surfaces, BrowserHeaders, CrossOriginGuard
 
 ### Community 191 - "Testing and quality gates"
 Cohesion: 0.11
@@ -1226,8 +1221,8 @@ Cohesion: 0.14
 Nodes (14): Excluded from version 1, Not in version 2, Purpose, Reference cases, Surfaces, The computation (Python only), The summary (bookkeeping, not a model), Validation, in addition to every version 1 rating rule (+6 more)
 
 ### Community 194 - "smaa_oracle.py"
-Cohesion: 0.20
-Nodes (8): _binomial_cdf(), clopper_pearson(), competition_ranks(), _exact(), exact_acceptability(), _outcomes(), _segments(), test_exact_enumeration_reports_probabilities_without_intervals()
+Cohesion: 0.22
+Nodes (7): _binomial_cdf(), clopper_pearson(), competition_ranks(), _exact(), exact_acceptability(), _outcomes(), _segments()
 
 ### Community 195 - "test typed proposal runner cluster"
 Cohesion: 0.27
@@ -1237,9 +1232,9 @@ Nodes (9): _fast_init(), good_answer(), jev_run(), MockJev, test_jev_client_send
 Cohesion: 0.11
 Nodes (18): Accepted design amendments requested with Phase 1 review, Boundaries and recommended decisions, Caveats: exact short captions, full meaning retained, Clean-demo guard: `frontend/e2e/clean-demo.spec.ts`, Expected test/text changes and preservation checks, Gates, records and rollout, N2 export preservation: original variant generated on demand, New screening-details route (I1 backend, delivered early for N8) (+10 more)
 
-### Community 197 - "Case 3: First-round retrospective"
+### Community 197 - "JevBackend"
 Cohesion: 0.23
-Nodes (13): Argo Navis Aerospace, Case 3: First-round retrospective, Croptide, Helico, Draft ratings made with hindsight, How it was built, Limits, Lowest 'nothing public' label absence rule (+5 more)
+Nodes (3): jev_token_estimate(), JevBackend, scored()
 
 ### Community 198 - "deciders.schema.json"
 Cohesion: 0.12
@@ -1254,8 +1249,8 @@ Cohesion: 0.06
 Nodes (45): needs, runs-on, steps, timeout-minutes, run, PYTHONUTF8, os, utf8 (+37 more)
 
 ### Community 201 - "test_api_origin.py"
-Cohesion: 0.16
-Nodes (8): local(), refused(), test_a_cross_site_fetch_is_refused_even_with_a_local_origin(), test_a_cross_site_origin_post_is_refused(), test_a_local_origin_on_another_port_is_refused(), test_a_same_origin_browser_post_is_allowed(), test_every_state_changing_method_is_guarded(), test_the_default_test_client_without_headers_still_works()
+Cohesion: 0.22
+Nodes (7): refused(), test_a_cross_site_fetch_is_refused_even_with_a_local_origin(), test_a_cross_site_origin_post_is_refused(), test_a_local_origin_on_another_port_is_refused(), test_a_same_origin_browser_post_is_allowed(), test_every_state_changing_method_is_guarded(), test_the_default_test_client_without_headers_still_works()
 
 ### Community 202 - "method comparison cluster"
 Cohesion: 0.17
@@ -1273,17 +1268,17 @@ Nodes (7): coverage(), dated_at_cutoff(), main(), render(), at_snapshot(), snaps
 Cohesion: 0.25
 Nodes (8): _has(), _keyword(), problems(), scanned_files(), test_every_text_read_and_write_names_its_encoding(), test_the_checker_catches_each_kind_and_accepts_the_fixed_forms(), _text_mode(), _true()
 
-### Community 207 - "GroupUncertainty"
-Cohesion: 0.17
-Nodes (13): GroupUncertainty, test_the_machine_is_still_recorded_outside_the_portable_check(), _case2_ranking(), flat_with_group(), local_draws(), test_a_ranked_child_is_an_input_judged_by_its_local_weight(), test_a_zero_rated_held_child_stays_at_zero(), test_case_2_ranking_matches_a_numpy_replica_within_exact_intervals() (+5 more)
+### Community 207 - "factor_uncertainty_oracle.py"
+Cohesion: 0.31
+Nodes (5): comonotone(), joint(), product_central_moments(), triangular_moments(), uniform_raw_moment()
 
-### Community 208 - "Any"
-Cohesion: 0.07
-Nodes (16): Backend, build_prompt(), canonical(), card_bytes(), decimal_json(), prepare(), host_of(), jev_token_estimate() (+8 more)
+### Community 208 - "LocalHfBackend"
+Cohesion: 0.20
+Nodes (4): build_prompt(), LocalHfBackend, scored(), single_order_scores()
 
-### Community 209 - "proposals.py"
-Cohesion: 0.24
-Nodes (11): compile_proposals(), import_proposals(), inspect_proposals(), ProposalCompileRequest, ProposalImportRequest, ProposalInspectRequest, ProposalRegistryRequest, ProposalReviewRequest (+3 more)
+### Community 209 - "ProposalInspectRequest"
+Cohesion: 0.26
+Nodes (9): compile_proposals(), inspect_proposals(), ProposalCompileRequest, ProposalInspectRequest, ProposalRegistryRequest, ProposalReviewRequest, review_proposals(), supply_proposal_registries() (+1 more)
 
 ### Community 210 - "manifest cluster"
 Cohesion: 0.18
@@ -1310,28 +1305,28 @@ Cohesion: 0.08
 Nodes (21): Amendment: a second Laya reading, the most confident chunk (16 November 2026), Amendment: `local-hf` on an NVIDIA GPU (16 November 2026), Amendment: option-order averaging and cleaner page text, Amendment: the Laya backend, a model allowlist and option-order averaging for jev, Boundaries (binding), Exact probabilities, Proposals and abstentions, Purpose (+13 more)
 
 ### Community 216 - "Design"
-Cohesion: 0.18
-Nodes (11): 1. Route and request, 3. Drivers, 5. Context and staleness, 6. Missing and invalid inputs, 7. Where it appears, 8. Wording, Decisions, Design (+3 more)
+Cohesion: 0.17
+Nodes (12): 1. Route and request, 3. Drivers, 4. Fragility, 5. Context and staleness, 6. Missing and invalid inputs, 7. Where it appears, 8. Wording, Decisions (+4 more)
 
 ### Community 217 - "ExportCharts.tsx"
-Cohesion: 0.26
-Nodes (16): Alternative, AlternativeLabel(), Axis(), chunks(), ClassBands(), classLine(), contextLines(), ContributionsChart() (+8 more)
+Cohesion: 0.12
+Nodes (24): Alternative, AnalysisPresentation, ClassBand, ScenarioComparison, ValueRecord, AlternativeLabel(), Axis(), ChartsProps (+16 more)
 
-### Community 218 - "comparison_from_results"
+### Community 218 - "proposal_import_service.py"
+Cohesion: 0.35
+Nodes (6): _bounded(), _constant(), csv_files(), _fail(), _pairs(), strict_json()
+
+### Community 219 - "test_api_previews.py"
 Cohesion: 0.24
-Nodes (5): ScenarioOutcome, compare_scenarios(), comparison_from_results(), outcome(), sensitivity_all()
+Nodes (6): test_candidate_is_scoped_to_request_and_echoed_with_original_snapshot_fingerprint(), test_http_preview_equals_service_and_never_modifies_library(), test_incomplete_data_is_reported_without_a_successful_full_evaluation(), test_preview_input_bounds_use_standard_error_shape(), test_scoped_readiness_matrix_through_http(), test_unknown_references_and_methods_are_rejected_consistently()
 
-### Community 219 - "test_api_judgement_aids.py"
-Cohesion: 0.22
-Nodes (6): local(), test_a_cross_site_request_is_refused(), test_a_reference_never_becomes_a_default(), test_an_incomplete_model_says_why(), test_draft_and_stored_routes_equal_the_service(), test_without_the_examples_folder_there_is_no_reference()
+### Community 220 - "argparse"
+Cohesion: 0.08
+Nodes (31): main(), build(), iso(), main(), panel(), pick(), simulate(), build() (+23 more)
 
-### Community 220 - "test_calculation_workspace_reference.py"
-Cohesion: 0.18
-Nodes (6): replay(), answers(), accept(), leader(), test_edited_factors_recalculate_apply_and_reproduce(), test_demo_calculations_compile_reopen_and_rank_against_rational_oracle()
-
-### Community 221 - "log"
-Cohesion: 0.18
-Nodes (10): Portable elementary functions, Amendment: portable arithmetic (16 November 2026), exp(), _finite(), lgamma(), log(), log1p(), power() (+2 more)
+### Community 221 - "portable.py"
+Cohesion: 0.23
+Nodes (8): Portable elementary functions, Amendment: portable arithmetic (16 November 2026), exp(), _exp(), _finite(), lgamma(), log(), power()
 
 ### Community 222 - "test typed proposal runner cluster"
 Cohesion: 0.29
@@ -1361,21 +1356,21 @@ Nodes (10): protocol, blind_adjudication, confidence, frozen_at, gate_confirmed_
 Cohesion: 0.44
 Nodes (11): compile_(), event(), inputs(), reviewed(), test_bundle_retains_history_and_reproduces_after_reopening(), test_conflicting_accepted_claims_duplicate_ids_units_and_references_are_refused(), test_historical_inspection_survives_project_edits_but_review_is_blocked(), test_missing_measurements_stay_missing_not_zero() (+3 more)
 
-### Community 229 - "test_supplier_qualification.py"
-Cohesion: 0.21
-Nodes (8): _build_module(), engine(), test_class_change_weights_match_the_oracle_for_every_criterion(), test_classes_match_the_oracle_at_just_above_and_just_below_every_alternative(), test_mavt_values_are_untouched_by_the_classes(), test_the_documented_classes_hold(), test_the_oracle_imports_nothing_from_mcda_studio(), test_the_shipped_file_matches_its_build_script()
+### Community 229 - "test_reference_rating_pilot.py"
+Cohesion: 0.27
+Nodes (6): audit(), test_outputs_inside_the_repository_are_refused(), test_rubric_text_reads_the_scored_leaves(), test_the_sample_is_seeded_and_never_reads_outcomes(), test_vee_packets_withhold_outcomes_hindsight_and_later_sources(), v2_set()
 
-### Community 230 - "LayaBackend"
-Cohesion: 0.12
-Nodes (5): chunk_text(), LayaBackend, QuestionRefusedError, RunnerError, split_by_tokens()
+### Community 230 - "Any"
+Cohesion: 0.08
+Nodes (11): Backend, canonical(), card_bytes(), chosen_reading(), chunk_text(), host_of(), LayaBackend, QuestionRefusedError (+3 more)
 
 ### Community 231 - "report preview cluster"
 Cohesion: 0.44
 Nodes (8): Case 1 Report Preview: NZ deep-tech startups for VC due diligence, Case 2 Report Preview: Venture screening of NZ startups (public information), Case 3 Report Preview: Looking back at five NZ first rounds, Closest Change (weight sensitivity), Judgement-only Ratings Share, Screening Classes (Prioritise for diligence / Monitor / Not now), Screening Report Layout, Technical/IP-led Profile
 
-### Community 232 - "McdaError"
-Cohesion: 0.03
-Nodes (73): 1. Data, 1. Data, reference_cases_validate(), body(), install_handlers(), _api_error(), _mcda_error(), _request_invalid() (+65 more)
+### Community 232 - "service.py"
+Cohesion: 0.06
+Nodes (35): 1. Data, 1. Data, 2. Score, 3. Model, 5. What it cannot identify, 6. Output and verification, Revealed preference: weights that fit a log of accept/decline decisions (Layer 2, DD8), Verification history (+27 more)
 
 ### Community 234 - "saveState"
 Cohesion: 0.11
@@ -1401,9 +1396,9 @@ Nodes (8): data_kind, data_provenance, description, generation_seed, labels, pan
 Cohesion: 0.22
 Nodes (9): task, eligibility, exclusions, id, instructions, observation_cutoff, population, unit (+1 more)
 
-### Community 240 - "MCDA Studio frontend README"
-Cohesion: 0.05
-Nodes (34): Claude graphify skill pointer, graphify skill (/graphify trigger), Main engine regression test, Venture Frame agent rules, graphify, mcda_studio engine (CLI mcda), Venture Frame: agent rules, Shared analysis context (+26 more)
+### Community 240 - "Venture Frame agent rules"
+Cohesion: 0.07
+Nodes (15): Claude graphify skill pointer, graphify skill (/graphify trigger), Venture Frame agent rules, graphify, mcda_studio engine (CLI mcda), Venture Frame: agent rules, Prioritisation classes (Prioritise / Monitor / Not now), Apex Components (+7 more)
 
 ### Community 241 - "Reference rating: reviewed ratings for reference cases (deep dive 6)"
 Cohesion: 0.20
@@ -1417,9 +1412,9 @@ Nodes (14): Acceptance summary, Counts per table, Endpoint class balances, Hazar
 Cohesion: 0.15
 Nodes (12): decisions, events, evidence, founders, Interpretation, investors, observations, outcomes (+4 more)
 
-### Community 244 - "set_promethee_model"
-Cohesion: 0.10
-Nodes (19): 1. Inputs, in PROMETHEE's own section, 2. The calculation, 3. Outputs, 4. The explanation against MAVT, 5. Storage and schema, 6. Validation, 7. Method, records, API and CLI, 8. Frontend (+11 more)
+### Community 244 - "Design"
+Cohesion: 0.25
+Nodes (8): 1. Inputs, in PROMETHEE's own section, 2. The calculation, 3. Outputs, 4. The explanation against MAVT, 6. Validation, 8. Frontend, 9. The cross-method rules, Design
 
 ### Community 245 - "Venture screening: Velocity winners, 2025-2026"
 Cohesion: 0.14
@@ -1430,76 +1425,68 @@ Cohesion: 0.36
 Nodes (4): test_questions_route_keeps_context_and_missing_measurements(), test_questions_route_reports_claims_without_accepting_them(), test_reviewed_range_exposes_contacts_and_engine_witnesses(), test_study_questions_preserve_saved_bytes_etag_and_fingerprint()
 
 ### Community 247 - "ProjectLoadError"
-Cohesion: 0.07
-Nodes (21): What is stored (schema 7), ProjectLoadError, _items(), _v1_to_v2(), _v2_to_v3(), _v3_to_v4(), _v4_to_v5(), _v5_to_v6() (+13 more)
+Cohesion: 0.12
+Nodes (11): What is stored (schema 7), ProjectLoadError, _items(), _v1_to_v2(), _v2_to_v3(), _v3_to_v4(), _v4_to_v5(), _v5_to_v6() (+3 more)
 
 ### Community 248 - "project_service.py"
-Cohesion: 0.09
-Nodes (55): Edit operations, Implementation notes, 2. The stored model: a `sorting` section, apply_operation(), add_alternative(), add_criterion(), add_scenario(), add_weight_profile() (+47 more)
+Cohesion: 0.05
+Nodes (74): Edit operations, 4. Storage and schema, 6. Method, records, API and CLI, 5. Storage and schema, 5. Storage and schema, 7. Method, records, API and CLI, Implementation notes, 2. The stored model: a `sorting` section (+66 more)
 
 ### Community 249 - "test_cli_console_encoding.py"
 Cohesion: 0.14
 Nodes (13): configure_stream(), _is_utf8(), mcda(), narrow_env(), project(), Stream, test_a_forced_narrow_console_escapes_instead_of_crashing(), test_a_narrow_terminal_keeps_its_encoding_and_escapes_what_it_cannot_show() (+5 more)
 
 ### Community 250 - "test_derived.py"
-Cohesion: 0.10
-Nodes (29): calculate(), visit(), FormulaError, parse(), Quantity, references(), dimension(), resolve() (+21 more)
+Cohesion: 0.13
+Nodes (23): calculate(), visit(), FormulaError, parse(), Quantity, dimension(), resolve(), _evaluate() (+15 more)
 
 ### Community 251 - "subprocess"
-Cohesion: 0.05
-Nodes (33): render(), table(), executable(), exercise(), main(), playwright_browsers(), request(), run() (+25 more)
+Cohesion: 0.07
+Nodes (32): executable(), exercise(), main(), playwright_browsers(), request(), run(), server(), venv_scripts() (+24 more)
 
 ### Community 252 - "test_tradeoff_oracles.py"
 Cohesion: 0.32
 Nodes (8): assert_marginals_match(), engine_global(), order_contrasts(), test_exact_mode_matches_brute_force_rejection_on_a_four_leaf_toy(), test_moves_without_answers_keep_the_unknown_dirichlet_on_case_2(), test_order_answers_on_a_flat_tree_reproduce_the_ranking_kind(), test_order_answers_on_case_2_reproduce_the_ranking_kind_in_every_group(), toy()
 
-### Community 253 - "test_api_screening_robustness.py"
-Cohesion: 0.23
-Nodes (5): local(), test_a_cross_site_request_is_refused(), test_a_project_without_stated_uncertainty_is_unavailable(), test_a_same_origin_browser_request_is_served(), test_draft_and_stored_routes_equal_the_service()
+### Community 253 - "Robustness bands: which ranks are too close to separate"
+Cohesion: 0.22
+Nodes (9): Case 2 (venture study), default run, Decision confidence, Definitions, Limits, Purpose, Response, Robustness bands: which ranks are too close to separate, Verification (+1 more)
 
-### Community 254 - "proposal_oracle.py"
-Cohesion: 0.31
-Nodes (6): canonical_digest(), compiled_cells(), csv_payloads(), reviewed_cells(), test_invented_demos_match_oracle_interchange_and_reproducible_history(), test_json_csv_parity_and_independent_canonical_digest()
+### Community 254 - "checkpoint"
+Cohesion: 0.25
+Nodes (8): checkpoint(), test_a_laya_run_exports_exact_probabilities_refusals_and_a_card_per_checkpoint(), test_a_question_the_package_would_cut_or_leave_no_room_is_refused(), test_chunk_vectors_are_averaged_by_the_arithmetic_mean(), by_chunk(), test_laya_refuses_without_the_package_or_a_checkpoint(), test_laya_runs_need_questions_built_for_laya(), test_the_second_reading_is_the_decisive_chunks_order_averaged_vector()
 
 ### Community 255 - "test_api_decision_impact.py"
 Cohesion: 0.26
 Nodes (7): dossier(), run(), test_a_missing_measurement_is_unavailable_with_its_reason_and_nothing_is_stored(), test_a_stored_study_is_untouched_and_an_unknown_profile_is_an_error(), test_the_command_prints_the_services_json_and_open_questions_is_unchanged(), test_the_command_rejects_bad_files_and_unknown_scenarios(), test_the_route_equals_the_service_and_leaves_open_questions_alone()
 
-### Community 256 - "fastapi_testclient"
-Cohesion: 0.18
-Nodes (3): test_an_unknown_project_is_404_and_an_invalid_model_is_unavailable(), test_draft_and_stored_routes_equal_the_service(), test_the_dossier_feeds_the_open_question_counts()
+### Community 256 - "install_handlers"
+Cohesion: 0.32
+Nodes (5): body(), install_handlers(), _api_error(), _mcda_error(), _request_invalid()
 
 ### Community 257 - "capture_case2_screens.mjs"
 Cohesion: 0.13
 Nodes (12): addExample(), errors, openTab(), OUT, PORT, PYTHON, REPO, server (+4 more)
 
-### Community 258 - ".passed"
-Cohesion: 0.26
-Nodes (3): _above(), _Lines, _tie()
-
 ### Community 259 - "calibration cluster"
 Cohesion: 0.29
 Nodes (4): Alpha prior from stated base rate p0, Censoring-aware constant-hazard likelihood, Machler (2012) log1mexp, Renormalised weighted score s_i
 
-### Community 260 - "first round study cluster"
-Cohesion: 0.29
-Nodes (7): Files and separation of outcomes, Hindsight and exclusions, Looking back: five first rounds, Market size and growth, Sources and rating rules, The decision, Verification
+### Community 260 - "test_decision_record.py"
+Cohesion: 0.54
+Nodes (6): draft(), project(), test_cli_creates_new_record_and_never_overwrites(), test_evidence_snapshot_must_reproduce_the_project(), test_refuses_unknown_choice_and_tampered_predecessor(), test_snapshot_is_reproducible_and_revision_does_not_change_it()
 
 ### Community 261 - "rank_range_from_probabilities"
 Cohesion: 0.21
 Nodes (5): overlap_groups(), rank_range_from_counts(), reaches(), rank_range_from_probabilities(), shortest_interval()
 
-### Community 262 - "CellUncertainty"
-Cohesion: 0.16
-Nodes (7): change(), CellUncertainty, _prune_elicitation(), _prune_judgements(), _prune_uncertainty(), remove_alternative(), remove_criterion()
+### Community 262 - "_evaluate"
+Cohesion: 0.29
+Nodes (4): _evaluate(), evaluate_draft(), evaluate_stored(), supplied()
 
 ### Community 263 - "Part 5. The core mathematics, explained from scratch"
 Cohesion: 0.15
 Nodes (13): 5.10 AHP: pairwise judgements and consistency, 5.11 Decision impact and Open Questions, 5.12 Attainable score ranges when ratings are unknown (Velocity, 4 December), 5.1 Scales and value functions: turning evidence into a 0-to-1 score, 5.2 Hierarchical swing weights, 5.3 Additive MAVT: the overall value, 5.4 One-way sensitivity with exact crossovers, 5.5 Value-based sorting into classes (+5 more)
-
-### Community 264 - "PairwiseJudgement"
-Cohesion: 0.15
-Nodes (10): stated_ahp(), consistent(), PairwiseJudgement, analyse(), build_matrix(), most_inconsistent_triad(), random_index(), Triad (+2 more)
 
 ### Community 265 - "Part 17. Where things stand on 22 December 2026"
 Cohesion: 0.33
@@ -1509,9 +1496,9 @@ Nodes (6): 17.1 State, 17.2 Remaining wrap-up items, 17.3 Earlier December featu
 Cohesion: 0.33
 Nodes (6): 7.1 Case 1: the original deep-tech study, 7.2 Case 2: eight NZ startups (built 4–5 November), 7.3 Case 3: five NZ first rounds (13–14 November), 7.4 Case 4: model suggestions reviewed by a person, 7.5 Case 5: Velocity $100k Challenge winners, Part 7. The five case studies
 
-### Community 267 - "screening_summary_oracle.py"
-Cohesion: 0.40
-Nodes (6): eligible_nodes(), fragility(), at(), node_global(), _parents(), summary()
+### Community 267 - "Existing-format loader exercise: 2022 H1"
+Cohesion: 0.29
+Nodes (6): Concrete artifacts and checks, Exclusions, not schema gaps, Existing-format loader exercise: 2022 H1, Kevin's amended Gate 3 — post-result deviation, 2026-12-06, Panel v2.3 rating intervals and oracle — 2026-12-10, Precise mapping gaps
 
 ### Community 268 - "ref_node_fs"
 Cohesion: 0.13
@@ -1525,45 +1512,49 @@ Nodes (6): algorithm, quantile, replicates, seed, unit, bootstrap
 Cohesion: 0.33
 Nodes (6): algorithm, quantile, replicates, seed, unit, bootstrap
 
-### Community 271 - "export_model_test_fixtures.py"
-Cohesion: 0.27
-Nodes (5): assert_fixture_matches(), compare(), fixtures(), main(), write_fixtures()
+### Community 271 - "copy_fixture"
+Cohesion: 0.29
+Nodes (5): copy_fixture(), test_adjudication_before_the_gate_is_refused(), test_malformed_or_out_of_protocol_manifests_are_refused_truthfully(), test_public_data_needs_source_licence_and_snapshot_digest(), test_real_inputs_reached_through_a_symlink_into_the_checkout_are_refused()
 
 ### Community 272 - "import_file"
 Cohesion: 0.28
 Nodes (4): client(), errors(), import_file(), store_dir()
+
+### Community 273 - "log1p"
+Cohesion: 0.33
+Nodes (3): log1p(), _beta_continued_fraction(), regularized_beta()
 
 ### Community 274 - "Panel v2 design gate (registered before v2 generation)"
 Cohesion: 0.20
 Nodes (9): 1. Hazard power, before any recovery, 2. One closure-hiding mechanism, 3. Choice and trade-off distributions, 4. Marginal calibration independent of recovery, 5. Review gaps and invariant checks, 6. Delivery, failures and stop conditions, Approvals and boundaries, Calibration implementation addendum, before any power calculation or recovery (+1 more)
 
 ### Community 275 - "Data"
-Cohesion: 0.04
-Nodes (20): Data, Model, Majority, Precomputed, PriorIndustry, StructEncoder, StructGB, StructLR (+12 more)
+Cohesion: 0.05
+Nodes (19): Data, Majority, Precomputed, PriorIndustry, StructEncoder, StructGB, StructLR, test_gradient_boosting_survives_a_column_missing_in_all_training_rows() (+11 more)
 
 ### Community 276 - "Portable outputs: the same bytes on every platform"
 Cohesion: 0.22
 Nodes (9): Checking it across platforms, Design, Edge cases and refusals, Excluded, Portable outputs: the same bytes on every platform, The problem, Verification, What changes in outputs, once (+1 more)
 
-### Community 277 - "laya_finetune.py"
-Cohesion: 0.31
-Nodes (3): export_folds(), fold_plan(), score_checkpoints()
+### Community 277 - "test_the_cli_states_runs_and_clears_uncertainty"
+Cohesion: 0.33
+Nodes (3): flat(), test_the_cli_states_runs_and_clears_uncertainty(), run()
 
 ### Community 278 - "Design"
-Cohesion: 0.12
-Nodes (17): 10. Frontend, 11. The supplier qualification example, 12. The cross-method rules, 1. The sorting rule, 4. The `mavt_sorting` method, its result and the result union, 5. Audit sample, 6. Sensitivity: exact class changes, 7. Project files: schema version 2, written only when needed (+9 more)
+Cohesion: 0.18
+Nodes (11): 10. Frontend, 11. The supplier qualification example, 12. The cross-method rules, 1. The sorting rule, 4. The `mavt_sorting` method, its result and the result union, 5. Audit sample, 6. Sensitivity: exact class changes, 7. Project files: schema version 2, written only when needed (+3 more)
 
 ### Community 279 - "sorting_oracle.py"
-Cohesion: 0.17
-Nodes (18): contributions(), rank_acceptability(), audit_sample(), boundaries(), class_change_weights(), at(), class_of(), _function() (+10 more)
+Cohesion: 0.11
+Nodes (29): scored_labelled_cells(), contributions(), eligible_nodes(), fragility(), at(), node_global(), _parents(), summary() (+21 more)
 
-### Community 280 - "Mathematical specification: additive MAVT"
-Cohesion: 0.18
-Nodes (11): 10. AHP (`ahp`), 11. Feasibility check (not a method), 1. Measurement scales, 2. Value functions (all map into [0, 1]), 3. Hierarchical swing weighting, 4. Additive MAVT, 6. Scenarios, 7. Value-based sorting (`mavt_sorting`) (+3 more)
+### Community 280 - "compare"
+Cohesion: 0.47
+Nodes (5): compare(), second_run(), test_an_injected_change_is_detected_with_its_exact_shift(), test_comparison_reports_inside_the_repository_are_refused(), test_identical_runs_have_no_differences()
 
 ### Community 281 - "pytest"
 Cohesion: 0.06
-Nodes (51): local_weights(), _build_module(), oracle_values(), oracle_weights(), project(), ratings(), test_a_zero_rating_is_a_valid_zero_weight_not_a_missing_judgement(), test_duplicating_a_profile_reproduces_results_then_diverges_independently() (+43 more)
+Nodes (52): local_weights(), _build_module(), oracle_values(), oracle_weights(), project(), ratings(), test_a_zero_rating_is_a_valid_zero_weight_not_a_missing_judgement(), test_duplicating_a_profile_reproduces_results_then_diverges_independently() (+44 more)
 
 ### Community 282 - "capture_readme_screens.mjs"
 Cohesion: 0.14
@@ -1577,21 +1568,21 @@ Nodes (4): splits, development, test, train
 Cohesion: 0.50
 Nodes (4): splits, development, test, train
 
-### Community 285 - "fit_noisy"
-Cohesion: 0.28
-Nodes (3): fit_noisy(), tradeoff_problem(), TradeoffProblem
+### Community 285 - "dataclasses"
+Cohesion: 0.11
+Nodes (6): fit_noisy(), tradeoff_problem(), TradeoffProblem, nearest_shift(), Shift, NoisyFit
 
 ### Community 286 - "io"
-Cohesion: 0.12
-Nodes (15): csv_text(), ProposalIntake, _bounded(), _constant(), csv_files(), _fail(), _pairs(), parse() (+7 more)
+Cohesion: 0.14
+Nodes (9): render_form(), spreadsheet_safe(), review_csv(), _safe(), payload(), test_export_rejects_bad_context_and_unavailable_formats_without_model_writes(), test_project_schema_and_reference_fixtures_remain_unchanged(), test_record_and_downloads_keep_stored_bytes_etag_and_engine_results() (+1 more)
 
 ### Community 287 - "test_synthetic_nz_boundary.py"
 Cohesion: 0.29
 Nodes (6): assert_no_imports(), assert_output_defaults(), evaluate(), test_generator_defaults_and_resolved_output_boundary(), test_planted_import_and_output_violations_are_rejected(), test_production_never_imports_experiments()
 
-### Community 288 - "QualitativeValueFunction"
-Cohesion: 0.07
-Nodes (24): Architecture overview, Core decisions, Layers and the dependency rule, Repository layout, build_project(), main(), build_project(), main() (+16 more)
+### Community 288 - "LinearValueFunction"
+Cohesion: 0.04
+Nodes (48): Core decisions, Value functions (discriminated by `kind`), _numeric(), build(), ControlPoint, DirectRatingValueFunction, LinearValueFunction, _NumericValueFunction (+40 more)
 
 ### Community 289 - "VCBench findings (in progress)"
 Cohesion: 0.10
@@ -1613,21 +1604,21 @@ Nodes (11): scripts, build, check, check:types, dev, gen:types, lint, preview (+
 Cohesion: 0.18
 Nodes (11): 1. What a swing rating means, 2. Three quantities that are never interchangeable, 3. Zero, missing and invalid stay distinct, 4. Swing cards and worst-to-best ranges, 5. Preference profiles, 6. Asynchronous identity, 7. Supported weighting methods, Hierarchical swing weighting and preference profiles (+3 more)
 
-### Community 295 - "smaa/engine.py"
-Cohesion: 0.06
-Nodes (33): InputToCheck, WeightSamplesUse, _cell(), continuous(), partials(), quantile(), _Cell, _columns_sum() (+25 more)
+### Community 295 - "math"
+Cohesion: 0.02
+Nodes (117): 1.1 Engine check (item 1), 1.2 Interval rule (item 2), 1.3 What is reported (item 3), Part 1: rating uncertainty in SMAA-2, AcceptabilityEstimate, InputToCheck, SmaaResult, WeightSamplesUse (+109 more)
 
 ### Community 296 - "tiny_project"
 Cohesion: 0.03
-Nodes (116): Direction, ValueFunctionCandidate, Scale, ScaleType, evaluate_mavt(), label_gap(), test_candidate_is_scoped_to_request_and_echoed_with_original_snapshot_fingerprint(), test_http_preview_equals_service_and_never_modifies_library() (+108 more)
+Nodes (123): build_project(), build_project(), _q(), _qual_kwargs(), _qualitative_scale(), _labelled(), build_project(), Direction (+115 more)
 
 ### Community 297 - "manifest"
-Cohesion: 0.47
-Nodes (9): manifest(), comparison_download(), comparison_runs(), export(), exports(), http(), method_runs(), put() (+1 more)
+Cohesion: 0.08
+Nodes (25): name, on, pull_request, push, schedule, workflow_dispatch, permissions, contents (+17 more)
 
 ### Community 298 - "_Floats"
-Cohesion: 0.25
-Nodes (4): _exp(), _Floats, _log1p(), _log()
+Cohesion: 0.29
+Nodes (3): _Floats, _log1p(), _log()
 
 ### Community 299 - "Part 10. The research landscape and where Venture Frame fits"
 Cohesion: 0.40
@@ -1653,13 +1644,9 @@ Nodes (5): artifacts(), audit(), main(), weights(), visit()
 Cohesion: 0.31
 Nodes (5): edit(), test_blank_new_profile_keeps_weight_readiness_distinct_from_missing_measurements(), test_failed_reference_replacement_refuses_the_entire_batch_and_library_is_unchanged(), test_nonfinite_judgements_are_rejected_at_http_boundary(), test_profile_transaction_preview_save_and_reopen()
 
-### Community 312 - "main"
-Cohesion: 0.25
-Nodes (6): What already exists, and what is reused, build_decision(), build_rubrics(), _canonical(), main(), _recorded_machine()
-
 ### Community 313 - "Panel v2.3: synthetic-only oracle check, then rating uncertainty in SMAA-2. Design before code"
 Cohesion: 0.20
-Nodes (9): 2.1 Oracle outcomes (item 4), 2.2 Readability rule (item 7; a v2.3 rule, not a change to v2.2 results), 2.3 Noise-contrast test (item 5), 2.4 Selection table (item 6), 2.5 Controls, rewritten (item 8), 3. Gates and stop rules (item 9), Outputs (kept small), Panel v2.3: synthetic-only oracle check, then rating uncertainty in SMAA-2. Design before code (+1 more)
+Nodes (9): 0. Common set-up (unchanged from v2.2), 2.2 Readability rule (item 7; a v2.3 rule, not a change to v2.2 results), 2.3 Noise-contrast test (item 5), 2.4 Selection table (item 6), 2.5 Controls, rewritten (item 8), 3. Gates and stop rules (item 9), Outputs (kept small), Panel v2.3: synthetic-only oracle check, then rating uncertainty in SMAA-2. Design before code (+1 more)
 
 ### Community 314 - "Panel v2.2 gate log"
 Cohesion: 0.33
@@ -1673,10 +1660,6 @@ Nodes (5): Gate 1 — PASS (2026-12-10), Gate 2 — PASS (2026-12-10), Gate 3 �
 Cohesion: 0.29
 Nodes (7): classifier_benchmark build.py (150 synthetic observations), Classifier benchmark README, Human kappa 23/27 and complete-panel coverage gate, Invented classifier-agreement inputs, tests/unit/test_classifier_agreement_benchmark.py oracles, refused/ fixture (poor human agreement stops before tool metrics), Classifier-agreement version-1 protocol
 
-### Community 317 - "Velocity winners: December 2026 snapshot"
-Cohesion: 0.25
-Nodes (8): No sector criterion met the evidence bar for all six, Open it in Venture Frame, Reproduce the files, Sector conditions, The all-winners view, Velocity winners: December 2026 snapshot, Venture changes since award day, Weights
-
 ### Community 318 - "Part 11. The Velocity case in depth (the second showcase: pre-seed with unknowns)"
 Cohesion: 0.50
 Nodes (4): 11.1 Why Velocity, 11.2 Four builds, in order, 11.3 Mid-December refinements (#41–#55), Part 11. The Velocity case in depth (the second showcase: pre-seed with unknowns)
@@ -1689,9 +1672,9 @@ Nodes (6): Data location, Environment, experiments/, synthetic_nz/, What this is
 Cohesion: 0.33
 Nodes (5): Dependency limit, Import limits, Pre-registered generative story, Pre-registered validation and analysis, V2.1 closure ascertainment
 
-### Community 321 - "editorStore.ts"
-Cohesion: 0.07
-Nodes (25): Analysis records and exports, Application integration, Frontend state, HTTP API, Who calculates what, HISTORY_LIMIT, initialSession(), isDirty() (+17 more)
+### Community 321 - "test_a_project_with_classes_is_version_2_and_clearing_them_restores_version_1_bytes"
+Cohesion: 0.40
+Nodes (3): canonical_sha(), test_a_project_with_classes_is_version_2_and_clearing_them_restores_version_1_bytes(), test_an_mavt_only_project_migrates_and_saves_as_version_1_with_identical_bytes()
 
 ### Community 322 - "Part 16. What has been shown, what has not, and honest limitations"
 Cohesion: 0.50
@@ -1702,16 +1685,12 @@ Cohesion: 0.40
 Nodes (4): Frozen visible-target calibration, Panel v2 pre-registered changes (v1 table above unchanged), Parameters (registered before generator code), V2.1 disclosure of moved ranges (v1/v2 tables above preserved)
 
 ### Community 324 - "test_api_analysis.py"
-Cohesion: 0.12
-Nodes (17): test_an_unknown_method_is_refused(), test_an_unknown_scenario_or_profile_is_reported_as_a_validation_failure(), test_api_result_equals_the_cli_result_file(), test_evaluate_draft_equals_evaluate_stored(), test_evaluate_stored_project_is_bit_identical_to_the_engine(), test_evaluating_a_missing_stored_project_is_404(), test_evaluating_an_invalid_project_is_refused_with_every_error(), test_evaluation_is_deterministic_across_repeated_calls() (+9 more)
+Cohesion: 0.13
+Nodes (16): test_an_unknown_method_is_refused(), test_an_unknown_scenario_or_profile_is_reported_as_a_validation_failure(), test_api_result_equals_the_cli_result_file(), test_evaluate_draft_equals_evaluate_stored(), test_evaluate_stored_project_is_bit_identical_to_the_engine(), test_evaluating_a_missing_stored_project_is_404(), test_evaluation_is_deterministic_across_repeated_calls(), test_numbers_survive_json_exactly() (+8 more)
 
 ### Community 326 - "Aggregate research register"
 Cohesion: 0.40
 Nodes (4): Aggregate research register, Methods and caveats, Scope and mappings, Unverified and deliberately unused
-
-### Community 327 - "test_break_even.py"
-Cohesion: 0.09
-Nodes (14): test_sparse_scenario_roundtrip_and_comparison_match_an_independent_affine_oracle(), lp_distance(), simplex_grid(), test_a_brute_force_grid_agrees_on_a_three_leaf_toy(), test_a_leaf_rated_zero_never_moves_on_case_2(), test_a_sub_criterions_threshold_is_its_local_weight_times_its_parents_share(), test_break_even_refuses_a_method_without_the_value_model(), test_evaluate_prints_break_even() (+6 more)
 
 ### Community 328 - "V2.1 design, registered before generation"
 Cohesion: 0.40
@@ -1722,44 +1701,40 @@ Cohesion: 0.50
 Nodes (4): 3.1 The problem, 3.2 The stance, 3.3 The ten rules (from `AGENTS.md`), and why each exists, Part 3. The problem, the stance and the rules
 
 ### Community 330 - "VCBench experiment protocol (frozen before any model run)"
-Cohesion: 0.11
-Nodes (17): 10. What these results cannot say, 1. Data, 2. Task, 3. Splits and seeds, 4. Fitting, tuning and thresholds (nested), 5. Metrics, 6. The pre-registered bar, 7. Rungs (order of work) (+9 more)
+Cohesion: 0.06
+Nodes (24): load_agent(), score_states(), snapshot_path(), entailment_scores(), load_model(), 10. What these results cannot say, 1. Data, 2. Task (+16 more)
 
 ### Community 331 - "Part 6. Evidence: how a rating is tied to a dated source"
 Cohesion: 0.50
 Nodes (4): 6.1 Claims and the dossier, 6.2 Where AI fits: proposals, never decisions, 6.3 Reference cases and the snapshot guard, Part 6. Evidence: how a rating is tied to a dated source
 
-### Community 332 - "DerivedModel"
-Cohesion: 0.07
-Nodes (55): Data model and compatibility, Problem and scope, The `reference-cases` sidecar, version 1, Validation (refused with a precise path), build(), build(), anonymize(), inputs() (+47 more)
+### Community 332 - "pathlib"
+Cohesion: 0.02
+Nodes (71): Data model and compatibility, Problem and scope, The `reference-cases` sidecar, version 1, Validation (refused with a precise path), build_dossier(), build_reference_set(), check_date(), market_description() (+63 more)
 
-### Community 333 - "test_api_factor_uncertainty.py"
-Cohesion: 0.36
+### Community 333 - "inputs"
+Cohesion: 0.33
 Nodes (5): inputs(), test_api_cli_service_are_identical_and_do_not_write_project(), test_inspection_keeps_pending_reviews_and_classified_dependency_questions(), test_malformed_records_and_bad_draws_are_typed_not_server_errors(), marginal()
 
 ### Community 334 - "Design"
-Cohesion: 0.20
-Nodes (10): 1. Inputs, in AHP's own section, 2. Priorities and consistency, 3. Synthesis and outputs, 4. Storage and schema, 5. Validation, 6. Method, records, API and CLI, 7. Frontend, 8. The cross-method rules (+2 more)
+Cohesion: 0.29
+Nodes (7): 1. Inputs, in AHP's own section, 2. Priorities and consistency, 3. Synthesis and outputs, 5. Validation, 7. Frontend, 8. The cross-method rules, Design
 
-### Community 336 - "test_later_edits_to_the_copy_or_other_projects_never_bind"
-Cohesion: 0.32
-Nodes (6): imported_copy(), resign(), test_binding_verifies_the_artifact_first(), test_exact_relationships_and_verified_copy(), test_later_edits_to_the_copy_or_other_projects_never_bind(), test_tampered_receipts_are_refused()
+### Community 336 - "test_tampered_receipts_are_refused"
+Cohesion: 0.33
+Nodes (5): imported_copy(), resign(), test_binding_verifies_the_artifact_first(), test_exact_relationships_and_verified_copy(), test_tampered_receipts_are_refused()
 
 ### Community 337 - "Part 9. How the work is verified"
 Cohesion: 0.50
 Nodes (4): 9.1 Kinds of check, 9.2 Scale (from the repository's records), 9.3 The review day (2 December), Part 9. How the work is verified
 
-### Community 339 - "Calculation workspace: authoring and applying reviewed formulas"
-Cohesion: 0.29
-Nodes (7): Applying, Calculation workspace: authoring and applying reviewed formulas, Format (version 1), Limits, Relationship to the open project, Stale context, undo and saving, Why a sidecar, not formulas inside the project
+### Community 339 - "Decision impact for qualitative and ordinal cells"
+Cohesion: 0.06
+Nodes (40): Apply as one set_performance batch, Applying, Workspace relationship (bound/earlier/different), Calculation workspace: authoring and applying reviewed formulas, CalculationWorkspace v1 (append-only events), Calculation workspace design, Format (version 1), Limits (+32 more)
 
-### Community 340 - "Scenarios and comparison"
-Cohesion: 0.29
-Nodes (7): Comparison: one scenario versus Base, Managing scenarios, Profiles in scenarios, Ranges and swing review, Request safety and validation, Scenarios and comparison, Viewing versus saved defaults
-
-### Community 341 - "supplier_qualification/build.py"
-Cohesion: 0.38
-Nodes (3): build_project(), main(), _supplier_selection()
+### Community 340 - "_promethee"
+Cohesion: 0.50
+Nodes (3): _promethee(), change(), change()
 
 ### Community 344 - "measurement-coverage.spec.ts"
 Cohesion: 0.20
@@ -1773,25 +1748,17 @@ Nodes (4): load(), ranking(), AnalysisExportDocument, MavtResult
 Cohesion: 0.50
 Nodes (3): Corrections and removals, Reporting a security issue, Security and corrections
 
-### Community 350 - "elicitation_service.py"
-Cohesion: 0.05
-Nodes (42): Proposal: three-assumption leader display, elicitation_preview_draft(), elicitation_preview_stored(), _prior_spec(), ConvergenceError, GroupElicitation, WeightProfile, DataSpec (+34 more)
+### Community 350 - "domain/errors.py"
+Cohesion: 0.03
+Nodes (65): from_mcda_error(), AnalysisLimitError, ConvergenceError, McdaError, MethodNotSupportedError, StorageWriteError, UnknownReferenceError, WeightError (+57 more)
 
 ### Community 352 - "decision_impact_oracle.py"
-Cohesion: 0.33
-Nodes (5): class_or_none(), competition_ranks(), impacts(), leaders(), scored_labelled_cells()
-
-### Community 353 - "Value-function editor"
-Cohesion: 0.33
-Nodes (6): Apply and save, Domains and the viewport, Limits, Pointer, keyboard and table input, Value-function editor, What you edit and what the engine calculates
+Cohesion: 0.39
+Nodes (4): class_or_none(), competition_ranks(), impacts(), leaders()
 
 ### Community 355 - "view-mode.spec.ts"
 Cohesion: 0.29
 Nodes (6): analystTabs, dossier, snapshot(), study, unchanged(), EvidenceWorkspace
-
-### Community 356 - "Reference rating: reviewed ratings for the VEE cohort"
-Cohesion: 0.40
-Nodes (5): 1. Cases, packets and the review page (no outcome information), 2. Proposals (outside the application), 3. The review sheet, 4. Import, validate, coverage, Reference rating: reviewed ratings for the VEE cohort
 
 ### Community 357 - "Part 12. Experiments beside the product"
 Cohesion: 0.67
@@ -1805,48 +1772,36 @@ Nodes (3): 4.1 Layers, 4.2 Projects, sidecars and schema versions, Part 4. How t
 Cohesion: 0.40
 Nodes (5): Acceptance, Decisions, Goals and non-goals, SMAA-2: sampled acceptability under stated uncertainty, Verification plan
 
-### Community 362 - "on"
-Cohesion: 0.29
-Nodes (7): on, pull_request, push, schedule, workflow_dispatch, branches, cron
+### Community 380 - "test_panel.py"
+Cohesion: 0.09
+Nodes (28): NameGuard, add(), walk(), normalize(), NameGuardV2, within_two(), generated(), scratch_panels() (+20 more)
 
-### Community 364 - "SortingClass"
-Cohesion: 0.40
-Nodes (3): change(), SortingClass, sorting_classes()
+### Community 381 - "test_harness.py"
+Cohesion: 0.11
+Nodes (15): Candidate, run_model(), weighted_ap(), invented(), Spy, test_majority_never_flags_and_has_prevalence_ap(), test_models_learn_the_planted_signal(), test_nested_cv_never_scores_a_training_founder_and_test_folds_partition() (+7 more)
 
-### Community 365 - "main"
-Cohesion: 0.29
-Nodes (3): main(), _show_version(), configure_streams()
-
-### Community 373 - "evaluate"
-Cohesion: 0.06
-Nodes (13): _consistency_table(), _DefaultRunGroup, _estimate(), evaluate(), feasibility_check(), _fraction(), _print_acceptability(), _print_break_even() (+5 more)
-
-### Community 380 - "test_v2.py"
-Cohesion: 0.08
-Nodes (32): NameGuard, add(), walk(), normalize(), NameGuardV2, within_two(), generated(), scratch_panels() (+24 more)
-
-### Community 386 - "results_service.py"
-Cohesion: 0.05
-Nodes (52): from_mcda_error(), AhpAnalysisRecord, AnalysisExportDocument, AnalysisExportDocumentV2, AnalysisPresentation, AnalysisRecord, CriterionContext, PrometheeAnalysisRecord (+44 more)
+### Community 386 - "app.py"
+Cohesion: 0.03
+Nodes (79): ProposalBodyLimit, AhpAnalysisRecord, AnalysisExportDocument, AnalysisExportDocumentV2, AnalysisRecord, CriterionContext, PrometheeAnalysisRecord, RecordEnvelopeV2 (+71 more)
 
 ## Knowledge Gaps
-- **211 isolated node(s):** `mcda-studio`, `Two tasks with positional labels level_1..level_n`, `Byte identity of 969 historical outputs`, `Explicit cross-site check (CROSS_ORIGIN_REFUSED)`, `Release 0.1.0 (17 Nov 2026)` (+206 more)
+- **211 isolated node(s):** `mcda-studio`, `Two tasks with positional labels level_1..level_n`, `Local registry JSON (sources, model cards, human dossier)`, `Model-card digest canonical encoding`, `jev backend (TypeSafe System One)` (+206 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4322 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **33 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **42 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Capability` connect `api` to `types.ts`, `domain/validation.py`, `AnalysisConfiguration`, `services/__init__.py`?**
-  _High betweenness centrality (0.198) - this node is a cross-community bridge._
+- **Why does `Capability` connect `fixture.ts` to `types.ts`, `Project`, `ValidationFailed`?**
+  _High betweenness centrality (0.208) - this node is a cross-community bridge._
 - **Are the 393 inferred relationships involving `Project` (e.g. with `build_project()` and `build()`) actually correct?**
   _`Project` has 393 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `mcda-studio`, `Two tasks with positional labels level_1..level_n`, `Byte identity of 969 historical outputs` to the rest of the system?**
+- **What connects `mcda-studio`, `Two tasks with positional labels level_1..level_n`, `Local registry JSON (sources, model cards, human dossier)` to the rest of the system?**
   _211 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `types.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.0142084385142445 - nodes in this community are weakly interconnected._
-- **Why does `Project` connect `Project` to `test_feasibility_reference.py`, `results_service.py`, `builders.py`, `explanation.py`, `library_backup.py`, `replay_v23.py`, `CellUncertainty`, `test_api_method_seam.py`, `cli.py`, `comparison_oracle.py`, `evidence.py`, `replay_demo.py`, `decision_impact_service.py`, `DomainModel`, `screening_report_service.py`, `domain/validation.py`, `services/__init__.py`, `test_promethee.py`, `flat_project`, `model_comparison_service.py`, `test_api_smaa.py`, `test_ahp_reference.py`, `Issue`, `io`, `QualitativeValueFunction`, `Proxy Criterion Tests`, `AnalysisConfiguration`, `smaa/engine.py`, `tiny_project`, `Library Lock & Windows Support`, `reference_rating_service.py`, `ModelEditError`, `_router`, `test_ahp.py`, `set_requirements`, `test_nz_deeptech_vc_reference.py`, `LinearValueFunction`, `test_api_ahp.py`, `external_proposals.py`, `test_smaa.py`, `test_feasibility.py`, `DerivedModel`, `starter_template_service.py`, `Design`, `proposal_service.py`, `proposals.py`, `supplier_qualification/build.py`, `argparse`, `model_comparisons.py`, `test calibration service cluster`, `methods/tradeoff.py`, `elicitation_service.py`, `judgement_aids_service.py`, `.load`, `SidecarModel`, `McdaError`, `test_api_promethee.py`, `json`, `set_promethee_model`, `ProjectLoadError`, `project_service.py`, `test_nz_first_round_retrospective.py`, `SmaaModel`, `test api editing cluster`?**
-  _High betweenness centrality (0.094) - this node is a cross-community bridge._
+  _Cohesion score 0.014111973903485444 - nodes in this community are weakly interconnected._
+- **Why does `Implementation notes` connect `Project` to `app.py`, `fixture.ts`, `domain/validation.py`, `ValidationFailed`, `project_service.py`, `Method seam`?**
+  _High betweenness centrality (0.093) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `DomainModel` (e.g. with `Precise mapping gaps` and `_export_size()`) actually correct?**
   _`DomainModel` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `Live model canvas: first implementation specification` be split into smaller, more focused modules?**
