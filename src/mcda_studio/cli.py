@@ -1837,6 +1837,9 @@ def sensitivity(
         lo, hi = r.ranking_stable_range
         table.add_row(r.node_id, f"{r.base_weight:.4f}", up, dn, f"[{lo:.4f}, {hi:.4f}]")
     console.print(table)
+    for r in results:
+        for d in r.diagnostics:
+            console.print(f"[dim]{escape(r.node_name)}: {escape(d.message)}[/dim]")
     first = results[0] if results else None
     if not all_nodes and isinstance(first, SortingSensitivityResult):
         names = {c.class_id: c.name for c in first.classes}

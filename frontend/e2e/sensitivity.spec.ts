@@ -192,3 +192,29 @@ test("hiding an alternative changes the chart only, and the view works on a narr
   await expect(saveState(page)).toHaveText("All changes saved");
   await request.delete(`/api/projects/${p.id}`);
 });
+
+test("a tie that a zero-weight criterion breaks is not shown as an unchanged ranking", async ({ page, request }, testInfo) => {
+  const p = readJson(resolve(REPO, "examples/supplier_selection/project.json")) as Project;
+  p.id = "sensitivity-tie-at-zero"; p.title = "Tie at weight zero";
+  // Two alternatives that agree on everything except one criterion, which has weight 0.
+  const [first, second] = p.alternatives;
+  const profile = p.weight_profiles[0];
+  const leaf = p.criteria.find((c) => c.id === "unit_price");
+  if (!first || !second || !profile || !leaf) throw new Error("the supplier example must have these");
+  for (const cell of p.performances.filter((c) => c.alternative_id === second.id && c.criterion_id !== leaf.id)) {
+    cell.value = p.performances.find((c) => c.alternative_id === first.id && c.criterion_id === cell.criterion_id)?.value ?? cell.value;
+  }
+  profile.judgements[leaf.id] = 0;
+  expect((await request.post("/api/projects/import", { data: p })).status()).toBe(201);
+  const sweep = await engineSweep(page, p, leaf.id);
+  expect(sweep.base_weight).toBe(0);
+  expect(sweep.ranking_stable_range).toEqual([0, 0]);
+
+  await page.goto(`/#/p/${p.id}`); await openTab(page, "Sensitivity");
+  await page.getByLabel("Show unweighted criteria").check();
+  await pick(page, leaf.id);
+  await expect(page.getByText("alternatives are tied at the baseline weight of 0 and separate at any higher weight")).toBeVisible();
+  const intervals = page.getByLabel("Stability intervals");
+  await expect(intervals).toContainText("a single point (0.000): alternatives tied at the baseline weight separate at any other");
+  await intervals.screenshot({ path: testInfo.outputPath("tie.png") });
+});

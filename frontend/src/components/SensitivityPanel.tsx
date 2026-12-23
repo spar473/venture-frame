@@ -48,7 +48,7 @@ function Stability({ result, names }: { result: SensitivityResult; names: Map<st
     <dd>{fmt(wlo, 3)} – {fmt(whi, 3)}{wlo <= 0 && whi >= 1 && " (the whole range)"}</dd>
     <dt>Full ranking unchanged over</dt>
     <dd>{zero
-      ? <>a single point ({fmt(rlo, 3)}): the baseline sits exactly on a crossover, where alternatives are tied</>
+      ? <>a single point ({fmt(rlo, 3)}): alternatives tied at the baseline weight separate at any other</>
       : <>{fmt(rlo, 3)} – {fmt(rhi, 3)}</>}</dd>
     <dt>First winner change below baseline</dt>
     <dd>{result.first_winner_change_down

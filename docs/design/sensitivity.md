@@ -68,9 +68,13 @@ sequence can stay the same while a tie forms.
 ## 4. Stability intervals
 
 * *Winner unchanged over* — the range around the baseline in which the top alternative holds.
+  When several share first place at the baseline, this follows the one listed first in the project, so
+  their tie can break inside the range; the probe compares the whole set at rank one.
 * *Full ranking unchanged over* — the range in which the complete order holds. If the baseline sits
   exactly on a crossover this is a single point, and the view says so rather than printing an empty
-  interval.
+  interval. The same holds at a baseline of 0 when alternatives tied there separate at any higher
+  weight: nobody swaps places, so there is no crossover, but the ranks change
+  (`BASELINE_TIE_SEPARATES`).
 * *First winner change above / below baseline* — the nearest weight in each direction at which the
   leader changes, or "none in this direction".
 

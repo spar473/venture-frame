@@ -177,7 +177,16 @@ def weight_sensitivity(
     on_breakpoint = any(abs(b - base) <= _EPS for b in breakpoints)
     below = [b for b in breakpoints if b < base - _EPS]
     above = [b for b in breakpoints if b > base + _EPS]
-    stable = (base, base) if on_breakpoint else (max(below, default=0.0), min(above, default=1.0))
+    # At a baseline of 0 a tie can separate without a crossover: nobody led on the other side.
+    # At a larger baseline, a tie that separates is a crossover there.
+    tie_separates = base <= _EPS and any(
+        abs(v0[i] - v0[k]) <= _EPS < abs(v1[i] - v1[k]) for i in range(n) for k in range(i)
+    )
+    stable = (
+        (base, base)
+        if on_breakpoint or tie_separates
+        else (max(below, default=0.0), min(above, default=1.0))
+    )
     winner_stable = (down.weight if down else 0.0, up.weight if up else 1.0)
 
     diagnostics: list[Issue] = []
@@ -187,6 +196,15 @@ def weight_sensitivity(
                 severity=Severity.WARNING,
                 code="BASELINE_ON_CROSSOVER",
                 message="baseline weight is exactly at a crossover: alternatives are tied there",
+            )
+        )
+    if tie_separates:
+        diagnostics.append(
+            Issue(
+                severity=Severity.WARNING,
+                code="BASELINE_TIE_SEPARATES",
+                message="alternatives are tied at the baseline weight of 0 and separate at any "
+                "higher weight",
             )
         )
     return SensitivityResult(
