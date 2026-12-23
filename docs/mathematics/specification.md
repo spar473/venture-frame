@@ -94,8 +94,10 @@ interval over which the full ranking, and the winner, are unchanged. When `λ_k 
 tied there separate as `t` rises (`D_ab(0) = 0`, `D_ab(1) ≠ 0`), there is no crossover, but the ranks
 change at once, so the interval for the full ranking is the single point 0.
 
-**Winner change** is found by evaluating the leader on each interval between consecutive
-crossovers (rankings are constant inside an interval), then walking away from the baseline.
+**Winner change** is found by evaluating who is at rank one on each interval between consecutive
+crossovers (rankings are constant inside an interval), then walking away from the baseline. The winner
+is everyone at rank one: when several share first place at the baseline, the winner changes as soon as
+any of them drops out, whatever order the project lists them in.
 
 ## 6. Scenarios
 

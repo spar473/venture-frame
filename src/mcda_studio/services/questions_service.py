@@ -22,6 +22,7 @@ from mcda_studio.methods.mavt.measurement_range import (
     MeasurementRangeResult,
     assess_measurement_range,
 )
+from mcda_studio.methods.mavt.sensitivity import first_place_lost
 from mcda_studio.services import (
     analysis_service,
     comparison_service,
@@ -231,10 +232,8 @@ def open_questions(
             for sensitivity in sensitivities:
                 if sensitivity.node_id not in eligible:
                     continue
-                for change in (
-                    sensitivity.first_winner_change_down,
-                    sensitivity.first_winner_change_up,
-                ):
+                leader = sensitivity.baseline_ranking[0]
+                for change in first_place_lost(sensitivity, leader):
                     if change is None:
                         continue
                     questions.append(

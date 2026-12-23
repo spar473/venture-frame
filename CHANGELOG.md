@@ -3,7 +3,7 @@
 ## Unreleased
 
 Fixes from a review of `v0.1.1`. No value, rank, class or stored schema changes, and no pinned
-portable-output hash changes. One sensitivity result changes (#100).
+portable-output hash changes. Two sensitivity results change when alternatives tie (#100, #101).
 
 ### Case 2 headline wording (#76)
 
@@ -240,6 +240,15 @@ portable-output hash changes. One sensitivity result changes (#100).
   single point 0 and a `BASELINE_TIE_SEPARATES` message, in the app, the CLI and the API.
 - This changes a reported result, with the owner's approval; the specification (§5) states the rule.
   Scores, ranks, crossovers and winner changes are the same. No shipped example is affected.
+
+### Sensitivity: joint leaders (#101)
+
+- "Winner unchanged over" and the first winner changes now follow everyone in first place. They followed
+  whichever joint leader the project lists first, so a tie for first that breaks at once could read as
+  "the whole range", depending on that order. The probe already compared everyone in first place.
+- This changes a reported result, with the owner's approval; the specification (§5) states the rule.
+  Results with a single leader are the same, and no shipped example is affected. Break-even weights and
+  Open Questions ask when one named leader stops being first, and are unchanged.
 
 ## 0.1.1 — 20 December 2026
 

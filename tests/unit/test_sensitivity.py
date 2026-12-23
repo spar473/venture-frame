@@ -16,6 +16,7 @@ from mcda_studio.methods.mavt.aggregation import evaluate_mavt, prepare_mavt
 from mcda_studio.methods.mavt.sensitivity import (
     _global_with,
     compare_scenarios,
+    first_place_lost,
     sensitivity_all,
     weight_sensitivity,
 )
@@ -239,9 +240,41 @@ def test_a_tie_at_weight_zero_that_lasts_or_no_tie_keeps_the_whole_range() -> No
         assert res.ranking_stable_range == (0.0, 1.0) and res.diagnostics == []
 
 
-def _exact_stable_range(values: list[list[int]], ratings: list[int]) -> tuple[Fraction, Fraction]:
+@pytest.mark.parametrize("ahead", ["a0", "a1"])
+def test_joint_leaders_that_separate_are_not_an_unchanged_winner(ahead: str) -> None:
+    """Whichever of the two is listed first, first place changes as soon as the weight rises."""
+    gains = {"a0": [0.8, 0.2], "a1": [0.2, 0.8]}[ahead]
+    p = flat_project([[gains[0], 0.5], [gains[1], 0.5], [0.0, 0.1]], [0.0, 100.0])
+    res = weight_sensitivity(p, None, "c0")
+    assert res.winner_stable_range == res.ranking_stable_range == (0.0, 0.0)
+    assert res.first_winner_change_down is None
+    up = res.first_winner_change_up
+    assert up is not None and up.weight == 0.0
+    assert (up.from_winner, up.to_winner) == ({"a0": "a1", "a1": "a0"}[ahead], ahead)
+
+
+def test_joint_leaders_on_a_crossover_change_first_place_both_ways() -> None:
+    """A leads above the baseline and B below it, so neither direction keeps both in first place.
+    Break-even weights still say when the named leader, A, stops being first: only below."""
+    p = flat_project([[0.8, 0.2], [0.2, 0.8], [0.9, 0.0]], [50.0, 50.0])
+    res = weight_sensitivity(p, None, "c0")
+    assert res.winner_stable_range == (0.5, 0.5)
+    down, up = res.first_winner_change_down, res.first_winner_change_up
+    assert down is not None and up is not None and down.weight == up.weight == 0.5
+    assert (down.from_winner, down.to_winner) == ("a0", "a1")
+    assert (up.from_winner, up.to_winner) == ("a1", "a0")
+    lost_below, lost_above = first_place_lost(res, "a0")
+    assert lost_below == down
+    assert lost_above is not None and lost_above.to_winner == "a2"  # C overtakes A at 2/3
+    assert lost_above.weight == pytest.approx(2 / 3, abs=1e-12)
+
+
+def _exact_stable_range(
+    values: list[list[int]], ratings: list[int], first_place_only: bool = False
+) -> tuple[Fraction, Fraction]:
     """Oracle in exact fractions, sharing no engine code: walk away from the baseline over every
-    weight at which some pair is equal, and stop where the competition ranks first differ."""
+    weight at which some pair is equal, and stop where the competition ranks (or, for first place
+    only, who holds rank one) first differ."""
     rest = sum(ratings[1:])
     base = Fraction(ratings[0], sum(ratings))
     zero = [Fraction(sum(r * v for r, v in zip(ratings[1:], row[1:], strict=True)), rest)
@@ -250,7 +283,8 @@ def _exact_stable_range(values: list[list[int]], ratings: list[int]) -> tuple[Fr
 
     def ranks(t: Fraction) -> list[int]:
         v = [a + t * (b - a) for a, b in zip(zero, one, strict=True)]
-        return [1 + sum(other > x for other in v) for x in v]
+        found = [1 + sum(other > x for other in v) for x in v]
+        return [int(r == 1) for r in found] if first_place_only else found
 
     roots = {Fraction(0), Fraction(1)}
     for i in range(len(values)):
@@ -276,7 +310,7 @@ def _exact_stable_range(values: list[list[int]], ratings: list[int]) -> tuple[Fr
 def test_the_stable_range_matches_an_exact_oracle_on_random_ties() -> None:
     """Coarse whole-number inputs, so ties at the baseline are common; a quarter start at zero."""
     rng = random.Random(20261223)
-    single = 0
+    single = joint = 0
     for _ in range(400):
         n_alt, n_crit = rng.randint(2, 5), rng.randint(2, 4)
         values = [[rng.randint(0, 4) for _ in range(n_crit)] for _ in range(n_alt)]
@@ -293,7 +327,13 @@ def test_the_stable_range_matches_an_exact_oracle_on_random_ties() -> None:
             pytest.approx(float(hi), abs=1e-12),
         ), (values, ratings)
         single += lo == hi == 0
-    assert single >= 20  # the case this guards is really exercised
+        lo, hi = _exact_stable_range(values, ratings, first_place_only=True)
+        assert res.winner_stable_range == (
+            pytest.approx(float(lo), abs=1e-12),
+            pytest.approx(float(hi), abs=1e-12),
+        ), (values, ratings)
+        joint += lo == hi
+    assert single >= 20 and joint >= 20  # the cases this guards are really exercised
 
 
 @pytest.mark.parametrize("ratings", [[453.0, 0.015625], [1e6, 1.0], [1.0, 1e-9, 1e-9]])
