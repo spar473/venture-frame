@@ -245,11 +245,11 @@ def _contributions_not_shown(
     for profile, summary in readings:
         if summary.status == "available":
             continue
-        codes = set(summary.issue_codes)
+        # Any other reason is already stated, per profile, in the Snapshot above.
         reason = (
             "they need a full ranking, and some ratings in this project are unknown."
-            if codes == {"MISSING_MEASUREMENT"}
-            else summary.reason
+            if set(summary.issue_codes) == {"MISSING_MEASUREMENT"}
+            else "they need a full ranking, and it is unavailable (see Snapshot)."
         )
         by_reason.setdefault(reason, []).append(profile.name)
     return [
