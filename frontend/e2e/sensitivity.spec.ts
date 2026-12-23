@@ -218,3 +218,19 @@ test("a tie that a zero-weight criterion breaks is not shown as an unchanged ran
   await expect(intervals).toContainText("a single point (0.000): alternatives tied at the baseline weight separate at any other");
   await intervals.screenshot({ path: testInfo.outputPath("tie.png") });
 });
+
+test("joint leaders whose tie breaks are not shown as an unchanged winner", async ({ page, request }, testInfo) => {
+  const p = readJson(resolve(REPO, "tests/fixtures/tied_project.json")) as Project;
+  p.id = "sensitivity-joint-leaders"; p.title = "Joint leaders";
+  expect((await request.post("/api/projects/import", { data: p })).status()).toBe(201);
+  const sweep = await engineSweep(page, p, "c0");
+  expect(sweep.winner_stable_range).toEqual([sweep.base_weight, sweep.base_weight]);
+  const { first_winner_change_down: down, first_winner_change_up: up } = sweep;
+  if (!down || !up) throw new Error("first place must change both ways");
+  await page.goto(`/#/p/${p.id}`); await openTab(page, "Sensitivity");
+  await pick(page, "c0");
+  const intervals = page.getByLabel("Stability intervals");
+  await expect(intervals).toContainText(`a single point (${sweep.base_weight.toFixed(3)}): joint leaders at the baseline weight separate at any other`);
+  await expect(intervals).not.toContainText("none in this direction");
+  await intervals.screenshot({ path: testInfo.outputPath("joint.png") });
+});

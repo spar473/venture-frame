@@ -348,7 +348,7 @@ B4_BACKEND = [
     Mutation(
         "S4 a pairwise swap below the leader is reported as a winner change",
         "src/mcda_studio/methods/mavt/sensitivity.py",
-        "        if lo >= base - _EPS and who != base_winner:",
+        "        if lo >= base - _EPS and not unchanged(who):",
         "        if lo >= base - _EPS:",
     ),
     Mutation(
@@ -4555,8 +4555,8 @@ BREAK_EVEN_BACKEND = [
     Mutation("BREAK_EVEN a threshold's share ignores the parent's share", BE_SERVICE,
              "                share=t * parent_share,", "                share=t,"),
     Mutation("BREAK_EVEN below and above swapped", BE_SERVICE,
-             "        down = threshold(result.first_winner_change_down)\n        up = threshold(result.first_winner_change_up)",
-             "        down = threshold(result.first_winner_change_up)\n        up = threshold(result.first_winner_change_down)"),
+             "        down = threshold(below)\n        up = threshold(above)",
+             "        down = threshold(above)\n        up = threshold(below)"),
     Mutation("BREAK_EVEN the nearest challenger is the farthest", BE_SERVICE,
              "    nearest = challengers[0] if challengers else None",
              "    nearest = challengers[-1] if challengers else None"),

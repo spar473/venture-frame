@@ -25,7 +25,7 @@ from mcda_studio.domain.preferences import AnalysisConfiguration
 from mcda_studio.domain.project import Project
 from mcda_studio.methods.mavt.aggregation import ordered_indices, overall_values, prepare_mavt
 from mcda_studio.methods.mavt.break_even import nearest_shift
-from mcda_studio.methods.mavt.sensitivity import weight_sensitivity
+from mcda_studio.methods.mavt.sensitivity import first_place_lost, weight_sensitivity
 from mcda_studio.methods.mavt.weighting import path_shares
 from mcda_studio.methods.sorting.classes import class_index, lower_boundaries
 
@@ -132,8 +132,10 @@ def break_even(project: Project, configuration: AnalysisConfiguration | None = N
                 new_leader=change.to_winner,  # type: ignore[attr-defined]
             )
 
-        down = threshold(result.first_winner_change_down)
-        up = threshold(result.first_winner_change_up)
+        # The sentences are about this leader, so a tie it wins is not a change.
+        below, above = first_place_lost(result, leader)
+        down = threshold(below)
+        up = threshold(above)
         lead_name = alt_names[leader]
         if down and up:
             sentence = (

@@ -45,7 +45,9 @@ function Stability({ result, names }: { result: SensitivityResult; names: Map<st
   const zero = rhi - rlo < 1e-12;
   return <dl className="stability" aria-label="Stability intervals">
     <dt>Winner unchanged over</dt>
-    <dd>{fmt(wlo, 3)} – {fmt(whi, 3)}{wlo <= 0 && whi >= 1 && " (the whole range)"}</dd>
+    <dd>{whi - wlo < 1e-12
+      ? <>a single point ({fmt(wlo, 3)}): joint leaders at the baseline weight separate at any other</>
+      : <>{fmt(wlo, 3)} – {fmt(whi, 3)}{wlo <= 0 && whi >= 1 && " (the whole range)"}</>}</dd>
     <dt>Full ranking unchanged over</dt>
     <dd>{zero
       ? <>a single point ({fmt(rlo, 3)}): alternatives tied at the baseline weight separate at any other</>

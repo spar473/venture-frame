@@ -12,6 +12,7 @@ endpoints t=0 and t=1; no grid search or iteration is needed (tests cross-check 
 """
 
 import math
+from collections.abc import Callable
 
 import numpy as np
 from numpy.typing import NDArray
@@ -92,6 +93,58 @@ def _dedupe(points: list[float]) -> list[float]:
     return out
 
 
+#: An interval of the varied weight and who shares first place inside it, in baseline order.
+_Lead = tuple[float, float, list[str]]
+
+
+def _lead_intervals(
+    ids: list[str], v0: NDArray[np.float64], v1: NDArray[np.float64], breakpoints: list[float]
+) -> list[_Lead]:
+    """First place on each interval between breakpoints (rankings are constant inside one)."""
+    edges = [0.0, *breakpoints, 1.0]
+    out: list[_Lead] = []
+    for lo, hi in zip(edges[:-1], edges[1:], strict=True):
+        v = v0 + (lo + hi) / 2 * (v1 - v0)
+        best = max(v)
+        out.append((lo, hi, [a for a, x in zip(ids, v, strict=True) if x >= best - _EPS]))
+    return out
+
+
+def _first_changes(
+    leads: list[_Lead], base: float, unchanged: Callable[[list[str]], bool]
+) -> tuple[tuple[float, list[str]] | None, tuple[float, list[str]] | None]:
+    """Nearest weight below and above the baseline past which ``unchanged`` fails, and who leads
+    there."""
+    down = up = None
+    for lo, _hi, who in leads:
+        if lo >= base - _EPS and not unchanged(who):
+            up = (lo, who)
+            break
+    for _lo, hi, who in reversed(leads):
+        if hi <= base + _EPS and not unchanged(who):
+            down = (hi, who)
+            break
+    return down, up
+
+
+def first_place_lost(
+    result: SensitivityResult, alternative_id: str
+) -> tuple[WinnerChange | None, WinnerChange | None]:
+    """Where one baseline leader stops being first, below and above the baseline.
+
+    With a single leader these are the result's first winner changes. With joint leaders those
+    also count the tie between them breaking, while this follows ``alternative_id`` alone.
+    """
+    ids = result.baseline_ranking
+    v0, v1 = (np.array([result.values[a][end] for a in ids], dtype=float) for end in (0, -1))
+    leads = _lead_intervals(ids, v0, v1, result.rank_change_points)
+    down, up = (
+        found and WinnerChange(weight=found[0], from_winner=alternative_id, to_winner=found[1][0])
+        for found in _first_changes(leads, result.base_weight, lambda who: alternative_id in who)
+    )
+    return down, up
+
+
 def weight_sensitivity(
     project: Project,
     configuration: AnalysisConfiguration | None,
@@ -149,30 +202,18 @@ def weight_sensitivity(
     crossovers.sort(key=lambda c: c.weight)
     breakpoints = _dedupe([c.weight for c in crossovers])
 
-    # winner of each interval between breakpoints (rankings are constant inside an interval)
-    edges = [0.0, *breakpoints, 1.0]
-    intervals = list(zip(edges[:-1], edges[1:], strict=True))
-    rank_pos = {a: r for r, a in enumerate(baseline_ranking)}
+    # The winner is everyone at rank one: a tie for first place that breaks is a winner change.
+    winners = [alts[i] for i in baseline_order if v_base[i] >= v_base[baseline_order[0]] - _EPS]
+    leads = _lead_intervals(baseline_ranking, v0[baseline_order], v1[baseline_order], breakpoints)
 
-    def leader(t: float) -> str:
-        v = v0 + t * (v1 - v0)
-        best = max(v)
-        tied = [alts[i] for i in range(n) if v[i] >= best - _EPS]
-        return min(tied, key=lambda a: rank_pos[a])
+    def winner_change(found: tuple[float, list[str]] | None) -> WinnerChange | None:
+        if found is None:
+            return None
+        weight, who = found
+        dropped = [a for a in winners if a not in who]
+        return WinnerChange(weight=weight, from_winner=(dropped or winners)[0], to_winner=who[0])
 
-    leaders = [leader((lo + hi) / 2) for lo, hi in intervals]
-    base_winner = baseline_ranking[0]
-
-    up: WinnerChange | None = None
-    for (lo, _hi), who in zip(intervals, leaders, strict=True):
-        if lo >= base - _EPS and who != base_winner:
-            up = WinnerChange(weight=lo, from_winner=base_winner, to_winner=who)
-            break
-    down: WinnerChange | None = None
-    for (_lo, hi), who in reversed(list(zip(intervals, leaders, strict=True))):
-        if hi <= base + _EPS and who != base_winner:
-            down = WinnerChange(weight=hi, from_winner=base_winner, to_winner=who)
-            break
+    down, up = map(winner_change, _first_changes(leads, base, lambda who: who == winners))
 
     on_breakpoint = any(abs(b - base) <= _EPS for b in breakpoints)
     below = [b for b in breakpoints if b < base - _EPS]
