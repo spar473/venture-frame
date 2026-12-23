@@ -286,6 +286,15 @@ portable-output hash changes. Sensitivity results change when alternatives tie (
   it says that no criterion adds to it.
 - The six published Velocity memos are regenerated: each gains that one sentence. No number changes.
 
+### Memos: the evidence legend uses the tags' names (#106)
+
+- The legend under a memo's ratings said "Verified", "Self-reported" and "Unreviewed" where the tags
+  say "Independent source", "Company-reported" and "Unreviewed draft". It now takes its names from the
+  tags. "Verified" could suggest that the facts had been checked; the tag means only that a person
+  accepted an independent source.
+- All 14 published memos are regenerated: only those three names change. No rating, tag or number
+  changes.
+
 ## 0.1.1 — 20 December 2026
 
 ### Post-release fixes and documentation

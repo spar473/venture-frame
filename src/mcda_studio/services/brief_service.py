@@ -66,6 +66,16 @@ TAG_TEXT = {
     "differs": "Differs from review",
     "unknown": "Unknown",
 }
+#: What each tag means, in the order the legend prints them. The legend names a tag with
+#: ``BriefWording.tag_text``, the same words the tag itself carries.
+TAG_MEANING = {
+    "independent": "a person accepted an independent source",
+    "self_reported": "a person accepted the company's own statement",
+    "judgement": "the rater's reading where public evidence is thin",
+    "unreviewed": "no person has reviewed the claim yet",
+    "unknown": "no rating",
+    "differs": "a person's review settled on another value",
+}
 #: The analyst assessment fields a project may keep in ``alternative.metadata["screening"]``.
 ASSESSMENT = {
     "thesis": "Thesis",
@@ -518,17 +528,14 @@ def alternative_brief(
                 table_rows,
             )
         )
+    legend = ", ".join(
+        f"{_e(words.tag_text(tag))} ({meaning})"
+        for tag, meaning in TAG_MEANING.items()
+        if tag != "differs" or tag in tags  # rare, so explained only where it appears
+    )
     body.append(
-        '<p class="muted">Weights are shares of the total under each profile. Evidence: Verified '
-        "(a person accepted an independent source), Self-reported (a person accepted the "
-        "company's own statement), Judgement (the rater's reading where public evidence is "
-        "thin), Unreviewed (no person has reviewed the claim yet), Unknown (no rating)"
-        + (
-            f", {_e(words.tag_text('differs'))} (a person's review settled on another value)"
-            if "differs" in tags
-            else ""
-        )
-        + ".</p>"
+        '<p class="muted">Weights are shares of the total under each profile. Evidence: '
+        f"{legend}.</p>"
     )
 
     # 4. Risks and what would change the reading
