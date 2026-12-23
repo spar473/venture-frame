@@ -82,7 +82,9 @@ Undefined (raises `SensitivityError`) when `k` has no siblings or `λ_k = 1`.
 `D_ab(t) = V_a(t) − V_b(t)`. Its root is therefore closed-form from the endpoints:
 
 `t* = D_ab(0) / (D_ab(0) − D_ab(1))`, reported when `D_ab(0)` and `D_ab(1)` have strictly opposite
-signs and `0 < t* < 1`.
+signs and `0 < t* < 1`. A pair that §4 ties at the baseline (`|V_a(λ_k) − V_b(λ_k)| ≤ 1e‑12`) crosses
+at `λ_k` itself: for nearly parallel lines, rounding moves the calculated root much further than it
+moves the values, so the values decide.
 
 No grid search or iteration is involved; tests cross-check against `scipy.optimize.brentq` on an
 independent evaluation path. The sweep grid (default 101 points, always including the baseline
@@ -90,14 +92,17 @@ weight) is only for plotting.
 
 **Reported:** values and rankings per grid point; all crossovers (with who leads before and after);
 rank-change points; first winner change when raising and when lowering the weight; the weight
-interval over which the full ranking, and the winner, are unchanged. When `λ_k = 0` and alternatives
-tied there separate as `t` rises (`D_ab(0) = 0`, `D_ab(1) ≠ 0`), there is no crossover, but the ranks
-change at once, so the interval for the full ranking is the single point 0.
+interval over which the full ranking, and the winner, are unchanged. A pair tied at the baseline ends
+the interval there on each side where it separates. When `λ_k = 0` and alternatives tied there
+separate as `t` rises (`D_ab(0) = 0`, `D_ab(1) ≠ 0`), there is no crossover, but the ranks change at
+once, so the interval for the full ranking is the single point 0.
 
-**Winner change** is found by evaluating who is at rank one on each interval between consecutive
-crossovers (rankings are constant inside an interval), then walking away from the baseline. The winner
-is everyone at rank one: when several share first place at the baseline, the winner changes as soon as
-any of them drops out, whatever order the project lists them in.
+**Winner change** is the nearest weight in each direction at which another alternative gets ahead of
+one at rank one at the baseline: the baseline itself if the two are tied there and separate on that
+side, otherwise their crossover. Where several get ahead at one point, the one named is the first to
+lead by more than the `1e‑12` tolerance as the weight moves on. The winner is everyone at rank one:
+when several share first place at the baseline, the winner changes as soon as any of them drops out,
+whatever order the project lists them in.
 
 ## 6. Scenarios
 

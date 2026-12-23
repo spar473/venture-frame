@@ -18,6 +18,7 @@ from mcda_studio.methods.mavt.sensitivity import (
     compare_scenarios,
     first_place_lost,
     sensitivity_all,
+    sensitivity_probe,
     weight_sensitivity,
 )
 from mcda_studio.services import analysis_service as svc
@@ -269,6 +270,101 @@ def test_joint_leaders_on_a_crossover_change_first_place_both_ways() -> None:
     assert lost_above.weight == pytest.approx(2 / 3, abs=1e-12)
 
 
+@pytest.mark.parametrize("first", [0, 1])
+def test_a_swap_between_near_identical_scores_at_the_baseline_is_not_missed(first: int) -> None:
+    """The two tie exactly at weight 1/3: 30 x 0.000036 = 60 x 0.000018. Their lines are so close to
+    parallel that rounding puts the calculated crossing 1.4e-12 away from the baseline."""
+    rows = [[0.702074, 0.731718], [0.702038, 0.731736]]
+    p = flat_project([rows[first], rows[1 - first]], [30.0, 60.0])
+    res = weight_sensitivity(p, None, "c0")
+    base = res.base_weight
+    assert [c.weight for c in res.crossovers] == res.rank_change_points == [base]
+    assert res.winner_stable_range == res.ranking_stable_range == (base, base)
+    assert [d.code for d in res.diagnostics] == ["BASELINE_ON_CROSSOVER"]
+    ahead_above, ahead_below = f"a{first}", f"a{1 - first}"
+    down, up = res.first_winner_change_down, res.first_winner_change_up
+    assert down is not None and up is not None and down.weight == up.weight == base
+    assert (down.from_winner, down.to_winner) == (ahead_above, ahead_below)
+    assert (up.from_winner, up.to_winner) == (ahead_below, ahead_above)
+    # Each named leader is beaten on one side only.
+    assert first_place_lost(res, ahead_above) == (down, None)
+    assert first_place_lost(res, ahead_below) == (None, up)
+
+
+def test_when_several_pass_at_once_the_highest_one_after_is_named() -> None:
+    """All three tie at 0.5; the steepest line leads above it and the flattest below."""
+    p = flat_project([[0.6, 0.4], [0.5, 0.5], [0.8, 0.2]], [50.0, 50.0])
+    res = weight_sensitivity(p, None, "c0")
+    down, up = res.first_winner_change_down, res.first_winner_change_up
+    assert down is not None and up is not None and down.weight == up.weight == 0.5
+    assert (down.to_winner, up.to_winner) == ("a1", "a2")
+    assert first_place_lost(res, "a0") == (
+        down.model_copy(update={"from_winner": "a0"}),
+        up.model_copy(update={"from_winner": "a0"}),
+    )
+    # Two alternatives pass each of these at once.
+    assert first_place_lost(res, "a1") == (None, up.model_copy(update={"from_winner": "a1"}))
+    assert first_place_lost(res, "a2") == (down.model_copy(update={"from_winner": "a2"}), None)
+
+
+def test_near_identical_scores_that_meet_away_from_the_baseline_name_the_real_leader() -> None:
+    """All three meet exactly at 1/4, and lowering the weight past it puts the last one first.
+    Rounding spreads the three calculated crossings over 2.9e-12."""
+    rows = [[0.223381, 0.556524], [0.223399, 0.556518], [0.223351, 0.556534]]
+    res = weight_sensitivity(flat_project(rows, [20.0, 50.0]), None, "c0")
+    down = res.first_winner_change_down
+    assert down is not None and down.weight == pytest.approx(0.25, abs=1e-9)
+    assert (down.from_winner, down.to_winner) == ("a1", "a2")
+
+
+def test_a_steep_line_is_named_over_a_nearly_parallel_one_meeting_the_leader_with_it() -> None:
+    """All three meet exactly at 1/2. Just below it a2 leads; a1 is ahead of a0 only by a hair."""
+    rows = [[0.5, 0.5], [0.499995, 0.500005], [0.3, 0.7]]
+    p = flat_project(rows, [75.0, 25.0])
+    down = weight_sensitivity(p, None, "c0").first_winner_change_down
+    assert down is not None and down.weight == pytest.approx(0.5, abs=1e-10)
+    assert (down.from_winner, down.to_winner) == ("a0", "a2")
+    just_past = sensitivity_probe(p, None, "c0", down.weight - 1e-9)
+    assert [a.alternative_id for a in just_past.alternatives if a.rank == 1] == ["a2"]
+
+
+def test_a_chain_of_near_ties_names_the_alternative_that_takes_the_lead() -> None:
+    """a1 ties a0 and a0 ties a2 within the tolerance, but a1 does not tie a2. The steep a2 leads
+    just above the baseline; a0 is only a hair ahead of a1 there."""
+    rows = [[0.5, 0.5], [0.5 - 1e-6, 0.5 + 1e-6 + 1e-12], [0.7, 0.3 - 1.2e-12]]
+    p = flat_project(rows, [50.0, 50.0])
+    up = weight_sensitivity(p, None, "c0").first_winner_change_up
+    assert up is not None and (up.from_winner, up.to_winner) == ("a1", "a2")
+
+
+def test_a_gap_of_exactly_the_tolerance_is_a_tie_when_the_ranking_says_so() -> None:
+    p = flat_project([[0.152, 0.102], [0.052, 0.102000000001]], [0.0, 100.0])
+    assert [a.rank for a in sensitivity_probe(p, None, "c0", 0.0).alternatives] == [1, 1]
+    res = weight_sensitivity(p, None, "c0")
+    assert res.winner_stable_range == res.ranking_stable_range == (0.0, 0.0)
+    assert [d.code for d in res.diagnostics] == ["BASELINE_TIE_SEPARATES"]
+
+
+@pytest.mark.parametrize(
+    ("ratings", "gap", "upward"), [([1e-9, 100.0], 1e-3, True), ([100.0, 1e-5], 1e-6, False)]
+)
+def test_a_tie_at_one_end_breaks_from_a_baseline_beside_that_end(
+    ratings: list[float], gap: float, upward: bool
+) -> None:
+    """Equal at one end of the range, and still tied at a baseline just inside it: nobody swaps
+    places, but first place stops being shared as soon as the weight moves away from that end."""
+    rows = [[0.5 + gap, 0.5], [0.5, 0.5]] if upward else [[0.5, 0.5 + gap], [0.5, 0.5]]
+    res = weight_sensitivity(flat_project(rows, ratings), None, "c0")
+    base = res.base_weight
+    assert 0.0 < base < 1.0 and res.crossovers == []
+    expected = (0.0, base) if upward else (base, 1.0)
+    assert res.winner_stable_range == res.ranking_stable_range == expected
+    change = res.first_winner_change_up if upward else res.first_winner_change_down
+    assert change is not None and (change.from_winner, change.to_winner) == ("a1", "a0")
+    assert [d.code for d in res.diagnostics] == ["BASELINE_TIE_SEPARATES"]
+    assert ("higher" if upward else "lower") in res.diagnostics[0].message
+
+
 def _exact_stable_range(
     values: list[list[int]], ratings: list[int], first_place_only: bool = False
 ) -> tuple[Fraction, Fraction]:
@@ -334,6 +430,34 @@ def test_the_stable_range_matches_an_exact_oracle_on_random_ties() -> None:
         ), (values, ratings)
         joint += lo == hi
     assert single >= 20 and joint >= 20  # the cases this guards are really exercised
+
+
+def test_near_identical_scores_match_the_exact_oracle() -> None:
+    """Whole numbers up to 100 million that differ by a few units, half of them tied at the
+    baseline: the same measurements a project holds when its values are large and close."""
+    rng = random.Random(20261224)
+    top, tied = 10**8, 0
+    for _ in range(300):
+        ratings = [rng.randint(1, 5) for _ in range(2)]
+        first = [rng.randint(top // 5, 4 * top // 5) for _ in range(2)]
+        values = [first]
+        for _ in range(rng.randint(1, 3)):
+            step = rng.randint(-9, 9)
+            nudge = rng.choice([0, rng.randint(-9, 9)])
+            values.append([first[0] + ratings[1] * step + nudge, first[1] - ratings[0] * step])
+        project = flat_project(
+            [[v / top for v in row] for row in values], [10.0 * r for r in ratings]
+        )
+        res = weight_sensitivity(project, None, "c0", steps=2)
+        for found, winners in ((res.ranking_stable_range, False), (res.winner_stable_range, True)):
+            lo, hi = _exact_stable_range(values, ratings, first_place_only=winners)
+            # Rounding moves a crossing between such shallow lines by up to about 1e-7.
+            assert found == (
+                pytest.approx(float(lo), abs=1e-6),
+                pytest.approx(float(hi), abs=1e-6),
+            ), (values, ratings)
+        tied += lo == hi
+    assert tied >= 50
 
 
 @pytest.mark.parametrize("ratings", [[453.0, 0.015625], [1e6, 1.0], [1.0, 1e-9, 1e-9]])
