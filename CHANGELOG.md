@@ -2,8 +2,8 @@
 
 ## Unreleased
 
-Fixes from a review of `v0.1.1`. No engine maths, value, rank, class or stored schema changes, and no
-pinned portable-output hash changes.
+Fixes from a review of `v0.1.1`. No value, rank, class or stored schema changes, and no pinned
+portable-output hash changes. One sensitivity result changes (#100).
 
 ### Case 2 headline wording (#76)
 
@@ -232,6 +232,14 @@ pinned portable-output hash changes.
   supports them.
 - Among the shipped examples only the evidence demonstrations (`examples/evidence_demo`) and the reviewed
   external proposals (`examples/external_proposals`) have such ratings. Committed memos and reports are unchanged, and so are the stored schema and all values.
+
+### Sensitivity: a tie broken by a zero-weight criterion (#100)
+
+- When alternatives tie and a criterion with weight 0 tells them apart, giving it any weight changes the
+  ranks. The sensitivity result said the full ranking was unchanged over the whole range. It now gives the
+  single point 0 and a `BASELINE_TIE_SEPARATES` message, in the app, the CLI and the API.
+- This changes a reported result, with the owner's approval; the specification (§5) states the rule.
+  Scores, ranks, crossovers and winner changes are the same. No shipped example is affected.
 
 ## 0.1.1 — 20 December 2026
 

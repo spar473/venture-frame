@@ -1,4 +1,6 @@
 import math
+import random
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -203,6 +205,83 @@ def test_baseline_exactly_on_a_crossover_is_reported_as_a_tie() -> None:
     assert [d.code for d in res.diagnostics] == ["BASELINE_ON_CROSSOVER"]
     assert res.ranking_stable_range == (res.base_weight, res.base_weight)
     assert [c.weight for c in res.crossovers] == [pytest.approx(3 / 7, abs=1e-12)]
+
+
+def test_a_tie_at_weight_zero_that_any_weight_breaks_is_not_a_stable_ranking() -> None:
+    """A and B agree on the only weighted criterion; the zero-weight one separates them:
+    V_a(t) = 0.5(1 - t) + 0.2t, V_b(t) = 0.5(1 - t) + 0.8t, C is far behind throughout."""
+    p = flat_project([[0.2, 0.5], [0.8, 0.5], [0.0, 0.1]], [0.0, 100.0])
+    assert [r.rank for r in evaluate_mavt(p).ranking] == [1, 1, 3]
+    res = weight_sensitivity(p, None, "c0")
+    assert res.base_weight == 0.0
+    assert res.crossovers == [] and res.rank_change_points == []  # nobody swaps places
+    assert res.ranking_stable_range == (0.0, 0.0)
+    assert [d.code for d in res.diagnostics] == ["BASELINE_TIE_SEPARATES"]
+
+
+def test_a_tie_at_weight_zero_that_lasts_or_no_tie_keeps_the_whole_range() -> None:
+    lasting = flat_project([[0.8, 0.5], [0.8, 0.5], [0.0, 0.1]], [0.0, 100.0])
+    untied = flat_project([[0.8, 0.6], [0.2, 0.5]], [0.0, 100.0])
+    for p in (lasting, untied):
+        res = weight_sensitivity(p, None, "c0")
+        assert res.ranking_stable_range == (0.0, 1.0) and res.diagnostics == []
+
+
+def _exact_stable_range(values: list[list[int]], ratings: list[int]) -> tuple[Fraction, Fraction]:
+    """Oracle in exact fractions, sharing no engine code: walk away from the baseline over every
+    weight at which some pair is equal, and stop where the competition ranks first differ."""
+    rest = sum(ratings[1:])
+    base = Fraction(ratings[0], sum(ratings))
+    zero = [Fraction(sum(r * v for r, v in zip(ratings[1:], row[1:], strict=True)), rest)
+            for row in values]  # fmt: skip
+    one = [Fraction(row[0]) for row in values]
+
+    def ranks(t: Fraction) -> list[int]:
+        v = [a + t * (b - a) for a, b in zip(zero, one, strict=True)]
+        return [1 + sum(other > x for other in v) for x in v]
+
+    roots = {Fraction(0), Fraction(1)}
+    for i in range(len(values)):
+        for k in range(i):
+            d0, d1 = zero[i] - zero[k], one[i] - one[k]
+            if d0 != d1 and 0 <= d0 / (d0 - d1) <= 1:
+                roots.add(d0 / (d0 - d1))
+    here = ranks(base)
+
+    def walk(stops: list[Fraction]) -> Fraction:
+        at = base
+        for stop in stops:
+            if ranks((at + stop) / 2) != here:
+                return at
+            at = stop
+        return at
+
+    return walk(sorted((r for r in roots if r < base), reverse=True)), walk(
+        sorted(r for r in roots if r > base)
+    )
+
+
+def test_the_stable_range_matches_an_exact_oracle_on_random_ties() -> None:
+    """Coarse whole-number inputs, so ties at the baseline are common; a quarter start at zero."""
+    rng = random.Random(20261223)
+    single = 0
+    for _ in range(400):
+        n_alt, n_crit = rng.randint(2, 5), rng.randint(2, 4)
+        values = [[rng.randint(0, 4) for _ in range(n_crit)] for _ in range(n_alt)]
+        ratings = [rng.randint(0, 3) for _ in range(n_crit)]
+        if sum(ratings[1:]) == 0:
+            continue
+        project = flat_project(
+            [[v / 4 for v in row] for row in values], [10.0 * r for r in ratings]
+        )
+        res = weight_sensitivity(project, None, "c0", steps=2)
+        lo, hi = _exact_stable_range(values, ratings)
+        assert res.ranking_stable_range == (
+            pytest.approx(float(lo), abs=1e-12),
+            pytest.approx(float(hi), abs=1e-12),
+        ), (values, ratings)
+        single += lo == hi == 0
+    assert single >= 20  # the case this guards is really exercised
 
 
 @pytest.mark.parametrize("ratings", [[453.0, 0.015625], [1e6, 1.0], [1.0, 1e-9, 1e-9]])
