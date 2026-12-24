@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### Memos and reports round like the app (#109)
+
+- A number exactly halfway between two decimals was rounded to the even digit in memos and reports and
+  away from zero in the app: 0.3125 read 0.312 in a memo and 0.313 in the app, and a 12.5% share of draws
+  read 12% in a report and 13% in the app. Memos, reports and Open Questions now round as the app does.
+  Every other number reads as before.
+- One published number changes: in the Velocity analyst report, the top of Deployable Space Optics'
+  attainable range (exactly 0.53125) reads 0.5313 instead of 0.5312. Stored values, results, exports and
+  digests are unchanged. The command-line tables, and the sentences of the method comparison and the
+  break-even check, keep Python's rounding.
+
 ## 0.2.0 — 24 December 2026
 
 Fixes from a review of `v0.1.1` and what followed it. No value, rank, class or stored schema changes,

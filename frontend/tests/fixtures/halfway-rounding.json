@@ -1,0 +1,105 @@
+{
+  "about": "Numbers and their text, checked by both the Python documents and the app. The first eleven are exact halves; the rest look like halves or sit at the ends.",
+  "cases": [
+    {
+      "value": 0.3125,
+      "digits": 3,
+      "text": "0.313"
+    },
+    {
+      "value": 0.4375,
+      "digits": 3,
+      "text": "0.438"
+    },
+    {
+      "value": 0.0625,
+      "digits": 3,
+      "text": "0.063"
+    },
+    {
+      "value": 0.1875,
+      "digits": 3,
+      "text": "0.188"
+    },
+    {
+      "value": 0.28125,
+      "digits": 4,
+      "text": "0.2813"
+    },
+    {
+      "value": 0.40625,
+      "digits": 4,
+      "text": "0.4063"
+    },
+    {
+      "value": 12.5,
+      "digits": 0,
+      "text": "13"
+    },
+    {
+      "value": 37.5,
+      "digits": 0,
+      "text": "38"
+    },
+    {
+      "value": 6.25,
+      "digits": 1,
+      "text": "6.3"
+    },
+    {
+      "value": 31.25,
+      "digits": 1,
+      "text": "31.3"
+    },
+    {
+      "value": -0.3125,
+      "digits": 3,
+      "text": "-0.313"
+    },
+    {
+      "value": 0.1235,
+      "digits": 3,
+      "text": "0.123"
+    },
+    {
+      "value": 0.6235,
+      "digits": 3,
+      "text": "0.624"
+    },
+    {
+      "value": 0.62345,
+      "digits": 4,
+      "text": "0.6234"
+    },
+    {
+      "value": 1.005,
+      "digits": 2,
+      "text": "1.00"
+    },
+    {
+      "value": 0.5,
+      "digits": 3,
+      "text": "0.500"
+    },
+    {
+      "value": 0,
+      "digits": 3,
+      "text": "0.000"
+    },
+    {
+      "value": 1,
+      "digits": 3,
+      "text": "1.000"
+    },
+    {
+      "value": 0.9996,
+      "digits": 3,
+      "text": "1.000"
+    },
+    {
+      "value": 99.95,
+      "digits": 1,
+      "text": "100.0"
+    }
+  ]
+}
