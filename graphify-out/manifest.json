@@ -654,9 +654,9 @@
     "semantic_hash": ""
   },
   "frontend/e2e/company-details.spec.ts": {
-    "mtime": 1798101188.0160587,
-    "seen": 1798101199.7374144,
-    "ast_hash": "c289e9eac5ed9c0f6a5fe236d06355ab",
+    "mtime": 1798102316.4755645,
+    "seen": 1798102648.9682536,
+    "ast_hash": "2c9a5f116479777f9a0330f83153f969",
     "semantic_hash": ""
   },
   "frontend/e2e/decision-impact.spec.ts": {
@@ -762,9 +762,9 @@
     "semantic_hash": "3055b8aeb1745545f831cec59a31426a"
   },
   "frontend/e2e/partner-comparison.spec.ts": {
-    "mtime": 1798101188.031594,
-    "seen": 1798101199.7374144,
-    "ast_hash": "edb827d0bb0dd297c20e6488a076fc44",
+    "mtime": 1798102310.076923,
+    "seen": 1798102648.9682536,
+    "ast_hash": "a0b1976f6ec03eca307cee47d873ab92",
     "semantic_hash": ""
   },
   "frontend/e2e/partner-view.spec.ts": {
@@ -882,9 +882,9 @@
     "semantic_hash": "ab8cba4122e8885124efa8937fe5fac0"
   },
   "frontend/e2e/what-if.spec.ts": {
-    "mtime": 1798101188.056167,
-    "seen": 1798101199.7374144,
-    "ast_hash": "921b928f09b0584e06be80013cdfd414",
+    "mtime": 1798102310.0844257,
+    "seen": 1798102648.9682536,
+    "ast_hash": "7cfa5fb2c3a41143c1e60f23e913c454",
     "semantic_hash": ""
   },
   "frontend/eslint.config.js": {
@@ -3714,9 +3714,9 @@
     "semantic_hash": ""
   },
   "tests/regression/test_nz_venture_screening.py": {
-    "mtime": 1798101188.380055,
-    "seen": 1798101199.7374144,
-    "ast_hash": "fe65618198806f9d16d1f26a7cd88875",
+    "mtime": 1798101343.3707192,
+    "seen": 1798102648.9682536,
+    "ast_hash": "a3857736512f27bbc686f593c9f34853",
     "semantic_hash": ""
   },
   "tests/regression/test_portable_outputs.py": {
@@ -4224,9 +4224,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1798101187.723416,
-    "seen": 1798101199.7374144,
-    "ast_hash": "23f8daf92eb2ca611665fa3647b51933",
+    "mtime": 1798101343.3707192,
+    "seen": 1798102648.9682536,
+    "ast_hash": "4a92d50c73f61074300f5ae564d2ce82",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -4572,15 +4572,15 @@
     "semantic_hash": "7480d8040af4e8ce7b4c54f8fe38633c"
   },
   "docs/user-guide.md": {
-    "mtime": 1798101187.8740225,
-    "seen": 1798101199.7374144,
-    "ast_hash": "f342f3d8b6ffbb9c8346322ef1975a7d",
+    "mtime": 1798101343.36964,
+    "seen": 1798102648.9682536,
+    "ast_hash": "22209b527209723be305c8f39305d213",
     "semantic_hash": ""
   },
   "docs/vc-demo-walkthrough.md": {
-    "mtime": 1798101187.8751926,
-    "seen": 1798101199.7374144,
-    "ast_hash": "a3b608f8a2469a747440061dc40b9a20",
+    "mtime": 1798101373.6478417,
+    "seen": 1798102648.9682536,
+    "ast_hash": "a1fb7983180cfe4a6cae8ce695091c99",
     "semantic_hash": ""
   },
   "examples/README.md": {
@@ -4752,21 +4752,21 @@
     "semantic_hash": ""
   },
   "frontend/e2e/partner-view.spec.ts-snapshots/analyst-summary-linux.png": {
-    "mtime": 1798101188.0351262,
-    "seen": 1798101199.7374144,
-    "ast_hash": "bf3b291a030c3b7d10e4de52514712f3",
+    "mtime": 1798102640.1897705,
+    "seen": 1798102648.9682536,
+    "ast_hash": "7f6c19fb500ee9b82f7f81bc07288d17",
     "semantic_hash": ""
   },
   "frontend/e2e/partner-view.spec.ts-snapshots/company-drawer-linux.png": {
-    "mtime": 1798101188.0351262,
-    "seen": 1798101199.7374144,
-    "ast_hash": "cee58eb7de2b8cbd8ad12a8b136d7101",
+    "mtime": 1798102640.1897705,
+    "seen": 1798102648.9682536,
+    "ast_hash": "21e47b4a9eea524b5d57f16f4ec0bead",
     "semantic_hash": ""
   },
   "frontend/e2e/partner-view.spec.ts-snapshots/partner-comparison-linux.png": {
-    "mtime": 1798101188.0351262,
-    "seen": 1798101199.7374144,
-    "ast_hash": "9360dde307ee0352a2c55428d8351794",
+    "mtime": 1798102640.1897705,
+    "seen": 1798102648.9682536,
+    "ast_hash": "4e473149180d3f9399140de31492b773",
     "semantic_hash": ""
   },
   "frontend/e2e/partner-view.spec.ts-snapshots/start-page-linux.png": {
@@ -6156,9 +6156,9 @@
     "semantic_hash": ""
   },
   "docs/story.md": {
-    "mtime": 1798101187.8730226,
-    "seen": 1798101199.7374144,
-    "ast_hash": "2da6937032d174964019b615d2c7c801",
+    "mtime": 1798101343.370566,
+    "seen": 1798102648.9682536,
+    "ast_hash": "17a8c130c6dd89e365747d9fe598cf83",
     "semantic_hash": ""
   },
   "docs/velocity-walkthrough.md": {
