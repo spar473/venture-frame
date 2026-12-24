@@ -2,8 +2,8 @@
 
 The app shows numbers with JavaScript's ``toFixed``, which takes the exact stored value to the
 nearest decimal and an exact half away from zero: 0.3125 is 0.313. Python's own formatting takes an
-exact half to the even digit: 0.312. They agree on every other number, so only exact halves need
-these functions. Presentation only: nothing here feeds a calculation, an export or a digest."""
+exact half to the even digit: 0.312. They agree on every other number. ``nonzero`` and ``percent``
+also keep a small nonzero number from reading as zero. Presentation only: nothing here feeds a calculation, an export or a digest."""
 
 from decimal import ROUND_HALF_UP, Context, Decimal
 

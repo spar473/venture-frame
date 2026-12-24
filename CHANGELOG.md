@@ -2,12 +2,12 @@
 
 ## Unreleased
 
-### Memos never show a small number as zero (#111)
+### Memos never show a small value, contribution or weight as zero (#111)
 
 - A value, contribution or weight too small to show at a memo's precision read "0.000" or "0.0%", as if it
   were nothing. It now reads "< 0.001", "< 0.1%" or "< 1%". A true zero still reads as zero. The attainable
-  ranges and covered weights in the screening report follow the same rule. No published memo or report
-  changes.
+  ranges and covered weights in the screening report follow the same rule. Intervals around shares of draws
+  are still widened outward to whole percents, so one can start at 0%. No published memo or report changes.
 
 ### Differently ranked companies no longer look tied (#110)
 
