@@ -63,7 +63,7 @@ test("a trial changes only the Results summary and ranking chart, blocks other c
   await expect(page.getByText("Open-question counts reflect the saved weights", { exact: true })).toBeVisible();
   await expect(summary.getByRole("columnheader", { name: /^Open questions/ })).toHaveCount(0);
   expect(await summary.locator("tbody tr").locator("th").allTextContents()).toEqual(trial.summary.rows.map(row => row.name));
-  expect(await summary.locator("tbody tr").evaluateAll(rows => rows.map(row => row.querySelectorAll("td")[1]?.textContent))).toEqual(trial.summary.rows.map(row => row.value.toFixed(3)));
+  expect(await summary.locator("tbody tr").evaluateAll(rows => rows.map(row => row.querySelectorAll("td")[1]?.textContent))).toEqual(trial.summary.rows.map(row => row.value.toFixed(4)));
   const chart = page.getByRole("group", { name: "Overall MAVT values", exact: true });
   expect(await chart.locator("g[data-alternative-id]").evaluateAll(nodes => nodes.map(node => node.getAttribute("data-alternative-id")))).toEqual(trial.record.result.ranking.map(row => row.alternative_id));
   expect(await page.getByRole("table", { name: "Ranking", exact: true }).allTextContents()).toEqual(ranking);
