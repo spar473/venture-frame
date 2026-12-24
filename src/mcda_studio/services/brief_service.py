@@ -72,7 +72,9 @@ TAG_MEANING = {
     "independent": "a person accepted an independent source",
     "self_reported": "a person accepted the company's own statement",
     "judgement": "the rater's reading where public evidence is thin",
-    "unreviewed": "no person has reviewed the claim yet",
+    # A rating takes its weakest claim's tag, so other claims for it may well be reviewed.
+    "unreviewed": "at least one claim for this rating has not been reviewed by a person yet, "
+    "or it has none",
     "unknown": "no rating",
     "differs": "a person's review settled on another value",
 }
