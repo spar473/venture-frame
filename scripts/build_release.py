@@ -43,9 +43,10 @@ def inspect_notices(archive: zipfile.ZipFile) -> None:
     notices = f"mcda_studio/_frontend/{NOTICES}"
     assert notices in names, "Third-party licence notices missing"
     text = archive.read(notices).decode("utf-8")
-    # Vite's own preload polyfill is third-party code the notices would not list.
+    # Vite's own preload polyfill is third-party code the notices would not list. It is told apart
+    # by its feature test: React DOM also says "modulepreload", but never reads relList.
     scripts = [n for n in names if n.startswith("mcda_studio/_frontend/") and n.endswith(".js")]
-    assert not any(b"modulepreload" in archive.read(n) for n in scripts), "Vite polyfill bundled"
+    assert not any(b"relList" in archive.read(n) for n in scripts), "Vite polyfill bundled"
     dependencies = json.loads((ROOT / "frontend/package.json").read_bytes())["dependencies"]
     # scheduler is not a direct dependency, but React DOM bundles it.
     for package in (*dependencies, "scheduler"):
