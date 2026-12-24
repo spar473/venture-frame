@@ -3,9 +3,10 @@ showcase memos are current, every number is the screening summary's own, a recom
 only from a verified decision record, and the route and command return the service's bytes."""
 
 import json
+import re
 from collections.abc import Callable
 from datetime import date
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 from typing import Any
 
@@ -21,6 +22,8 @@ from mcda_studio.domain.evidence import EvidenceDossier
 from mcda_studio.domain.preferences import AnalysisConfiguration
 from mcda_studio.domain.project import Project
 from mcda_studio.services.brief_service import (
+    TAG_MEANING,
+    TAG_TEXT,
     BriefThesis,
     BriefWording,
     alternative_brief,
@@ -358,6 +361,40 @@ def test_the_mandate_is_stated_when_no_score_range_is_available(home: str, statu
     snapshot = html.split("<h2>Snapshot</h2>")[1].split("<h2>")[0]
     assert "<table" not in snapshot
     assert snapshot.count(f"<p><strong>Mandate:</strong> {status}</p>") == 1
+
+
+def _legend(html: str) -> list[str]:
+    """The names the evidence legend explains, in order."""
+    line = html.split("under each profile. Evidence: ")[1].split(".</p>")[0]
+    return re.findall(r"(?:^|, )([^(),]+) \(", line)
+
+
+def test_the_evidence_legend_uses_the_names_on_the_tags() -> None:
+    assert set(TAG_MEANING) == set(TAG_TEXT)
+    for folder in (STUDY, VELOCITY):
+        project = repo.load(folder / "project.json")
+        for alternative in project.alternatives:
+            html = alternative_brief(
+                project, alternative.id, None, dossier(folder), None, None, ON, WORDING
+            )
+            shown = {unescape(x) for x in re.findall(r'<span class="tag \w+">([^<]+)</span>', html)}
+            assert shown and shown <= set(_legend(html))
+    assert _legend(html) == [
+        "Independent source",
+        "Company-reported",
+        "Judgement",
+        "Unreviewed draft",
+        "Unknown",
+    ]
+
+
+def test_a_products_own_tag_names_reach_the_legend_escaped() -> None:
+    project = repo.load(STUDY / "project.json")
+    words = BriefWording(tag_labels={"independent": "Outside <source>"})
+    html = alternative_brief(project, "upstock", None, dossier(STUDY), wording=words)
+    assert "Evidence: Outside &lt;source&gt; (a person accepted an independent source), " in html
+    assert "Self-reported (a person accepted the company's own statement)" in html
+    assert "Outside <source>" not in html
 
 
 def test_the_route_returns_the_services_brief(client: TestClient) -> None:
