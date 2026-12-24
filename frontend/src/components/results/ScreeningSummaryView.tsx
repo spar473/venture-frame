@@ -5,6 +5,7 @@ import type { StudyEvidenceOffer } from "../CompanyExplorer";
 import { Caveat, InfoDisclosure } from "../InfoDisclosure";
 import { RatingHint } from "../RatingHint";
 import { closestChangeExact, closestChangePlain, POINTS_NOTE, type ChangeNames } from "./closestChange";
+import { displayNumber } from "./numberDisplay";
 import { BandsLead, bandLayout, DecisionConfidence, groupMarkers, RankCell, type BandsRequest } from "./RobustnessBands";
 import { ValueText } from "./ValueText";
 
@@ -136,7 +137,7 @@ function RangeChart({ rows }: { rows: BoundsRow[] }) {
   const height = CHART.top + rows.length * CHART.row + 8;
   return <figure className="range-chart">
     <svg viewBox={`0 0 ${String(CHART.width)} ${String(height)}`} role="img"
-      aria-label={`Attainable score ranges on the 0 to 1 value scale: ${rows.map(row => `${row.name} ${row.lower.toFixed(3)} to ${row.upper.toFixed(3)}`).join("; ")}`}>
+      aria-label={`Attainable score ranges on the 0 to 1 value scale: ${rows.map(row => `${row.name} ${displayNumber(row.lower)} to ${displayNumber(row.upper)}`).join("; ")}`}>
       {CHART.ticks.map(tick => <g key={tick}>
         <line className="range-grid" x1={x(tick)} x2={x(tick)} y1={CHART.top - 6} y2={height - 6}/>
         <text className="range-tick" x={x(tick)} y={12} textAnchor="middle">{tick.toFixed(2)}</text>

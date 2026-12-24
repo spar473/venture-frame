@@ -4,8 +4,8 @@ import { describe, expect, it } from "vitest";
 import type { StarterTemplate } from "../../src/api/types";
 import { startPageStarters } from "../../src/components/Dashboard";
 import { closestChangeExact, closestChangePlain, type ChangeNames, type Fragility } from "../../src/components/results/closestChange";
-import { displayAnalyst, displayWeightPoints } from "../../src/components/results/numberDisplay";
-import { ANALYST_DECIMALS, PRODUCT_NAME, START_PAGE_STARTERS } from "../../src/product";
+import { displayNumber, displayWeightPoints } from "../../src/components/results/numberDisplay";
+import { PRODUCT_NAME, START_PAGE_STARTERS } from "../../src/product";
 
 const names: ChangeNames = { alternatives: { hectre: "Hectre", wych: "Wych", a: "Alpha", b: "Beta" }, classes: { monitor: "Monitor", top: "Prioritise for diligence" } };
 const change = (patch: Partial<Fragility>): Fragility => ({
@@ -41,14 +41,13 @@ describe("closest change in plain language (Analyst view)", () => {
 });
 
 describe("Analyst-view numbers", () => {
-  it("uses the configured decimals and floors at that resolution", () => {
-    expect(ANALYST_DECIMALS).toBe(3);
-    expect(displayAnalyst(0.641415)).toBe("0.641");
-    expect(displayAnalyst(0.000938)).toBe("0.001");
-    expect(displayAnalyst(0.0004)).toBe("< 0.001");
-    expect(displayAnalyst(-0.0004)).toBe("−< 0.001");
-    expect(displayAnalyst(0)).toBe("0.000");
-    expect(displayAnalyst(1)).toBe("1.000");
+  it("keep four decimals, and a nonzero value never reads as zero", () => {
+    expect(displayNumber(0.641415)).toBe("0.6414");
+    expect(displayNumber(0.000938)).toBe("0.0009");
+    expect(displayNumber(0.00004)).toBe("< 0.0001");
+    expect(displayNumber(-0.00004)).toBe("−< 0.0001");
+    expect(displayNumber(0)).toBe("0.0000");
+    expect(displayNumber(1)).toBe("1.0000");
   });
 });
 

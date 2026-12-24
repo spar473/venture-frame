@@ -26,13 +26,13 @@ function responseFor(page: Page, id: string, withDossier = false) {
     return body.alternative_id === id && (!withDossier || Boolean(body.dossier));
   });
 }
-async function openDetail(page: Page, trigger: Locator, id: string, name: string, digits = 3) {
+async function openDetail(page: Page, trigger: Locator, id: string, name: string) {
   const response = responseFor(page, id); await trigger.click();
   const data = await (await response).json() as ScreeningDetails;
   const dialog = page.getByRole("dialog", { name, exact: true });
   await expect(dialog.getByRole("region", { name: "Company contributions", exact: true }).locator("li")).toHaveCount(16);
   if (!data.alternative) throw Error("missing company detail");
-  await expect(dialog.getByText(data.alternative.row.value.toFixed(digits), { exact: true })).toBeVisible();
+  await expect(dialog.getByText(data.alternative.row.value.toFixed(4), { exact: true })).toBeVisible();
   if (id === "hnry") {
     const requirements = dialog.getByRole("region", { name: "Company requirements", exact: true });
     await expect(requirements).toContainText("fails"); await expect(requirements).toContainText("Series B or later");
@@ -119,7 +119,7 @@ test("presentation company detail shares the study evidence and Escape keeps the
   await expect(page.getByRole("button", { name: "Exit presentation", exact: true })).toBeVisible();
   const trigger = page.getByRole("table", { name: "Screening summary", exact: true }).getByRole("button", { name: "Upstock", exact: true });
   const opener = await trigger.elementHandle();
-  const { dialog } = await openDetail(page, trigger, "upstock", "Upstock", 4); // the presentation view is Builder-only
+  const { dialog } = await openDetail(page, trigger, "upstock", "Upstock");
   const loaded = responseFor(page, "upstock", true);
   await dialog.getByRole("button", { name: "Load the study's evidence", exact: true }).click(); await loaded;
   await expect(dialog.getByRole("button", { name: "Load the study's evidence", exact: true })).toHaveCount(0);

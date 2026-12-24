@@ -31,9 +31,6 @@ export const HISTORICAL_EXAMPLES: readonly string[] = [
   "velocity_100k_winners_december_2026_all_winners",
 ];
 
-/** Decimal places for values, margins and contributions in the Analyst view only. */
-export const ANALYST_DECIMALS = 3;
-
 /** Wording for the engine's evidence tags. The tag itself is derived in Python. "Independent
  * source" names the kind of source a person reviewed, not an independent fact-check. */
 export const EVIDENCE_TAG_TEXT: Readonly<Record<"independent" | "self_reported" | "judgement" | "unreviewed" | "differs" | "unknown", { label: string; help: string; tone: string }>> = {

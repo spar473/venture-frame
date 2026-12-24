@@ -42,8 +42,8 @@ test("partner readings use separate engine ranks and endpoint profiles without c
   for (const alternative of left.summary.rows) {
     const other = right.summary.rows.find(row => row.alternative_id === alternative.alternative_id); if (!other) throw Error("Other endpoint missing");
     const row = table.locator("tbody tr").filter({ has: page.locator(`th button[data-company-id="${alternative.alternative_id}"]`) });
-    await expect(row.locator("td").nth(0)).toHaveText(`${String(alternative.rank)} · ${alternative.value.toFixed(3)}${alternative.class_name ? ` · ${alternative.class_name}` : ""}`);
-    await expect(row.locator("td").nth(1)).toHaveText(`${String(other.rank)} · ${other.value.toFixed(3)}${other.class_name ? ` · ${other.class_name}` : ""}`);
+    await expect(row.locator("td").nth(0)).toHaveText(`${String(alternative.rank)} · ${alternative.value.toFixed(4)}${alternative.class_name ? ` · ${alternative.class_name}` : ""}`);
+    await expect(row.locator("td").nth(1)).toHaveText(`${String(other.rank)} · ${other.value.toFixed(4)}${other.class_name ? ` · ${other.class_name}` : ""}`);
   }
   const hnry = right.summary.rows.find(row => row.alternative_id === "hnry"); if (!hnry) throw Error("Hnry missing");
   const rightDetail = detailResponse(page, "hnry", right.profile_id);
