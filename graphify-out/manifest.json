@@ -2196,9 +2196,9 @@
     "semantic_hash": ""
   },
   "pyproject.toml": {
-    "mtime": 1798080947.8202558,
-    "seen": 1798080967.8591106,
-    "ast_hash": "e35bf0d45113d011d73b5f5cce42a16a",
+    "mtime": 1798081133.7216134,
+    "seen": 1798081272.5823507,
+    "ast_hash": "e92cced682c45fec718c6918515057d5",
     "semantic_hash": ""
   },
   "scripts/acceptance_demo.py": {
@@ -2214,9 +2214,9 @@
     "semantic_hash": "26838c60dd705642d94a57e3a261bef2"
   },
   "scripts/build_release.py": {
-    "mtime": 1798080947.824596,
-    "seen": 1798080967.8591106,
-    "ast_hash": "37b8ca69d41cf4cfa868bed9118f9188",
+    "mtime": 1798081133.7226136,
+    "seen": 1798081272.5823507,
+    "ast_hash": "7a6f2c9bf990589d772ffa31f999a8c2",
     "semantic_hash": ""
   },
   "scripts/build_results_performance_fixture.py": {
@@ -4224,9 +4224,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1798080947.388499,
-    "seen": 1798080967.8591106,
-    "ast_hash": "052361ef9dafab9ee778df36d6e7cfa8",
+    "mtime": 1798081133.7216134,
+    "seen": 1798081272.5823507,
+    "ast_hash": "1ce2a0cee970650c50c5f24499f39b07",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
