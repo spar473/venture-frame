@@ -1,7 +1,7 @@
 # Graph Report - venture-frame  (2026-12-24)
 
 ## Corpus Check
-- 978 files · ~1,408,889 words
+- 978 files · ~1,408,959 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 32 file(s) not represented in the graph (top: .csv 22, (none) 6, .cff 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 1,220,880 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `977a8641`
+- Built from commit: `4e4c5365`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -398,25 +398,25 @@
 10. `ValidationFailed` - 115 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Explicit cross-site check` --references--> `Origin`  [INFERRED]
-  CHANGELOG.md → src/mcda_studio/domain/evidence.py
-- `Errors` --references--> `Origin`  [INFERRED]
-  docs/api/contract.md → src/mcda_studio/domain/evidence.py
-- `4.1 Layers` --references--> `Origin`  [INFERRED]
-  docs/story.md → src/mcda_studio/domain/evidence.py
+- `2. Proposals (outside the application)` --references--> `RatingProposals`  [INFERRED]
+  examples/reference_rating/README.md → src/mcda_studio/domain/rating_proposals.py
+- `5. One-way weight sensitivity` --references--> `SensitivityError`  [INFERRED]
+  docs/mathematics/specification.md → src/mcda_studio/domain/errors.py
 - `Layers and the dependency rule` --references--> `Method`  [INFERRED]
   docs/architecture/overview.md → src/mcda_studio/methods/base.py
 - `Models, data and schema/sidecars` --references--> `DerivedModel`  [INFERRED]
   docs/archive/market-research-models.md → src/mcda_studio/domain/derived.py
+- `Precise mapping gaps` --references--> `DomainModel`  [INFERRED]
+  experiments/synthetic_nz/LOADER_GAPS.md → src/mcda_studio/domain/common.py
 
 ## Import Cycles
 - 2-file cycle: `src/mcda_studio/services/conviction_prior_service.py -> src/mcda_studio/services/elicitation_service.py -> src/mcda_studio/services/conviction_prior_service.py`
 - 2-file cycle: `src/mcda_studio/services/factor_analysis_service.py -> src/mcda_studio/services/questions_service.py -> src/mcda_studio/services/factor_analysis_service.py`
 - 2-file cycle: `src/mcda_studio/services/proposal_service.py -> src/mcda_studio/services/questions_service.py -> src/mcda_studio/services/proposal_service.py`
 - 2-file cycle: `src/mcda_studio/services/proxy_criterion_service.py -> src/mcda_studio/services/questions_service.py -> src/mcda_studio/services/proxy_criterion_service.py`
+- 2-file cycle: `src/mcda_studio/services/model_comparison_service.py -> src/mcda_studio/services/questions_service.py -> src/mcda_studio/services/model_comparison_service.py`
 - 2-file cycle: `src/mcda_studio/methods/smaa/__init__.py -> src/mcda_studio/methods/smaa/engine.py -> src/mcda_studio/methods/smaa/__init__.py`
 - 2-file cycle: `src/mcda_studio/api/__init__.py -> src/mcda_studio/api/app.py -> src/mcda_studio/api/__init__.py`
-- 2-file cycle: `src/mcda_studio/services/model_comparison_service.py -> src/mcda_studio/services/questions_service.py -> src/mcda_studio/services/model_comparison_service.py`
 - 3-file cycle: `src/mcda_studio/methods/smaa/__init__.py -> src/mcda_studio/methods/smaa/engine.py -> src/mcda_studio/methods/smaa/validation.py -> src/mcda_studio/methods/smaa/__init__.py`
 - 3-file cycle: `src/mcda_studio/methods/__init__.py -> src/mcda_studio/methods/smaa/__init__.py -> src/mcda_studio/methods/smaa/engine.py -> src/mcda_studio/methods/__init__.py`
 - 3-file cycle: `src/mcda_studio/services/factor_analysis_service.py -> src/mcda_studio/services/questions_service.py -> src/mcda_studio/services/proxy_criterion_service.py -> src/mcda_studio/services/factor_analysis_service.py`
@@ -1847,7 +1847,7 @@ Cohesion: 0.09
 Nodes (20): build(), Case, convert_source(), main(), _outcome(), partial(), _rateable(), _rating() (+12 more)
 
 ## Knowledge Gaps
-- **211 isolated node(s):** `mcda-studio`, `SensitivityResult`, `environment machine record`, `weight-samples basis 'revealed' (proposed)`, `Weight-samples staleness check (WEIGHT_SAMPLES_STALE)` (+206 more)
+- **211 isolated node(s):** `mcda-studio`, `SensitivityResult`, `environment machine record`, `Context and asynchronous identity keying`, `Local weight (share of sibling group)` (+206 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4293 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **28 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -1855,7 +1855,7 @@ Nodes (20): build(), Case, convert_source(), main(), _outcome(), partial(), _rat
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Capability` connect `api` to `types.ts`, `domain/validation.py`?**
-  _High betweenness centrality (0.213) - this node is a cross-community bridge._
+  _High betweenness centrality (0.183) - this node is a cross-community bridge._
 - **Are the 511 inferred relationships involving `Project` (e.g. with `build_project()` and `build()`) actually correct?**
   _`Project` has 511 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `mcda-studio`, `SensitivityResult`, `environment machine record` to the rest of the system?**
@@ -1863,7 +1863,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `types.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.014574648757140651 - nodes in this community are weakly interconnected._
 - **Why does `Project` connect `Project` to `calculation_workspace_service.py`, `_edit`, `library_backup.py`, `replay_v23.py`, `cli.py`, `explanation.py`, `domain/errors.py`, `domain/validation.py`, `builders.py`, `screening_report_service.py`, `test_promethee.py`, `.fingerprint`, `Project Store Persistence`, `Proxy Criterion Tests`, `project_store.py`, `build_evaluator`, `nz_venture_screening/build.py`, `Library Lock & Windows Support`, `test_screening_summary_reference.py`, `AnalysisConfiguration`, `test_ahp.py`, `test_nz_deeptech_vc_reference.py`, `replay_demo.py`, `StaleRevisionError`, `JsonProjectRepository`, `math`, `test_feasibility.py`, `services/__init__.py`, `ModelEditError`, `write_json`, `test_alternative_brief.py`, `test calibration service cluster`, `derived_service.py`, `to_json_text`, `McdaError`, `test_api_ahp.py`, `methods/tradeoff.py`, `velocity_100k_winners_december_2026/build.py`, `proxy_criterion_service.py`, `test api editing cluster`, `test_feasibility_reference.py`, `test_api_promethee.py`, `test_api_method_seam.py`, `SmaaModel`, `Design`, `test_decision_confidence_reference.py`, `testing.md`, `judgement_aids_service.py`, `sensitivity_probe`, `flat_project`, `SidecarModel`, `test_ahp_reference.py`, `test_api_smaa.py`, `evaluate_mavt`, `json`, `results_service.py`, `project_service.py`, `set_promethee_model`, `set_requirements`, `starter_template_service.py`, `nz_first_round_retrospective/build.py`, `services/__init__.py`, `set_ahp_model`, `elicitation_service.py`, `_copy`, `remove_criterion`, `apply_operation`, `AhpModel`, `uncertainty.py`, `test_release_files.py`, `test_promethee_reference.py`, `tiny_project`, `CellUncertainty`, `.load`, `test_supplier_qualification.py`, `json_repository.py`, `nz_deeptech_vc/build.py`, `set_sorting_model`, `_cell`, `_promethee`?**
-  _High betweenness centrality (0.135) - this node is a cross-community bridge._
+  _High betweenness centrality (0.122) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `DomainModel` (e.g. with `Precise mapping gaps` and `_export_size()`) actually correct?**
   _`DomainModel` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `Live model canvas: first implementation specification` be split into smaller, more focused modules?**
