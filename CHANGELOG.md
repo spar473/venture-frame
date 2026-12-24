@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Differently ranked companies no longer look tied (#110)
+
+- The Analyst view shows values, margins and contributions to four decimals, as the Builder view does, with
+  the full value still on hover. At three decimals, two companies with different ranks could both show 0.507;
+  that happened in the claims-haircut example under both weightings. At four, it happens in no example.
+  Values, ranks and classes are unchanged.
+
 ### Memos and reports round like the app (#109)
 
 - A number exactly halfway between two decimals was rounded to the even digit in memos and reports and
@@ -10,9 +17,9 @@
   Every other number reads as before.
 - One published number changes: in the Velocity analyst report, the top of Deployable Space Optics'
   attainable range (exactly 0.53125) reads 0.5313 instead of 0.5312. The example's README, which prints
-  the same range, follows: the scripts that write the example READMEs use the same rounding. Stored values, results, exports and
-  digests are unchanged. The command-line tables, and the sentences of the method comparison and the
-  break-even check, keep Python's rounding.
+  the same range, follows: the scripts that write the example READMEs use the same rounding. Stored values,
+  results, exports and digests are unchanged. The command-line tables, and the sentences of the method
+  comparison and the break-even check, keep Python's rounding.
 
 ## 0.2.0 — 24 December 2026
 

@@ -43,7 +43,7 @@ describe("the screening summary table", () => {
     // The lead explains the missing order instead of reporting a failure; the chart draws the engine's bounds.
     expect(screen.getByRole("status")).toHaveTextContent("No single order yet: one rating is unknown, so each alternative is shown as the range of scores it can reach.");
     expect(screen.queryByText(/Ranking unavailable/)).not.toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "Attainable score ranges on the 0 to 1 value scale: Hectre 0.200 to 0.700" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Attainable score ranges on the 0 to 1 value scale: Hectre 0.2000 to 0.7000" })).toBeInTheDocument();
   });
 
   it("lists attainable ranges in the engine's listing order, not the project's", () => {
@@ -103,18 +103,26 @@ describe("the screening summary table", () => {
     expect(cells(second.name)[5]).toBe("No one-way change strictly between 0 and 1");
   });
 
-  it("in the Analyst view shows three decimals with the full value in title, and plain closest changes", () => {
+  it("in the Analyst view shows four decimals with the full value in title, and plain closest changes", () => {
     render(<EditorViewContext value="analyst"><ScreeningSummaryView summary={summary} project={project}/></EditorViewContext>);
     expect(cells("Hectre")).toEqual([
-      "2", "0.599", "Monitor (0.001)", "Meets all",
-      "Commercial stage 0.101; Customer validation 0.091",
+      "2", "0.5991", "Monitor (0.0009)", "Meets all",
+      "Commercial stage 0.1008; Customer validation 0.0907",
       "Moves to Prioritise for diligence if Strategic partnerships and channels loses 0.1 pts of weight", "22",
     ]);
     expect(cells("Upstock")[5]).toBe("Swaps with Wych if Market gains 44.4 pts of weight");
     const hectre = summary.rows.find((r) => r.name === "Hectre");
     if (!hectre?.margin) throw new Error("fixture margin");
-    expect(screen.getByText("0.001")).toHaveAttribute("title", String(hectre.margin));
+    expect(screen.getByText("0.0009")).toHaveAttribute("title", String(hectre.margin));
     expect(screen.getByText(POINTS_NOTE)).toBeInTheDocument();
+  });
+
+  it("does not make differently ranked companies look tied in the Analyst view", () => {
+    // Wellumio and Wych in the claims-haircut example: both 0.507 to three decimals.
+    const values = [0.5072713148920045, 0.506519000222547];
+    const close = { ...summary, rows: summary.rows.slice(0, 2).map((row, i) => ({ ...row, rank: i + 1, value: values[i] ?? 0 })) };
+    render(<EditorViewContext value="analyst"><ScreeningSummaryView summary={close} project={project}/></EditorViewContext>);
+    expect(close.rows.map((row) => cells(row.name)[1])).toEqual(["0.5073", "0.5065"]);
   });
 
   it("names the source of the open-question counts and offers the study's evidence", () => {

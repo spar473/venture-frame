@@ -54,7 +54,7 @@ test("the start page names the product and shows only the configured starters", 
     // The app bar and starters only: the project list below depends on what earlier specs stored.
     const hero = await page.locator("section.hero").boundingBox();
     if (!hero) throw Error("missing start-page hero");
-    await expect(page).toHaveScreenshot("start-page.png", { animations: "disabled", caret: "hide", clip: { x: 0, y: 0, width: 1440, height: Math.ceil(hero.y + hero.height) } });
+    await expect.soft(page).toHaveScreenshot("start-page.png", { animations: "disabled", caret: "hide", clip: { x: 0, y: 0, width: 1440, height: Math.ceil(hero.y + hero.height) } });
   }
   await axe(page, "start-page");
   // Every other starter stays one step away, in New project… → Starter gallery.
@@ -89,12 +89,12 @@ test("the Analyst header leads with Partner weighting and keeps method and scena
   await expect(advanced).not.toHaveAttribute("open");
 });
 
-test("Analyst numbers use three decimals with full values on hover; Builder keeps four", async ({ page }) => {
+test("Analyst numbers use four decimals, as the Builder does, with full values on hover", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await openStudy(page);
   const upstock = summaryTable(page).getByRole("row").filter({ has: page.getByRole("rowheader", { name: "Upstock" }) });
   const value = upstock.locator(".value-text").first();
-  await expect(value).toHaveText("0.662");
+  await expect(value).toHaveText("0.6616");
   expect(Number(await value.getAttribute("title"))).toBeCloseTo(0.661607, 6);
   await expect(upstock).toContainText("Moves to Monitor if Problem severity and willingness to pay gains 9.1 pts of weight");
   await expect(page.getByText("pts = percentage points of the total weight.", { exact: false })).toBeVisible();
@@ -118,7 +118,7 @@ test("case 2 shows rank ranges, one linked group and the lead sentence", async (
   await expect(table.locator(".band-label")).toHaveText(["Linked rank ranges"]);
   await expect(page.locator(".summary-lead")).toContainText(
     "Upstock is first in 97% of draws. Wellumio, Hectre, Wych, Captivate Technology, Scentian Bio and Hnry have linked rank ranges under the stated uncertainty.");
-  if (screenshots) await expect(page).toHaveScreenshot("analyst-summary.png", { animations: "disabled", caret: "hide" });
+  if (screenshots) await expect.soft(page).toHaveScreenshot("analyst-summary.png", { animations: "disabled", caret: "hide" });
   await axe(page, "analyst-summary");
   // Another weighting re-requests; an old reply is never shown under the new one.
   await page.getByLabel("Partner weighting", { exact: true }).selectOption("commercial_traction");
@@ -146,15 +146,15 @@ test("the company drawer and partner comparison read in the Analyst view's terms
   await expect(drawer.getByRole("heading", { name: "All scored contributions" })).toBeVisible();
   await expect(drawer.getByRole("region", { name: "Company closest change" })).toContainText("Moves to Monitor if Problem severity and willingness to pay gains 9.1 pts of weight.");
   await settled(page);
-  if (screenshots) await expect(page).toHaveScreenshot("company-drawer.png", { animations: "disabled", caret: "hide" });
+  if (screenshots) await expect.soft(page).toHaveScreenshot("company-drawer.png", { animations: "disabled", caret: "hide" });
   await axe(page, "company-drawer");
   await page.keyboard.press("Escape");
   await page.getByLabel("Compare partners").check();
   const comparison = page.getByRole("region", { name: "Partner comparison" });
-  await expect(comparison.getByRole("table", { name: "Partner rankings and movements" })).toContainText("1 · 0.662 · Prioritise for diligence");
+  await expect(comparison.getByRole("table", { name: "Partner rankings and movements" })).toContainText("1 · 0.6616 · Prioritise for diligence");
   await settled(page);
   await comparison.scrollIntoViewIfNeeded();
-  if (screenshots) await expect(page).toHaveScreenshot("partner-comparison.png", { animations: "disabled", caret: "hide" });
+  if (screenshots) await expect.soft(page).toHaveScreenshot("partner-comparison.png", { animations: "disabled", caret: "hide" });
   await axe(page, "partner-comparison");
 });
 
