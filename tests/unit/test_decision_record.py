@@ -162,6 +162,10 @@ def edited_dossier(record):
     record.evidence.dossier.claims[0].source.name = "Another source"
 
 
+def edited_review_digest(record):
+    record.evidence.review_digest = "0" * 64
+
+
 def edited_evidence_digest(record):
     record.evidence.evidence_digest = "0" * 64
 
@@ -187,6 +191,7 @@ def other_evidence(record):
         (edited_analysis, {"DECISION_ANALYSIS_DIGEST"}),
         (foreign_analysis, {"DECISION_ANALYSIS_PROJECT"}),
         (edited_dossier, {"DECISION_EVIDENCE_MISMATCH"}),
+        (edited_review_digest, {"DECISION_EVIDENCE_MISMATCH"}),
         (edited_evidence_digest, {"DECISION_EVIDENCE_MISMATCH"}),
         (other_evidence, {"DECISION_EVIDENCE_MISMATCH"}),
     ],

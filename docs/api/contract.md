@@ -68,7 +68,8 @@ Local evidence endpoints are stateless and do not access or write library paths:
 - `POST /api/decisions/inspect` takes `{project, record, predecessor?}` and verifies a version-1
   or version-2 record. It returns the record, whether it records exactly the open project, and
   `predecessor_verified` when a predecessor file was supplied. Unknown considered or selected
-  alternatives and inconsistent analysis snapshots (missing, substituted or mislabelled) are 422
+  alternatives, inconsistent analysis snapshots (missing, substituted or mislabelled) and version-1
+  evidence that does not compile to the recorded project (`DECISION_EVIDENCE_MISMATCH`) are 422
   `VALIDATION_FAILED` with explicit codes in the details, on preview and inspection alike. Changed
   or irreproducible records, unrelated artifacts and mismatched predecessors are 409 `EDIT_REFUSED`.
 
