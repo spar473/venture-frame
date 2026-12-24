@@ -1,7 +1,7 @@
-# Graph Report - venture-frame  (2026-12-24)
+# Graph Report - venture-frame  (2026-12-25)
 
 ## Corpus Check
-- 982 files · ~1,410,584 words
+- 982 files · ~1,410,611 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 32 file(s) not represented in the graph (top: .csv 22, (none) 6, .cff 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 1,220,880 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1ee57837`
+- Built from commit: `6f2c739a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -390,24 +390,24 @@
 10. `Scale` - 90 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Surfaces` --references--> `set_elicitation()`  [INFERRED]
-  docs/design/structured-judgement.md → src/mcda_studio/services/project_service.py
+- `Decision confidence` --references--> `ShareEstimate`  [INFERRED]
+  docs/design/robustness-bands.md → src/mcda_studio/services/screening_robustness_service.py
 - `5. One-way weight sensitivity` --references--> `SensitivityError`  [INFERRED]
   docs/mathematics/specification.md → src/mcda_studio/domain/errors.py
 - `4. Evidence class` --references--> `Claim`  [INFERRED]
   experiments/synthetic_nz/DESIGN_V2_2.md → src/mcda_studio/domain/evidence.py
-- `Models, data and schema/sidecars` --references--> `DerivedModel`  [INFERRED]
-  docs/archive/market-research-models.md → src/mcda_studio/domain/derived.py
 - `Explicit cross-site check` --references--> `Origin`  [INFERRED]
   CHANGELOG.md → src/mcda_studio/domain/evidence.py
+- `Errors` --references--> `Origin`  [INFERRED]
+  docs/api/contract.md → src/mcda_studio/domain/evidence.py
 
 ## Import Cycles
-- 2-file cycle: `src/mcda_studio/services/proxy_criterion_service.py -> src/mcda_studio/services/questions_service.py -> src/mcda_studio/services/proxy_criterion_service.py`
-- 2-file cycle: `src/mcda_studio/methods/smaa/__init__.py -> src/mcda_studio/methods/smaa/engine.py -> src/mcda_studio/methods/smaa/__init__.py`
 - 2-file cycle: `src/mcda_studio/services/factor_analysis_service.py -> src/mcda_studio/services/questions_service.py -> src/mcda_studio/services/factor_analysis_service.py`
 - 2-file cycle: `src/mcda_studio/services/proposal_service.py -> src/mcda_studio/services/questions_service.py -> src/mcda_studio/services/proposal_service.py`
 - 2-file cycle: `src/mcda_studio/services/conviction_prior_service.py -> src/mcda_studio/services/elicitation_service.py -> src/mcda_studio/services/conviction_prior_service.py`
+- 2-file cycle: `src/mcda_studio/services/proxy_criterion_service.py -> src/mcda_studio/services/questions_service.py -> src/mcda_studio/services/proxy_criterion_service.py`
 - 2-file cycle: `src/mcda_studio/services/model_comparison_service.py -> src/mcda_studio/services/questions_service.py -> src/mcda_studio/services/model_comparison_service.py`
+- 2-file cycle: `src/mcda_studio/methods/smaa/__init__.py -> src/mcda_studio/methods/smaa/engine.py -> src/mcda_studio/methods/smaa/__init__.py`
 - 3-file cycle: `src/mcda_studio/methods/smaa/__init__.py -> src/mcda_studio/methods/smaa/engine.py -> src/mcda_studio/methods/smaa/validation.py -> src/mcda_studio/methods/smaa/__init__.py`
 - 3-file cycle: `src/mcda_studio/methods/__init__.py -> src/mcda_studio/methods/smaa/__init__.py -> src/mcda_studio/methods/smaa/engine.py -> src/mcda_studio/methods/__init__.py`
 - 3-file cycle: `src/mcda_studio/services/factor_analysis_service.py -> src/mcda_studio/services/questions_service.py -> src/mcda_studio/services/proxy_criterion_service.py -> src/mcda_studio/services/factor_analysis_service.py`
@@ -1790,7 +1790,7 @@ Nodes (8): Applying, Calculation workspace: authoring and applying reviewed form
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Capability` connect `vitest` to `types.ts`, `AnalysisConfiguration`, `Issue`?**
-  _High betweenness centrality (0.197) - this node is a cross-community bridge._
+  _High betweenness centrality (0.194) - this node is a cross-community bridge._
 - **Are the 154 inferred relationships involving `Project` (e.g. with `build()` and `tradeoff_recovery()`) actually correct?**
   _`Project` has 154 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `mcda-studio`, `Apex Components`, `Brightline Supply` to the rest of the system?**
@@ -1798,8 +1798,8 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `types.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.013291656106558532 - nodes in this community are weakly interconnected._
 - **Why does `Implementation notes` connect `Issue` to `AnalysisConfiguration`, `calculation_workspace_service.py`, `Design`, `vitest`, `domain/validation.py`, `Method seam`?**
-  _High betweenness centrality (0.079) - this node is a cross-community bridge._
+  _High betweenness centrality (0.087) - this node is a cross-community bridge._
 - **Should `ElicitationPanel.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.06294326241134751 - nodes in this community are weakly interconnected._
 - **Why does `What exists today` connect `AnalysisConfiguration` to `Design`, `vitest`, `tradeoff_service.py`, `smaa/engine.py`?**
-  _High betweenness centrality (0.068) - this node is a cross-community bridge._
+  _High betweenness centrality (0.061) - this node is a cross-community bridge._
