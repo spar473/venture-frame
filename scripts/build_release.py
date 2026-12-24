@@ -13,11 +13,13 @@ import zipfile
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
+NOTICES = "THIRD-PARTY-LICENSES.md"
 EXAMPLES = (
     "nz_deeptech_vc",
     "supplier_selection",
     "supplier_qualification",
     "infrastructure_procurement",
+    "nz_venture_screening",
     "velocity_100k_winners_analyst_2026",
 )
 
@@ -26,6 +28,20 @@ def run(*command: str, cwd: Path = ROOT) -> None:
     # On Windows npm is npm.cmd, which only a full path (or a shell) finds.
     program = shutil.which(command[0]) if sys.platform == "win32" else None
     subprocess.run((program or command[0], *command[1:]), cwd=cwd, check=True)
+
+
+def inspect_notices(archive: zipfile.ZipFile) -> None:
+    """The project's own licence, and a notice for every package the frontend is built with."""
+    names = archive.namelist()
+    assert any(n.endswith(".dist-info/licenses/LICENSE") for n in names), "Project licence missing"
+    notices = f"mcda_studio/_frontend/{NOTICES}"
+    assert notices in names, "Third-party licence notices missing"
+    text = archive.read(notices).decode("utf-8")
+    dependencies = json.loads((ROOT / "frontend/package.json").read_bytes())["dependencies"]
+    # scheduler is not a direct dependency, but React DOM bundles it.
+    for package in (*dependencies, "scheduler"):
+        section = text.partition(f"\n## {package} - ")[2].partition("\n## ")[0]
+        assert "Copyright (c)" in section and "Permission is hereby granted" in section, package
 
 
 def inspect_wheel(path: Path) -> dict[str, object]:
@@ -64,6 +80,9 @@ def inspect_wheel(path: Path) -> dict[str, object]:
             for n in names
             for part in ("node_modules", ".venv", ".git", "private", "test-results", "__pycache__")
         )
+        # Source maps are a debugging aid that more than doubles the frontend's size.
+        assert not any(n.endswith(".map") for n in names)
+        inspect_notices(archive)
         metadata = next(n for n in names if n.endswith(".dist-info/METADATA"))
         text = archive.read(metadata).decode()
         requirements = [line for line in text.splitlines() if line.startswith("Requires-Dist:")]

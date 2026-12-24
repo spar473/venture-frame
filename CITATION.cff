@@ -5,7 +5,7 @@ title: "Venture Frame"
 authors:
   - family-names: "Park"
     given-names: "Sooyoung"
-version: 0.1.1
-date-released: 2026-12-20
+version: 0.2.0
+date-released: 2026-12-24
 license: MIT
 repository-code: "https://github.com/spar473/venture-frame"

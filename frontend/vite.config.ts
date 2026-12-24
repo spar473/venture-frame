@@ -24,7 +24,9 @@ export default defineConfig({
       },
     },
   },
-  build: { outDir: "dist", sourcemap: true },
+  // The licence file lists every bundled dependency with its text, so the packaged app carries the
+  // notices its licences ask for. `scripts/build_release.py` refuses a wheel without it.
+  build: { outDir: "dist", sourcemap: false, license: { fileName: "THIRD-PARTY-LICENSES.md" } },
   test: {
     environment: "jsdom",
     globals: true,

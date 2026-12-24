@@ -2,8 +2,34 @@
 
 ## Unreleased
 
-Fixes from a review of `v0.1.1`. No value, rank, class or stored schema changes, and no pinned
-portable-output hash changes. Sensitivity results change when alternatives tie (#100, #101, #102).
+## 0.2.0 — 24 December 2026
+
+Fixes from a review of `v0.1.1` and what followed it. No value, rank, class or stored schema changes,
+and no pinned portable-output hash changes. The entries below are in the order they were merged. The
+ones to know before upgrading:
+
+- **Files are safer.** `mcda new` and `mcda duplicate` no longer replace an existing file, and results are
+  not written over the project they came from (#91). One damaged file no longer hides the library (#86).
+- **Failed mandates are always shown.** Memos and reports left them out when any rating was unknown
+  (#85, #94).
+- **Some results and defaults differ.** Sensitivity results change when alternatives tie (#100, #101,
+  #102). A rating that a person's review contradicts is tagged *Differs from review* (#99).
+  `mcda compare-methods` starts from the project's saved profile and scenario (#98).
+- **Case 2 was refreshed.** Its description, and so its fingerprint, changed (#84). A decision record or
+  evidence file saved against the earlier Case 2 project no longer matches it.
+
+### Release package (#108)
+
+- The wheel now carries the licence notices of the software built into the app (React, React DOM and
+  scheduler), in `THIRD-PARTY-LICENSES.md`, which the app also serves. The `v0.1.0` and `v0.1.1` wheels
+  left them out. It no longer carries a 2.6 MB source map. `scripts/build_release.py` refuses a wheel
+  without the notices or with a source map, and checks that the Case 2 example is included.
+- The version is `0.2.0` in the package, the API description and `CITATION.cff`, and in the footers of
+  the published reports, memos and reference reports. Nothing else changes in them, except in the
+  Case 1 report: its header still said "Evidence reviewed as of: not stated", and now has the "Latest
+  source date" and "Latest recorded review" the other reports already had. No number changes.
+- New tests check that every file states the same version and that the published reports of Cases 1 to 3
+  are what the engine writes now.
 
 ### Case 2 headline wording (#76)
 

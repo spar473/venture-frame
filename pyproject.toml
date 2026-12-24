@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mcda-studio"
-version = "0.1.1"
+version = "0.2.0"
 description = "Local additive MAVT application and generic decision-analysis engine."
 readme = "README.md"
 license = { text = "MIT" }

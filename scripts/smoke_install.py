@@ -143,6 +143,8 @@ def exercise(command: Path, python: Path, work: Path, env: dict[str, str], brows
         for asset in assets:
             with urllib.request.urlopen(url + asset) as response:
                 assert response.status == 200 and response.read()
+        with urllib.request.urlopen(url + "/THIRD-PARTY-LICENSES.md") as response:
+            assert "react-dom" in response.read().decode()
         # Installed startup must refuse an independent owner, before any browser is opened.
         with socket.socket() as probe:
             probe.bind(("127.0.0.1", 0))

@@ -81,7 +81,7 @@ Mathematical limits of the method itself are in
 
 ## Roadmap
 
-Status after release `v0.1.1` and the merged PRs up to #82 (23 December 2026).
+Status at version `0.2.0` (24 December 2026).
 
 ### Done
 
@@ -100,7 +100,7 @@ All items below were done before the public PR history unless a PR number is not
 - Derived measurements with graphical authoring and review in a calculation workspace, application to the open project as one undoable edit, separate static copies and reproducible calculation bundles (caveats: formulas live in the exported workspace file, not in the project; there is no autosave, merging of workspaces or rebinding across project IDs).
 - Release `v0.1.0` published with verified wheel (`mcda_studio-0.1.0-py3-none-any.whl`), branch protection on `main` (PRs + 7 CI checks), Dependabot alerts/security updates, private vulnerability reporting, `SECURITY.md`, `CITATION.cff`, frontend `npm audit` cleared (#69, #70), `filelock` bumped to `4.3.0` (#71), and owner sign-off on all 39 Velocity swing weight reasons (#72).
 - Release `v0.1.1` published on 20 December 2026 (#75), with the Windows path fix in the screening-report browser test (#73).
-- Fixes from a review of `v0.1.1`, on `main` but not yet released: Case 2 headline wording (#76), a portable digest that does not depend on the NumPy version string (#77), the claims-haircut example (#78), Case 2 claims recorded as tool proposals (#79), *linked rank ranges* (#80), the documentation update (#81), deleted copies that are never overwritten (#82), accuracy fixes in the docs (#83) and corrected Case 2 descriptions with a machine-independent rebuild (#84).
+- Version `0.2.0` (#76 to #108): fixes from a review of `v0.1.1`, covering safer files, failed mandates that are always shown, sensitivity with ties, clearer documents and the licence notices in the wheel. The [changelog](../../CHANGELOG.md) lists each one.
 
 ### Open
 

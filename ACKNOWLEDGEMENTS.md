@@ -114,7 +114,7 @@ Python package.
 
 **Frontend runtime:**
 
-- React and React DOM (MIT)
+- React and React DOM (MIT), with React's scheduler package (MIT)
 
 **Frontend development:**
 
@@ -129,8 +129,10 @@ Python package.
 - openapi-typescript (MIT)
 - @types/node, @types/react, @types/react-dom (MIT)
 
-The built frontend (`frontend/dist`, not committed) bundles React. Any future packaged release
-must include the licence notices of bundled components.
+The built frontend (`frontend/dist`, not committed) bundles React, React DOM and scheduler. The
+build writes their licence notices to `THIRD-PARTY-LICENSES.md` beside the app, so every wheel
+carries them, and the running app serves the file at `/THIRD-PARTY-LICENSES.md`. The `v0.1.0` and
+`v0.1.1` wheels did not include it.
 
 ## AI assistance
 
