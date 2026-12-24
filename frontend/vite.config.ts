@@ -24,7 +24,15 @@ export default defineConfig({
       },
     },
   },
-  build: { outDir: "dist", sourcemap: true },
+  // The licence file lists every bundled dependency with its text, so the packaged app carries the
+  // notices its licences ask for. `scripts/build_release.py` refuses a wheel without it.
+  // It does not list Vite's own preload polyfill, which a single-file app never uses.
+  build: {
+    outDir: "dist",
+    sourcemap: false,
+    license: { fileName: "THIRD-PARTY-LICENSES.md" },
+    modulePreload: { polyfill: false },
+  },
   test: {
     environment: "jsdom",
     globals: true,

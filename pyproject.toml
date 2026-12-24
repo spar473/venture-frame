@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mcda-studio"
-version = "0.1.1"
+version = "0.2.0"
 description = "Local additive MAVT application and generic decision-analysis engine."
 readme = "README.md"
 license = { text = "MIT" }
@@ -56,6 +56,7 @@ include = [
     "/examples/velocity_100k_winners", "/cases/5-velocity-100k-winners",
     "/examples/velocity_100k_winners_analyst_2026",
     "/examples/*/README.md", "/examples/*/build.py", "/examples/*/expected*.json",
+    "/examples/*/evidence.json",
     "/frontend/src", "/frontend/public", "/frontend/scripts", "/frontend/tests",
     "/frontend/e2e", "/frontend/*.json", "/frontend/*.ts", "/frontend/*.js",
     "/frontend/index.html", "/frontend/README.md", "/docs/api", "/docs/architecture",
