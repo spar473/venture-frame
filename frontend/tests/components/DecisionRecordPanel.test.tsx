@@ -142,6 +142,17 @@ it("says when an opened record belongs to another project", async () => {
   expect(screen.getByLabelText("Opened decision record")).not.toHaveTextContent("shown historically");
 });
 
+it("says what was checked in an opened version 1 record", async () => {
+  const old = { version: 1, digest: "a".repeat(64), previous_digest: null, project, project_fingerprint: "fp", analyses: [], evidence: null,
+    decision: { owner: "Earlier owner", date: "2026-10-31", chosen_alternative_id: "a", rationale: "Earlier", configurations: [], unresolved_assumptions: [], review_triggers: [] } } as unknown as DecisionRecordInspection["record"];
+  vi.spyOn(api, "inspectDecision").mockResolvedValue({ record: old, current_project_matches: true, predecessor_verified: null });
+  render(<DecisionRecordPanel {...props()}/>);
+  await choose("Decision record file", file("old.json", old)); await tick();
+  const opened = screen.getByLabelText("Opened decision record");
+  expect(opened).toHaveTextContent("Verified in Python: the digest matches and its analyses and any evidence belong to the recorded project. It records exactly the current project.");
+  expect(opened).toHaveTextContent("Version 1 record aaaaaaaaaaaa");
+});
+
 it("opens a record historically and revises it as a new linked record", async () => {
   const inspection: DecisionRecordInspection = { record, current_project_matches: false, predecessor_verified: null };
   const open = vi.spyOn(api, "inspectDecision").mockResolvedValue(inspection);

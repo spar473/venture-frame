@@ -53,12 +53,17 @@ Reopening then checks each analysis snapshot against its declared configuration:
 | `DECISION_ANALYSIS_DIGEST`, `DECISION_ANALYSIS_PROJECT` | A sealed record that fails its own digest or belongs to another project |
 
 These are validation errors (HTTP 422 `VALIDATION_FAILED` with each code in the details), never
-server exceptions. Version-1 records are checked for an unknown chosen alternative in the same
-way, and a revision fully verifies its predecessor first. Reopening also re-verifies every
-artifact and re-derives anchors, the measurement trace, feasibility and notices, all of which
-must match exactly. Analyses are not rerun: SMAA-2 repeatability is promised only in the
+server exceptions. A revision fully verifies its predecessor first. Reopening also re-verifies
+every artifact and re-derives anchors, the measurement trace, feasibility and notices, all of
+which must match exactly. Analyses are not rerun: SMAA-2 repeatability is promised only in the
 environment each result records. A record is readable whatever project is open. It reports
 whether the open project is exactly the recorded one and never rebinds to a changed project.
+
+A version-1 record is checked in the same way, wherever it is opened, used in a brief or revised:
+its project must have the recorded fingerprint (`DECISION_RECORD_MISMATCH`), its chosen alternative
+must exist, and it must hold one sealed analysis per declared configuration, which passes the
+checks of the last two rows above. If it holds evidence, the dossier must still compile its source
+project to the recorded project, with the recorded digests (`DECISION_EVIDENCE_MISMATCH`).
 
 When the predecessor file is supplied, its digest must equal `previous_digest` and its summary
 must match exactly. Without that file, a consistently re-signed summary cannot be detected:
