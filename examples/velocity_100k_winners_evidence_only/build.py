@@ -17,6 +17,7 @@ from mcda_studio.domain.preferences import AnalysisConfiguration, Elicitation, G
 from mcda_studio.domain.project import Project
 from mcda_studio.services import project_service as ps
 from mcda_studio.services.elicitation_service import elicitation_preview
+from mcda_studio.services.number_text import percent
 from mcda_studio.services.screening_report_service import screening_report
 from mcda_studio.storage.json_repository import JsonProjectRepository, to_json_text
 
@@ -240,7 +241,7 @@ def notes(project: Project, waiting: list[dict[str, str]]) -> list[str]:
             )
             continue
         any_shares = True
-        listed = "; ".join(f"{names[alt]} {share:.0%}" for alt, share in first.items())
+        listed = "; ".join(f"{names[alt]} {percent(share, 0)}" for alt, share in first.items())
         lines.append(
             f"{profile.name}, Ranking only proposal: first-place share of draws, ties counted "
             f"for each: {listed}. Not probabilities of success."

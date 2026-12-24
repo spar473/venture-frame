@@ -30,6 +30,7 @@ from mcda_studio.domain.scales import ScaleType
 from mcda_studio.methods.mavt.weighting import compute_weights
 from mcda_studio.services import decision_record_service, evidence_service, feasibility_service
 from mcda_studio.services.decision_record_service import DecisionRecordV2
+from mcda_studio.services.number_text import fixed, percent
 from mcda_studio.services.questions_service import open_questions
 from mcda_studio.services.screening_report_service import (
     CSS,
@@ -368,7 +369,7 @@ def alternative_brief(
                 [
                     _e(profile.name),
                     f"{_e(row.rank)} of {len(summary.rows)}",
-                    _e(f"{row.value:.3f}"),
+                    _e(fixed(row.value, 3)),
                     _e(row.class_name or "no classes"),
                     _e(f"{band.rank_low}–{band.rank_high}") if band else "not available",
                     _share_text(band.first) if band else "not available",
@@ -393,7 +394,7 @@ def alternative_brief(
             [
                 _e(profile.name),
                 "no single order",
-                _e(f"{bound.lower:.3f}–{bound.upper:.3f}"),
+                _e(f"{fixed(bound.lower, 3)}–{fixed(bound.upper, 3)}"),
                 _e(gaps),
                 "not available",
                 "not available",
@@ -450,8 +451,8 @@ def alternative_brief(
             body.append(
                 f"<p>Largest contributions under {_e(profile.name)}:</p><ol>"
                 + "".join(
-                    f"<li>{_e(d.name)}: {_e(f'{d.contribution:.3f}')} of the "
-                    f"{_e(f'{row.value:.3f}')} total</li>"
+                    f"<li>{_e(d.name)}: {_e(fixed(d.contribution, 3))} of the "
+                    f"{_e(fixed(row.value, 3))} total</li>"
                     for d in top
                 )
                 + "</ol>"
@@ -481,7 +482,7 @@ def alternative_brief(
         area_name = tree.node(area).name
         body.append(f"<h3>{_e(area_name)}</h3>")
         why = [
-            f"{_e(p.name)} ({_e(f'{sum(weights[p.id].get(n, 0) for n in leaves):.0%}')}): "
+            f"{_e(p.name)} ({_e(percent(sum(weights[p.id].get(n, 0) for n in leaves), 0))}): "
             f"{_e(reason)}"
             for p in profiles
             if (reason := _reason(p, None, area))
@@ -496,7 +497,7 @@ def alternative_brief(
             if tag is not None:
                 tags[tag] = tags.get(tag, 0) + 1
             parent = tree.node(leaf).parent_id
-            weight_cells = [_e(f"{weights[p.id].get(leaf, 0):.1%}") for p in profiles]
+            weight_cells = [_e(percent(weights[p.id].get(leaf, 0), 1)) for p in profiles]
             reasons = [(p.name, _reason(p, parent, leaf)) for p in profiles]
             distinct = {r for _, r in reasons if r}
             if len(distinct) == 1 and all(r for _, r in reasons):

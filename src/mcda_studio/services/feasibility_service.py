@@ -9,7 +9,6 @@ no weight, profile, value function or scenario is read here.
 import csv
 import json
 from collections import Counter
-from decimal import Decimal
 from typing import Literal
 
 from mcda_studio.domain.common import Issue, Severity
@@ -32,6 +31,7 @@ from mcda_studio.domain.requirements import AnyRequirement, BoundRequirement
 from mcda_studio.domain.scales import Scale
 from mcda_studio.domain.validation import ValidationReport, validate_structure
 from mcda_studio.services import results_service as results
+from mcda_studio.services.number_text import significant
 
 
 def number(x: float, *, significant_digits: int | None = None) -> str:
@@ -39,13 +39,9 @@ def number(x: float, *, significant_digits: int | None = None) -> str:
     if significant_digits is not None:
         if 0 < abs(x) < 0.0001:
             return ("−" if x < 0 else "") + "< 0.0001"
-        displayed = format(Decimal(format(float(x), f".{significant_digits}g")), "f")
+        displayed = significant(float(x), significant_digits)
         return displayed.rstrip("0").rstrip(".") if "." in displayed else displayed
-    text = (
-        repr(float(x))
-        if significant_digits is None
-        else format(float(x), f".{significant_digits}g")
-    )
+    text = repr(float(x))
     return text[:-2] if text.endswith(".0") else text
 
 

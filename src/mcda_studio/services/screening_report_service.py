@@ -33,6 +33,7 @@ from mcda_studio.services import (
     feasibility_service,
 )
 from mcda_studio.services.feasibility_service import number
+from mcda_studio.services.number_text import fixed, percent
 from mcda_studio.services.questions_service import Question, open_questions
 from mcda_studio.services.screening_robustness_service import (
     COVERAGE,
@@ -294,7 +295,7 @@ def _share_text(estimate: ShareEstimate) -> str:
     elif 0.995 <= share < 1:
         text = "> 99%"
     else:
-        text = f"{share * 100:.0f}%"
+        text = percent(share, 0)
     if estimate.lower is None or estimate.upper is None:
         return _e(text)
     low, high = math.floor(estimate.lower * 100), math.ceil(estimate.upper * 100)
@@ -560,9 +561,9 @@ def screening_report(
                         above = ", ".join(names[a] for a in bound_row.above) or "None certified"
                         body.append(
                             f"<tr><th>{_e(bound_row.name)}</th>"
-                            f"<td>{bound_row.lower:.4f} to {bound_row.upper:.4f}</td>"
+                            f"<td>{fixed(bound_row.lower, 4)} to {fixed(bound_row.upper, 4)}</td>"
                             f"<td>{bound_row.rated_cells}/{bound_row.total_cells}</td>"
-                            f"<td>{bound_row.covered_weight:.1%}</td>"
+                            f"<td>{percent(bound_row.covered_weight, 1)}</td>"
                             f"<td>{_e(unknown)}</td><td>{_e(above)}</td></tr>"
                         )
                     body.append("</tbody></table>")

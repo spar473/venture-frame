@@ -14,6 +14,7 @@ from mcda_studio.domain.project import Project
 from mcda_studio.domain.scales import Scale, ScaleType
 from mcda_studio.services import project_service as ps
 from mcda_studio.services.analysis_service import evaluate_project
+from mcda_studio.services.number_text import fixed
 from mcda_studio.services.screening_report_service import screening_report
 from mcda_studio.storage.json_repository import to_json_text
 
@@ -161,7 +162,8 @@ def assessment(project: Project, rubric: dict[str, Any]) -> str:
     ]
     for venture in project.alternatives:
         count = sum((venture.id, leaf.id) in index for leaf in leaves)
-        values = [f"{lo:.2f}–{hi:.2f}" for lo, hi in (bounds[p.id][venture.id] for p in profiles)]
+        ranges = (bounds[p.id][venture.id] for p in profiles)
+        values = [f"{fixed(lo, 2)}–{fixed(hi, 2)}" for lo, hi in ranges]
         lines.append(f"| {venture.name} | {count}/{len(leaves)} | " + " | ".join(values) + " |")
     entered: dict[str, set[tuple[str, str]]] = {}
     for rating in rubric["ratings"]:
