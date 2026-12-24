@@ -30,6 +30,12 @@ def run(*command: str, cwd: Path = ROOT) -> None:
     subprocess.run((program or command[0], *command[1:]), cwd=cwd, check=True)
 
 
+def wheel_contents(path: Path) -> dict[str, bytes]:
+    """Every file but RECORD, which only lists the others."""
+    with zipfile.ZipFile(path) as archive:
+        return {n: archive.read(n) for n in archive.namelist() if not n.endswith("/RECORD")}
+
+
 def inspect_notices(archive: zipfile.ZipFile) -> None:
     """The project's own licence, and a notice for every package the frontend is built with."""
     names = archive.namelist()
@@ -81,7 +87,7 @@ def inspect_wheel(path: Path) -> dict[str, object]:
             for part in ("node_modules", ".venv", ".git", "private", "test-results", "__pycache__")
         )
         # Source maps are a debugging aid that more than doubles the frontend's size.
-        assert not any(n.endswith(".map") for n in names)
+        assert not any(n.endswith(".map") for n in names), "Source map in the wheel"
         inspect_notices(archive)
         metadata = next(n for n in names if n.endswith(".dist-info/METADATA"))
         text = archive.read(metadata).decode()
@@ -130,6 +136,11 @@ def main() -> None:
     assert len(wheels) == 2
     identities = [inspect_wheel(w) for w in wheels]
     assert identities[0] == identities[1], "sdist rebuild changed provenance"
+    contents = [wheel_contents(w) for w in wheels]
+    different = {
+        n for n in {*contents[0], *contents[1]} if contents[0].get(n) != contents[1].get(n)
+    }
+    assert not different, f"The wheel built from the sdist differs: {sorted(different)}"
     # Negative gate: release builds must not silently omit the GUI.
     with tempfile.TemporaryDirectory(prefix="mcda-missing-assets-") as tmp:
         with tarfile.open(sdists[0]) as archive:

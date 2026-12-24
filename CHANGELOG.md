@@ -24,6 +24,8 @@ ones to know before upgrading:
   scheduler), in `THIRD-PARTY-LICENSES.md`, which the app also serves. The `v0.1.0` and `v0.1.1` wheels
   left them out. It no longer carries a 2.6 MB source map. `scripts/build_release.py` refuses a wheel
   without the notices or with a source map, and checks that the Case 2 example is included.
+- The source package now includes the examples' evidence files, so a wheel built from it has Case 2's
+  evidence like the published wheel. `scripts/build_release.py` checks that both wheels hold the same files.
 - The version is `0.2.0` in the package, the API description and `CITATION.cff`, and in the footers of
   the published reports, memos and reference reports. Nothing else changes in them, except in the
   Case 1 report: its header still said "Evidence reviewed as of: not stated", and now has the "Latest
