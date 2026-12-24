@@ -21,6 +21,7 @@ from mcda_studio.domain.project import Project
 from mcda_studio.domain.reference_cases import ReferenceCases
 from mcda_studio.services import project_service as ps
 from mcda_studio.services import reference_case_service, screening_summary_service
+from mcda_studio.services.number_text import fixed
 from mcda_studio.storage.json_repository import JsonProjectRepository
 
 HERE = Path(__file__).parent
@@ -1415,7 +1416,8 @@ def readme(project: Project) -> str:
     results = []
     for alt in order:
         cells = " | ".join(
-            f"{ranked[alt][p][0]} ({ranked[alt][p][1]:.4f}, {ranked[alt][p][2]})" for p in PROFILES
+            f"{ranked[alt][p][0]} ({fixed(ranked[alt][p][1], 4)}, {ranked[alt][p][2]})"
+            for p in PROFILES
         )
         label, as_of, _, url, _, _ = OUTCOMES[alt]
         results.append(f"| {names[alt]} | {cells} | [{label}]({url}) ({as_of}) |")

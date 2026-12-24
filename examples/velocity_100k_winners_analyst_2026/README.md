@@ -38,7 +38,7 @@ Attainable score ranges at the selected fixed weights: each unknown qualitative 
 | Venture | Entered ratings | Covered weight | Attainable score range | Guaranteed above |
 | --- | ---: | ---: | ---: | --- |
 | IVF Decision Support Tool | 7/9 | 91.0% | 0.3525 to 0.4425 | Scentsation, Tango |
-| Deployable Space Optics | 7/9 | 91.0% | 0.4413 to 0.5312 | Scentsation, Tango |
+| Deployable Space Optics | 7/9 | 91.0% | 0.4413 to 0.5313 | Scentsation, Tango |
 | NextPlay (Pollsport) | 7/9 | 91.0% | 0.4375 to 0.5275 | Scentsation, Tango |
 | Scentsation | 7/9 | 91.0% | 0.1925 to 0.2825 | None certified |
 | Tango | 7/9 | 91.0% | 0.2425 to 0.3325 | None certified |

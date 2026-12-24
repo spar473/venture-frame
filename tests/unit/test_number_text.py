@@ -1,4 +1,4 @@
-"""Documents round as the app does. ``frontend/tests/components/numberDisplay.test.tsx`` checks the
+"""Documents round as the app does. ``frontend/tests/results/numberDisplay.test.ts`` checks the
 app against the same file, so the two cannot drift apart."""
 
 import json

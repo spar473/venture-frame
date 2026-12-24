@@ -12,6 +12,7 @@ from mcda_studio.domain.project import Project
 from mcda_studio.domain.scales import Scale, ScaleType
 from mcda_studio.methods.mavt.weighting import compute_weights
 from mcda_studio.services import project_service as ps
+from mcda_studio.services.number_text import fixed, percent
 from mcda_studio.services.screening_report_service import screening_report
 from mcda_studio.services.screening_summary_service import screening_summary
 from mcda_studio.storage.json_repository import to_json_text
@@ -232,7 +233,7 @@ def artifacts():
     for leaf in project.tree().leaves():
         lines.append(
             f"| {project.tree().node(leaf).name} | "
-            + " | ".join(f"{w[leaf]:.1%}" for w in weights)
+            + " | ".join(percent(w[leaf], 1) for w in weights)
             + " |"
         )
     for profile in project.weight_profiles:
@@ -254,8 +255,9 @@ def artifacts():
         for row in summary.bounds.rows:
             above = ", ".join(names[a] for a in row.above) or "None certified"
             lines.append(
-                f"| {row.name} | {row.rated_cells}/{row.total_cells} | {row.covered_weight:.1%} | "
-                f"{row.lower:.4f} to {row.upper:.4f} | {above} |"
+                f"| {row.name} | {row.rated_cells}/{row.total_cells} | "
+                f"{percent(row.covered_weight, 1)} | "
+                f"{fixed(row.lower, 4)} to {fixed(row.upper, 4)} | {above} |"
             )
         lines.extend(["", summary.bounds.basis])
     judged = judgement_reading(project, inputs)
@@ -283,7 +285,7 @@ def artifacts():
     for alt in order:
         lines.append(
             f"| {alt.name} | "
-            + " | ".join(f"{values[p.id][alt.id]:.4f}" for p in project.weight_profiles)
+            + " | ".join(fixed(values[p.id][alt.id], 4) for p in project.weight_profiles)
             + " |"
         )
     lines.extend(

@@ -9,7 +9,8 @@
   read 12% in a report and 13% in the app. Memos, reports and Open Questions now round as the app does.
   Every other number reads as before.
 - One published number changes: in the Velocity analyst report, the top of Deployable Space Optics'
-  attainable range (exactly 0.53125) reads 0.5313 instead of 0.5312. Stored values, results, exports and
+  attainable range (exactly 0.53125) reads 0.5313 instead of 0.5312. The example's README, which prints
+  the same range, follows: the scripts that write the example READMEs use the same rounding. Stored values, results, exports and
   digests are unchanged. The command-line tables, and the sentences of the method comparison and the
   break-even check, keep Python's rounding.
 
