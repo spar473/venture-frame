@@ -5,9 +5,10 @@
 ### Differently ranked companies no longer look tied (#110)
 
 - The Analyst view shows values, margins and contributions to four decimals, as the Builder view does, with
-  the full value still on hover. At three decimals, two companies with different ranks could both show 0.507;
-  that happened in the claims-haircut example under both weightings. At four, it happens in no example.
-  Values, ranks and classes are unchanged.
+  the full value still on hover. At three decimals, two companies with different ranks could show the same
+  value: 0.507 for Wellumio and Wych in the claims-haircut example, which had one such pair under each
+  weighting. At four, no example has one. Values, ranks and classes are unchanged. The user guide and the
+  demo walkthrough follow.
 
 ### Memos and reports round like the app (#109)
 

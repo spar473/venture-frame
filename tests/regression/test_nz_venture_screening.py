@@ -316,13 +316,24 @@ def test_the_demo_walkthrough_quotes_the_shipped_study() -> None:
     swaps = [100 * r.fragility.weight_change for r in queue]  # type: ignore[union-attr,operator]
     assert all(r.fragility.kind == "rank" for r in queue)  # type: ignore[union-attr]
     assert f"swap for {min(swaps):.1f} to {max(swaps):.1f} points" in text
-    margins = [f"{s['upstock'].margin:.3f}" for s in (technical, commercial)]
+    margins = [f"{s['upstock'].margin:.4f}" for s in (technical, commercial)]
     assert f"margin widens from {margins[0]} to {margins[1]}" in text
     assert commercial["hectre"].rank == 2
-    assert f"sits {commercial['hectre'].margin:.3f} below *Prioritise*" in text
+    assert f"sits {commercial['hectre'].margin:.4f} below *Prioritise*" in text
     drivers = technical["upstock"].drivers
-    assert f"product readiness {drivers[0].contribution:.3f}, then market size" in text
-    assert f"market size {drivers[1].contribution:.3f})" in text
+    assert f"product readiness {drivers[0].contribution:.4f}, then market size" in text
+    assert f"market size {drivers[1].contribution:.4f})" in text
+
+    no_team = project.model_copy(deep=True)
+    next(p for p in no_team.weight_profiles if p.id == PROFILES[0]).judgements["team"] = 0
+    trial = {
+        r.alternative_id: r
+        for r in screening_summary(
+            no_team, AnalysisConfiguration(method="mavt_sorting", weight_profile_id=PROFILES[0])
+        ).rows
+    }
+    assert trial["wych"].rank == 1 and trial["upstock"].rank == 2
+    assert f"({trial['wych'].value:.4f} against {trial['upstock'].value:.4f})" in text
 
     without, with_dossier = zip(*(counts[p] for p in PROFILES), strict=True)
     assert f"has {without[0]} questions under Technical/IP-led or {without[1]} under" in text

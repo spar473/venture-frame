@@ -61,10 +61,10 @@ exact rules behind each screen.
   accident. Its bar leads with **Partner weighting** (the weight profile); **Method**, **Set up …**
   and **Scenario** sit under a collapsed **Advanced** section, whose label names a non-default
   method or scenario (for example "Advanced · Scenario: Linear market size") so collapsing never
-  hides what is being read. The saved method applies whether or not Advanced is open. In the
-  Analyst view the screening summary, company detail and partner comparison show values, margins
-  and contributions to three decimal places (below 0.001 they read "< 0.001"); hover a number for
-  its full value. **Builder view** adds the model editors and keeps four decimals and the original
+  hides what is being read. The saved method applies whether or not Advanced is open. The
+  screening summary, company detail and partner comparison show values, margins and contributions
+  to four decimal places (below 0.0001 they read "< 0.0001") in both views; in the Analyst view,
+  hover a number for its full value. **Builder view** adds the model editors and keeps the original
   wording everywhere. Exports and reports are the same in both views.
 
 ## 3. Build the model
