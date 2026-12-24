@@ -17,9 +17,18 @@ def fixed(value: float, digits: int) -> str:
     return format(exact.quantize(Decimal(1).scaleb(-digits), context=_EXACT), "f")
 
 
+def nonzero(value: float, digits: int) -> str:
+    """:func:`fixed`, but a nonzero value too small to show reads "< 0.001", never "0.000"."""
+    text = fixed(value, digits)
+    if value == 0 or float(text) != 0:
+        return text
+    return f"{'−' if value < 0 else ''}< {Decimal(1).scaleb(-digits):f}"
+
+
 def percent(share: float, digits: int) -> str:
-    """A share of 1 as a percentage with ``digits`` decimals: 0.125 is 12.5% or 13%."""
-    return f"{fixed(share * 100, digits)}%"
+    """A share of 1 as a percentage with ``digits`` decimals: 0.125 is 12.5% or 13%, and a
+    nonzero share too small to show is "< 0.1%" or "< 1%"."""
+    return f"{nonzero(share * 100, digits)}%"
 
 
 def significant(value: float, digits: int) -> str:

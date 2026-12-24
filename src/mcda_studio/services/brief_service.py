@@ -30,7 +30,7 @@ from mcda_studio.domain.scales import ScaleType
 from mcda_studio.methods.mavt.weighting import compute_weights
 from mcda_studio.services import decision_record_service, evidence_service, feasibility_service
 from mcda_studio.services.decision_record_service import DecisionRecordV2
-from mcda_studio.services.number_text import fixed, percent
+from mcda_studio.services.number_text import nonzero, percent
 from mcda_studio.services.questions_service import open_questions
 from mcda_studio.services.screening_report_service import (
     CSS,
@@ -369,7 +369,7 @@ def alternative_brief(
                 [
                     _e(profile.name),
                     f"{_e(row.rank)} of {len(summary.rows)}",
-                    _e(fixed(row.value, 3)),
+                    _e(nonzero(row.value, 3)),
                     _e(row.class_name or "no classes"),
                     _e(f"{band.rank_low}–{band.rank_high}") if band else "not available",
                     _share_text(band.first) if band else "not available",
@@ -394,7 +394,7 @@ def alternative_brief(
             [
                 _e(profile.name),
                 "no single order",
-                _e(f"{fixed(bound.lower, 3)}–{fixed(bound.upper, 3)}"),
+                _e(f"{nonzero(bound.lower, 3)}–{nonzero(bound.upper, 3)}"),
                 _e(gaps),
                 "not available",
                 "not available",
@@ -451,8 +451,8 @@ def alternative_brief(
             body.append(
                 f"<p>Largest contributions under {_e(profile.name)}:</p><ol>"
                 + "".join(
-                    f"<li>{_e(d.name)}: {_e(fixed(d.contribution, 3))} of the "
-                    f"{_e(fixed(row.value, 3))} total</li>"
+                    f"<li>{_e(d.name)}: {_e(nonzero(d.contribution, 3))} of the "
+                    f"{_e(nonzero(row.value, 3))} total</li>"
                     for d in top
                 )
                 + "</ol>"
