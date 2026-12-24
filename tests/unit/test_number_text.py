@@ -1,6 +1,7 @@
 """Documents round as the app does. ``frontend/tests/results/numberDisplay.test.ts`` checks the
 app against the same file, so the two cannot drift apart."""
 
+import html
 import json
 import re
 from fractions import Fraction
@@ -13,7 +14,7 @@ from hypothesis import strategies as st
 from mcda_studio.domain.project import Project
 from mcda_studio.services.brief_service import alternative_brief
 from mcda_studio.services.feasibility_service import number
-from mcda_studio.services.number_text import fixed, percent, significant
+from mcda_studio.services.number_text import fixed, nonzero, percent, significant
 from mcda_studio.services.screening_report_service import _share_text, screening_report
 from mcda_studio.services.screening_robustness_service import ShareEstimate
 
@@ -65,6 +66,23 @@ def test_percentages_and_prose_numbers_round_exact_halves_up():
     assert fixed(-0.0, 3) == "0.000"
 
 
+@settings(deadline=None)
+@given(st.floats(-1, 1) | st.floats(-1e-3, 1e-3), st.integers(0, 4))
+def test_only_zero_reads_as_zero(value, digits):
+    text = nonzero(value, digits)
+    if value == 0 or abs(Fraction(value)) * 2 >= Fraction(1, 10**digits):
+        assert text == fixed(value, digits)
+    else:
+        assert text == ("−" if value < 0 else "") + f"< {10**-digits:.{digits}f}"
+
+
+def test_small_numbers_name_the_smallest_one_shown():
+    assert nonzero(0.0004, 3) == "< 0.001" and nonzero(0.0005, 3) == "0.001"
+    assert nonzero(0.0, 3) == nonzero(-0.0, 3) == "0.000"
+    assert percent(0.0004, 1) == "< 0.1%" and percent(0.004, 0) == "< 1%"
+    assert percent(0.0, 1) == "0.0%" and percent(0.0, 0) == "0%"
+
+
 def halves(judgements: list[int], *, unknown: bool = False) -> Project:
     """Three criteria rated none, half or full (0, 0.5, 1), so values are exact halves of 1/16."""
     names = ("one", "two", "three")
@@ -109,10 +127,10 @@ def halves(judgements: list[int], *, unknown: bool = False) -> Project:
     )
 
 
-def plain(html: str) -> str:
-    """The document's text, with one bar for each run of tags."""
-    body = html[html.index("<body") :]
-    return re.sub(r"\s*\|[\s|]*", "|", re.sub(r"<[^>]*>", "|", body))
+def plain(page: str) -> str:
+    """The document's text as a reader sees it, with one bar for each run of tags."""
+    body = page[page.index("<body") :]
+    return html.unescape(re.sub(r"\s*\|[\s|]*", "|", re.sub(r"<[^>]*>", "|", body)))
 
 
 def test_a_memo_rounds_every_kind_of_number_as_the_app_does():
@@ -138,3 +156,21 @@ def test_a_report_rounds_every_kind_of_number_as_the_app_does():
     assert "|0.1563 to 0.1563|" in ranges
     assert "|81.3%|" in ranges  # Z is rated on 13/16 of the weight
     assert _share_text(ShareEstimate(share=0.125)) == "13%"
+
+
+def test_a_memo_never_shows_a_nonzero_number_as_zero():
+    # Weights near 100%, 0.01% and 0.05%: Y is worth 0.0001.
+    memo = plain(alternative_brief(halves([10000, 1, 5]), "y"))
+    assert "|< 0.001|" in memo  # the value in the snapshot
+    assert "Two: < 0.001 of the < 0.001 total" in memo
+    assert "|< 0.1%|" in memo  # a criterion's weight
+    assert "Default (< 1%): Because" in plain(alternative_brief(halves([1, 3000, 4]), "y"))
+    ranges = plain(alternative_brief(halves([10000, 1, 5], unknown=True), "y"))
+    assert "|< 0.001–< 0.001|" in ranges
+
+
+def test_a_report_never_shows_a_nonzero_range_or_coverage_as_zero():
+    page = screening_report(halves([100000, 1, 5], unknown=True), include_incomplete_bounds=True)
+    assert "<td>&lt; 0.0001 to &lt; 0.0001</td>" in page
+    page = screening_report(halves([1, 1, 100000], unknown=True), include_incomplete_bounds=True)
+    assert "<td>&lt; 0.1%</td>" in page  # Z is rated on almost none of the weight

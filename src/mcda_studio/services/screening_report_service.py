@@ -33,7 +33,7 @@ from mcda_studio.services import (
     feasibility_service,
 )
 from mcda_studio.services.feasibility_service import number
-from mcda_studio.services.number_text import fixed, percent
+from mcda_studio.services.number_text import nonzero, percent
 from mcda_studio.services.questions_service import Question, open_questions
 from mcda_studio.services.screening_robustness_service import (
     COVERAGE,
@@ -561,9 +561,10 @@ def screening_report(
                         above = ", ".join(names[a] for a in bound_row.above) or "None certified"
                         body.append(
                             f"<tr><th>{_e(bound_row.name)}</th>"
-                            f"<td>{fixed(bound_row.lower, 4)} to {fixed(bound_row.upper, 4)}</td>"
+                            f"<td>{_e(nonzero(bound_row.lower, 4))} to "
+                            f"{_e(nonzero(bound_row.upper, 4))}</td>"
                             f"<td>{bound_row.rated_cells}/{bound_row.total_cells}</td>"
-                            f"<td>{percent(bound_row.covered_weight, 1)}</td>"
+                            f"<td>{_e(percent(bound_row.covered_weight, 1))}</td>"
                             f"<td>{_e(unknown)}</td><td>{_e(above)}</td></tr>"
                         )
                     body.append("</tbody></table>")
