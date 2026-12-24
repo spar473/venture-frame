@@ -1,7 +1,7 @@
 # Graph Report - venture-frame  (2026-12-24)
 
 ## Corpus Check
-- 978 files · ~1,408,959 words
+- 978 files · ~1,408,977 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 32 file(s) not represented in the graph (top: .csv 22, (none) 6, .cff 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 1,220,880 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4e4c5365`
+- Built from commit: `af492ccd`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -1855,7 +1855,7 @@ Nodes (20): build(), Case, convert_source(), main(), _outcome(), partial(), _rat
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Capability` connect `api` to `types.ts`, `domain/validation.py`?**
-  _High betweenness centrality (0.183) - this node is a cross-community bridge._
+  _High betweenness centrality (0.195) - this node is a cross-community bridge._
 - **Are the 511 inferred relationships involving `Project` (e.g. with `build_project()` and `build()`) actually correct?**
   _`Project` has 511 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `mcda-studio`, `SensitivityResult`, `environment machine record` to the rest of the system?**
@@ -1863,7 +1863,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `types.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.014574648757140651 - nodes in this community are weakly interconnected._
 - **Why does `Project` connect `Project` to `calculation_workspace_service.py`, `_edit`, `library_backup.py`, `replay_v23.py`, `cli.py`, `explanation.py`, `domain/errors.py`, `domain/validation.py`, `builders.py`, `screening_report_service.py`, `test_promethee.py`, `.fingerprint`, `Project Store Persistence`, `Proxy Criterion Tests`, `project_store.py`, `build_evaluator`, `nz_venture_screening/build.py`, `Library Lock & Windows Support`, `test_screening_summary_reference.py`, `AnalysisConfiguration`, `test_ahp.py`, `test_nz_deeptech_vc_reference.py`, `replay_demo.py`, `StaleRevisionError`, `JsonProjectRepository`, `math`, `test_feasibility.py`, `services/__init__.py`, `ModelEditError`, `write_json`, `test_alternative_brief.py`, `test calibration service cluster`, `derived_service.py`, `to_json_text`, `McdaError`, `test_api_ahp.py`, `methods/tradeoff.py`, `velocity_100k_winners_december_2026/build.py`, `proxy_criterion_service.py`, `test api editing cluster`, `test_feasibility_reference.py`, `test_api_promethee.py`, `test_api_method_seam.py`, `SmaaModel`, `Design`, `test_decision_confidence_reference.py`, `testing.md`, `judgement_aids_service.py`, `sensitivity_probe`, `flat_project`, `SidecarModel`, `test_ahp_reference.py`, `test_api_smaa.py`, `evaluate_mavt`, `json`, `results_service.py`, `project_service.py`, `set_promethee_model`, `set_requirements`, `starter_template_service.py`, `nz_first_round_retrospective/build.py`, `services/__init__.py`, `set_ahp_model`, `elicitation_service.py`, `_copy`, `remove_criterion`, `apply_operation`, `AhpModel`, `uncertainty.py`, `test_release_files.py`, `test_promethee_reference.py`, `tiny_project`, `CellUncertainty`, `.load`, `test_supplier_qualification.py`, `json_repository.py`, `nz_deeptech_vc/build.py`, `set_sorting_model`, `_cell`, `_promethee`?**
-  _High betweenness centrality (0.122) - this node is a cross-community bridge._
+  _High betweenness centrality (0.114) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `DomainModel` (e.g. with `Precise mapping gaps` and `_export_size()`) actually correct?**
   _`DomainModel` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `Live model canvas: first implementation specification` be split into smaller, more focused modules?**
