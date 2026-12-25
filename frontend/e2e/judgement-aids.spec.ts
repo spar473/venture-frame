@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { starterCard } from "./helpers";
+import { openExampleWorkings } from "./helpers";
 
 // Judgement aids (DD11): break-even sentences, swings anchored in the project's own ventures, and the
 // literature reference profile beside the partner's order, all worded by the real engine.
@@ -8,7 +8,7 @@ import { starterCard } from "./helpers";
 test("the Judgement tab shows break-even weights, anchored swings and the reference profile", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await starterCard(page, "Venture screening").click();
+  await openExampleWorkings(page, "Venture screening");
   await page.getByLabel("Partner weighting", { exact: true }).selectOption("technical_ip");
   await page.getByRole("button", { name: "Edit", exact: true }).click();
   await page.getByRole("tab", { name: "Judgement", exact: true }).click();

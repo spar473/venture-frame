@@ -7,23 +7,23 @@ export const PRODUCT_NAME = "Venture Frame";
 
 export const PRODUCT_TAGLINE = "Decision support for early-stage venture screening";
 
-/** The layers of a project. Workings shows why; Edit is where the model changes. */
-export const LAYER_NAMES = { analyst: "Workings", builder: "Edit" } as const;
+/** The layers of a project. Read says what to do; Workings shows why; Edit is where the model changes. */
+export const LAYER_NAMES = { read: "Read", analyst: "Workings", builder: "Edit" } as const;
 
 /** Starter ids shown as cards on the start page, in this order. Every starter stays available in
  * New project… → Starter gallery. */
 export const START_PAGE_STARTERS: readonly string[] = ["blank", "venture_screening"];
 
 /** Bundled examples shown as start-page cards after the starters, in this order. Each one opens in
- * Workings on Results, because it is a finished screen to read rather than a model to build.
+ * Read, because it is a finished screen to read rather than a model to build.
  * Every example stays available in Projects → Examples…. */
 export const START_PAGE_EXAMPLES: readonly { name: string; title: string; tagline: string }[] = [
   { name: "nz_venture_screening", title: "Venture screening", tagline: "Eight real NZ startups, public information" },
   { name: "velocity_100k_winners_analyst_2026", title: "Pre-seed screening: Velocity winners", tagline: "Six award winners, unknown ratings shown as ranges" },
 ];
 
-/** Examples that open in Workings on Results when added, from the start page or Examples…. */
-export const ANALYST_FIRST_EXAMPLES: readonly string[] = START_PAGE_EXAMPLES.map((example) => example.name);
+/** Examples that open in Read when added, from the start page or Examples…. */
+export const READ_FIRST_EXAMPLES: readonly string[] = START_PAGE_EXAMPLES.map((example) => example.name);
 
 /** Earlier snapshots of a case, kept for the record. Examples… folds them under "Historical
  * snapshots" so the current assessment is the one a visitor sees first; each stays addable. */

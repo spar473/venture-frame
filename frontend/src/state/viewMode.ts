@@ -3,9 +3,9 @@ import type { Layer } from "./navigation";
 
 /** The engine's screens keep these names in code and in the session store. A person sees the layer
  * names in `LAYER_NAMES` (product.ts), and an address spells them as `Layer`. */
-export type EditorView = "analyst" | "builder";
-export const layerOf = (view: EditorView): Layer => view === "analyst" ? "workings" : "edit";
-export const viewOf = (layer: Layer): EditorView => layer === "workings" ? "analyst" : "builder";
+export type EditorView = "read" | "analyst" | "builder";
+export const layerOf = (view: EditorView): Layer => view === "read" ? "read" : view === "analyst" ? "workings" : "edit";
+export const viewOf = (layer: Layer): EditorView => layer === "read" ? "read" : layer === "workings" ? "analyst" : "builder";
 export interface WorkedEntry { projectId: string; fingerprint: string; templateId: string }
 export interface ViewIntent { view: EditorView; preference: EditorView; entry: WorkedEntry | null }
 const choiceKey = (id: string) => `mcda:editor-view:${id}`;
@@ -16,7 +16,7 @@ const studyTemplate = "venture_screening_study";
 export function viewIntent(projectId: string): ViewIntent {
   try {
     const saved = sessionStorage.getItem(choiceKey(projectId));
-    const preference: EditorView = saved === "analyst" ? "analyst" : "builder";
+    const preference: EditorView = saved === "read" || saved === "analyst" ? saved : "builder";
     const text = sessionStorage.getItem(entryKey(projectId));
     let value: unknown = null;
     try { value = text ? JSON.parse(text) : null; } catch { /* ignore a corrupt gallery hint, retain the explicit choice */ }

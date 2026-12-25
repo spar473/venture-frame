@@ -522,6 +522,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/examples/{name}/project": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Example Project
+         * @description The example's own project, read only; nothing is stored or changed.
+         */
+        get: operations["example_project_api_examples__name__project_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/factor-uncertainty/inspect": {
         parameters: {
             query?: never;
@@ -2435,6 +2455,26 @@ export interface components {
             /** Value */
             value: number;
         };
+        /** AlternativeReading */
+        AlternativeReading: {
+            /** Alternative Id */
+            alternative_id: string;
+            /** Ask First */
+            ask_first: components["schemas"]["AskFirst"][];
+            /** Outdated */
+            outdated: number;
+            /** Ratings */
+            ratings: components["schemas"]["RatingEvidence"][];
+            /**
+             * Tag Counts
+             * @default {}
+             */
+            tag_counts: {
+                [key: string]: number;
+            };
+            /** Unknown */
+            unknown: number;
+        };
         /** AlternativeReferenceCases */
         AlternativeReferenceCases: {
             /** Alternative Id */
@@ -2872,6 +2912,16 @@ export interface components {
             artifact: components["schemas"]["EvidenceCompilation-Input"] | components["schemas"]["DerivedCompilation-Input"];
             copy_receipt?: components["schemas"]["ProjectCopyReceipt-Input"] | null;
             project: components["schemas"]["Project-Input"];
+        };
+        /** AskFirst */
+        AskFirst: {
+            /**
+             * Basis
+             * @enum {string}
+             */
+            basis: "decision" | "rank" | "open_question";
+            /** Criterion Id */
+            criterion_id: string;
         };
         /** Assignment */
         Assignment: {
@@ -5122,6 +5172,17 @@ export interface components {
             project_id: string;
             /** Title */
             title: string;
+        };
+        /**
+         * ExampleProject
+         * @description A bundled example's own project, read only: nothing is copied into the library.
+         */
+        ExampleProject: {
+            /** Name */
+            name: string;
+            project: components["schemas"]["Project-Output"];
+            /** Project Fingerprint */
+            project_fingerprint: string;
         };
         /** ExplorationSensitivity */
         ExplorationSensitivity: {
@@ -8622,6 +8683,15 @@ export interface components {
             /** Tag */
             tag: ("independent" | "self_reported" | "judgement" | "unreviewed" | "differs" | "unknown") | null;
         };
+        /** RatingEvidence */
+        RatingEvidence: {
+            /** Criterion Id */
+            criterion_id: string;
+            /** Outdated */
+            outdated: boolean;
+            /** Tag */
+            tag: ("independent" | "self_reported" | "judgement" | "unreviewed" | "differs" | "unknown") | null;
+        };
         /** Rebind */
         "Rebind-Input": {
             /**
@@ -9531,6 +9601,38 @@ export interface components {
             profile_ids: string[];
             project: components["schemas"]["Project-Input"];
         };
+        /** ScreeningReadings */
+        ScreeningReadings: {
+            /** Alternatives */
+            alternatives: components["schemas"]["AlternativeReading"][];
+            /** Evidence Used */
+            evidence_used: boolean;
+            /** Total Ratings */
+            total_ratings: number;
+            /** Unknown Ratings */
+            unknown_ratings: number;
+        };
+        /** ScreeningReadingsOptions */
+        ScreeningReadingsOptions: {
+            configuration?: components["schemas"]["AnalysisConfiguration-Input"] | null;
+            dossier?: components["schemas"]["EvidenceDossier-Input"] | null;
+            /**
+             * Include Readings
+             * @default false
+             */
+            include_readings: boolean;
+        };
+        /** ScreeningReadingsRequest */
+        ScreeningReadingsRequest: {
+            configuration?: components["schemas"]["AnalysisConfiguration-Input"] | null;
+            dossier?: components["schemas"]["EvidenceDossier-Input"] | null;
+            /**
+             * Include Readings
+             * @default false
+             */
+            include_readings: boolean;
+            project: components["schemas"]["Project-Input"];
+        };
         /** ScreeningReportRequest */
         ScreeningReportRequest: {
             configuration?: components["schemas"]["AnalysisConfiguration-Input"] | null;
@@ -9654,6 +9756,7 @@ export interface components {
             project_fingerprint: string;
             /** Project Open Questions */
             project_open_questions: number | null;
+            readings?: components["schemas"]["ScreeningReadings"] | null;
             /**
              * Reason
              * @default
@@ -9673,17 +9776,6 @@ export interface components {
             status: "available" | "unavailable";
             /** Weight Profile Id */
             weight_profile_id: string | null;
-        };
-        /** ScreeningSummaryOptions */
-        ScreeningSummaryOptions: {
-            configuration?: components["schemas"]["AnalysisConfiguration-Input"] | null;
-            dossier?: components["schemas"]["EvidenceDossier-Input"] | null;
-        };
-        /** ScreeningSummaryRequest */
-        ScreeningSummaryRequest: {
-            configuration?: components["schemas"]["AnalysisConfiguration-Input"] | null;
-            dossier?: components["schemas"]["EvidenceDossier-Input"] | null;
-            project: components["schemas"]["Project-Input"];
         };
         /** ScreeningWhatIf */
         ScreeningWhatIf: {
@@ -12441,6 +12533,37 @@ export interface operations {
             };
         };
     };
+    example_project_api_examples__name__project_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExampleProject"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     inspect_factor_uncertainty_api_factor_uncertainty_inspect_post: {
         parameters: {
             query?: never;
@@ -13725,7 +13848,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["ScreeningSummaryOptions"];
+                "application/json": components["schemas"]["ScreeningReadingsOptions"];
             };
         };
         responses: {
@@ -14521,7 +14644,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["ScreeningSummaryRequest"];
+                "application/json": components["schemas"]["ScreeningReadingsRequest"];
             };
         };
         responses: {

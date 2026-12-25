@@ -1,14 +1,14 @@
 import { expect, test, type APIRequestContext, type Locator, type Page } from "@playwright/test";
 import { resolve } from "node:path";
 import type { AnySensitivityResult, EvidenceDossier, Project, ScreeningDetails } from "../src/api/types";
-import { openAdvanced, openTab, readJson, REPO, saveState, starterCard, storedFile } from "./helpers";
+import { openAdvanced, openTab, readJson, REPO, saveState, openExampleWorkings, storedFile } from "./helpers";
 
 const project = readJson(resolve(REPO, "examples/nz_venture_screening/project.json")) as Project;
 const dossier = readJson(resolve(REPO, "examples/nz_venture_screening/evidence.json")) as EvidenceDossier;
 const endpoint = `/api/projects/${project.id}`;
 async function start(page: Page, request: APIRequestContext) {
   await page.goto("/");
-  await starterCard(page, "Venture screening").click();
+  await openExampleWorkings(page, "Venture screening");
   await expect(page.getByRole("heading", { level: 1, name: project.title, exact: true })).toBeVisible();
   await openTab(page, "Results"); await expect(page.getByRole("table", { name: "Screening summary", exact: true })).toBeVisible();
   return { file: await storedFile(request, project.id), response: await request.get(endpoint) };

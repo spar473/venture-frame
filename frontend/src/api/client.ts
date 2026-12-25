@@ -14,6 +14,7 @@ import type {
   AnalysisConfiguration,
   CreateProjectRequest,
   ExampleEvidence,
+  ExampleProject,
   ExampleInfo,
   Health,
   Meta,
@@ -210,8 +211,8 @@ export const api = {
     request<ScreeningWhatIf>("POST", "/api/screening-summary/what-if", { body: { project, configuration, ratings }, signal }),
   screeningProfiles: (project: Project, configuration: AnalysisConfiguration, profileIds: string[], signal?: AbortSignal, dossier?: unknown) =>
     request<ProfileComparison>("POST", "/api/screening-summary/profiles", { body: { project, configuration, profile_ids: profileIds, dossier }, signal }),
-  screeningSummary: (project: Project, configuration: AnalysisConfiguration, signal?: AbortSignal, dossier?: unknown) =>
-    request<ScreeningSummary>("POST", "/api/screening-summary", { body: { project, configuration, dossier }, signal }),
+  screeningSummary: (project: Project, configuration: AnalysisConfiguration, signal?: AbortSignal, dossier?: unknown, readings?: true) =>
+    request<ScreeningSummary>("POST", "/api/screening-summary", { body: { project, configuration, dossier, include_readings: readings }, signal }),
   screeningRobustness: (project: Project, configuration: AnalysisConfiguration, signal?: AbortSignal) =>
     request<ScreeningRobustness>("POST", "/api/screening-summary/robustness", { body: { project, configuration }, signal }),
   elicitationCheck: (project: Project, configuration: AnalysisConfiguration, signal?: AbortSignal) =>
@@ -224,6 +225,7 @@ export const api = {
   meta: () => request<Meta>("GET", "/api/meta"),
   templates: () => request<TemplateInfo[]>("GET", "/api/templates"),
   examples: () => request<ExampleInfo[]>("GET", "/api/examples"),
+  exampleProject: (name: string, signal?: AbortSignal) => request<ExampleProject>("GET", `/api/examples/${enc(name)}/project`, { signal }),
   exampleEvidence: (name: string) => request<ExampleEvidence>("GET", `/api/examples/${enc(name)}/evidence`),
   listProjects: () => request<ProjectList>("GET", "/api/projects"),
   listTrash: () => request<TrashEntry[]>("GET", "/api/trash"),

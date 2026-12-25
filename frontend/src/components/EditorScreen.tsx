@@ -31,6 +31,7 @@ import { ElicitationPanel } from "./ElicitationPanel";
 import { useEditorStore } from "../state/editorStore";
 import { setLeaveGuard, type Place } from "../state/navigation";
 import { LAYER_NAMES } from "../product";
+import { ReadLayer } from "./read/ReadLayer";
 import { WorkingsStrip } from "./WorkingsStrip";
 import { DRAFT_TAB_IDS, DRAFT_TABS, type DraftTab } from "../state/unapplied";
 import { AlternativesPanel } from "./AlternativesPanel";
@@ -137,19 +138,22 @@ export function EditorScreen({ projectId, place, onPlace, onClose, onOpenOther }
     }
   }
   useEffect(() => { if (place) chooseEditorView(projectId, viewOf(place.layer)); }, [projectId, place]);
+  // Read always has its own address, so a link followed from it can come back to it.
+  useEffect(() => { if (!place && view === "read" && viewResolved) onPlace?.({ layer: "read" }, { replace: true }); }, [place, view, viewResolved, onPlace]);
   const move = useCallback((from: EditorView, fromTab: EditorTab, to: EditorView, toTab: EditorTab) => {
     if (!onPlace) return;
     const go = (next: Place, options?: { replace?: boolean }) => { setFollowed(placeKey(next)); onPlace(next, options); };
     const at = (layer: EditorView, page: EditorTab): Place => layer === "analyst" && page !== "results" ? { layer: "workings", page } : { layer: layerOf(layer) };
     if (from === to) {
       // Pages inside Workings share one history entry, so Back leaves Workings in one step.
-      if (to === "analyst" && fromTab !== toTab) go({ ...at(to, toTab), ...(place?.from && { from: place.from }) }, { replace: true });
+      if (to === "analyst" && fromTab !== toTab) go({ ...at(to, toTab), ...(place?.partner && { partner: place.partner }), ...(place?.from && { from: place.from }) }, { replace: true });
       return;
     }
     // A plain project address opens the layer last used, so name the one being left before moving on.
     if (from === "builder") setEditTab(fromTab);
     if (!place) go(at(from, fromTab), { replace: true });
-    go({ ...at(to, toTab), ...(to === "analyst" && { from: { layer: layerOf(from) } }) });
+    if (to === "read" && place?.from?.layer === "read") go({ ...place.from, ...(place.partner && { partner: place.partner }) });
+    else go({ ...at(to, toTab), ...(to === "analyst" && { from: { layer: layerOf(from) } }) });
   }, [onPlace, place]);
   // Routes from a repair action make its editor available without changing the project.
   const setTab = useCallback((destination: EditorTab) => {
@@ -173,6 +177,14 @@ export function EditorScreen({ projectId, place, onPlace, onClose, onOpenOther }
   const [goalSelected, setGoalSelected] = useState(false);
   const [focusTitleKey, setFocusTitleKey] = useState(0);
   const [focusNameKey, setFocusNameKey] = useState(0);
+  // A link into Workings carries its partner: show the reading the link came from, the saved method
+  // and base model under that partner. Changes made in Workings then stand until the next link.
+  const arrival = place?.layer === "workings" && place.partner ? place.partner : null, loaded = state.status === "ready";
+  useEffect(() => {
+    if (!arrival || !loaded) return;
+    const standard = store.getState().session?.draft.project.weight_profiles[0]?.id; // named "(default)" there
+    store.selectAnalysis({ profileId: arrival === standard ? null : arrival, scenarioId: null, method: null, parameters: null });
+  }, [store, arrival, loaded]);
   const selectedId = state.analysis.criterionId;
   const setSelectedId = useCallback((criterionId: string | null) => { setGoalSelected(false); setFocusNameKey(0); store.selectAnalysis({ criterionId }); }, [store]);
   const nameFocusSequence = useRef(0);
@@ -305,7 +317,7 @@ export function EditorScreen({ projectId, place, onPlace, onClose, onOpenOther }
     const onKey = (e: KeyboardEvent) => {
       if (!(e.metaKey || e.ctrlKey) || e.altKey || presenting) return;
       const key = e.key.toLowerCase();
-      if (view === "analyst") { // Workings changes nothing; the browser's own page save is no use here either
+      if (view !== "builder") { // only Edit changes anything; the browser's own page save is no use here either
         if (key === "s") e.preventDefault();
         return;
       }
@@ -443,8 +455,8 @@ export function EditorScreen({ projectId, place, onPlace, onClose, onOpenOther }
   const shown = (id: EditorTab) => (view === "builder" || ANALYST_TABS.has(id)) && (id === tab || unapplied.some((t) => t === id) ||
     ((id !== "classes" || showClasses) && (id !== "uncertainty" || showUncertainty) &&
     (id !== "outranking" || showOutranking) && (id !== "pairwise" || showPairwise)));
-  // While presenting, only panels that hold unfinished work stay mounted.
-  const openTab = presenting ? null : tab;
+  // While presenting or reading, only panels that hold unfinished work stay mounted.
+  const openTab = presenting || view === "read" ? null : tab;
   const draftTab = (id: DraftTab, panel: ReactNode) => (openTab === id || unapplied.includes(id)) &&
     <div hidden={openTab !== id}>{panel}</div>;
   const notApplied = unapplied.map((id) => DRAFT_TABS[id]).join(", ");
@@ -506,9 +518,11 @@ export function EditorScreen({ projectId, place, onPlace, onClose, onOpenOther }
               setFocusCell({ alternativeId, criterionId }); setTab("measurements");
             }} renderWorkspace={evidenceWorkspace => <>
     {presenting && presentationScreen}
-    {/* Kept mounted while presenting, so work that is not yet applied or exported survives it. */}
-    <div className="editor" data-layer={layerOf(view)} hidden={presenting}>
-      {view === "analyst" && <WorkingsStrip from={place?.from} onBack={() => { if (place?.from) selectView(viewOf(place.from.layer)); }}/>}
+    {view === "read" && !presenting && <ReadLayer project={project} fingerprint={session.draft.fingerprint} place={place ?? { layer: "read" }}
+      dossier={evidenceDossier} unsaved={dirty || unapplied.length > 0} onPlace={(next, options) => onPlace?.(next, options)}/>}
+    {/* Kept mounted while presenting or reading, so work that is not yet applied or exported survives it. */}
+    <div className="editor" data-layer={layerOf(view)} hidden={presenting || view === "read"}>
+      {view === "analyst" && <WorkingsStrip project={project} from={place?.from} onBack={() => { if (place?.from) selectView(viewOf(place.from.layer)); }}/>}
       <header className="appbar editor-bar">
         <button type="button" className="link back" onClick={onClose}>
           ← Projects
@@ -526,6 +540,7 @@ export function EditorScreen({ projectId, place, onPlace, onClose, onOpenOther }
         </span>
         <span className="spacer" />
           <div className="editor-view" role="group" aria-label="Workspace view">
+            <button type="button" aria-pressed={view === "read"} onClick={() => selectView("read")}>{LAYER_NAMES.read}</button>
             <button type="button" aria-pressed={view === "analyst"} onClick={() => selectView("analyst")}>{LAYER_NAMES.analyst}</button>
             <button type="button" aria-pressed={view === "builder"} onClick={() => selectView("builder")}>{LAYER_NAMES.builder}</button>
           </div>
@@ -554,8 +569,8 @@ export function EditorScreen({ projectId, place, onPlace, onClose, onOpenOther }
         {unknownsOf(validation).length === 1 ? "One rating is" : `${String(unknownsOf(validation).length)} ratings are`} unknown: evidence needed.
         Results shows the range each alternative could reach; <button type="button" className="link" onClick={() => setTab("questions")}>Open Questions</button> lists what to find out.
       </Banner>}
-      <AnalysisControls onOpenTab={setTab} project={project} context={context} disabled={busy} onSelect={(patch) => store.selectAnalysis(patch)}
-        methods={meta?.methods} onUseMethodAsDefault={useMethodAsDefault} />
+      {view !== "read" && <AnalysisControls onOpenTab={setTab} project={project} context={context} disabled={busy} onSelect={(patch) => store.selectAnalysis(patch)}
+        methods={meta?.methods} onUseMethodAsDefault={useMethodAsDefault} />}
       {project.description.startsWith("Illustrative starter inputs require your review;") && <Banner kind="info">Illustrative starter inputs require your review. Carried human acceptances and saved runs were cleared; keep the exported lineage receipt and sidecars.</Banner>}
       {state.anchorReview && <div className="banner warning" role="status">
         Preference ranges changed. {validation.issues.some((i) => i.code === "LOCAL_ANCHORS") && <>Local anchors depend on measurements and alternatives. </>}

@@ -1,10 +1,10 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import type { ProjectDocument, ScreeningWhatIf } from "../src/api/types";
-import { openAdvanced, openTab, saveState, starterCard, storedFile } from "./helpers";
+import { openAdvanced, openTab, saveState, openExampleWorkings, storedFile } from "./helpers";
 const id = "nz_venture_screening_study";
 async function gallery(page: Page) {
-  await page.goto("/"); await starterCard(page, "Venture screening").click();
+  await page.goto("/"); await openExampleWorkings(page, "Venture screening");
   await expect(page.getByRole("table", { name: "Screening summary", exact: true })).toBeVisible();
 }
 async function snapshot(request: APIRequestContext) {

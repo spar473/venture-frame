@@ -31,6 +31,7 @@ What a screen uses, from the project file to the report.
 - [Sampled weights in SMAA-2: the conviction prior and the samples weight source](design/sampled-weights-in-smaa.md)
 - [Robustness bands: linked rank ranges](design/robustness-bands.md)
 - [One-way weight sensitivity](design/sensitivity.md)
+- [Read, Workings and Edit: the three layers of a project](design/layers.md)
 - [Screening summary: one row per alternative at the top of Results](design/screening-summary.md)
 - [Decision impact for qualitative and ordinal cells](design/decision-impact.md)
 - [Evidence sidecar foundation](design/evidence-foundation.md)

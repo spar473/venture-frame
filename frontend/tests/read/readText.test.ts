@@ -1,0 +1,80 @@
+import { describe, expect, it } from "vitest";
+import type { Project, ScreeningSummaryRow } from "../../src/api/types";
+import { CASE_READINGS, CLASS_TEXT, wordsFor } from "../../src/productRead";
+import { changeSentence, classMarks, companyName, missedText, outOf100, placeRange, questionText, reruns, shortlistSentence } from "../../src/components/read/readText";
+import study from "../../../examples/nz_venture_screening/project.json";
+import velocity from "../../../examples/velocity_100k_winners_analyst_2026/project.json";
+
+const monitor = { lower: .4, upper: .6 }, first = { lower: .6, upper: null }, notNow = { lower: null, upper: .4 };
+const project = study as unknown as Project;
+const row = (id: string, rank: number, more: Partial<ScreeningSummaryRow> = {}) => ({ alternative_id: id, name: id, rank, value: .5, ...more }) as ScreeningSummaryRow;
+
+describe("a number out of 100", () => {
+  it.each([
+    [.6616, first, "66"], [.575, monitor, "58"], [.5346, monitor, "53"], [0, notNow, "0"], [1, first, "100"], [.004, notNow, "< 1"],
+  ] as const)("shows %f as a whole number", (value, limits, shown) => expect(outOf100(value, limits)).toBe(shown));
+  it.each([
+    [.5991, monitor, "59.9"], [.5951, monitor, "59.5"], [.3999, notNow, "39.9"], [.59999, monitor, "59.9"], [.6, first, "60"],
+  ] as const)("never carries %f over its class boundary", (value, limits, shown) => expect(outOf100(value, limits)).toBe(shown));
+  it("keeps a boundary that is not a whole number", () => {
+    expect(outOf100(.6041, { lower: .604, upper: null })).toBe("60.4"); // 60 would read as below it
+    expect(outOf100(.6039, { lower: null, upper: .604 })).toBe("60");
+  });
+});
+
+it("counts re-runs without rounding a possible outcome to none or all", () => {
+  expect([0, .0004, .4078, .972, .9999, 1].map(reruns)).toEqual(["0", "fewer than 1", "41", "97", "more than 99", "100"]);
+  expect(placeRange(2, 6, .8)).toBe("Between 2nd and 6th place in at least 80 of 100 re-runs.");
+  expect(placeRange(1, 1, .8)).toBe("1st place in at least 80 of 100 re-runs."); expect(placeRange(11, 13, .8)).toContain("11th and 13th");
+});
+
+describe("the shortlist sentence", () => {
+  const rows = ["a", "b", "c", "d"].map((id, i) => row(id, i + 1)), name = (id: string) => id.toUpperCase();
+  it.each([
+    [[["a"], ["b", "c", "d"]], "A comes first. The next three are too close to call."],
+    [[["a"], ["b"], ["c", "d"]], "A comes first. B is next."],
+    [[["a", "b"], ["c", "d"]], "A and B are too close to call for first place. The next two are too close to call."],
+    [[["a", "b", "c", "d"]], "All four are too close to call."],
+  ])("says what the groups say: %j", (groups, sentence) => expect(shortlistSentence(rows, groups, name)).toBe(sentence));
+  it("falls back to the ranks, where only an exact tie is known", () => {
+    expect(shortlistSentence(rows, null, name)).toBe("A comes first. B is next.");
+    expect(shortlistSentence([row("a", 1), row("b", 1), row("c", 3)], null, name)).toBe("A and B are too close to call for first place. C is next.");
+    expect(shortlistSentence([row("a", 1)], null, name)).toBe("A comes first."); expect(shortlistSentence([], null, name)).toBe("There are no companies yet.");
+  });
+});
+
+describe("one sentence on what would change the call", () => {
+  const change = (fragility: object) => changeSentence(project, row("wellumio", 2, { fragility } as Partial<ScreeningSummaryRow>));
+  const base = { status: "change", criterion_id: "partnerships", criterion_name: "x", tied_with: [] };
+  it("names the weight, the size and the move", () => {
+    expect(change({ ...base, kind: "rank", direction: "lower", weight_change: .0168, other_alternative_id: "hectre" })).toBe("It would swap places with Hectre if “Partnerships” carried 2 fewer of the 100 points.");
+    expect(change({ ...base, kind: "class", direction: "raise", weight_change: .001, class_after_id: "prioritise_for_diligence" })).toBe("It would move to “Look first” if “Partnerships” carried slightly more of the 100 points.");
+  });
+  it("says so when there is none", () => {
+    expect(change({ status: "none", tied_with: [] })).toBe("No single change of weight would move it.");
+    expect(change({ status: "tied", tied_with: ["wych"] })).toBe("It is level with Wych now, so any change could move it.");
+  });
+});
+
+describe("product words", () => {
+  it.each([["study", study], ["velocity", velocity]] as const)("cover every company, rating, must-have and partner of the %s example", (_, source) => {
+    const words = wordsFor(source.id), parents = new Set(source.criteria.map(c => c.parent_id));
+    expect(Object.keys(words.companies).sort()).toEqual(source.alternatives.map(a => a.id).sort());
+    expect(Object.keys(words.ratings).sort()).toEqual(source.criteria.filter(c => !parents.has(c.id)).map(c => c.id).sort());
+    expect(Object.keys(words.mustHaves).sort()).toEqual(("requirements" in source ? source.requirements : []).map(r => r.id).sort());
+    expect(Object.keys(words.partners).sort()).toEqual(source.weight_profiles.map(p => p.id).sort());
+    for (const { question } of Object.values(words.ratings)) expect(question).toMatch(/^[A-Z][^_[\]]*\?$/);
+  });
+  it("fall back to the project's own names", () => {
+    const own = { ...project, id: "a-copy" };
+    expect(companyName(own, "captivate")).toBe("Captivate Technology"); expect(companyName(project, "captivate")).toBe("Captivate");
+    expect(questionText(own, { criterion_id: "defensibility", basis: "rank" })).toBe("What supports the rating for “Differentiation and defensibility”?");
+    expect(questionText(project, { criterion_id: "defensibility", basis: "rank" })).toBe("What stops a rival copying it?");
+    const missed = { requirements: { status: "infeasible", failed: ["stage_at_most_series_a"], unknown: [] } } as unknown as Partial<ScreeningSummaryRow>;
+    expect(missedText(own, row("hnry", 7, missed))).toBe("misses the must-have “Stage at most Series A”"); expect(missedText(project, row("hnry", 7))).toBeNull();
+  });
+  it("name classes plainly, lowest first with their stated limits", () => {
+    expect(classMarks(project)).toEqual([{ id: "not_now", name: "Not now", lower: null, upper: .4 }, { id: "monitor", name: "Monitor", lower: .4, upper: .6 }, { id: "prioritise_for_diligence", name: CLASS_TEXT.prioritise_for_diligence, lower: .6, upper: null }]);
+  });
+  it("list the case itself first among its readings", () => expect(CASE_READINGS[study.id]?.[0]?.example).toBe("nz_venture_screening"));
+});

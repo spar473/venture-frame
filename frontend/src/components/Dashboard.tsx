@@ -8,7 +8,8 @@ import type {
   StarterTemplate,
   TemplateInfo,
 } from "../api/types";
-import { ANALYST_FIRST_EXAMPLES, HISTORICAL_EXAMPLES, PRODUCT_TAGLINE, START_PAGE_EXAMPLES, START_PAGE_STARTERS } from "../product";
+import { HISTORICAL_EXAMPLES, PRODUCT_TAGLINE, READ_FIRST_EXAMPLES, START_PAGE_EXAMPLES, START_PAGE_STARTERS } from "../product";
+import { READING_EXAMPLES } from "../productRead";
 import { chooseEditorView } from "../state/viewMode";
 import { saveDownload } from "./results/downloads";
 import { Banner, ConfirmDialog, Field, formatDateTime, Modal } from "./ui";
@@ -79,9 +80,9 @@ export function Dashboard({ onOpen }: Props) {
     return example ? [{ ...card, example }] : [];
   });
 
-  /** A finished example opens where it is read: Workings, on Results. A session preference only. */
+  /** A finished example opens in Read. A session preference only. */
   const openExample = (ex: ExampleInfo, projectId: string) => {
-    if (ANALYST_FIRST_EXAMPLES.includes(ex.name)) chooseEditorView(projectId, "analyst");
+    if (READ_FIRST_EXAMPLES.includes(ex.name)) chooseEditorView(projectId, "read");
     onOpen(projectId);
   };
 
@@ -590,7 +591,8 @@ function ExamplesDialog(props: { onClose: () => void; onAdd: (e: ExampleInfo) =>
       .then(setExamples)
       .catch(() => setExamples([]));
   }, []);
-  const current = (examples ?? []).filter((ex) => !HISTORICAL_EXAMPLES.includes(ex.name));
+  const current = (examples ?? []).filter((ex) => !HISTORICAL_EXAMPLES.includes(ex.name) && !READING_EXAMPLES.includes(ex.name));
+  const readings = (examples ?? []).filter((ex) => READING_EXAMPLES.includes(ex.name));
   const historical = (examples ?? []).filter((ex) => HISTORICAL_EXAMPLES.includes(ex.name));
   const item = (ex: ExampleInfo) => (
     <li key={ex.name}>
@@ -629,6 +631,13 @@ function ExamplesDialog(props: { onClose: () => void; onAdd: (e: ExampleInfo) =>
       <ul className="example-list">
         {current.map(item)}
       </ul>
+      {readings.length > 0 && (
+        <details className="example-history">
+          <summary>Other readings of a case ({readings.length})</summary>
+          <p className="muted small">The same companies under other assumptions about their claims. The case itself already shows what they change.</p>
+          <ul className="example-list">{readings.map(item)}</ul>
+        </details>
+      )}
       {historical.length > 0 && (
         <details className="example-history">
           <summary>Historical snapshots ({historical.length})</summary>

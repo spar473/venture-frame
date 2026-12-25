@@ -14,6 +14,8 @@ EXAMPLES = (
     "supplier_qualification",
     "infrastructure_procurement",
     "nz_venture_screening",
+    "nz_venture_screening_claims_shaken",
+    "nz_venture_screening_claims_haircut",
     "velocity_100k_winners_analyst_2026",
 )
 
