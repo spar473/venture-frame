@@ -43,11 +43,11 @@ exact rules behind each screen.
 
 ## 2. Create or open a project
 
-- **New project:** the start page shows a few starters, among them a blank project and a venture
-  screening study. **New project…** (also linked as "More starters" under the
-  cards) opens the full starter gallery, including Supplier selection and Infrastructure
+- **New project:** the start page shows the two example cases, then **Blank**, which starts an empty model.
+  **New project…** (also linked as "More starters" under the cards) opens the full starter gallery, including Supplier selection and Infrastructure
   procurement, and offers a blank project or a template.
-- **Examples:** import a bundled example. The `nz_deeptech_vc` example is a complete,
+- **Examples:** import a bundled example. The list ends with an invented-data walk through the evidence
+  and model workflows. The `nz_deeptech_vc` example is a complete,
   fully worked model and a good place to start.
 - **Stable IDs:** every alternative, criterion, profile and scenario has an ID that survives
   renaming and reordering.

@@ -10,11 +10,14 @@ export const PRODUCT_TAGLINE = "Decision support for early-stage venture screeni
 /** The layers of a project. Read says what to do; Workings shows why; Edit is where the model changes. */
 export const LAYER_NAMES = { read: "Read", analyst: "Workings", builder: "Edit" } as const;
 
-/** Starter ids shown as cards on the start page, in this order. Every starter stays available in
- * New project… → Starter gallery. */
-export const START_PAGE_STARTERS: readonly string[] = ["blank", "venture_screening"];
+/** Starter ids shown as cards on the start page, after the examples, in this order. Every starter
+ * stays available in New project… → Starter gallery. */
+export const START_PAGE_STARTERS: readonly string[] = ["blank"];
 
-/** Bundled examples shown as start-page cards after the starters, in this order. Each one opens in
+/** Starters listed in Examples… as well, because they are worked examples more than starting points. */
+export const EXAMPLES_WINDOW_STARTERS: readonly string[] = ["venture_screening"];
+
+/** Bundled examples shown as the first start-page cards, in this order. Each one opens in
  * Read, because it is a finished screen to read rather than a model to build.
  * Every example stays available in Projects → Examples…. */
 export const START_PAGE_EXAMPLES: readonly { name: string; title: string; tagline: string }[] = [

@@ -8,7 +8,7 @@ import type {
   StarterTemplate,
   TemplateInfo,
 } from "../api/types";
-import { HISTORICAL_EXAMPLES, PRODUCT_TAGLINE, READ_FIRST_EXAMPLES, START_PAGE_EXAMPLES, START_PAGE_STARTERS } from "../product";
+import { EXAMPLES_WINDOW_STARTERS, HISTORICAL_EXAMPLES, PRODUCT_TAGLINE, READ_FIRST_EXAMPLES, START_PAGE_EXAMPLES, START_PAGE_STARTERS } from "../product";
 import { READING_EXAMPLES } from "../productRead";
 import { chooseEditorView } from "../state/viewMode";
 import { saveDownload } from "./results/downloads";
@@ -187,18 +187,6 @@ export function Dashboard({ onOpen }: Props) {
         <p className="hero-lead">{PRODUCT_TAGLINE}</p>
         {(starters.length > 0 || exampleCards.length > 0) && (
           <div className="starter-cards">
-            {startPageStarters(starters).map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                className="starter-card"
-                onClick={() => setDialog({ kind: "new", starter: t.id })}
-              >
-                <StarterIcon id={t.id} />
-                <span className="starter-title">{t.title}</span>
-                <span className="starter-desc">{STARTER_TAGLINES[t.id] ?? t.description}</span>
-              </button>
-            ))}
             {exampleCards.map((card) => (
               <button
                 key={card.name}
@@ -209,6 +197,18 @@ export function Dashboard({ onOpen }: Props) {
                 <StarterIcon id={card.name} />
                 <span className="starter-title">{card.title}</span>
                 <span className="starter-desc">{card.tagline}</span>
+              </button>
+            ))}
+            {startPageStarters(starters).map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                className="starter-card"
+                onClick={() => setDialog({ kind: "new", starter: t.id })}
+              >
+                <StarterIcon id={t.id} />
+                <span className="starter-title">{t.title}</span>
+                <span className="starter-desc">{STARTER_TAGLINES[t.id] ?? t.description}</span>
               </button>
             ))}
           </div>
@@ -400,7 +400,12 @@ export function Dashboard({ onOpen }: Props) {
         />
       )}
       {dialog.kind === "examples" && (
-        <ExamplesDialog onClose={() => setDialog({ kind: "none" })} onAdd={(ex) => void addExample(ex, "error")} />
+        <ExamplesDialog
+          starters={EXAMPLES_WINDOW_STARTERS.flatMap((id) => starters.filter((t) => t.id === id))}
+          onClose={() => setDialog({ kind: "none" })}
+          onAdd={(ex) => void addExample(ex, "error")}
+          onStarter={(id) => setDialog({ kind: "new", starter: id })}
+        />
       )}
       {dialog.kind === "delete" && (
         <ConfirmDialog
@@ -583,7 +588,13 @@ const EXAMPLE_SUMMARIES: Record<string, string> = {
   supplier_selection: "Cost, performance and risk of five suppliers.",
 };
 
-function ExamplesDialog(props: { onClose: () => void; onAdd: (e: ExampleInfo) => void }) {
+function ExamplesDialog(props: {
+  starters: readonly StarterTemplate[];
+  onClose: () => void;
+  onAdd: (e: ExampleInfo) => void;
+  /** A starter opens in New project…, as its start-page card does. */
+  onStarter: (id: string) => void;
+}) {
   const [examples, setExamples] = useState<ExampleInfo[] | null>(null);
   useEffect(() => {
     api
@@ -630,6 +641,17 @@ function ExamplesDialog(props: { onClose: () => void; onAdd: (e: ExampleInfo) =>
       )}
       <ul className="example-list">
         {current.map(item)}
+        {props.starters.map((t) => (
+          <li key={t.id}>
+            <div>
+              <strong>{t.title}</strong>
+              <div className="small">{STARTER_TAGLINES[t.id] ?? t.description}</div>
+            </div>
+            <button type="button" className="primary" onClick={() => props.onStarter(t.id)} aria-label={`Open ${t.title}`}>
+              Open…
+            </button>
+          </li>
+        ))}
       </ul>
       {readings.length > 0 && (
         <details className="example-history">
