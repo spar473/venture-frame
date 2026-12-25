@@ -10,11 +10,14 @@ export const PRODUCT_TAGLINE = "Decision support for early-stage venture screeni
 /** The layers of a project. Read says what to do; Workings shows why; Edit is where the model changes. */
 export const LAYER_NAMES = { read: "Read", analyst: "Workings", builder: "Edit" } as const;
 
-/** Starter ids shown as cards on the start page, in this order. Every starter stays available in
- * New project… → Starter gallery. */
-export const START_PAGE_STARTERS: readonly string[] = ["blank", "venture_screening"];
+/** Starter ids shown as cards on the start page, after the examples, in this order. Every starter
+ * stays available in New project… → Starter gallery. */
+export const START_PAGE_STARTERS: readonly string[] = ["blank"];
 
-/** Bundled examples shown as start-page cards after the starters, in this order. Each one opens in
+/** Starters listed in Examples… as well, because they are worked examples more than starting points. */
+export const EXAMPLES_WINDOW_STARTERS: readonly string[] = ["venture_screening"];
+
+/** Bundled examples shown as the first start-page cards, in this order. Each one opens in
  * Read, because it is a finished screen to read rather than a model to build.
  * Every example stays available in Projects → Examples…. */
 export const START_PAGE_EXAMPLES: readonly { name: string; title: string; tagline: string }[] = [
@@ -24,6 +27,25 @@ export const START_PAGE_EXAMPLES: readonly { name: string; title: string; taglin
 
 /** Examples that open in Read when added, from the start page or Examples…. */
 export const READ_FIRST_EXAMPLES: readonly string[] = START_PAGE_EXAMPLES.map((example) => example.name);
+
+/** Bundled projects, by id, that screen real companies: project lists count "companies" there, and the
+ * Decision page says what one was chosen for. Any other project, a copy with an id of its own included,
+ * may compare anything, so it keeps the general words. */
+export const VENTURE_CASES: readonly string[] = [
+  "nz_venture_screening_study",
+  "nz_venture_screening_claims_haircut",
+  "nz_venture_screening_claims_shaken",
+  "nz_deeptech_vc_study",
+  "nz_first_round_retrospective",
+  "velocity_100k_winners_analyst_2026",
+  "velocity_100k_winners",
+  "velocity_100k_winners_evidence_only",
+  "velocity_100k_winners_december_2026",
+  "velocity_100k_winners_december_2026_all_winners",
+];
+
+/** What a company in a venture case is chosen for: the next step, never an investment. */
+export const VENTURE_CHOSEN_FOR = "due diligence";
 
 /** Earlier snapshots of a case, kept for the record. Examples… folds them under "Historical
  * snapshots" so the current assessment is the one a visitor sees first; each stays addable. */

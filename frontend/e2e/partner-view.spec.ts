@@ -47,7 +47,7 @@ test("the start page names the product and shows only the configured starters", 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Screen companies for due diligence");
   const cards = page.locator(".starter-card");
   await expect(cards).toHaveCount(START_PAGE_STARTERS.length + START_PAGE_EXAMPLES.length);
-  await expect(cards.locator(".starter-title")).toHaveText(["Blank", "Venture screening: evidence and model workflows (invented data)", "Venture screening", "Pre-seed screening: Velocity winners"]);
+  await expect(cards.locator(".starter-title")).toHaveText(["Venture screening", "Pre-seed screening: Velocity winners", "Blank"]);
   await expect(page.getByText("Runs locally · your files stay on this computer")).toBeVisible();
   await settled(page);
   if (screenshots) {
@@ -57,6 +57,14 @@ test("the start page names the product and shows only the configured starters", 
     await expect.soft(page).toHaveScreenshot("start-page.png", { animations: "disabled", caret: "hide", clip: { x: 0, y: 0, width: 1440, height: Math.ceil(hero.y + hero.height) } });
   }
   await axe(page, "start-page");
+  // The invented-data starter is in Examples… and opens as its card did, in New project….
+  const invented = "Venture screening: evidence and model workflows (invented data)";
+  await page.getByRole("button", { name: "Examples…", exact: true }).click();
+  await expect(page.getByRole("dialog").getByText("8 companies · 19 criteria").first()).toBeVisible();
+  await axe(page, "examples");
+  await page.getByRole("dialog").getByRole("button", { name: `Open ${invented}`, exact: true }).click();
+  await expect(page.getByRole("article", { name: `${invented} starter` })).toBeInViewport();
+  await page.getByRole("dialog").getByRole("button", { name: "Cancel" }).click();
   // Every other starter stays one step away, in New project… → Starter gallery.
   await page.getByText("More starters:").getByRole("button", { name: "New project…" }).click();
   const gallery = page.getByRole("region", { name: "Starter gallery" });

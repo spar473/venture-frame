@@ -81,12 +81,15 @@ case. A changed copy shows its own figure and says that company claims are held 
 A decision record is a file its owner keeps, not part of the project. The Decision page therefore shows
 only the record opened or exported last in this session, after Python has verified it, and says so when
 there is none. It gives the choice, the date, the owner, and how many assumptions and review triggers the
-record lists. The rationale stays in the full record, in its author's words. If the model has changed
-since, the page says the decision rests on an earlier version.
+record lists. In a venture case the heading also says what the company was chosen for, due diligence, so
+that it cannot read as an investment; the words are product configuration, and any other project says only
+that the alternative was chosen. The rationale stays in the full record, in its author's words. If the model
+has changed since, the page says the decision rests on an earlier version.
 
 The main case is the exception, because it ships its own illustrative record. While its model is
 unchanged, both the page and the Decision tab in Workings show that record, marked as the example's,
-until another is opened or exported.
+until another is opened or exported. The page says at once that it is an illustration, not a real decision
+or investment advice.
 
 ### On other projects
 

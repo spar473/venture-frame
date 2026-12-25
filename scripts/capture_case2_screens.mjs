@@ -3,8 +3,8 @@
 //   node scripts/capture_case2_screens.mjs [--out docs/images/readme] [--python .venv/bin/python]
 //
 // Opens the bundled Venture screening study (Case 2) from the start page in a throw-away project
-// folder and saves five screens at 1440x900: the shortlist and a company page in Read, then the
-// summary, decision confidence and Open Questions in Workings. Nothing in the repository's examples is edited.
+// folder and saves four screens 1440 wide: the shortlist and a company page in Read, then the points
+// behind that company's number and decision confidence in Workings. Nothing in the repository's examples is edited.
 // The temporary store is deleted afterwards.
 import { chromium } from "../frontend/node_modules/playwright-core/index.mjs";
 import { spawn } from "node:child_process";
@@ -27,8 +27,8 @@ const PYTHON = argument(
 const PORT = Number(process.env.MCDA_CAPTURE_PORT ?? 8822);
 const URL = `http://127.0.0.1:${PORT}`;
 const VIEWPORT = { width: 1440, height: 900 };
-const VELOCITY = /^Add Velocity winners: early venture diligence/;
-const EVIDENCE_ONLY = /^Add Velocity winners: all-winners evidence view/;
+const VELOCITY = /^Add to my projects: Velocity winners: early venture diligence/;
+const EVIDENCE_ONLY = /^Add to my projects: Velocity winners: all-winners evidence view/;
 
 const store = mkdtempSync(join(tmpdir(), "vf-readme-"));
 const server = spawn(
@@ -127,7 +127,9 @@ try {
   // 1 · Read: the shortlist, then the first company's page.
   await page.getByRole("heading", { level: 1, name: /comes first/ }).waitFor({ timeout: 60_000 });
   await settle(page);
-  await shot(page, "read-shortlist.jpg");
+  // Only as tall as the page itself, without the empty space below it.
+  const end = await page.locator(".reader main").evaluate((el) => el.getBoundingClientRect().bottom);
+  await shot(page, "read-shortlist.jpg", { x: 0, y: 0, width: VIEWPORT.width, height: Math.min(VIEWPORT.height, Math.ceil(end) + 24) });
   await page.getByRole("link", { name: /^Upstock/ }).click();
   await page.locator(".read-firm li").nth(2).waitFor({ timeout: 60_000 });
   await settle(page);
@@ -135,24 +137,19 @@ try {
   await shot(page, "read-company.jpg");
   await page.setViewportSize(VIEWPORT);
 
-  // Then behind it, in Workings.
-  await page.getByRole("link", { name: "Workings", exact: true }).click();
+  // Then behind it, in Workings: the points behind that number, then today's analysis screens.
+  await page.getByRole("link", { name: "See how the 66 was worked out" }).click();
+  await page.getByRole("heading", { level: 2, name: "How Upstock's 66 was worked out" }).waitFor({ timeout: 60_000 });
+  await settle(page);
+  await shot(page, "workings-points.jpg");
   await openTab(page, "Results");
   await page.getByLabel("Partner weighting", { exact: true }).selectOption("technical_ip");
   await waitForDecisionConfidence(page);
 
-  // 2 · The summary: rank ranges, classes, mandate and closest change.
-  await shot(page, "case2-summary.jpg");
-
-  // 3 · Decision confidence from the same draws.
+  // 2 · Decision confidence from the same draws.
   await bringToTop(page.getByRole("table", { name: "Decision confidence", exact: true }));
   await settle(page);
   await shot(page, "case2-confidence.jpg");
-
-  // 4 · Open Questions: what to check next, never a score.
-  await openTab(page, "Open Questions");
-  await settle(page);
-  await shot(page, "case2-open-questions.jpg");
   if (errors.length) throw new Error(errors.join("\n"));
 } finally {
   await browser.close();

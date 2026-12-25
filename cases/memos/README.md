@@ -34,7 +34,7 @@ evidence quality, and the topics the project does not assess.
 | [Kea Aerospace](case-2/kea_aerospace.html) | |
 | [Hnry](case-2/hnry.html) | |
 
-In the app: **Analyst view → Results → Memo for** a company, then **Download screening memo**,
+In the app: **Workings → Results → Memo for** a company, then **Download screening memo**,
 optionally with a decision record file. From the command line:
 
 ```sh

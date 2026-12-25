@@ -8,7 +8,7 @@ import type {
   StarterTemplate,
   TemplateInfo,
 } from "../api/types";
-import { HISTORICAL_EXAMPLES, PRODUCT_TAGLINE, READ_FIRST_EXAMPLES, START_PAGE_EXAMPLES, START_PAGE_STARTERS } from "../product";
+import { EXAMPLES_WINDOW_STARTERS, HISTORICAL_EXAMPLES, PRODUCT_TAGLINE, READ_FIRST_EXAMPLES, START_PAGE_EXAMPLES, START_PAGE_STARTERS, VENTURE_CASES } from "../product";
 import { READING_EXAMPLES } from "../productRead";
 import { chooseEditorView } from "../state/viewMode";
 import { saveDownload } from "./results/downloads";
@@ -29,6 +29,11 @@ type Dialog =
   | { kind: "delete"; project: ProjectSummary }
   | { kind: "import-conflict"; raw: unknown; id: string; title: string }
   | { kind: "example-conflict"; example: ExampleInfo };
+
+const count = (n: number, one: string, many: string) => `${String(n)} ${n === 1 ? one : many}`;
+/** How many are compared, in the case's own word, and against how many criteria. */
+const compared = (projectId: string, n: number) => VENTURE_CASES.includes(projectId) ? count(n, "company", "companies") : count(n, "alternative", "alternatives");
+const criteria = (n: number) => count(n, "criterion", "criteria");
 
 export function Dashboard({ onOpen }: Props) {
   const [list, setList] = useState<ProjectList | null>(null);
@@ -187,18 +192,6 @@ export function Dashboard({ onOpen }: Props) {
         <p className="hero-lead">{PRODUCT_TAGLINE}</p>
         {(starters.length > 0 || exampleCards.length > 0) && (
           <div className="starter-cards">
-            {startPageStarters(starters).map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                className="starter-card"
-                onClick={() => setDialog({ kind: "new", starter: t.id })}
-              >
-                <StarterIcon id={t.id} />
-                <span className="starter-title">{t.title}</span>
-                <span className="starter-desc">{STARTER_TAGLINES[t.id] ?? t.description}</span>
-              </button>
-            ))}
             {exampleCards.map((card) => (
               <button
                 key={card.name}
@@ -209,6 +202,18 @@ export function Dashboard({ onOpen }: Props) {
                 <StarterIcon id={card.name} />
                 <span className="starter-title">{card.title}</span>
                 <span className="starter-desc">{card.tagline}</span>
+              </button>
+            ))}
+            {startPageStarters(starters).map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                className="starter-card"
+                onClick={() => setDialog({ kind: "new", starter: t.id })}
+              >
+                <StarterIcon id={t.id} />
+                <span className="starter-title">{t.title}</span>
+                <span className="starter-desc">{STARTER_TAGLINES[t.id] ?? t.description}</span>
               </button>
             ))}
           </div>
@@ -310,7 +315,7 @@ export function Dashboard({ onOpen }: Props) {
           <thead>
             <tr>
               <th>Title</th>
-              <th className="num">Alternatives</th>
+              <th className="num">Comparing</th>
               <th className="num">Criteria</th>
               <th>Status</th>
               <th>Modified</th>
@@ -335,10 +340,8 @@ export function Dashboard({ onOpen }: Props) {
                   </a>
                   {p.description && <div className="muted small clip">{p.description}</div>}
                 </td>
-                <td className="num">{p.alternatives}</td>
-                <td className="num">
-                  {p.leaves} <span className="muted">of {p.criteria} nodes</span>
-                </td>
+                <td className="num">{compared(p.id, p.alternatives)}</td>
+                <td className="num">{criteria(p.leaves)}</td>
                 <td>
                   {p.validation.ok ? (
                     <span className="pill ok">
@@ -400,7 +403,12 @@ export function Dashboard({ onOpen }: Props) {
         />
       )}
       {dialog.kind === "examples" && (
-        <ExamplesDialog onClose={() => setDialog({ kind: "none" })} onAdd={(ex) => void addExample(ex, "error")} />
+        <ExamplesDialog
+          starters={EXAMPLES_WINDOW_STARTERS.flatMap((id) => starters.filter((t) => t.id === id))}
+          onClose={() => setDialog({ kind: "none" })}
+          onAdd={(ex) => void addExample(ex, "error")}
+          onStarter={(id) => setDialog({ kind: "new", starter: id })}
+        />
       )}
       {dialog.kind === "delete" && (
         <ConfirmDialog
@@ -583,7 +591,13 @@ const EXAMPLE_SUMMARIES: Record<string, string> = {
   supplier_selection: "Cost, performance and risk of five suppliers.",
 };
 
-function ExamplesDialog(props: { onClose: () => void; onAdd: (e: ExampleInfo) => void }) {
+function ExamplesDialog(props: {
+  starters: readonly StarterTemplate[];
+  onClose: () => void;
+  onAdd: (e: ExampleInfo) => void;
+  /** A starter opens in New project…, as its start-page card does. */
+  onStarter: (id: string) => void;
+}) {
   const [examples, setExamples] = useState<ExampleInfo[] | null>(null);
   useEffect(() => {
     api
@@ -599,13 +613,13 @@ function ExamplesDialog(props: { onClose: () => void; onAdd: (e: ExampleInfo) =>
       <div>
         <strong>{ex.title}</strong>
         <div className="muted small">
-          {ex.alternatives} alternatives · {ex.criteria} criteria nodes
+          {compared(ex.project_id, ex.alternatives)} · {criteria(ex.leaves)}
         </div>
         {(EXAMPLE_SUMMARIES[ex.name] ?? ex.description) && (
           <div className="small">{EXAMPLE_SUMMARIES[ex.name] ?? ex.description}</div>
         )}
       </div>
-      <button type="button" className="primary" onClick={() => props.onAdd(ex)} aria-label={`Add ${ex.title}`}>
+      <button type="button" className="primary" onClick={() => props.onAdd(ex)} aria-label={`Add to my projects: ${ex.title}`}>
         Add to my projects
       </button>
     </li>
@@ -630,6 +644,17 @@ function ExamplesDialog(props: { onClose: () => void; onAdd: (e: ExampleInfo) =>
       )}
       <ul className="example-list">
         {current.map(item)}
+        {examples !== null && props.starters.map((t) => (
+          <li key={t.id}>
+            <div>
+              <strong>{t.title}</strong>
+              <div className="small">{STARTER_TAGLINES[t.id] ?? t.description}</div>
+            </div>
+            <button type="button" className="primary" onClick={() => props.onStarter(t.id)} aria-label={`Open ${t.title}`}>
+              Open
+            </button>
+          </li>
+        ))}
       </ul>
       {readings.length > 0 && (
         <details className="example-history">

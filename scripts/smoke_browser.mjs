@@ -13,7 +13,7 @@ try {
   await exerciseVisibleModel(page, url, output);
   await page.goto(url);
   await page.getByRole("button", { name: "Examples…" }).click();
-  await page.getByRole("button", { name: "Add NZ deep-tech startups for VC due diligence" }).click();
+  await page.getByRole("button", { name: "Add to my projects: NZ deep-tech startups for VC due diligence" }).click();
   await page.getByRole("tab", { name: "Results", exact: true }).click();
   const ranking = page.getByRole("table", { name: "Ranking", exact: true });
   await ranking.waitFor();

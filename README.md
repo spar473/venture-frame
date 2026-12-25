@@ -94,7 +94,7 @@ entry, "Study author (illustrative review)", with one timestamp, so the evidence
 reviewed. Read them as the author's own reading, not an independent check. The
 [six-minute walkthrough](docs/vc-demo-walkthrough.md) is the click path, and the
 [screening report](https://spar473.github.io/venture-frame/cases/2-venture-screening/screening-report.html)
-is the same screen as one HTML file.
+puts the app's results in one self-contained HTML file.
 
 ## Pre-seed with unknowns: Velocity winners
 
@@ -204,15 +204,15 @@ the wheel with `--no-deps`, so pip resolves nothing newer than the tested versio
 
 ```sh
 python3.12 -m venv vf
-vf/bin/python -m pip install --require-hashes -r https://raw.githubusercontent.com/spar473/venture-frame/v0.2.0/requirements/runtime-py312.txt
-vf/bin/python -m pip install --no-deps https://github.com/spar473/venture-frame/releases/download/v0.2.0/mcda_studio-0.2.0-py3-none-any.whl
+vf/bin/python -m pip install --require-hashes -r https://raw.githubusercontent.com/spar473/venture-frame/v0.3.0/requirements/runtime-py312.txt
+vf/bin/python -m pip install --no-deps https://github.com/spar473/venture-frame/releases/download/v0.3.0/mcda_studio-0.3.0-py3-none-any.whl
 vf/bin/python -m pip check
 vf/bin/mcda serve --open
 ```
 
 On Windows, use `py -3.12 -m venv vf` and `vf\Scripts\` in place of `vf/bin/`.
 
-A plain `pip install 'mcda_studio-0.2.0-py3-none-any.whl[api]'` also works, but resolves the newest
+A plain `pip install 'mcda_studio-0.3.0-py3-none-any.whl[api]'` also works, but resolves the newest
 matching NumPy, FastAPI and pydantic rather than the tested ones. Use the same tag in both URLs.
 
 The app opens at <http://127.0.0.1:8765>, on the local machine only and without authentication.

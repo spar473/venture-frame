@@ -67,6 +67,10 @@ p { margin: 0 0 14px; max-width: 760px; }
 .scope { background: var(--warn-soft); border-left: 3px solid var(--warn); padding: 12px 16px; border-radius: 0 6px 6px 0; font-size: 15px; max-width: 820px; }
 .limits { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; font-size: 15px; max-width: 820px; }
 figure { margin: 24px 0; }
+#app { padding: 0 0 32px; border-top: 0; }
+#app > figure { margin: 0 0 24px; }
+#app .grid2, #app .grid2 figure { margin: 0; }
+#app .grid2 img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; max-width: 760px; }
 
 table { border-collapse: collapse; width: 100%; font-size: 15px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
@@ -114,6 +118,25 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--border); color: var(-
     <a class="btn" href="https://github.com/spar473/venture-frame">Source on GitHub</a>
   </div>
 </header>
+
+<!-- The app: one shortlist, one company, one page behind a number -->
+<section id="app" aria-label="The app">
+  <figure>
+    <img src="docs/images/readme/read-shortlist.jpg" alt="The shortlist: “Upstock comes first. The next six are too close to call.”, above a chart with a dot for each of eight companies on a line from 0 to 100">
+    <figcaption><b>The shortlist.</b> Eight real NZ startups, for a hypothetical fund. Each dot is fit
+    with one partner, out of 100: a preference, not a chance of success.</figcaption>
+  </figure>
+  <div class="grid2">
+    <figure>
+      <img src="docs/images/readme/read-company.jpg" alt="Upstock's page: where it stands, how firm first place is and what its ratings rest on" loading="lazy">
+      <figcaption><b>A company's page.</b> Where it stands, how firm that is and what it rests on.</figcaption>
+    </figure>
+    <figure>
+      <img src="docs/images/readme/workings-points.jpg" alt="Workings, under a dark strip: how Upstock's 66 was worked out, line by line, with the points earned out of those available" loading="lazy">
+      <figcaption><b>Workings.</b> The page behind a number: here, the points Upstock earned.</figcaption>
+    </figure>
+  </div>
+</section>
 
 <!-- Layer 1: 30 seconds -->
 <section id="how">
@@ -166,29 +189,14 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--border); color: var(-
   due diligence next? Public information was read on 4 November 2026 and rated against the
   sixteen-criterion <b>seed to Series A framework</b>, plus a mandate check (head office, stage,
   sector).</p>
-  <figure>
-    <img src="docs/images/readme/case2-summary.jpg" alt="Case 2 screening summary: eight NZ startups, Upstock first in 97% of draws, rank ranges, classes and mandate checks side by side" loading="lazy">
-    <figcaption><b>The screening summary.</b> Upstock leads under both partner weightings and is the
-    only company in <i>Prioritise for diligence</i> (0.662 under the Technical/IP-led weighting).
-    Wellumio, Hectre, Wych, Captivate, Scentian and Hnry form one group of <i>linked rank
-    ranges</i>, a chain rather than pairwise overlap: Hectre's 2–4 does not reach Captivate's 5–7. Hnry also fails the stage mandate and keeps its place, with the failure shown beside it rather than netted off.</figcaption>
-  </figure>
-  <div class="grid2">
-    <figure>
-      <img src="docs/images/readme/case2-confidence.jpg" alt="Decision confidence for Case 2: share of draws first, top-three and in-class for each company" loading="lazy">
-      <figcaption><b>Decision confidence.</b> Under Technical/IP-led, Upstock is first in 97% of draws
-      when judgement ratings, market estimates and top-level weights move within their stated
-      ranges (94% with the partner's own weights held; 98% for both under Commercial/traction-led),
-      and 79% (86% under Commercial/traction-led) if company claims can also be
-      one level off. Each share carries an interval for sampling
-      error.</figcaption>
-    </figure>
-    <figure>
-      <img src="docs/images/readme/case2-open-questions.jpg" alt="Open Questions for Case 2, the judgements per company that could change its class or first place" loading="lazy">
-      <figcaption><b>Gaps become questions.</b> Per company, the judgements and evidence that could
-      change the call, such as the weight at which first place or a class would flip.</figcaption>
-    </figure>
-  </div>
+  <p>Upstock leads under both partner weightings and is the only company in <i>Prioritise for
+  diligence</i>, the shortlist's <i>Look first</i> (0.662 under Technical/IP-led). Wellumio, Hectre, Wych, Captivate, Scentian and Hnry are <i>too close to call</i>, one
+  group of <i>linked rank ranges</i> in Workings. Hnry fails the stage mandate, which is shown beside its
+  place.</p>
+  <p>Under Technical/IP-led, Upstock is first in 97% of draws when judgement ratings, market estimates
+  and top-level weights move within stated ranges (94% with the partner's own weights held; 98%
+  for both under Commercial/traction-led), and 79% (86% under Commercial/traction-led) if company claims
+  can also be one level off.</p>
   <p>Partners disagree, and the screen says so: under the Commercial/traction-led weighting, Hectre
   rises to second and sits 0.0009 below the <i>Prioritise</i> boundary.</p>
   <p class="limits"><b>Honest limits of this case:</b> one person rated every cell, 71 of the 128
@@ -229,7 +237,7 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--border); color: var(-
 <section id="cases">
   <p class="layer">The evidence · four cases</p>
   <h2>Case studies</h2>
-  <p>Each report is the app's screen as one self-contained HTML file, generated by the engine.</p>
+  <p>Each report puts the app's results in one self-contained HTML file, generated by the engine.</p>
   <div class="tablewrap">
   <table>
     <thead><tr><th>Case</th><th>What it shows</th><th>Report</th></tr></thead>
