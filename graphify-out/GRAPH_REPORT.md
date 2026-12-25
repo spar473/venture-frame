@@ -1,7 +1,7 @@
 # Graph Report - venture-frame  (2026-12-25)
 
 ## Corpus Check
-- 1008 files · ~1,437,796 words
+- 1008 files · ~1,437,879 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 32 file(s) not represented in the graph (top: .csv 22, (none) 6, .cff 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 1,220,880 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8d478300`
+- Built from commit: `ca5433fa`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -408,25 +408,25 @@
 10. `ValidationFailed` - 118 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `4. Work cap` --references--> `complete_case()`  [INFERRED]
-  experiments/synthetic_nz/REPLAY_V2_1B_DESIGN.md → examples/velocity_100k_winners_evidence_only/build.py
-- `Scenarios and scoped validation` --references--> `project_fingerprint()`  [INFERRED]
-  docs/api/contract.md → scripts/typed_proposal_runner.py
-- `Response` --references--> `project_fingerprint()`  [INFERRED]
-  docs/design/robustness-bands.md → scripts/typed_proposal_runner.py
-- `2. What the file must satisfy (refused otherwise, with a code)` --references--> `project_fingerprint()`  [INFERRED]
-  docs/design/sampled-weights-in-smaa.md → scripts/typed_proposal_runner.py
-- `Local proposal interchange version 1` --references--> `project_fingerprint()`  [INFERRED]
-  docs/schemas/external-proposals-csv.md → scripts/typed_proposal_runner.py
+- `5. Schema and configuration` --references--> `SmaaParameters`  [INFERRED]
+  docs/design/sampled-weights-in-smaa.md → src/mcda_studio/methods/smaa/validation.py
+- `5. One-way weight sensitivity` --references--> `SensitivityError`  [INFERRED]
+  docs/mathematics/specification.md → src/mcda_studio/domain/errors.py
+- `Models, data and schema/sidecars` --references--> `DerivedModel`  [INFERRED]
+  docs/archive/market-research-models.md → src/mcda_studio/domain/derived.py
+- `Explicit cross-site check` --references--> `Origin`  [INFERRED]
+  CHANGELOG.md → src/mcda_studio/domain/evidence.py
+- `Errors` --references--> `Origin`  [INFERRED]
+  docs/api/contract.md → src/mcda_studio/domain/evidence.py
 
 ## Import Cycles
-- 2-file cycle: `src/mcda_studio/services/model_comparison_service.py -> src/mcda_studio/services/questions_service.py -> src/mcda_studio/services/model_comparison_service.py`
-- 2-file cycle: `src/mcda_studio/api/__init__.py -> src/mcda_studio/api/app.py -> src/mcda_studio/api/__init__.py`
+- 2-file cycle: `src/mcda_studio/services/conviction_prior_service.py -> src/mcda_studio/services/elicitation_service.py -> src/mcda_studio/services/conviction_prior_service.py`
+- 2-file cycle: `src/mcda_studio/services/factor_analysis_service.py -> src/mcda_studio/services/questions_service.py -> src/mcda_studio/services/factor_analysis_service.py`
 - 2-file cycle: `src/mcda_studio/services/proposal_service.py -> src/mcda_studio/services/questions_service.py -> src/mcda_studio/services/proposal_service.py`
+- 2-file cycle: `src/mcda_studio/api/__init__.py -> src/mcda_studio/api/app.py -> src/mcda_studio/api/__init__.py`
 - 2-file cycle: `src/mcda_studio/services/proxy_criterion_service.py -> src/mcda_studio/services/questions_service.py -> src/mcda_studio/services/proxy_criterion_service.py`
 - 2-file cycle: `src/mcda_studio/methods/smaa/__init__.py -> src/mcda_studio/methods/smaa/engine.py -> src/mcda_studio/methods/smaa/__init__.py`
-- 2-file cycle: `src/mcda_studio/services/factor_analysis_service.py -> src/mcda_studio/services/questions_service.py -> src/mcda_studio/services/factor_analysis_service.py`
-- 2-file cycle: `src/mcda_studio/services/conviction_prior_service.py -> src/mcda_studio/services/elicitation_service.py -> src/mcda_studio/services/conviction_prior_service.py`
+- 2-file cycle: `src/mcda_studio/services/model_comparison_service.py -> src/mcda_studio/services/questions_service.py -> src/mcda_studio/services/model_comparison_service.py`
 - 3-file cycle: `src/mcda_studio/methods/smaa/__init__.py -> src/mcda_studio/methods/smaa/engine.py -> src/mcda_studio/methods/smaa/validation.py -> src/mcda_studio/methods/smaa/__init__.py`
 - 3-file cycle: `src/mcda_studio/methods/__init__.py -> src/mcda_studio/methods/smaa/__init__.py -> src/mcda_studio/methods/smaa/engine.py -> src/mcda_studio/methods/__init__.py`
 - 3-file cycle: `src/mcda_studio/services/factor_analysis_service.py -> src/mcda_studio/services/questions_service.py -> src/mcda_studio/services/proxy_criterion_service.py -> src/mcda_studio/services/factor_analysis_service.py`
@@ -1849,7 +1849,7 @@ Cohesion: 0.67
 Nodes (3): dependencies, react@^19.3.1, react-dom@^19.3.1
 
 ## Knowledge Gaps
-- **211 isolated node(s):** `mcda-studio`, `Local registry JSON (sources, model cards, human dossier)`, `Model-card digest canonical encoding`, `jev backend (TypeSafe System One)`, `Laya backend` (+206 more)
+- **211 isolated node(s):** `mcda-studio`, `jev backend (TypeSafe System One)`, `Laya backend`, `reextract version-2 page text filter`, `examples/nz_deeptech_vc encoding of study` (+206 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4379 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **41 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -1857,15 +1857,15 @@ Nodes (3): dependencies, react@^19.3.1, react-dom@^19.3.1
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Capability` connect `Issue` to `api`, `types.ts`?**
-  _High betweenness centrality (0.231) - this node is a cross-community bridge._
+  _High betweenness centrality (0.184) - this node is a cross-community bridge._
 - **Are the 520 inferred relationships involving `Project` (e.g. with `build_project()` and `build()`) actually correct?**
   _`Project` has 520 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `mcda-studio`, `Local registry JSON (sources, model cards, human dossier)`, `Model-card digest canonical encoding` to the rest of the system?**
+- **What connects `mcda-studio`, `jev backend (TypeSafe System One)`, `Laya backend` to the rest of the system?**
   _211 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Project` be split into smaller, more focused modules?**
   _Cohesion score 0.05650793650793651 - nodes in this community are weakly interconnected._
-- **Why does `Implementation notes` connect `Issue` to `app.py`, `results_service.py`, `Design`, `Project`, `Method seam`?**
-  _High betweenness centrality (0.108) - this node is a cross-community bridge._
+- **Why does `Project` connect `Project` to `test_feasibility_reference.py`, `LinearValueFunction`, `nz_first_round_retrospective/build.py`, `explanation.py`, `replay_v23.py`, `test_api_smaa.py`, `Design`, `cli.py`, `smaa/engine.py`, `reference_outcome_service.py`, `test_api_ahp.py`, `proposal_service.py`, `tradeoff_service.py`, `ValidationFailed`, `test_api_promethee.py`, `reference_rating_service.py`, `flat_project`, `project_store.py`, `test_experiments_boundary.py`, `comparison_oracle.py`, `test_promethee.py`, `apply_operation`, `services/__init__.py`, `csv`, `Project Store Persistence`, `inputs`, `app.py`, `nz_venture_screening/build.py`, `tiny_project`, `test_api_editing.py`, `builders.py`, `conviction_prior`, `UnknownReferenceError`, `Library Lock & Windows Support`, `test_storage.py`, `_router`, `test_ahp.py`, `set_promethee_model`, `replay_demo.py`, `test_nz_deeptech_vc_reference.py`, `test_number_text.py`, `velocity_100k_winners_december_2026/build.py`, `test_feasibility.py`, `test_smaa.py`, `AnalysisConfiguration`, `set_requirements`, `test_infrastructure_procurement.py`, `alternative_brief`, `.save`, `results_service.py`, `calculation_workspace_service.py`, `read_local`, `.load`, `external_proposals.py`, `proposals.py`, `test_api_method_seam.py`, `json_repository.py`, `Issue`, `numpy`, `test calibration service cluster`, `service.py`, `test_promethee_reference.py`, `json`, `Oracle`, `Scale`, `library_backup.py`, `reference_case_service.py`, `test_decision_confidence_reference.py`, `set_ahp_model`, `project_service.py`, `PairwiseJudgement`, `remove_criterion`?**
+  _High betweenness centrality (0.107) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `DomainModel` (e.g. with `Precise mapping gaps` and `_export_size()`) actually correct?**
   _`DomainModel` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `LinearValueFunction` be split into smaller, more focused modules?**
