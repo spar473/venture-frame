@@ -1,5 +1,5 @@
 import { expect, test, type Page, type Request } from "@playwright/test";
-import { openAdvanced, openTab, starterCard, storedFile } from "./helpers";
+import { openAdvanced, openTab, openExampleWorkings, storedFile } from "./helpers";
 
 const projectId = "nz_venture_screening_study";
 const analystTabs = ["Results", "Sensitivity", "Compare", "Reference cases", "Evidence", "Open Questions", "Decision"];
@@ -77,7 +77,7 @@ test("clean worked study: every workspace view stays readable and read-only", as
   page.on("requestfinished", value => pending.delete(value)); page.on("requestfailed", value => pending.delete(value));
   await page.addInitScript(id => sessionStorage.setItem(`mcda:editor-view:${id}`, "builder"), projectId);
   await page.goto("/");
-  await starterCard(page, "Venture screening").click();
+  await openExampleWorkings(page, "Venture screening");
   await expect(page.getByRole("button", { name: "Workings", exact: true })).toHaveAttribute("aria-pressed", "true");
   expect(await page.getByRole("tab").allTextContents()).toEqual(analystTabs);
   const before = await request.get(`/api/projects/${projectId}`), beforeBody: unknown = await before.json(), file = await storedFile(request, projectId);

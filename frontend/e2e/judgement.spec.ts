@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { starterCard } from "./helpers";
+import { openExampleWorkings } from "./helpers";
 
 // Structured judgement (deep dive 3): rank a group from the engine's suggestion, state a
 // conviction, read the engine's checks, compare decision confidence under each proposal and
@@ -9,7 +9,7 @@ import { starterCard } from "./helpers";
 async function openStudyInBuilder(page: Page) {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await starterCard(page, "Venture screening").click();
+  await openExampleWorkings(page, "Venture screening");
   await page.getByLabel("Partner weighting", { exact: true }).selectOption("technical_ip");
   await page.getByRole("button", { name: "Edit", exact: true }).click();
   await page.getByRole("tab", { name: "Judgement", exact: true }).click();

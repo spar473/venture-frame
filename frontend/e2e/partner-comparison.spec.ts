@@ -1,7 +1,7 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { resolve } from "node:path";
 import type { ProfileComparison, Project, ScreeningDetails } from "../src/api/types";
-import { openTab, readJson, REPO, saveState, starterCard, storedFile } from "./helpers";
+import { openTab, readJson, REPO, saveState, openExampleWorkings, storedFile } from "./helpers";
 
 const study = readJson(resolve(REPO, "examples/nz_venture_screening/project.json")) as Project;
 async function snapshot(request: APIRequestContext, id: string) {
@@ -26,7 +26,7 @@ function detailResponse(page: Page, id: string, profile: string) {
 
 test("partner readings use separate engine ranks and endpoint profiles without changing the saved model", async ({ page, request }) => {
   test.setTimeout(90_000); await page.goto("/");
-  await starterCard(page, "Venture screening").click();
+  await openExampleWorkings(page, "Venture screening");
   await openTab(page, "Results");
   const before = await snapshot(request, study.id), received = comparisonResponse(page);
   await page.getByRole("checkbox", { name: "Compare partners", exact: true }).check();

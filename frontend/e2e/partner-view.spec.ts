@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { PRODUCT_NAME, START_PAGE_EXAMPLES, START_PAGE_STARTERS } from "../src/product";
-import { starterCard } from "./helpers";
+import { openExampleWorkings } from "./helpers";
 
 // Venture Frame's partner view (run 02): the product shell, the Analyst header, Analyst precision,
 // plain closest changes, rank ranges and their groups, layout and accessibility.
@@ -25,7 +25,7 @@ async function settled(page: Page) {
 
 async function openStudy(page: Page) {
   await page.goto("/");
-  await starterCard(page, "Venture screening").click();
+  await openExampleWorkings(page, "Venture screening");
   await expect(page.getByRole("button", { name: "Workings", exact: true })).toHaveAttribute("aria-pressed", "true");
   await page.getByLabel("Partner weighting", { exact: true }).selectOption("technical_ip");
   await expect(summaryTable(page).getByText("(2–6)")).toBeVisible({ timeout: 30_000 });
@@ -200,7 +200,7 @@ for (const study of ["Venture screening", "Pre-seed screening: Velocity winners"
       faults.push(...violations.flatMap(v => v.nodes.map(n => `${where}: ${n.target.join(" ")} ${n.any[0]?.message ?? ""}`)));
     };
     await check("Start page");
-    await starterCard(page, study).click();
+    await openExampleWorkings(page, study);
     await page.getByRole("button", { name: "Edit", exact: true }).click();
     const names = await page.getByRole("tab").allTextContents();
     expect(names.length).toBeGreaterThan(10);
@@ -216,7 +216,7 @@ for (const study of ["Venture screening", "Pre-seed screening: Velocity winners"
 test("at 320 px the name and reason being edited stay readable", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await starterCard(page, "Venture screening").click();
+  await openExampleWorkings(page, "Venture screening");
   await page.getByRole("button", { name: "Edit", exact: true }).click();
   await page.setViewportSize({ width: 320, height: 640 });
   for (const [name, label] of [["Alternatives", /^Name of alternative/], ["Judgement", /^Reason for/]] as const) {
