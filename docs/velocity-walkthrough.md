@@ -111,12 +111,12 @@ not investment merit, and nothing here judges the teams
 
 ### Step 1 · Projects
 
-![Projects page listing Velocity winners: all-winners evidence view, complete with 6 alternatives and 4 criteria, and Velocity winners: early venture diligence, with 6 alternatives, 10 criteria and 24 cells to fix](images/readme/step-01-projects.jpg)
+![Projects page listing Velocity winners: all-winners evidence view, complete with 6 companies and 4 criteria, and Velocity winners: early venture diligence, with 6 companies, 10 criteria and 24 unknown](images/readme/step-01-projects.jpg)
 
 <sub>On screen: both Velocity projects, added with **Examples…**.</sub><br>
 **What it does:** start a blank screen, open a starter, or import a project file.<br>
-**Result:** the main project has all six winners, 10 criteria and 2 weight profiles, with 24 cells
-to fix; the all-winners evidence view has all six winners and 4 criteria and is complete.
+**Result:** the main project has all six winners, 10 criteria and 2 weight profiles, with 24
+ratings unknown; the all-winners evidence view has all six winners and 4 criteria and is complete.
 
 ### Step 2 · Model
 
