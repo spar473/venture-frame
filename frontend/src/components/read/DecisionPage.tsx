@@ -1,4 +1,5 @@
 import type { Project } from "../../api/types";
+import { EXAMPLE_DECISION_NOTE, wordsFor } from "../../productRead";
 import type { DecisionState } from "../DecisionRecordPanel";
 import { companyName } from "./readText";
 import { PREFERENCE, type ReadLinks } from "./ShortlistPage";
@@ -22,9 +23,11 @@ export function DecisionPage({ project, state, links }: { project: Project; stat
   </>;
   const { recorded } = state, { decision } = recorded.record;
   const chosen = "chosen_alternative_id" in decision ? decision.chosen_alternative_id : decision.selected_alternative_id;
+  const chosenFor = wordsFor(project.id).chosenFor;
   const open = decision.unresolved_assumptions.length, triggers = decision.review_triggers.length;
   return <>
-    <h1 tabIndex={-1}>{chosen ? `${companyName(project, chosen)} was chosen` : "The decision was put off"}</h1>
+    <h1 tabIndex={-1}>{chosen ? `${companyName(project, chosen)} was chosen${chosenFor ? ` for ${chosenFor}` : ""}` : "The decision was put off"}</h1>
+    {recorded.fromExample && <p>{EXAMPLE_DECISION_NOTE}</p>}
     <p className="read-lead">Decided on {longDate(decision.date)} by {decision.owner}.</p>
     {recorded.fromExample && <p>This record came with the example. It is not one of yours.</p>}
     {!chosen && <p>No company was chosen.</p>}
