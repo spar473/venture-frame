@@ -644,14 +644,14 @@ function ExamplesDialog(props: {
       )}
       <ul className="example-list">
         {current.map(item)}
-        {props.starters.map((t) => (
+        {examples !== null && props.starters.map((t) => (
           <li key={t.id}>
             <div>
               <strong>{t.title}</strong>
               <div className="small">{STARTER_TAGLINES[t.id] ?? t.description}</div>
             </div>
             <button type="button" className="primary" onClick={() => props.onStarter(t.id)} aria-label={`Open ${t.title}`}>
-              Open…
+              Open
             </button>
           </li>
         ))}
