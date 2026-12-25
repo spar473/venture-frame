@@ -2700,7 +2700,10 @@ def copy_repo(dest: Path, with_frontend: bool) -> None:
         ".e2e-store",
         "e2e",
     )
-    for item in ("src", "tests", "docs", "examples", "scripts", "pyproject.toml"):
+    # Every file the tests read must be here: a suite that fails without a defect "kills" every mutant.
+    folders = ("src", "tests", "docs", "examples", "scripts", "cases")
+    files = ("pyproject.toml", "README.md", "CHANGELOG.md", "CITATION.cff")
+    for item in folders + files:
         src = ROOT / item
         (shutil.copytree if src.is_dir() else shutil.copy2)(
             src, dest / item, **({"ignore": ignore} if src.is_dir() else {})

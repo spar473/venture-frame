@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-## 0.3.0 — 25 December 2026
+## 0.3.0 — 26 December 2026
 
 A plain first layer. The two start-page examples open in **Read**, which says what to do; **Workings** shows
 why, and **Edit** changes the model. No value, rank, class or stored schema changes, and no pinned
