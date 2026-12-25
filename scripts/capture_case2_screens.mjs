@@ -3,8 +3,8 @@
 //   node scripts/capture_case2_screens.mjs [--out docs/images/readme] [--python .venv/bin/python]
 //
 // Opens the bundled Venture screening study (Case 2) from the start page in a throw-away project
-// folder and saves six screens 1440 wide: the shortlist and a company page in Read, then the points
-// behind that company's number, the summary, decision confidence and Open Questions in Workings. Nothing in the repository's examples is edited.
+// folder and saves four screens 1440 wide: the shortlist and a company page in Read, then the points
+// behind that company's number and decision confidence in Workings. Nothing in the repository's examples is edited.
 // The temporary store is deleted afterwards.
 import { chromium } from "../frontend/node_modules/playwright-core/index.mjs";
 import { spawn } from "node:child_process";
@@ -146,18 +146,10 @@ try {
   await page.getByLabel("Partner weighting", { exact: true }).selectOption("technical_ip");
   await waitForDecisionConfidence(page);
 
-  // 2 · The summary: rank ranges, classes, mandate and closest change.
-  await shot(page, "case2-summary.jpg");
-
-  // 3 · Decision confidence from the same draws.
+  // 2 · Decision confidence from the same draws.
   await bringToTop(page.getByRole("table", { name: "Decision confidence", exact: true }));
   await settle(page);
   await shot(page, "case2-confidence.jpg");
-
-  // 4 · Open Questions: what to check next, never a score.
-  await openTab(page, "Open Questions");
-  await settle(page);
-  await shot(page, "case2-open-questions.jpg");
   if (errors.length) throw new Error(errors.join("\n"));
 } finally {
   await browser.close();
