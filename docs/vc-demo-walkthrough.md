@@ -14,10 +14,11 @@ rebuild that moves them fails until this page is updated.
 built from public information on eight real New Zealand companies. It is not investment advice and
 it does not predict success.
 
-**Two views.** Clicking **Venture screening** on the start page opens the study in **Analyst view**: results, sensitivity, comparison,
-evidence, questions and the decision record, with nothing to edit by accident. **Builder view**
-(top right) adds the model editors. In Analyst view the bar shows **Partner weighting**; method and
-scenario sit under **Advanced**. Everything below is read-only: looking never changes the saved
+**Three layers.** Clicking **Venture screening** on the start page opens the study in **Read**: a plain
+shortlist, a page for each company, the questions to ask and the decision. **Workings** is behind it,
+under a dark strip: the points and re-runs behind each number, then results, sensitivity, comparison,
+evidence, questions and the decision record, with nothing to edit by accident. **Edit** has the model
+editors. In Workings the bar shows **Partner weighting**; method and scenario sit under **Advanced**. Everything below is read-only: looking never changes the saved
 study, its fingerprint or the undo history, and the what-if trial in step 6:15 is never saved and
 cannot save a profile.
 
@@ -26,7 +27,10 @@ cannot save a profile.
 | Time | Click | What it shows |
 | --- | --- | --- |
 | 0:00 | Start page → **Venture screening** card (or **New project… → Starter gallery → Open worked example — Venture screening**) | Eight real NZ startups across six sectors, as of 4 November 2026. Every rating is a judgement against a written rubric, and every fact behind it is a sourced claim. Companies were not contacted. |
-| 0:30 | **Results** (it opens on the screening summary) | One row per company: rank, class, whether it meets the mandate, what drives its value, how close it is to changing place, and how many questions are open. The value is this partner's preference, on a 0–1 scale, not a probability. Each rank shows its range, for example Wellumio *2 (2–6)*, and the six middle companies are marked **Linked rank ranges**: under the uncertainty the study states, only Upstock and Kea Aerospace are separated. Optional: **Download screening report** saves one self-contained HTML file (it prints to A4) that carries the whole reading, with the study's own description and statements at the top, for a partner who has not installed anything. |
+| 0:10 | The **shortlist** it opens on | *Upstock comes first. The next six are too close to call.* Each dot is fit with this partner, out of 100. Hnry's dot is hollow because it is past this fund's stage limit. |
+| 0:15 | Click **Upstock** | Its page in under two screens: it is first in 97 of 100 re-runs, but in 79 if company claims may also be one level out, and in 41 if every one of them is one level too kind. Below are what its ratings rest on and the three questions to ask first. |
+| 0:25 | **See how the 66 was worked out** | The strip turns dark: this is **Workings**. Upstock earned 66.2 of 100 points, line by line. **← Back to Upstock** returns to its page. |
+| 0:30 | In Workings, **Results** (the screening summary) | One row per company: rank, class, whether it meets the mandate, what drives its value, how close it is to changing place, and how many questions are open. The value is this partner's preference, on a 0–1 scale, not a probability. Each rank shows its range, for example Wellumio *2 (2–6)*, and the six middle companies are marked **Linked rank ranges**: under the uncertainty the study states, only Upstock and Kea Aerospace are separated. Optional: **Download screening report** saves one self-contained HTML file (it prints to A4) that carries the whole reading, with the study's own description and statements at the top, for a partner who has not installed anything. |
 | 1:15 | Click **Upstock** | **Why the leader leads:** the company detail shows its requirements, every scored contribution (largest first: product readiness 0.0920, then market size 0.0648) and, under *Ratings and sources*, the rubric level behind each rating. It is the only company in *Prioritise for diligence* under the Technical/IP-led profile. Close it with Escape. |
 | 2:00 | Upstock's **Closest change** cell, or **Show in Sensitivity** in its detail; then **Sensitivity** | **How fragile:** *Moves to Monitor if Problem severity and willingness to pay gains 9.1 pts of weight*: adding 9.1 percentage points of the total weight to problem severity would drop Upstock to *Monitor*. Ranks two to six are close: neighbours there swap for 0.5 to 1.7 points of the weight. Sensitivity shows every exact crossover; nothing is sampled. |
 | 2:45 | **Partner weighting** → **Commercial/traction-led**, then **Results** | **Partners disagree:** under the traction-led partner, Hectre jumps to second and sits 0.0009 below *Prioritise*; 0.1 points of weight would promote it. Upstock's margin widens from 0.0616 to 0.1243. Two profiles, two readings, nothing averaged. |
@@ -38,7 +42,7 @@ cannot save a profile.
 | 5:00 | **Evidence** → **Open the study's evidence**, then **Open Questions** | **Open diligence questions:** 154 claims; two disputes left open (Kea Aerospace's stage, Scentian Bio's market size) and 33 claims older than a year, 12 of them behind Upstock, more than any other company. Its first diligence task is to refresh that evidence. Without the dossier, the base model has 59 questions under Technical/IP-led or 63 under Commercial/traction-led; with it, 100 or 102. Deliberate zero-weight mandate changes are excluded. The list is grouped by company; within a company, disputes come first, then outdated claims, then weight questions, then the rest. Optional: tick **Sort by decision impact** (off by default) to put first the cells where trying each other rubric level, one cell at a time, would change a rank, the leader or a class; each says why the cell is open (a judgement alone, disputed, or out of date). Untick it to return to the list above. |
 | 5:45 | **Decision** → **Open a decision record** → `examples/nz_venture_screening/decision.json` | **Decision record:** an *illustrative* record selecting Upstock for the next slot, with its rationale, unresolved assumptions and review triggers, sealed with the exact analyses it relied on. Revising it makes a new linked record; the old one never changes. |
 | 6:15 | Optional: **Results** → **What-if weights** → drag **Team** to 0 | **A temporary trial:** the four top-level raw ratings become sliders. Under the Technical/IP-led profile, with Team at zero, Wych moves ahead of Upstock (0.6607 against 0.6443). Only the summary and ranking chart re-rank, using the engine's weights, and the saved tables below say they use the saved weights. Counts of open questions are hidden because they reflect the saved weights. **Reset** returns the saved reading. |
-| 6:45 | Optional: **Builder view** → **Model** → **Present** | The same summary above the value tree, for discussing weights with a partner. The Model tab, with its **Present** button, exists only in Builder view. |
+| 6:45 | Optional: **Edit** → **Model** → **Present** | The same summary above the value tree, for discussing weights with a partner. The Model tab, with its **Present** button, exists only in Edit. |
 
 **Reset before you leave Results.** While a what-if trial is active the company detail,
 **Sensitivity** and **Compare partners** each show *Reset what-if to use this*, and every download
@@ -77,7 +81,7 @@ different profile, scenario or revision) discards the trial.
   decision record keeps its own seed (2026) and environment.
 - *A control says "Reset what-if to use this" or a download is disabled:* a what-if trial is
   active; use **Reset** under **What-if weights** in Results.
-- *There is no Model tab or Present button:* switch to **Builder view**.
-- *The study opened in Builder view:* clicking the **Venture screening** start card (or **Open worked example** in the starter gallery) opens it in Analyst
-  view automatically. Reopening it from the Projects table, or after you chose a view in the same
-  session, uses that choice; press **Analyst view**.
+- *There is no Model tab or Present button:* switch to **Edit**.
+- *The study opened in Edit or Workings:* clicking the **Venture screening** start card (or **Open worked example** in the starter gallery) opens it in Read
+  automatically. Reopening it from the Projects table, or after you chose a view in the same
+  session, uses that choice; press **Read**.

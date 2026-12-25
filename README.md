@@ -10,7 +10,7 @@ evidence and every call shown with how close it is.
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)
 
-![Case 2 screening summary: eight NZ startups, Upstock first in 97% of draws, rank ranges, classes and mandate checks side by side](docs/images/readme/case2-summary.jpg)
+![The shortlist for Case 2: Upstock comes first, the next six are too close to call, and Hnry has a hollow dot because it is past the fund's stage limit](docs/images/readme/read-shortlist.jpg)
 
 [In 30 seconds](#in-30-seconds) · [Case 2](#the-showcase-case-2-eight-nz-startups) ·
 [Velocity](#pre-seed-with-unknowns-velocity-winners) · [Case studies](#case-studies) ·
@@ -28,8 +28,9 @@ heads. Venture Frame makes it explicit:
 2. **Rate every company against evidence**: each rating cites a dated source and says whether it
    rests on an independent source, the company's own claim or a judgement, or is still an
    unreviewed draft.
-3. **Read the result honestly**: which company leads, how often it would still lead if weights or
-   ratings were a little different, and which rank ranges are linked.
+3. **Read the result honestly**: a plain shortlist first, with which company leads, how often it would
+   still lead if weights or ratings were a little different, and which are too close to call. The
+   workings behind every number are one click away.
 4. **Turn gaps into questions**: unknowns stay unknown, never zero, and become diligence questions.
 
 The app never calls a model, and all maths runs in a tested Python engine. It screens and
@@ -81,6 +82,10 @@ read on 4 November 2026, the sixteen-criterion **seed to Series A framework** an
   and a sealed decision record close the loop.
 
 ![Decision confidence for Case 2: share of draws first, top-three and in-class for each company](docs/images/readme/case2-confidence.jpg)
+
+A company's page gives the same answer in plain words, and each number on it links to its working:
+
+![Upstock's page: 66 out of 100, first in 97, 79 and 41 of 100 re-runs under three readings of the evidence, what its 16 ratings rest on, and three questions to ask first](docs/images/readme/read-company.jpg)
 
 One person rated every cell, and 71 of the 128 scored ratings rest on judgement alone. The ratings
 were drafted with AI assistance, and Case 2's evidence file records each claim as a tool proposal

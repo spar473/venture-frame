@@ -107,7 +107,7 @@ about partners' real uncertainty only when weights are elicited with ranges (dee
   `POST /api/projects/{project_id}/screening-summary/robustness` (stored project). Both are POST
   routes behind `CrossOriginGuard`, with no exemption: a same-origin browser request is served and
   a cross-site one is refused with 403 `CROSS_ORIGIN_REFUSED`.
-- The screening summary (Analyst and Builder views): the Rank column reads `2 (2–6)` once bands
+- The screening summary (Workings and Edit): the Rank column reads `2 (2–6)` once bands
   arrive, rows in a multi-member group share a marker labelled "Linked rank ranges", and a lead
   sentence above the table is built from these fields only. Bands load after the summary renders,
   through the keyed, abortable request pattern, and are hidden during a what-if trial.

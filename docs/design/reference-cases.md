@@ -136,7 +136,7 @@ project's measurements need not be complete: missing cells are simply not shared
   when the set is invalid.
 - **API:** `POST /api/reference-cases` and `POST /api/reference-cases/validate`, tag `analysis`,
   stateless: the request carries the project and the sidecar.
-- **Interface:** a Reference cases panel in the Analyst view (a later development in the same run).
+- **Interface:** a Reference cases panel in Workings (a later development in the same run).
   Since 14 November 2026 it also has **Leave out this alternative's own case**, off by default,
   which re-requests with `exclude_same_id` and states when the engine left a case out.
 

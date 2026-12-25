@@ -56,16 +56,47 @@ exact rules behind each screen.
   (results, sensitivity, scenarios, compare), **Evidence** (evidence, open questions) and **Decide**
   (decision record). The bar above the content chooses the method, scenario and weight profile
   being viewed; **Details** shows the resolved profile and the project revision.
-- **Analyst view and Builder view.** **Analyst view** (top right) is for reading a screen: results,
+- **Read, Workings and Edit.** A project has three layers. The buttons at the top right move between
+  them. Moving never asks about unsaved changes, loses them or changes the project.
+  - **Read** answers "what should we do?" in plain words. The two example cards on the start page open
+    here. See [Read a shortlist](#read-a-shortlist).
+  - **Workings** answers "why does it say that?". A dark strip across the top marks it, with a link back
+    to the page you came from.
+  - **Edit** is where you change the model. Your own projects open here, or in the layer you last used
+    in the session.
+- **Workings.** It holds the points and re-runs behind each number, then results,
   sensitivity, comparison, evidence, questions and the decision record, with nothing to edit by
   accident. Its bar leads with **Partner weighting** (the weight profile); **Method**, **Set up …**
   and **Scenario** sit under a collapsed **Advanced** section, whose label names a non-default
   method or scenario (for example "Advanced · Scenario: Linear market size") so collapsing never
   hides what is being read. The saved method applies whether or not Advanced is open. The
   screening summary, company detail and partner comparison show values, margins and contributions
-  to four decimal places (below 0.0001 they read "< 0.0001") in both views; in the Analyst view,
-  hover a number for its full value. **Builder view** adds the model editors and keeps the original
-  wording everywhere. Exports and reports are the same in both views.
+  to four decimal places (below 0.0001 they read "< 0.0001") in both layers; in Workings,
+  hover a number for its full value. **Edit** adds the model editors and keeps the original
+  wording everywhere. Exports and reports are the same in both.
+
+### Read a shortlist
+
+| Page | What it shows |
+| --- | --- |
+| **Shortlist** | One sentence, then each company on a line from 0 to 100 with the class boundaries. A hollow dot misses a must-have, and the reason is beside it |
+| **Company** | Where it stands, how firm that is, what its ratings rest on, at most three questions to ask first, and what would change the call |
+| **Questions** | The same questions for the whole shortlist, on one page |
+| **Decision** | The recorded decision in plain words, or "No decision recorded yet" |
+
+- **The number** is fit with the partner whose weighting is selected. It is a preference, not a chance of
+  success. It shows as a whole number, or with one decimal when rounding would carry it over a class
+  boundary: 59.91 reads 59.9, below the 60 of "Look first".
+- **Too close to call** marks companies whose usual places in the re-runs overlap, or that show the same
+  number.
+- **When ratings are unknown there is no order.** Each company shows the range it could still reach and
+  how many of its ratings are unknown.
+- **What the ratings rest on** uses a shape and a colour: a filled circle for an independent source, a
+  triangle for the company's own word, an open circle for a judgement. Click a rating to see its sources.
+- **Every number links to its working.** Back returns to the same company and partner.
+- **Decisions are files of your own.** Read shows one after you open or export it in this session.
+
+The exact rules are in [the three layers](design/layers.md).
 
 ## 3. Build the model
 
@@ -262,9 +293,9 @@ The summary at the top of Results has one row per alternative: rank, overall val
 margin, mandate status, the two largest contributions, the closest change and the open questions.
 
 - **Closest change** is the smallest change to one criterion's weight that would move the
-  alternative's rank or class. The Analyst view says it in percentage points of the total weight:
-  "Moves to Monitor if Problem severity and willingness to pay gains 9.1 pts of weight". The Builder
-  view keeps "+0.0914 of total weight on … → moves to Monitor". One weight changes at a time.
+  alternative's rank or class. Workings says it in percentage points of the total weight:
+  "Moves to Monitor if Problem severity and willingness to pay gains 9.1 pts of weight". Edit
+  keeps "+0.0914 of total weight on … → moves to Monitor". One weight changes at a time.
   "No one-way change strictly between 0 and 1" means no such move was found. A tie that forms only
   when a weight reaches exactly 0 or 1 is not counted, and criteria weighted zero are not varied.
 - **Open questions** says where its counts come from: "model only" (weight and stated-uncertainty

@@ -3,8 +3,8 @@
 //   node scripts/capture_case2_screens.mjs [--out docs/images/readme] [--python .venv/bin/python]
 //
 // Opens the bundled Venture screening study (Case 2) from the start page in a throw-away project
-// folder and saves three screens at 1440x900: the Analyst summary, decision confidence and Open
-// Questions. Nothing in the repository's examples is edited.
+// folder and saves five screens at 1440x900: the shortlist and a company page in Read, then the
+// summary, decision confidence and Open Questions in Workings. Nothing in the repository's examples is edited.
 // The temporary store is deleted afterwards.
 import { chromium } from "../frontend/node_modules/playwright-core/index.mjs";
 import { spawn } from "node:child_process";
@@ -68,7 +68,7 @@ async function addExample(page, name) {
   await page.goto(URL);
   await settle(page);
   await page.getByRole("button", { name: "Examples…" }).click();
-  const history = page.locator("details.example-history");
+  const history = page.locator("details.example-history").last();
   if (await history.count() && !(await history.getAttribute("open") !== null)) await history.locator("summary").click();
   await page.getByRole("button", { name }).click();
   await page.waitForURL(/#\/p\//);
@@ -123,18 +123,33 @@ try {
   await Promise.race([page.waitForURL(/#\/p\//), worked.waitFor()]);
   if (!/#\/p\//.test(page.url())) await worked.click();
   await page.waitForURL(/#\/p\//);
+
+  // 1 · Read: the shortlist, then the first company's page.
+  await page.getByRole("heading", { level: 1, name: /comes first/ }).waitFor({ timeout: 60_000 });
+  await settle(page);
+  await shot(page, "read-shortlist.jpg");
+  await page.getByRole("link", { name: /^Upstock/ }).click();
+  await page.locator(".read-firm li").nth(2).waitFor({ timeout: 60_000 });
+  await settle(page);
+  await page.setViewportSize({ width: VIEWPORT.width, height: 1300 }); // the whole page, on one picture
+  await shot(page, "read-company.jpg");
+  await page.setViewportSize(VIEWPORT);
+
+  // Then behind it, in Workings.
+  await page.getByRole("link", { name: "Workings", exact: true }).click();
+  await openTab(page, "Results");
   await page.getByLabel("Partner weighting", { exact: true }).selectOption("technical_ip");
   await waitForDecisionConfidence(page);
 
-  // 1 · The Analyst summary: rank ranges, classes, mandate and closest change.
+  // 2 · The summary: rank ranges, classes, mandate and closest change.
   await shot(page, "case2-summary.jpg");
 
-  // 2 · Decision confidence from the same draws.
+  // 3 · Decision confidence from the same draws.
   await bringToTop(page.getByRole("table", { name: "Decision confidence", exact: true }));
   await settle(page);
   await shot(page, "case2-confidence.jpg");
 
-  // 3 · Open Questions: what to check next, never a score.
+  // 4 · Open Questions: what to check next, never a score.
   await openTab(page, "Open Questions");
   await settle(page);
   await shot(page, "case2-open-questions.jpg");
