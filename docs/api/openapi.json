@@ -1514,6 +1514,66 @@
         "title": "AlternativeProbe",
         "type": "object"
       },
+      "AlternativeReading": {
+        "additionalProperties": false,
+        "properties": {
+          "alternative_id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,63}$",
+            "title": "Alternative Id",
+            "type": "string"
+          },
+          "ask_first": {
+            "items": {
+              "$ref": "#/components/schemas/AskFirst"
+            },
+            "title": "Ask First",
+            "type": "array"
+          },
+          "outdated": {
+            "title": "Outdated",
+            "type": "integer"
+          },
+          "ratings": {
+            "items": {
+              "$ref": "#/components/schemas/RatingEvidence"
+            },
+            "title": "Ratings",
+            "type": "array"
+          },
+          "tag_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "default": {},
+            "propertyNames": {
+              "enum": [
+                "independent",
+                "self_reported",
+                "judgement",
+                "unreviewed",
+                "differs",
+                "unknown"
+              ]
+            },
+            "title": "Tag Counts",
+            "type": "object"
+          },
+          "unknown": {
+            "title": "Unknown",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "alternative_id",
+          "ratings",
+          "tag_counts",
+          "outdated",
+          "unknown",
+          "ask_first"
+        ],
+        "title": "AlternativeReading",
+        "type": "object"
+      },
       "AlternativeReferenceCases": {
         "additionalProperties": false,
         "properties": {
@@ -2696,6 +2756,31 @@
           "artifact"
         ],
         "title": "ArtifactBindingRequest",
+        "type": "object"
+      },
+      "AskFirst": {
+        "additionalProperties": false,
+        "properties": {
+          "basis": {
+            "enum": [
+              "decision",
+              "rank",
+              "open_question"
+            ],
+            "title": "Basis",
+            "type": "string"
+          },
+          "criterion_id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,63}$",
+            "title": "Criterion Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "criterion_id",
+          "basis"
+        ],
+        "title": "AskFirst",
         "type": "object"
       },
       "Assignment": {
@@ -9252,6 +9337,30 @@
           "has_evidence"
         ],
         "title": "ExampleInfo",
+        "type": "object"
+      },
+      "ExampleProject": {
+        "additionalProperties": false,
+        "description": "A bundled example's own project, read only: nothing is copied into the library.",
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "project": {
+            "$ref": "#/components/schemas/Project-Output"
+          },
+          "project_fingerprint": {
+            "title": "Project Fingerprint",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "project_fingerprint",
+          "project"
+        ],
+        "title": "ExampleProject",
         "type": "object"
       },
       "ExplorationSensitivity": {
@@ -19963,6 +20072,46 @@
         "title": "Rating",
         "type": "object"
       },
+      "RatingEvidence": {
+        "additionalProperties": false,
+        "properties": {
+          "criterion_id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,63}$",
+            "title": "Criterion Id",
+            "type": "string"
+          },
+          "outdated": {
+            "title": "Outdated",
+            "type": "boolean"
+          },
+          "tag": {
+            "anyOf": [
+              {
+                "enum": [
+                  "independent",
+                  "self_reported",
+                  "judgement",
+                  "unreviewed",
+                  "differs",
+                  "unknown"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tag"
+          }
+        },
+        "required": [
+          "criterion_id",
+          "tag",
+          "outdated"
+        ],
+        "title": "RatingEvidence",
+        "type": "object"
+      },
       "Rebind-Input": {
         "additionalProperties": false,
         "properties": {
@@ -22259,6 +22408,108 @@
         "title": "ScreeningProfilesRequest",
         "type": "object"
       },
+      "ScreeningReadings": {
+        "additionalProperties": false,
+        "properties": {
+          "alternatives": {
+            "items": {
+              "$ref": "#/components/schemas/AlternativeReading"
+            },
+            "title": "Alternatives",
+            "type": "array"
+          },
+          "evidence_used": {
+            "title": "Evidence Used",
+            "type": "boolean"
+          },
+          "total_ratings": {
+            "title": "Total Ratings",
+            "type": "integer"
+          },
+          "unknown_ratings": {
+            "title": "Unknown Ratings",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "evidence_used",
+          "total_ratings",
+          "unknown_ratings",
+          "alternatives"
+        ],
+        "title": "ScreeningReadings",
+        "type": "object"
+      },
+      "ScreeningReadingsOptions": {
+        "additionalProperties": false,
+        "properties": {
+          "configuration": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnalysisConfiguration-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dossier": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvidenceDossier-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "include_readings": {
+            "default": false,
+            "title": "Include Readings",
+            "type": "boolean"
+          }
+        },
+        "title": "ScreeningReadingsOptions",
+        "type": "object"
+      },
+      "ScreeningReadingsRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "configuration": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnalysisConfiguration-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dossier": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvidenceDossier-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "include_readings": {
+            "default": false,
+            "title": "Include Readings",
+            "type": "boolean"
+          },
+          "project": {
+            "$ref": "#/components/schemas/Project-Input"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "ScreeningReadingsRequest",
+        "type": "object"
+      },
       "ScreeningReportRequest": {
         "additionalProperties": false,
         "properties": {
@@ -22643,6 +22894,16 @@
             ],
             "title": "Project Open Questions"
           },
+          "readings": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScreeningReadings"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "reason": {
             "default": "",
             "title": "Reason",
@@ -22706,66 +22967,6 @@
           "limitations"
         ],
         "title": "ScreeningSummary",
-        "type": "object"
-      },
-      "ScreeningSummaryOptions": {
-        "additionalProperties": false,
-        "properties": {
-          "configuration": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/AnalysisConfiguration-Input"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "dossier": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/EvidenceDossier-Input"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "title": "ScreeningSummaryOptions",
-        "type": "object"
-      },
-      "ScreeningSummaryRequest": {
-        "additionalProperties": false,
-        "properties": {
-          "configuration": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/AnalysisConfiguration-Input"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "dossier": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/EvidenceDossier-Input"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "project": {
-            "$ref": "#/components/schemas/Project-Input"
-          }
-        },
-        "required": [
-          "project"
-        ],
-        "title": "ScreeningSummaryRequest",
         "type": "object"
       },
       "ScreeningWhatIf": {
@@ -29430,6 +29631,49 @@
         ]
       }
     },
+    "/api/examples/{name}/project": {
+      "get": {
+        "description": "The example's own project, read only; nothing is stored or changed.",
+        "operationId": "example_project_api_examples__name__project_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExampleProject"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Example Project",
+        "tags": [
+          "service"
+        ]
+      }
+    },
     "/api/factor-uncertainty/inspect": {
       "post": {
         "description": "Inspect local factor assumptions and dependency questions; never accept or write them.",
@@ -31238,7 +31482,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ScreeningSummaryOptions"
+                "$ref": "#/components/schemas/ScreeningReadingsOptions"
               }
             }
           },
@@ -32277,7 +32521,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ScreeningSummaryRequest"
+                "$ref": "#/components/schemas/ScreeningReadingsRequest"
               }
             }
           },

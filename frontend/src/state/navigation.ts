@@ -1,13 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /** The layers of one project, as they are spelled in an address. */
-export type Layer = "workings" | "edit";
-const LAYERS: readonly Layer[] = ["workings", "edit"];
+export type Layer = "read" | "workings" | "edit";
+const LAYERS: readonly Layer[] = ["read", "workings", "edit"];
 
 /** Where in a project: a layer, one of its pages, and the place a link came from. */
 export interface Place {
   layer: Layer;
   page?: string;
+  /** What the page is about, such as a company. */
+  item?: string;
+  /** The weight profile to look through. A place with one opens under it. */
+  partner?: string;
   /** The place a Workings page leads back to. It is part of the address, so a reload keeps it. */
   from?: Place;
 }
@@ -20,20 +24,21 @@ const decode = (text: string): string => {
 };
 
 function parsePlace(path: string, query = ""): Place | undefined {
-  const [layer, page] = path.split("/").map(decode);
+  const [layer, page, item] = path.split("/").map(decode);
   const known = LAYERS.find((name) => name === layer);
   if (!known) return undefined;
-  const back = new URLSearchParams(query).get("from");
+  const search = new URLSearchParams(query), back = search.get("from"), partner = search.get("partner");
   const from = back ? parsePlace(back) : undefined;
-  return { layer: known, ...(page && { page }), ...(from && { from }) };
+  return { layer: known, ...(page && { page }), ...(page && item && { item }), ...(partner && { partner }), ...(from && { from }) };
 }
 
 function placePath(place: Place): string {
-  return [place.layer, place.page].filter((part) => part !== undefined).map(encodeURIComponent).join("/");
+  return [place.layer, place.page, place.item].filter((part) => part !== undefined).map(encodeURIComponent).join("/");
 }
 
 function placeText(place: Place): string {
   const query = new URLSearchParams();
+  if (place.partner) query.set("partner", place.partner);
   if (place.from) query.set("from", placePath(place.from));
   const text = query.toString();
   return placePath(place) + (text && `?${text}`);

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import { api, ApiError } from "../api/client";
 import type { ClaimReview, EvidenceCompilation, EvidenceDossier, EvidenceInspection, Project } from "../api/types";
 import { canonical } from "../state/analysisContext";
+import { findExampleEvidence } from "../state/exampleEvidence";
 import { useAnalysisRequest } from "../state/useAnalysisRequest";
 import { ArtifactBindingStatus } from "./ArtifactBindingStatus";
 import { EvidenceCompilationPanel, MeasurementChanges } from "./EvidenceCompilationPanel";
@@ -81,14 +82,8 @@ export function EvidenceWorkspacePanel({ project, fingerprint, active, onDossier
         }
       }
       // A bundled example that ships a dossier, offered only for an unchanged copy of that example.
-      for (const example of await api.examples()) {
-        if (!example.has_evidence || example.project_id !== projectId) continue;
-        const shipped = await api.exampleEvidence(example.name);
-        if (shipped.project_fingerprint === fingerprint) {
-          if (live.current) setFound({ fingerprint, title: shipped.title, dossier: shipped.dossier });
-          return;
-        }
-      }
+      const shipped = await findExampleEvidence(projectId, fingerprint);
+      if (shipped && live.current) setFound({ fingerprint, title: shipped.title, dossier: shipped.dossier });
     })().catch(() => undefined); // no offer; the file picker remains
     return () => { live.current = false; };
   }, [fingerprint, projectId]);

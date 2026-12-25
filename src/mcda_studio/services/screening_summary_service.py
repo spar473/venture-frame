@@ -24,6 +24,7 @@ from mcda_studio.methods.mavt.aggregation import TIE_TOL, prepare_mavt
 from mcda_studio.methods.sorting import sensitivity as class_sensitivity
 from mcda_studio.services import analysis_service, feasibility_service, questions_service
 from mcda_studio.services.screening_bounds_service import ScreeningBounds, screening_bounds
+from mcda_studio.services.screening_reading_service import ScreeningReadings, screening_readings
 from mcda_studio.services.sensitivity_eligibility import eligible_nodes, node_global_weight
 
 #: Fragility is computed for at most this many criterion nodes, the Open Questions bound.
@@ -124,6 +125,8 @@ class ScreeningSummary(DomainModel):
     excluded_criteria: list[Id] = []  # weighted zero, so never varied for fragility
     limitations: list[str] = LIMITATIONS
     bounds: ScreeningBounds | None = Field(default=None, exclude_if=lambda value: value is None)
+    #: What the ratings rest on and what to ask first; present only when it was asked for.
+    readings: ScreeningReadings | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 def _unavailable(
@@ -222,8 +225,22 @@ def screening_summary(
     project: Project,
     configuration: AnalysisConfiguration | None = None,
     dossier: EvidenceDossier | None = None,
+    *,
+    include_readings: bool = False,
 ) -> ScreeningSummary:
     """The summary for one project revision, profile and scenario. Read-only."""
+    summary = _summary(project, configuration, dossier)
+    # Readings need at least a range: a model with other errors has nothing to read yet.
+    if include_readings and (summary.status == "available" or summary.bounds is not None):
+        summary.readings = screening_readings(project, configuration, dossier)
+    return summary
+
+
+def _summary(
+    project: Project,
+    configuration: AnalysisConfiguration | None,
+    dossier: EvidenceDossier | None,
+) -> ScreeningSummary:
     requested = (configuration or project.analysis).model_copy(deep=True)
     mavt = requested.model_copy(update={"method": "mavt", "parameters": {}})
     try:

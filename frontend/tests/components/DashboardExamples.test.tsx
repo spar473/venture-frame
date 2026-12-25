@@ -20,14 +20,14 @@ beforeEach(() => {
 });
 afterEach(() => { vi.restoreAllMocks(); });
 
-it("offers the configured example as a start card that opens in Analyst view on Results", async () => {
+it("offers the configured example as a start card that opens in Read", async () => {
   vi.spyOn(api, "importExample").mockResolvedValue({ project: { id: "velocity-copy" } } as unknown as ProjectDocument);
   const open = vi.fn();
   render(<Dashboard onOpen={open} />);
   fireEvent.click(await screen.findByRole("button", { name: /^Pre-seed screening: Velocity winners/ }));
   await waitFor(() => expect(open).toHaveBeenCalledWith("velocity-copy"));
   expect(api.importExample).toHaveBeenCalledWith("velocity_100k_winners_analyst_2026", "error");
-  expect(viewIntent("velocity-copy").view).toBe("analyst");
+  expect(viewIntent("velocity-copy").view).toBe("read");
   expect(screen.queryByRole("button", { name: /^Supplier selection/ })).toBeNull(); // only configured examples become cards
 });
 
@@ -58,7 +58,20 @@ it("folds historical snapshots in Examples… and keeps them addable", async () 
   expect(viewIntent("award-day-copy").view).toBe("builder");
 });
 
-it("opens an already-stored start-card example directly in Analyst view without re-importing", async () => {
+it("folds the other readings of a case away, so they do not look like separate cases", async () => {
+  const study: ExampleInfo = { ...velocity, name: "nz_venture_screening", project_id: "nz_venture_screening_study", title: "Venture screening: NZ startups" };
+  const reading = (name: string): ExampleInfo => ({ ...study, name: `nz_venture_screening_${name}`, project_id: name, title: `NZ startups, ${name}` });
+  vi.mocked(api.examples).mockResolvedValue([study, reading("claims_haircut"), reading("claims_shaken")]);
+  render(<Dashboard onOpen={vi.fn()} />);
+  fireEvent.click(await screen.findByRole("button", { name: "Examples…" }));
+  const fold = (await screen.findByText("Other readings of a case (2)")).closest("details");
+  expect(fold).not.toBeNull(); expect(fold).not.toHaveAttribute("open");
+  expect(screen.getByRole("button", { name: `Add ${study.title}` }).closest("details")).toBeNull();
+  for (const name of ["claims_haircut", "claims_shaken"])
+    expect(screen.getByRole("button", { name: `Add NZ startups, ${name}`, hidden: true }).closest("details")).toBe(fold);
+});
+
+it("opens an already-stored start-card example directly in Read without re-importing", async () => {
   const study: ExampleInfo = { ...velocity, name: "nz_venture_screening", project_id: "nz_venture_screening_study", title: "Venture screening: NZ startups" };
   vi.mocked(api.examples).mockResolvedValue([study, velocity]);
   vi.mocked(api.listProjects).mockResolvedValue({
@@ -74,10 +87,10 @@ it("opens an already-stored start-card example directly in Analyst view without 
   fireEvent.click(await screen.findByRole("button", { name: /^Venture screening/ }));
   await waitFor(() => expect(open).toHaveBeenCalledWith(study.project_id));
   expect(imported).not.toHaveBeenCalled();
-  expect(viewIntent(study.project_id).view).toBe("analyst");
+  expect(viewIntent(study.project_id).view).toBe("read");
 });
 
-it("opens an already-stored start-card example directly in Analyst view on 409 PROJECT_EXISTS", async () => {
+it("opens an already-stored start-card example directly in Read on 409 PROJECT_EXISTS", async () => {
   const study: ExampleInfo = { ...velocity, name: "nz_venture_screening", project_id: "nz_venture_screening_study", title: "Venture screening: NZ startups" };
   vi.mocked(api.examples).mockResolvedValue([study, velocity]);
   vi.spyOn(api, "importExample").mockRejectedValue(new ApiError(409, "PROJECT_EXISTS", "Already exists"));
@@ -86,7 +99,7 @@ it("opens an already-stored start-card example directly in Analyst view on 409 P
   fireEvent.click(await screen.findByRole("button", { name: /^Venture screening/ }));
   await waitFor(() => expect(open).toHaveBeenCalledWith(study.project_id));
   expect(screen.queryByText("Example already added")).toBeNull();
-  expect(viewIntent(study.project_id).view).toBe("analyst");
+  expect(viewIntent(study.project_id).view).toBe("read");
 });
 
 it("shows unknown ratings as an open count, not as errors to fix", async () => {

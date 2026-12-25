@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+### Read: a plain first layer with a shortlist and company pages
+
+- The two start-page examples now open in **Read**. The shortlist gives one sentence, such as "Upstock comes
+  first. The next six are too close to call.", and one chart. A company page says where it stands, how firm
+  that is, what the ratings rest on, what to ask first and what would change the call. Your own projects
+  still open where they did.
+- Numbers are whole numbers out of 100. One that would round over a class boundary keeps a decimal, so
+  Hectre's 59.91 reads 59.9 and not 60. When ratings are unknown there is no order: each company shows a
+  range and how many ratings are unknown.
+- First place is shown under three readings of the main case: 97, 79 and 41 in 100 re-runs for the technical
+  partner. The installed app now includes the two sibling examples behind the last two, folded away in
+  Examples….
+- API: `include_readings` on the screening summary, and a read-only `GET /api/examples/{name}/project`.
+  Existing responses and saved files are unchanged.
+
 ### The two views become layers, and Workings looks like one
 
 - "Analyst view" is now called **Workings** and "Builder view" is called **Edit**. What is inside them is

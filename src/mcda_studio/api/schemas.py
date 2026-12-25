@@ -149,6 +149,14 @@ class ExampleInfo(DomainModel):
     has_evidence: bool = False  # an evidence.json dossier ships beside the example's project.json
 
 
+class ExampleProject(DomainModel):
+    """A bundled example's own project, read only: nothing is copied into the library."""
+
+    name: str
+    project_fingerprint: str
+    project: Project
+
+
 class ExampleEvidence(DomainModel):
     """The evidence dossier shipped with a bundled example, served as-is for the client to inspect.
 
@@ -251,6 +259,15 @@ class ScreeningSummaryOptions(AnalysisOptions):
 
 
 class ScreeningSummaryRequest(ScreeningSummaryOptions):
+    project: Project
+
+
+class ScreeningReadingsOptions(ScreeningSummaryOptions):
+    #: Also say what each alternative's ratings rest on and what to ask first.
+    include_readings: bool = False
+
+
+class ScreeningReadingsRequest(ScreeningReadingsOptions):
     project: Project
 
 

@@ -261,6 +261,17 @@ def _router(examples_dir: Path | None, frontend: Path | None) -> APIRouter:
             )
         return out
 
+    @r.get("/examples/{name}/project", response_model=sc.ExampleProject, tags=["service"])
+    def example_project(name: str) -> sc.ExampleProject:
+        """The example's own project, read only; nothing is stored or changed."""
+        path = example_dirs().get(name)
+        if path is None:
+            raise ApiError(404, "EXAMPLE_NOT_FOUND", f"no bundled example named {name!r}")
+        project = repo.load(path)
+        return sc.ExampleProject(
+            name=name, project_fingerprint=project.fingerprint(), project=project
+        )
+
     @r.get("/examples/{name}/evidence", response_model=sc.ExampleEvidence, tags=["service"])
     def example_evidence(name: str) -> sc.ExampleEvidence:
         """The example's shipped evidence dossier, read only; nothing is stored or changed."""
@@ -826,11 +837,13 @@ def _router(examples_dir: Path | None, frontend: Path | None) -> APIRouter:
         )
 
     @r.post("/screening-summary", response_model=screening.ScreeningSummary, tags=["analysis"])
-    def screening_summary_draft(req: sc.ScreeningSummaryRequest) -> screening.ScreeningSummary:
+    def screening_summary_draft(req: sc.ScreeningReadingsRequest) -> screening.ScreeningSummary:
         """One read-only row per alternative under the selected profile and scenario: rank, value,
         class and margin, requirements, two largest contributions, the closest one-way change and
         open-question count. Unavailable, with its reason, when MAVT cannot evaluate the model."""
-        return screening.screening_summary(req.project, req.configuration, req.dossier)
+        return screening.screening_summary(
+            req.project, req.configuration, req.dossier, include_readings=req.include_readings
+        )
 
     @r.post(
         "/projects/{project_id}/screening-summary",
@@ -838,10 +851,13 @@ def _router(examples_dir: Path | None, frontend: Path | None) -> APIRouter:
         tags=["analysis"],
     )
     def screening_summary_stored(
-        project_id: str, opts: sc.ScreeningSummaryOptions, store: Store
+        project_id: str, opts: sc.ScreeningReadingsOptions, store: Store
     ) -> screening.ScreeningSummary:
         return screening.screening_summary(
-            store.get(project_id).project, opts.configuration, opts.dossier
+            store.get(project_id).project,
+            opts.configuration,
+            opts.dossier,
+            include_readings=opts.include_readings,
         )
 
     @r.post(

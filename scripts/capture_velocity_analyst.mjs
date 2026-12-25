@@ -39,8 +39,8 @@ try {
   await page.getByRole("button", { name: "Examples…" }).click();
   await page.getByRole("button", { name: /^Add Venture screening: Velocity winners \(analyst assessment\)/ }).click();
   await page.waitForURL(/#\/p\//);
-  // The example opens in Workings on Results; the build screens are in Edit.
-  await page.getByRole("button", { name: "Edit", exact: true }).click();
+  // The example opens in Read; the build screens are in Edit.
+  await page.getByRole("link", { name: "Edit the model", exact: true }).click();
   await tab("Model");
   await shot("model");
   await tab("Evidence");
