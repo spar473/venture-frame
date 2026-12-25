@@ -105,11 +105,14 @@ export const READ_TAG_TEXT: Readonly<Record<EvidenceTag, string>> = {
 
 /** Bundled examples that are one case read under different assumptions about its claims. The first
  * is the case itself. Each runs through the ordinary re-run service: nothing is combined here. */
-export const CASE_READINGS: Readonly<Record<string, readonly { example: string; when: string }[]>> = {
+export const CASE_READINGS: Readonly<Record<string, readonly { example: string; name: string; when: string; moves: string }[]>> = {
   nz_venture_screening_study: [
-    { example: "nz_venture_screening", when: "if judgement ratings, market figures and weights shift a little" },
-    { example: "nz_venture_screening_claims_shaken", when: "if company claims and older sources could also be one level out" },
-    { example: "nz_venture_screening_claims_haircut", when: "if every one of those claims and sources is one level too kind" },
+    { example: "nz_venture_screening", name: "As rated", when: "if judgement ratings, market figures and weights shift a little",
+      moves: "Judgement ratings, market figures and weights shift a little" },
+    { example: "nz_venture_screening_claims_shaken", name: "Claims shaken", when: "if company claims and older sources could also be one level out",
+      moves: "Company claims and outdated sources can also be a level higher or lower" },
+    { example: "nz_venture_screening_claims_haircut", name: "Claims marked down", when: "if every one of those claims and sources is one level too kind",
+      moves: "Every one of those claims and sources is set a level lower" },
   ],
 };
 

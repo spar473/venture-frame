@@ -1529,6 +1529,13 @@
             "title": "Ask First",
             "type": "array"
           },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/Earned"
+            },
+            "title": "Groups",
+            "type": "array"
+          },
           "outdated": {
             "title": "Outdated",
             "type": "integer"
@@ -1566,6 +1573,7 @@
         "required": [
           "alternative_id",
           "ratings",
+          "groups",
           "tag_counts",
           "outdated",
           "unknown",
@@ -8124,6 +8132,37 @@
           "name"
         ],
         "title": "DuplicateWeightProfile",
+        "type": "object"
+      },
+      "Earned": {
+        "additionalProperties": false,
+        "description": "Part of the overall value: what was earned, out of what the weight allows.\n\n``lower`` and ``upper`` are the lowest and highest attainable amounts. They are equal unless a\nrating is unknown.",
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "number"
+          },
+          "criterion_id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,63}$",
+            "title": "Criterion Id",
+            "type": "string"
+          },
+          "lower": {
+            "title": "Lower",
+            "type": "number"
+          },
+          "upper": {
+            "title": "Upper",
+            "type": "number"
+          }
+        },
+        "required": [
+          "criterion_id",
+          "available",
+          "lower",
+          "upper"
+        ],
+        "title": "Earned",
         "type": "object"
       },
       "EditRequest": {
@@ -20075,10 +20114,18 @@
       "RatingEvidence": {
         "additionalProperties": false,
         "properties": {
+          "available": {
+            "title": "Available",
+            "type": "number"
+          },
           "criterion_id": {
             "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,63}$",
             "title": "Criterion Id",
             "type": "string"
+          },
+          "lower": {
+            "title": "Lower",
+            "type": "number"
           },
           "outdated": {
             "title": "Outdated",
@@ -20102,10 +20149,17 @@
               }
             ],
             "title": "Tag"
+          },
+          "upper": {
+            "title": "Upper",
+            "type": "number"
           }
         },
         "required": [
           "criterion_id",
+          "available",
+          "lower",
+          "upper",
           "tag",
           "outdated"
         ],

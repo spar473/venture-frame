@@ -27,7 +27,10 @@ export function ReadLayer({ project, fingerprint, place, dossier, unsaved, onPla
   const link = (at: Place) => hashFor({ page: "editor", id: project.id, at: { ...at, ...(partner && { partner }) } });
   const links: ReadLinks = {
     company: id => link({ layer: "read", page: "company", item: id }),
-    results: link({ layer: "workings", from: here }),
+    points: link({ layer: "workings", page: "points", ...(company && { item: company }), from: here }),
+    reruns: link({ layer: "workings", page: "reruns", ...(company && { item: company }), from: here }),
+    weight: (item, rating) => link({ layer: "workings", page: "sensitivity", item, rating, from: here }),
+    source: (item, rating) => link({ layer: "workings", page: "evidence", item, rating, from: here }),
   };
 
   // A new page starts at its top, and a keyboard or screen reader starts at its heading.
@@ -46,7 +49,7 @@ export function ReadLayer({ project, fingerprint, place, dossier, unsaved, onPla
       <a className="read-home" href="#/">{PRODUCT_NAME}</a>
       <nav aria-label="Pages"><a href={link({ layer: "read" })} aria-current={company ? undefined : "page"}>Shortlist</a></nav>
       <span className="spacer"/>
-      <a href={links.results}>Workings</a>
+      <a href={links.points}>Workings</a>
       <a className="read-edit" href={hashFor({ page: "editor", id: project.id, at: { layer: "edit" } })}>Edit the model</a>
     </header>
     <main ref={main}>

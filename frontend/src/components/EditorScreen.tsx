@@ -29,10 +29,13 @@ import { RequirementsPanel } from "./RequirementsPanel";
 import { UncertaintyPanel } from "./UncertaintyPanel";
 import { ElicitationPanel } from "./ElicitationPanel";
 import { useEditorStore } from "../state/editorStore";
-import { setLeaveGuard, type Place } from "../state/navigation";
+import { setLeaveGuard, workingName, type Place } from "../state/navigation";
 import { LAYER_NAMES } from "../product";
 import { ReadLayer } from "./read/ReadLayer";
 import { WorkingsStrip } from "./WorkingsStrip";
+import { ChangeNote } from "./workings/ChangeNote";
+import type { WorkingLinks } from "./workings/links";
+import { WorkingPage } from "./workings/WorkingPage";
 import { DRAFT_TAB_IDS, DRAFT_TABS, type DraftTab } from "../state/unapplied";
 import { AlternativesPanel } from "./AlternativesPanel";
 import { CoverageMatrix } from "./CoverageMatrix";
@@ -146,7 +149,7 @@ export function EditorScreen({ projectId, place, onPlace, onClose, onOpenOther }
     const at = (layer: EditorView, page: EditorTab): Place => layer === "analyst" && page !== "results" ? { layer: "workings", page } : { layer: layerOf(layer) };
     if (from === to) {
       // Pages inside Workings share one history entry, so Back leaves Workings in one step.
-      if (to === "analyst" && fromTab !== toTab) go({ ...at(to, toTab), ...(place?.partner && { partner: place.partner }), ...(place?.from && { from: place.from }) }, { replace: true });
+      if (to === "analyst" && (fromTab !== toTab || workingName(place) || place?.item)) go({ ...at(to, toTab), ...(place?.partner && { partner: place.partner }), ...(place?.from && { from: place.from }) }, { replace: true });
       return;
     }
     // A plain project address opens the layer last used, so name the one being left before moving on.
@@ -185,6 +188,12 @@ export function EditorScreen({ projectId, place, onPlace, onClose, onOpenOther }
     const standard = store.getState().session?.draft.project.weight_profiles[0]?.id; // named "(default)" there
     store.selectAnalysis({ profileId: arrival === standard ? null : arrival, scenarioId: null, method: null, parameters: null });
   }, [store, arrival, loaded]);
+  // A link to a change of weight opens Sensitivity on that rating, with a method it can vary.
+  const varied = place?.layer === "workings" && place.page === "sensitivity" && place.item ? place.rating ?? null : null;
+  useEffect(() => {
+    if (!varied || !loaded) return;
+    store.selectAnalysis({ criterionId: varied, method: store.getState().session?.draft.project.sorting ? "mavt_sorting" : "mavt", parameters: null });
+  }, [store, varied, loaded]);
   const selectedId = state.analysis.criterionId;
   const setSelectedId = useCallback((criterionId: string | null) => { setGoalSelected(false); setFocusNameKey(0); store.selectAnalysis({ criterionId }); }, [store]);
   const nameFocusSequence = useRef(0);
@@ -456,7 +465,15 @@ export function EditorScreen({ projectId, place, onPlace, onClose, onOpenOther }
     ((id !== "classes" || showClasses) && (id !== "uncertainty" || showUncertainty) &&
     (id !== "outranking" || showOutranking) && (id !== "pairwise" || showPairwise)));
   // While presenting or reading, only panels that hold unfinished work stay mounted.
-  const openTab = presenting || view === "read" ? null : tab;
+  const working = view === "analyst" ? workingName(place) : null;
+  const openTab = presenting || view === "read" || working ? null : tab;
+  const about = view === "analyst" && project.alternatives.some(a => a.id === place?.item) ? place?.item : undefined;
+  const rated = about && project.criteria.some(c => c.id === place?.rating) ? place?.rating : undefined;
+  const behind = (page: string, item?: string, rating?: string) => onPlace?.({ layer: "workings", page, ...(item && { item }), ...(item && rating && { rating }),
+    ...(place?.partner && { partner: place.partner }), ...(place?.from && { from: place.from }) }, { replace: true });
+  const workingLinks: WorkingLinks = { points: id => behind("points", id), reruns: id => behind("reruns", id),
+    weight: (id, rating) => behind("sensitivity", id, rating), source: (id, rating) => behind("evidence", id, rating) };
+  const lookedAt = about ?? (place?.from?.page === "company" ? place.from.item : undefined);
   const draftTab = (id: DraftTab, panel: ReactNode) => (openTab === id || unapplied.includes(id)) &&
     <div hidden={openTab !== id}>{panel}</div>;
   const notApplied = unapplied.map((id) => DRAFT_TABS[id]).join(", ");
@@ -513,7 +530,7 @@ export function EditorScreen({ projectId, place, onPlace, onClose, onOpenOther }
           scenarioId: destination.context.scenarioId, method: project.sorting ? "mavt_sorting" : "mavt", parameters: null });
         setTab("sensitivity"); setPresenting(false);
       }}>
-    <EvidenceWorkspacePanel project={project} fingerprint={context.fingerprint} active={tab === "evidence" && !presenting}
+    <EvidenceWorkspacePanel project={project} fingerprint={context.fingerprint} active={tab === "evidence" && !presenting && !working} focus={view === "analyst" && place?.page === "evidence" && place.item && place.rating ? { companyId: place.item, criterionId: place.rating } : null}
             onStudyEvidence={setStudyEvidence} onDossier={setEvidenceDossier} onProposals={setProposalWorkspace} onDirty={evidenceDirtyChanged} onMeasurement={(alternativeId, criterionId) => {
               setFocusCell({ alternativeId, criterionId }); setTab("measurements");
             }} renderWorkspace={evidenceWorkspace => <>
@@ -581,6 +598,13 @@ export function EditorScreen({ projectId, place, onPlace, onClose, onOpenOther }
       <div className="editor-body">
         <div className="editor-side">
           <nav className="stage-nav" aria-label="Editor sections">
+            {view === "analyst" && onPlace && <div className="stage">
+              <h2 className="stage-name"><svg className="stage-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h4"/></svg>Behind the pages</h2>
+              <div className="working-nav">
+                <button type="button" aria-current={working === "points" ? "page" : undefined} onClick={() => behind("points", lookedAt)}>Points</button>
+                <button type="button" aria-current={working === "reruns" ? "page" : undefined} onClick={() => behind("reruns", lookedAt)}>Re-runs</button>
+              </div>
+            </div>}
             {STAGES.filter(stage => stage.tabs.some(t => shown(t.id))).map((stage) => (
               <div key={stage.name} className="stage">
                 <h2 className="stage-name" id={`stage-${stage.name}`}>
@@ -594,9 +618,9 @@ export function EditorScreen({ projectId, place, onPlace, onClose, onOpenOther }
                       type="button"
                       role="tab"
                       id={`tab-${t.id}`}
-                      aria-selected={tab === t.id}
+                      aria-selected={!working && tab === t.id}
                       aria-controls="tabpanel"
-                      className={tab === t.id ? "active" : ""}
+                      className={!working && tab === t.id ? "active" : ""}
                       onClick={() => {
                         setWeightsFocus(null); setAlternativeFocus(null);
                         if (t.id === "model" && coverageReturn && coverageCell) returnToCoverage(); else setTab(t.id);
@@ -612,7 +636,8 @@ export function EditorScreen({ projectId, place, onPlace, onClose, onOpenOther }
           <ValidationPanel report={validation} onGo={goToIssue} project={project} />
         </div>
         <main className="editor-main">
-        <div className="tabpanel" id="tabpanel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
+        {working && !presenting && <div className="tabpanel"><WorkingPage page={working} project={project} context={context} companyId={about} dossier={evidenceDossier} links={workingLinks}/></div>}
+        <div className="tabpanel" id="tabpanel" role="tabpanel" aria-labelledby={`tab-${tab}`} hidden={working !== null}>
           {trial.active && <p className="note">What-if, not saved. Other views use saved weights. Company details: {RESET_TRIAL}</p>}
           {coverageReturn && coverageCell && <p><button type="button" onClick={returnToCoverage}>Return to coverage</button></p>}
           {openTab === "project" && <ProjectPanel project={project} apply={apply} />}
@@ -692,6 +717,8 @@ export function EditorScreen({ projectId, place, onPlace, onClose, onOpenOther }
           <DecisionRecordPanel project={project} fingerprint={context.fingerprint} active={tab === "decision"} methods={meta?.methods}
             onDirty={decisionDirtyChanged}/>
           {openTab === "questions" && <QuestionsPanel project={project} context={context} onOpenTab={setTab} workspaceDossier={evidenceDossier} workspaceProposals={proposalWorkspace} workspaceModels={modelComparison} workspaceProxy={proxyInputs}/>}
+          {openTab === "sensitivity" && !trial.active && about && rated && <ChangeNote key={`${about} ${rated}`} project={project} context={context} dossier={evidenceDossier}
+            companyId={about} criterionId={rated} onProbe={weight => setSensitivityDestination({ criterionId: rated, weight, context, key: ++sensitivitySequence.current })}/>}
           {openTab === "sensitivity" && (trial.active ? <p>{RESET_TRIAL}</p> : <ScopedAnalysis project={project} context={context}>{report =>
             <SensitivityPanel project={project} context={context} validation={report} onSelectCriterion={id => { setSensitivityDestination(null); setSelectedId(id); }} initialProbe={sensitivityDestination}/>}</ScopedAnalysis>)}
           {openTab === "results" && <ScopedAnalysis project={project} context={context}>{report =>

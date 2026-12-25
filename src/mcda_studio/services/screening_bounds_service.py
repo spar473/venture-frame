@@ -50,11 +50,14 @@ class ScreeningBounds(DomainModel):
     listing_order: list[Id] = []
 
 
-def screening_bounds(project: Project, configuration: AnalysisConfiguration) -> ScreeningBounds:
+def attainable_results(
+    project: Project, configuration: AnalysisConfiguration
+) -> tuple[MavtResult, MavtResult] | str:
+    """The lowest and highest attainable evaluations, or why there are none."""
     cfg = configuration.model_copy(update={"method": "mavt", "parameters": {}})
     report = validate_analysis(project, cfg)
     if any(issue.code != "MISSING_MEASUREMENT" for issue in report.errors):
-        return ScreeningBounds(status="unavailable", reason="Resolve other model errors first.")
+        return "Resolve other model errors first."
     tree = project.tree()
     raw = project.performance_index()
     scenario = project.resolve_scenario(cfg)
@@ -65,7 +68,7 @@ def screening_bounds(project: Project, configuration: AnalysisConfiguration) -> 
         if (a.id, leaf) not in raw
     ]
     if not missing:
-        return ScreeningBounds(status="unavailable", reason="No unknown measurements.")
+        return "No unknown measurements."
     endpoints: list[Project] = []
     for endpoint in (min, max):
         added: list[Performance] = []
@@ -77,12 +80,9 @@ def screening_bounds(project: Project, configuration: AnalysisConfiguration) -> 
                 else node.value_function
             )
             if not isinstance(vf, QualitativeValueFunction):
-                return ScreeningBounds(
-                    status="unavailable",
-                    reason=(
-                        "Score bounds support missing qualitative ratings only; numeric unknowns "
-                        "need explicit measurement bounds. No numeric anchor is inferred."
-                    ),
+                return (
+                    "Score bounds support missing qualitative ratings only; numeric unknowns "
+                    "need explicit measurement bounds. No numeric anchor is inferred."
                 )
             label = endpoint(vf.mapping, key=lambda key: vf.mapping[key])
             added.append(Performance(alternative_id=alt, criterion_id=leaf, value=label))
@@ -91,6 +91,16 @@ def screening_bounds(project: Project, configuration: AnalysisConfiguration) -> 
         )
     lower, upper = (evaluate_project(end, cfg) for end in endpoints)
     assert isinstance(lower, MavtResult) and isinstance(upper, MavtResult)
+    return lower, upper
+
+
+def screening_bounds(project: Project, configuration: AnalysisConfiguration) -> ScreeningBounds:
+    attainable = attainable_results(project, configuration)
+    if isinstance(attainable, str):
+        return ScreeningBounds(status="unavailable", reason=attainable)
+    lower, upper = attainable
+    tree = project.tree()
+    raw = project.performance_index()
     lows = {row.alternative_id: row.value for row in lower.ranking}
     highs = {row.alternative_id: row.value for row in upper.ranking}
     position = {a.id: i for i, a in enumerate(project.alternatives)}
@@ -110,7 +120,7 @@ def screening_bounds(project: Project, configuration: AnalysisConfiguration) -> 
                 ),
                 rated_cells=sum((a.id, leaf) in raw for leaf in tree.leaves()),
                 total_cells=len(tree.leaves()),
-                missing_criteria=[leaf for alt, leaf in missing if alt == a.id],
+                missing_criteria=[leaf for leaf in tree.leaves() if (a.id, leaf) not in raw],
                 above=[
                     b.id
                     for b in project.alternatives

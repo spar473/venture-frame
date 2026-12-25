@@ -1,5 +1,5 @@
 import type { StudyEvidenceOffer } from "./CompanyExplorer";
-import { EvidenceClaims } from "./EvidenceClaims";
+import { EvidenceClaims, type RatingFocus } from "./EvidenceClaims";
 import { ExternalProposalsPanel } from "./ExternalProposalsPanel";
 import type { ExternalProposals } from "../api/types";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
@@ -22,7 +22,9 @@ function download(value: unknown, name: string) {
 
 const isCompilation = (value: unknown) => typeof value === "object" && value !== null && "compilation_version" in value;
 
-export function EvidenceWorkspacePanel({ project, fingerprint, active, onDossier, onDirty, onMeasurement, onProposals, onStudyEvidence, renderWorkspace }: {
+export function EvidenceWorkspacePanel({ project, fingerprint, active, onDossier, onDirty, onMeasurement, onProposals, onStudyEvidence, renderWorkspace, focus = null }: {
+  /** The rating a link asks to see the sources of. The example's own evidence is opened for it. */
+  focus?: RatingFocus | null;
   project: Project; fingerprint: string; active: boolean;
   onProposals?: (workspace: ExternalProposals | null) => void;
   onStudyEvidence?: (offer: StudyEvidenceOffer | null) => void;
@@ -95,6 +97,13 @@ export function EvidenceWorkspacePanel({ project, fingerprint, active, onDossier
   useEffect(() => {
     onStudyEvidence?.(bundled && document === null && !dirty ? { title: bundled.title, load: loadStudy } : null);
   }, [bundled, document, dirty, loadStudy, onStudyEvidence]);
+  const asked = focus && `${focus.companyId} ${focus.criterionId}`;
+  // Opened once for each link followed, and never over evidence that is already open.
+  const [openedFor, setOpenedFor] = useState<string | null>(null);
+  if (asked && bundled && openedFor !== asked) {
+    setOpenedFor(asked);
+    if (document === null && !dirty) for (const set of [setDocument, setOriginal]) set(bundled.dossier);
+  }
   useEffect(() => { onDirty(dirty || proposalDirty); }, [dirty, proposalDirty, onDirty]);
   useEffect(() => { onDossier(result?.dossier ?? null); }, [result, onDossier]);
   const propose = async () => {
@@ -148,7 +157,7 @@ export function EvidenceWorkspacePanel({ project, fingerprint, active, onDossier
       {result.preview.issues.map((i, k) => <p key={k} role={i.severity === "error" ? "alert" : undefined}><IssueText code={i.code} message={i.message}/></p>)}
       <p>Independent, self-reported and unknown describe the source relationship. Independence does not establish correctness. Outdated and conflicting are separate from review status.</p>
       <p>Only one claim can be accepted for a measurement. Reject an earlier accepted claim before accepting its replacement.</p>
-      <EvidenceClaims result={result} project={project} stale={stale} onReview={id => { setClaimId(id); setCandidate(null); setError(null); }} onMeasurement={onMeasurement}/>
+      <EvidenceClaims key={active ? asked : null} focus={active ? focus : null} result={result} project={project} stale={stale} onReview={id => { setClaimId(id); setCandidate(null); setError(null); }} onMeasurement={onMeasurement}/>
       {claim && !stale && <form aria-label="Claim review" onSubmit={e => { e.preventDefault(); void propose(); }}>
         <h3>Review {claim.source.name} <InfoDisclosure label="Review claim details"><code>{claim.id}</code></InfoDisclosure></h3>
         <label>Reviewer<input required value={reviewer} onChange={e => setReviewer(e.target.value)}/></label>

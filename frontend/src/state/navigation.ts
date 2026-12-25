@@ -10,6 +10,8 @@ export interface Place {
   page?: string;
   /** What the page is about, such as a company. */
   item?: string;
+  /** The rating a page about a company points at. */
+  rating?: string;
   /** The weight profile to look through. A place with one opens under it. */
   partner?: string;
   /** The place a Workings page leads back to. It is part of the address, so a reload keeps it. */
@@ -27,9 +29,9 @@ function parsePlace(path: string, query = ""): Place | undefined {
   const [layer, page, item] = path.split("/").map(decode);
   const known = LAYERS.find((name) => name === layer);
   if (!known) return undefined;
-  const search = new URLSearchParams(query), back = search.get("from"), partner = search.get("partner");
+  const search = new URLSearchParams(query), back = search.get("from"), partner = search.get("partner"), rating = search.get("rating");
   const from = back ? parsePlace(back) : undefined;
-  return { layer: known, ...(page && { page }), ...(page && item && { item }), ...(partner && { partner }), ...(from && { from }) };
+  return { layer: known, ...(page && { page }), ...(page && item && { item }), ...(page && item && rating && { rating }), ...(partner && { partner }), ...(from && { from }) };
 }
 
 function placePath(place: Place): string {
@@ -38,11 +40,17 @@ function placePath(place: Place): string {
 
 function placeText(place: Place): string {
   const query = new URLSearchParams();
+  if (place.rating) query.set("rating", place.rating);
   if (place.partner) query.set("partner", place.partner);
   if (place.from) query.set("from", placePath(place.from));
   const text = query.toString();
   return placePath(place) + (text && `?${text}`);
 }
+
+/** The Workings pages that explain a number on a Read page. The rest are the analysis screens. */
+export type WorkingName = "points" | "reruns";
+export const workingName = (place: Place | undefined): WorkingName | null =>
+  place?.layer === "workings" && (place.page === "points" || place.page === "reruns") ? place.page : null;
 
 export function parseHash(hash: string): Route {
   const m = /^#\/p\/([^/?]+)(?:\/([^?]*))?(?:\?(.*))?$/.exec(hash);

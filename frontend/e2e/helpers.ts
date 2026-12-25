@@ -203,11 +203,12 @@ export async function openAdvanced(page: Page): Promise<void> {
   if (await advanced.count() && await advanced.getAttribute("open") === null) await advanced.locator(":scope > summary").click();
 }
 
-/** Open a start-page example, which opens in Read, and go behind it to Workings. */
+/** Open a start-page example, which opens in Read, and go behind it to the Results page of Workings. */
 export async function openExampleWorkings(page: Page, title: string): Promise<void> {
   await starterCard(page, title).click();
   await page.getByRole("banner").getByRole("link", { name: "Workings", exact: true }).click();
   await expect(page.getByRole("button", { name: "Workings", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await openTab(page, "Results"); // it opens on Points
 }
 
 /** A start-page starter card by its title; its accessible name is the title and description. */

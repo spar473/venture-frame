@@ -14,6 +14,9 @@
 - First place is shown under three readings of the main case: 97, 79 and 41 in 100 re-runs for the technical
   partner. The installed app now includes the two sibling examples behind the last two, folded away in
   Examples….
+- Each number links to its exact working. Two new Workings pages show the points each rating earned out of
+  the points available, and how each reading and partner changes the re-runs. Other links open Sensitivity
+  at the weight where the call changes, and the sources of one rating.
 - API: `include_readings` on the screening summary, and a read-only `GET /api/examples/{name}/project`.
   Existing responses and saved files are unchanged.
 

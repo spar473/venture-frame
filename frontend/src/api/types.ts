@@ -77,6 +77,7 @@ export type ProfileComparison = S["ProfileComparison"];
 export type ScreeningDetails = S["ScreeningDetails"];
 export type ScreeningSummary = S["ScreeningSummary"];
 export type AlternativeReading = S["AlternativeReading"];
+export type Earned = S["Earned"];
 export type AskFirst = S["AskFirst"];
 export type BoundsRow = S["BoundsRow"];
 export type ScreeningRobustness = S["ScreeningRobustness"];

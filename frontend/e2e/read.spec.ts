@@ -113,6 +113,7 @@ test("Workings opens the reading it was asked about, and Back returns to the sam
     const strip = page.getByRole("region", { name: "Workings", exact: true });
     await expect(strip).toContainText("You are looking behind Hectre.");
     await expect(page.getByLabel("Partner weighting", { exact: true })).toHaveValue("commercial_traction");
+    await expect(page.getByRole("heading", { name: "How Hectre's 59.9 was worked out" })).toBeVisible();
     await openTab(page, "Sensitivity"); await page.getByLabel("Partner weighting", { exact: true }).selectOption("technical_ip");
     if (back === "strip") await strip.getByRole("button", { name: "← Back to Hectre" }).click(); else await page.goBack();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hectre");
