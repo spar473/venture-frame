@@ -20,7 +20,7 @@ test("the reference cases example: Vertus Energy's cards, its own case left out 
     if (value.url().endsWith("/api/edit") || ["PUT", "DELETE"].includes(value.method()) && value.url().includes(`/api/projects/${id}`)) writes.push(value.url());
   });
   await page.goto(`/#/p/${id}`);
-  await page.getByRole("button", { name: "Analyst view", exact: true }).click();
+  await page.getByRole("button", { name: "Workings", exact: true }).click();
   await openTab(page, "Reference cases");
   const panel = page.getByRole("region", { name: "Reference cases", exact: true });
   await expect(panel.getByText("No reference set is open.")).toBeVisible();

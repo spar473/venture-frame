@@ -40,11 +40,11 @@ it("starts ordinary/imported projects in Builder, selects Results when hiding Mo
   const original = structuredClone(project), edit = vi.mocked(api.edit), save = vi.spyOn(api, "saveProject");
   mount(); await screen.findByRole("tab", { name: "Model" });
   expect(screen.getByRole("tab", { name: "Model" })).toHaveAttribute("aria-selected", "true");
-  expect(screen.getByRole("button", { name: "Builder view" })).toHaveAttribute("aria-pressed", "true");
-  fireEvent.click(screen.getByRole("button", { name: "Analyst view" }));
+  expect(screen.getByRole("button", { name: "Edit" })).toHaveAttribute("aria-pressed", "true");
+  fireEvent.click(screen.getByRole("button", { name: "Workings" }));
   expect(tabs()).toEqual(analystTabs); expect(screen.queryByRole("heading", { name: "Build" })).toBeNull();
   expect(screen.getByRole("tab", { name: "Results" })).toHaveAttribute("aria-selected", "true");
-  fireEvent.click(screen.getByRole("button", { name: "Builder view" }));
+  fireEvent.click(screen.getByRole("button", { name: "Edit" }));
   expect(screen.getByRole("tab", { name: "Results" })).toHaveAttribute("aria-selected", "true");
   expect(screen.getByRole("tab", { name: "Model" })).toBeVisible();
   expect(screen.getByTestId("save-state")).toHaveTextContent("All changes saved");
@@ -63,7 +63,7 @@ it("verifies the worked receipt fingerprint, overrides an old Builder choice and
 it("refuses a mismatched gallery fingerprint and respects a valid explicit preference", async () => {
   chooseEditorView(project.id, "builder"); entry("another-source"); mount();
   await screen.findByRole("tab", { name: "Model" });
-  expect(screen.getByRole("button", { name: "Builder view" })).toHaveAttribute("aria-pressed", "true");
+  expect(screen.getByRole("button", { name: "Edit" })).toHaveAttribute("aria-pressed", "true");
 });
 it("reveals a requested Build repair tab and makes the mode change explicit", async () => {
   vi.mocked(api.validateAnalysis).mockImplementation((_project, configuration) => Promise.resolve({
@@ -72,7 +72,7 @@ it("reveals a requested Build repair tab and makes the mode change explicit", as
   chooseEditorView(project.id, "analyst"); mount(); await screen.findByText("Results content");
   expect(screen.queryByRole("tab", { name: "Classes" })).toBeNull();
   fireEvent.click(await screen.findByRole("button", { name: "Open class setup" }));
-  expect(screen.getByRole("button", { name: "Builder view" })).toHaveAttribute("aria-pressed", "true");
+  expect(screen.getByRole("button", { name: "Edit" })).toHaveAttribute("aria-pressed", "true");
   expect(screen.getByRole("tab", { name: "Classes" })).toHaveAttribute("aria-selected", "true");
 });
 it("keeps incomplete-model errors visible in Analyst and offers Builder without an edit", async () => {
@@ -80,8 +80,8 @@ it("keeps incomplete-model errors visible in Analyst and offers Builder without 
   chooseEditorView(project.id, "analyst"); const edit = vi.spyOn(api, "edit"); mount();
   await screen.findByText("This model is incomplete —", { exact: false });
   expect(screen.getByText("A scale is missing.", { exact: true })).toBeVisible();
-  fireEvent.click(screen.getByRole("button", { name: "switch to Builder view to fix it" }));
-  expect(screen.getByRole("button", { name: "Builder view" })).toHaveAttribute("aria-pressed", "true");
+  fireEvent.click(screen.getByRole("button", { name: "switch to Edit to fix it" }));
+  expect(screen.getByRole("button", { name: "Edit" })).toHaveAttribute("aria-pressed", "true");
   expect(edit).not.toHaveBeenCalled();
 });
 
@@ -97,7 +97,7 @@ it("shows unknown ratings in Analyst as an open state, not an incomplete model",
   expect(screen.getByLabelText("2 unknown")).toBeVisible(); expect(screen.queryByLabelText("2 errors")).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "Open Questions" }));
   expect(screen.getByRole("tab", { name: "Open Questions" })).toHaveAttribute("aria-selected", "true");
-  expect(screen.getByRole("button", { name: "Analyst view" })).toHaveAttribute("aria-pressed", "true");
+  expect(screen.getByRole("button", { name: "Workings" })).toHaveAttribute("aria-pressed", "true");
   expect(edit).not.toHaveBeenCalled();
 });
 
@@ -106,7 +106,7 @@ it("retains the evidence workspace owner and dirty review state across both view
   fireEvent.click(screen.getByRole("tab", { name: "Evidence" }));
   fireEvent.click(screen.getByRole("button", { name: "Append fixture review" }));
   expect(screen.getByText("Appended reviews: 1", { exact: true })).toBeVisible();
-  for (const name of ["Builder view", "Analyst view"]) {
+  for (const name of ["Edit", "Workings"]) {
     fireEvent.click(screen.getByRole("button", { name }));
     expect(screen.getByText("Appended reviews: 1", { exact: true })).toBeVisible();
     expect(screen.getByTestId("save-state")).toHaveTextContent("Unsaved changes");

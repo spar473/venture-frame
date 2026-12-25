@@ -48,7 +48,7 @@ test("the Velocity start card opens Analyst Results with unknown ratings shown a
   await Promise.race([page.waitForURL(/#\/p\//), existing.waitFor()]);
   if (await existing.isVisible()) await existing.click();
   await page.waitForURL(/#\/p\//);
-  await expect(page.getByRole("button", { name: "Analyst view" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Workings" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("tab", { name: "Results", exact: true })).toHaveAttribute("aria-selected", "true");
   await expect(page.getByRole("table", { name: "Attainable score ranges" })).toBeVisible();
   await expect(page.getByText("12 ratings are unknown: evidence needed.", { exact: false }).first()).toBeVisible();

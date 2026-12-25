@@ -78,7 +78,7 @@ test("clean worked study: every workspace view stays readable and read-only", as
   await page.addInitScript(id => sessionStorage.setItem(`mcda:editor-view:${id}`, "builder"), projectId);
   await page.goto("/");
   await starterCard(page, "Venture screening").click();
-  await expect(page.getByRole("button", { name: "Analyst view", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Workings", exact: true })).toHaveAttribute("aria-pressed", "true");
   expect(await page.getByRole("tab").allTextContents()).toEqual(analystTabs);
   const before = await request.get(`/api/projects/${projectId}`), beforeBody: unknown = await before.json(), file = await storedFile(request, projectId);
   const writes: string[] = [];
@@ -109,10 +109,10 @@ test("clean worked study: every workspace view stays readable and read-only", as
   }
 
   for (const tab of analystTabs) { await openTab(page, tab); await settled(page, pending, tab); await check(`Analyst ${tab}`); }
-  await page.getByRole("button", { name: "Builder view", exact: true }).click();
+  await page.getByRole("button", { name: "Edit", exact: true }).click();
   const builderTabs = await page.getByRole("tab").allTextContents();
   for (const tab of builderTabs) { await openTab(page, tab); await settled(page, pending, tab); await check(`Builder ${tab}`); }
-  await page.getByRole("button", { name: "Analyst view", exact: true }).click(); await openTab(page, "Results");
+  await page.getByRole("button", { name: "Workings", exact: true }).click(); await openTab(page, "Results");
   for (const profile of ["commercial_traction", "technical_ip"]) {
     await page.getByLabel("Partner weighting", { exact: true }).selectOption(profile);
     for (const tab of ["Results", "Sensitivity", "Compare", "Open Questions"]) {
