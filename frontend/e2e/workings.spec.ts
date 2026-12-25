@@ -77,6 +77,17 @@ test("a rating opens its own sources", async ({ page, request }) => {
   await back(page, "Hectre", "Commercial partner", "browser");
 });
 
+test("a link to a weight starts at its own baseline, not at an earlier link's change", async ({ page, request }) => {
+  await openRead(page, request, "nz_venture_screening", study, "/company/upstock", "technical_ip");
+  await page.getByRole("link", { name: "See that change" }).click();
+  await expect(page.getByLabel("Hypothetical local weight")).toHaveValue("0.4811");
+  await page.getByRole("button", { name: "Points", exact: true }).click();
+  await page.getByLabel("Company to explain").selectOption("wych");
+  await page.getByRole("button", { name: "Change the weight of Need for it" }).click();
+  await expect(page.getByLabel("Criterion to vary")).toHaveValue("problem_severity");
+  await expect(page.getByLabel("Hypothetical local weight")).toHaveValue("0.2069");
+});
+
 test("the shortlist's own workings", async ({ page, request }) => {
   await openRead(page, request, "nz_venture_screening", study, "", "commercial_traction");
   await page.getByRole("link", { name: "See how these were worked out" }).click();

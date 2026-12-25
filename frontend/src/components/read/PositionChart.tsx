@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { ClassMark } from "./readText";
 
 export interface PositionRow {
@@ -10,6 +11,8 @@ export interface PositionRow {
   /** Why it misses a must-have: a hollow dot with this reason. */
   missed?: string | null;
   note?: string | null;
+  /** Its class. The name on the axis describes the row to a reader who cannot see the line. */
+  classId?: string | null;
 }
 /** Rows in the engine's order. A linked group is one block: its members are too close to call. */
 export interface PositionGroup { rows: PositionRow[]; close: boolean }
@@ -20,19 +23,19 @@ const percent = (value: number): string => `${String(value * 100)}%`;
 export function PositionChart({ groups, classes, marked, label }: {
   groups: PositionGroup[]; classes: ClassMark[]; marked?: string; label: string;
 }) {
-  const boundaries = classes.flatMap(c => c.lower === null ? [] : [c.lower]);
+  const axis = useId(), boundaries = classes.flatMap(c => c.lower === null ? [] : [c.lower]);
   return <div className="position-chart" role="group" aria-label={label}>
     <div className="position-axis" aria-hidden={classes.length === 0}>
       <span className="position-track">
-        {classes.length > 0 ? classes.map(c => <span key={c.id} className="position-class" style={{ left: percent(((c.lower ?? 0) + (c.upper ?? 1)) / 2) }}>{c.name}</span>)
+        {classes.length > 0 ? classes.map(c => <span key={c.id} id={`${axis}-${c.id}`} className="position-class" style={{ left: percent(((c.lower ?? 0) + (c.upper ?? 1)) / 2) }}>{c.name}</span>)
           : <><span className="position-class start">0</span><span className="position-class end">100</span></>}
       </span>
     </div>
     <ol>{groups.map(group => <li key={group.rows[0]?.id} className={group.close ? "position-close" : undefined}>
       {group.close && <p className="position-note">Too close to call</p>}
-      <ol>{group.rows.map(row => <li key={row.id}>
-        <a href={row.href} className={`position-row${row.id === marked ? " marked" : ""}`} aria-current={row.id === marked ? "true" : undefined}>
-          <span className="position-name">{row.name}{(row.missed ?? row.note) && <small>{row.missed ?? row.note}</small>}</span>
+      <ol>{group.rows.map(row => { const why = [row.missed, row.note].filter(Boolean).join(", "); return <li key={row.id}>
+        <a href={row.href} {...(row.classId && { "aria-describedby": `${axis}-${row.classId}` })} className={`position-row${row.id === marked ? " marked" : ""}`} aria-current={row.id === marked ? "true" : undefined}>
+          <span className="position-name">{row.name}{why && <small>{why}</small>}</span>
           <span className="position-track">
             <svg aria-hidden="true" preserveAspectRatio="none">
               <line className="position-line" x1="0" x2="100%" y1="50%" y2="50%"/>
@@ -43,7 +46,7 @@ export function PositionChart({ groups, classes, marked, label }: {
           </span>
           <span className="position-number">{row.shown}</span>
         </a>
-      </li>)}</ol>
+      </li>; })}</ol>
     </li>)}</ol>
   </div>;
 }

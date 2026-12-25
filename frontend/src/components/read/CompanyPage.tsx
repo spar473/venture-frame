@@ -4,8 +4,8 @@ import { useCaseReadings } from "../../state/useReadSummary";
 import { CASE_READINGS, READ_TAG_TEXT } from "../../productRead";
 import { EvidenceMark } from "./EvidenceMark";
 import { PositionChart } from "./PositionChart";
-import { changeSentence, classMarks, companyAbout, companyName, listWords, outOf100, placeRange, questionText, ratingName, reruns } from "./readText";
-import { positionGroups, PREFERENCE, type ReadLinks } from "./ShortlistPage";
+import { changeSentence, classMarks, companyAbout, companyName, missingSentence, outOf100, placeRange, questionText, ratingName, reruns, settledSentence } from "./readText";
+import { positionGroups, PREFERENCE, readGroups, type ReadLinks } from "./ShortlistPage";
 
 const hasCases = (project: Project): boolean => project.id in CASE_READINGS;
 const TAGS = Object.keys(READ_TAG_TEXT) as EvidenceTag[];
@@ -31,14 +31,14 @@ function RestsOn({ project, reading, evidenceUsed, links }: { project: Project; 
 
 export function CompanyPage({ project, context, companyId, summary, robustness, links }: {
   project: Project; context: AnalysisContext; companyId: string; summary: ScreeningSummary;
-  robustness: { status: "loading" | "error" } | { status: "ready"; result: ScreeningRobustness }; links: ReadLinks;
+  robustness: { status: "loading" } | { status: "error"; retry: () => void } | { status: "ready"; result: ScreeningRobustness }; links: ReadLinks;
 }) {
   const row = summary.rows.find(r => r.alternative_id === companyId);
   const bounds = summary.bounds?.rows.find(r => r.alternative_id === companyId);
   const reading = summary.readings?.alternatives.find(r => r.alternative_id === companyId);
   const run = robustness.status === "ready" && robustness.result.available ? robustness.result : null;
   const ran = run?.rows.find(r => r.alternative_id === companyId);
-  const first = row?.rank === 1;
+  const first = row?.rank === 1, alone = first && readGroups(project, summary, run?.groups ?? null)[0]?.length === 1;
   const cases = useCaseReadings(project, context, companyId, first && ran !== undefined);
   const waiting = robustness.status === "loading" || (first && ran !== undefined && hasCases(project) && cases.status === "loading");
   const three = cases.status === "ready" ? cases.result : null;
@@ -53,21 +53,22 @@ export function CompanyPage({ project, context, companyId, summary, robustness, 
       <p className="read-links"><a href={links.points}>{shown ? `See how the ${shown} was worked out` : "See how the range was worked out"}</a></p>
     </section>
     <div className="read-two">
-      <section aria-labelledby="read-firm"><h2 id="read-firm">{first ? "How firm is first place?" : "How firm is that?"}</h2>
-        {bounds ? <p>{bounds.above.length ? `Whatever the unknowns turn out to be, it scores above ${listWords(bounds.above.map(id => companyName(project, id)))}.` : "The unknown ratings could still put it below any of the others."}</p>
+      <section aria-labelledby="read-firm"><h2 id="read-firm">{alone || three ? "How firm is first place?" : "How firm is that?"}</h2>
+        {bounds ? <p>{settledSentence(project, summary.bounds?.rows ?? [], companyId)}</p>
           : waiting ? <p role="status">Running it again…</p>
-            : !ran || !run ? <p>Not tested: the model does not say what is uncertain.</p>
+            : robustness.status === "error" ? <p role="alert">The re-runs did not finish. <button type="button" onClick={robustness.retry}>Try again</button></p>
+            : !ran || !run ? <p>{project.smaa ? "The re-runs could not be done for this model." : "Not tested: the model does not say what is uncertain."}</p>
               : three ? <ul className="read-firm">{three.map(c => <li key={c.when}><b>{reruns(c.share)}</b><span>in 100 re-runs, {c.when}</span></li>)}</ul>
-                : first ? <ul className="read-firm"><li><b>{reruns(ran.first.share)}</b><span>in 100 re-runs{hasCases(project) ? ", with company claims held fixed" : ""}</span></li></ul>
+                : first ? <ul className="read-firm"><li><b>{reruns(ran.first.share)}</b><span>in 100 re-runs it comes first{hasCases(project) ? ", with company claims held fixed" : ""}</span></li></ul>
                   : <p>{placeRange(ran.rank_low, ran.rank_high, run.coverage)}</p>}
-        {(bounds ?? (!waiting && ran)) && <p className="read-links"><a href={links.reruns}>{bounds ? "See what the unknowns could change" : "See what the re-runs change"}</a></p>}
+        {(bounds ?? (!waiting && (ran ?? (robustness.status === "ready" && project.smaa)))) && <p className="read-links"><a href={links.reruns}>{bounds ? "See what the unknowns could change" : "See what the re-runs change"}</a></p>}
       </section>
       {reading && <RestsOn project={project} reading={reading} evidenceUsed={summary.readings?.evidence_used ?? false} links={links}/>}
       <section aria-labelledby="read-ask"><h2 id="read-ask">What to ask first</h2>
         {reading?.ask_first.length ? <ol className="read-questions">{reading.ask_first.map(item => <li key={item.criterion_id}>{questionText(project, item)}</li>)}</ol> : <p>Nothing stands out.</p>}
       </section>
       <section aria-labelledby="read-change"><h2 id="read-change">What would change the call</h2>
-        <p>{row ? changeSentence(project, row) : `Rating ${listWords((bounds?.missing_criteria ?? []).map(id => `“${ratingName(project, id)}”`))} would give one number instead of a range.`}</p>
+        <p>{row ? changeSentence(project, row) : missingSentence(project, reading, bounds?.missing_criteria ?? [])}</p>
         {row?.fragility?.status === "change" && row.fragility.criterion_id && <p className="read-links"><a href={links.weight(companyId, row.fragility.criterion_id)}>See that change</a></p>}
       </section>
     </div>

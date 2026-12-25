@@ -9,6 +9,7 @@ import { saveDownload } from "./results/downloads";
 type Loaded = { name: string; value: unknown; text?: string };
 type Context = { method: string; weight_profile_id: string | null; scenario_id: string | null };
 type AnyRecord = DecisionRecordInspection["record"];
+export type RecordedDecision = Pick<DecisionRecordInspection, "record" | "current_project_matches">;
 const MAX_ANALYSES = 6;
 
 const lines = (text: string) => text.split("\n").map(s => s.trim()).filter(Boolean);
@@ -36,10 +37,13 @@ async function readFiles(files: FileList | null): Promise<Loaded[]> {
 
 /** Create, export, reopen and revise decision records. Python builds and verifies every record;
  * nothing is stored in the library, and an existing record file is never changed. */
-export function DecisionRecordPanel({ project, fingerprint, active, methods, onDirty }: {
+export function DecisionRecordPanel({ project, fingerprint, active, methods, onDirty, onRecorded }: {
   project: Project; fingerprint: string; active: boolean; methods: MethodInfo[] | undefined;
   onDirty: (dirty: boolean) => void;
+  /** The verified record this session has opened, or has just exported; null when there is none. */
+  onRecorded?: (recorded: RecordedDecision | null) => void;
 }) {
+  const projectId = project.id;
   const [owner, setOwner] = useState("");
   const [date, setDate] = useState(today);
   const [outcome, setOutcome] = useState<DecisionDetails["outcome"]>("selected");
@@ -100,6 +104,12 @@ export function DecisionRecordPanel({ project, fingerprint, active, methods, onD
     return result;
   }, [project, opened, openedPredecessor]);
   const inspection = useAnalysisRequest(openKey, opened !== null, load);
+
+  const verified = opened !== null && inspection.status === "ready" ? inspection.result : null;
+  const exported = exportedKey === key ? record : null; // a preview is not a decision until it is kept
+  useEffect(() => {
+    onRecorded?.(verified?.record.project.id === projectId ? verified : exported ? { record: exported, current_project_matches: true } : null);
+  }, [verified, exported, projectId, onRecorded]);
 
   const revise = (source: Loaded, verified: AnyRecord) => {
     if (verified.version === 2) {

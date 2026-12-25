@@ -31,6 +31,9 @@ the session. A project moves between layers without closing, so unsaved edits st
 | "See that change" | **Sensitivity** on that rating, set to the weight where the change happens |
 | A rating's name | **Evidence**, at that company's claims for that rating |
 
+| "See every open question" | **Open Questions** |
+| "Record or open a decision" | **Decision** |
+
 Points and Re-runs also open for the whole shortlist. They are links of their own, not analysis tabs, and
 follow the partner and scenario being viewed. A link to a rating's sources opens the example's own evidence
 when none is open. It never replaces evidence already open and changes no project.
@@ -72,6 +75,22 @@ hold the same case under other assumptions: company claims and older sources one
 re-run service on each and shows the three shares side by side. Nothing is combined. The product
 configuration says which examples belong together, and the three show only for an unchanged copy of the
 case. A changed copy shows its own figure and says that company claims are held fixed.
+
+### The recorded decision
+
+A decision record is a file its owner keeps, not part of the project. The Decision page therefore shows
+only a record opened or exported in this session, after Python has verified it, and says so when none is
+open. It gives the choice, the date, the owner, and how many assumptions and review triggers the record
+lists. The rationale stays in the full record, in its author's words. If the model has changed since, the
+page says the decision rests on an earlier version.
+
+### On other projects
+
+- Two companies that show the same number are too close to call in the headline too, whatever the re-runs
+  say.
+- An unknown rating that carries no points still stops the order, because the engine does not rank an
+  unfinished model. The headline counts it apart, and known values and known must-have failures stay.
+- A failed re-run says so and offers to try again. It is never read as "no uncertainty is stated".
 
 ## Words
 

@@ -2461,6 +2461,11 @@ export interface components {
             alternative_id: string;
             /** Ask First */
             ask_first: components["schemas"]["AskFirst"][];
+            /**
+             * Failed Requirements
+             * @default []
+             */
+            failed_requirements: string[];
             /** Groups */
             groups: components["schemas"]["Earned"][];
             /** Outdated */
@@ -9636,6 +9641,8 @@ export interface components {
             total_ratings: number;
             /** Unknown Ratings */
             unknown_ratings: number;
+            /** Unknown Unweighted */
+            unknown_unweighted: number;
         };
         /** ScreeningReadingsOptions */
         ScreeningReadingsOptions: {
