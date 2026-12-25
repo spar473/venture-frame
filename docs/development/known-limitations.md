@@ -81,7 +81,7 @@ Mathematical limits of the method itself are in
 
 ## Roadmap
 
-Status at version `0.3.0` (25 December 2026).
+Status at version `0.3.0` (26 December 2026).
 
 ### Done
 
