@@ -2461,6 +2461,8 @@ export interface components {
             alternative_id: string;
             /** Ask First */
             ask_first: components["schemas"]["AskFirst"][];
+            /** Groups */
+            groups: components["schemas"]["Earned"][];
             /** Outdated */
             outdated: number;
             /** Ratings */
@@ -4760,6 +4762,23 @@ export interface components {
             op: "duplicate_weight_profile";
             /** Profile Id */
             profile_id: string;
+        };
+        /**
+         * Earned
+         * @description Part of the overall value: what was earned, out of what the weight allows.
+         *
+         *     ``lower`` and ``upper`` are the lowest and highest attainable amounts. They are equal unless a
+         *     rating is unknown.
+         */
+        Earned: {
+            /** Available */
+            available: number;
+            /** Criterion Id */
+            criterion_id: string;
+            /** Lower */
+            lower: number;
+            /** Upper */
+            upper: number;
         };
         /** EditRequest */
         EditRequest: {
@@ -8685,12 +8704,18 @@ export interface components {
         };
         /** RatingEvidence */
         RatingEvidence: {
+            /** Available */
+            available: number;
             /** Criterion Id */
             criterion_id: string;
+            /** Lower */
+            lower: number;
             /** Outdated */
             outdated: boolean;
             /** Tag */
             tag: ("independent" | "self_reported" | "judgement" | "unreviewed" | "differs" | "unknown") | null;
+            /** Upper */
+            upper: number;
         };
         /** Rebind */
         "Rebind-Input": {

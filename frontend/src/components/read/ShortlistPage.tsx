@@ -4,7 +4,11 @@ import { PositionChart, type PositionGroup, type PositionRow } from "./PositionC
 
 export interface ReadLinks {
   company: (id: string) => string;
-  results: string;
+  /** Behind the page: the points, the re-runs, the change of weight and the sources it rests on. */
+  points: string;
+  reruns: string;
+  weight: (companyId: string, criterionId: string) => string;
+  source: (companyId: string, criterionId: string) => string;
 }
 
 export const PREFERENCE = "It is a preference, not a chance of success.";
@@ -46,6 +50,7 @@ export function ShortlistPage({ project, summary, robustness, links }: {
     <p className="read-lead">{noOrder ? "Each bar runs from the lowest to the highest fit with this partner that is still possible, out of 100. Bars are not ranked."
       : "Each dot is fit with this partner, out of 100. A hollow dot misses a must-have."} {PREFERENCE}</p>
     <PositionChart label="Shortlist" classes={classMarks(project)} groups={positionGroups(project, summary, groups, links.company)}/>
-    <p className="read-links"><a href={links.results}>See how these were worked out</a></p>
+    <p className="read-links"><a href={links.points}>See how these were worked out</a>
+      {(noOrder || groups?.some(g => g.length > 1)) && <a href={links.reruns}>{noOrder ? "See what the unknowns could change" : "See why some are too close to call"}</a>}</p>
   </>;
 }

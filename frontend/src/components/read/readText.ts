@@ -6,10 +6,9 @@ import { CLASS_TEXT, wordsFor } from "../../productRead";
 
 const COUNT = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
 export const countWord = (n: number): string => COUNT[n] ?? String(n);
-const capital = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
 export const listWords = (names: readonly string[], join = "and"): string =>
   names.length <= 1 ? names.join("") : `${names.slice(0, -1).join(", ")} ${join} ${names[names.length - 1] ?? ""}`;
-const ordinal = (n: number): string => {
+export const ordinal = (n: number): string => {
   const tail = n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th";
   return `${String(n)}${tail}`;
 };
@@ -34,9 +33,15 @@ export function outOf100(value: number, limits: ClassLimits = { lower: null, upp
   const fits = (shown: number) => shown >= lower && (upper === null || shown < upper);
   const whole = Math.round(exact);
   if (exact > 0 && whole === 0) return "< 1";
-  if (fits(whole)) return String(whole);
+  return fits(whole) ? String(whole) : tenths(value, limits);
+}
+
+/** Points to one decimal, for Workings. A number never rounds over a limit of its own class. */
+export function tenths(value: number, limits: ClassLimits = { lower: null, upper: null }): string {
+  const exact = points(value), lower = limits.lower === null ? 0 : points(limits.lower), upper = limits.upper === null ? null : points(limits.upper);
   const one = Math.round(exact * 10) / 10;
-  if (fits(one)) return one.toFixed(1);
+  if (exact > 0 && one === 0) return "< 0.1";
+  if (one >= lower && (upper === null || one < upper)) return one.toFixed(1);
   return (upper !== null && one >= upper ? (Math.ceil(upper * 10) - 1) / 10 : Math.ceil(lower * 10) / 10).toFixed(1);
 }
 
@@ -101,5 +106,3 @@ export function changeSentence(project: Project, row: ScreeningSummaryRow): stri
     : `swap places with ${companyName(project, f.other_alternative_id ?? "")}`;
   return `It would ${move} if “${ratingName(project, f.criterion_id)}” carried ${amount} of the 100 points.`;
 }
-
-export { capital };

@@ -1,8 +1,9 @@
-"""What each alternative's ratings rest on, and what to ask about it first. Read-only.
+"""What each alternative's ratings earn, what they rest on and what to ask first. Read-only.
 
-A plain first page needs facts that already exist but sit in several results: the evidence tag of
-every scored rating, how many rest on a claim marked outdated, how many are unknown, and which few
-questions come first. This service only collects and counts them; nothing here is a new measure.
+A plain first page needs facts that already exist but sit in several results: what every scored
+rating adds to the overall value and what its weight allows, its evidence tag, how many rest on a
+claim marked outdated, how many are unknown, and which few questions come first. This service only
+collects, adds up and counts them; nothing here is a new measure.
 
 What to ask first uses two orders that exist already, one after the other. First come ratings that
 would change the leader, the alternative's class or a rank if they were wrong, in decision
@@ -12,6 +13,7 @@ follow the Open Questions order, for its questions about a rating: a question ab
 for the decision maker, not for the alternative.
 """
 
+import math
 from collections.abc import Iterator
 from typing import Literal
 
@@ -20,10 +22,11 @@ from mcda_studio.domain.errors import McdaError
 from mcda_studio.domain.evidence import Claim, EvidenceDossier
 from mcda_studio.domain.preferences import AnalysisConfiguration
 from mcda_studio.domain.project import Project
-from mcda_studio.methods.mavt.weighting import compute_weights
-from mcda_studio.services import evidence_service
+from mcda_studio.domain.results import MavtResult
+from mcda_studio.services import analysis_service, evidence_service
 from mcda_studio.services.decision_impact_service import decision_impact
 from mcda_studio.services.questions_service import open_questions
+from mcda_studio.services.screening_bounds_service import attainable_results
 
 #: At most this many questions come first for one alternative.
 ASK_FIRST = 3
@@ -43,8 +46,20 @@ RATING_CODES = frozenset(
 )
 
 
-class RatingEvidence(DomainModel):
+class Earned(DomainModel):
+    """Part of the overall value: what was earned, out of what the weight allows.
+
+    ``lower`` and ``upper`` are the lowest and highest attainable amounts. They are equal unless a
+    rating is unknown.
+    """
+
     criterion_id: Id
+    available: float  # the global weight, on the 0-1 scale of the overall value
+    lower: float
+    upper: float
+
+
+class RatingEvidence(Earned):
     #: ``unknown`` for a missing rating; None when no usable dossier says what it rests on.
     tag: evidence_service.EvidenceTag | None
     outdated: bool  # a live claim for this rating is marked outdated
@@ -60,6 +75,7 @@ class AskFirst(DomainModel):
 class AlternativeReading(DomainModel):
     alternative_id: Id
     ratings: list[RatingEvidence]  # every criterion that carries weight, in tree order
+    groups: list[Earned]  # the same amounts added up under each top-level criterion
     tag_counts: dict[evidence_service.EvidenceTag, int] = {}  # tags that occur; empty if untagged
     outdated: int
     unknown: int
@@ -86,14 +102,21 @@ def screening_readings(
     configuration: AnalysisConfiguration | None = None,
     dossier: EvidenceDossier | None = None,
 ) -> ScreeningReadings | None:
-    """One reading per alternative, or None when the profile's weights cannot be derived."""
+    """One reading per alternative, or None when no value or attainable range can be worked out."""
     requested = (configuration or project.analysis).model_copy(deep=True)
-    profile = project.resolve_profile(requested)
-    if profile is None:
-        return None
+    mavt = requested.model_copy(update={"method": "mavt", "parameters": {}})
     tree = project.tree()
+    raw = project.performance_index()
     try:
-        weights = compute_weights(tree, profile.judgements).global_
+        if all((a.id, leaf) in raw for a in project.alternatives for leaf in tree.leaves()):
+            result = analysis_service.evaluate_project(project, mavt)
+            assert isinstance(result, MavtResult)
+            lowest = highest = result
+        else:
+            attainable = attainable_results(project, mavt)
+            if isinstance(attainable, str):
+                return None
+            lowest, highest = attainable
         questions = open_questions(project, requested, dossier).questions
         impact = decision_impact(project, requested, dossier)
     except McdaError:
@@ -102,7 +125,11 @@ def screening_readings(
     claims: dict[tuple[Id, Id], list[Claim]] = {}
     for claim in usable.claims if usable else []:
         claims.setdefault((claim.alternative_id, claim.criterion_id), []).append(claim)
-    raw = project.performance_index()
+    weights = lowest.global_weights
+    low, high = (
+        {a.alternative_id: a.weighted_contributions for a in end.alternatives}
+        for end in (lowest, highest)
+    )
     scored = [leaf for leaf in tree.leaves() if weights[leaf] > 0]
 
     def evidence(alternative_id: Id, leaf: Id) -> RatingEvidence:
@@ -110,12 +137,33 @@ def screening_readings(
         cell = claims.get((alternative_id, leaf), [])
         return RatingEvidence(
             criterion_id=leaf,
+            available=weights[leaf],
+            lower=low[alternative_id][leaf],
+            upper=high[alternative_id][leaf],
             tag=evidence_service.cell_tag(measurement, cell)
             if usable or measurement is None
             else None,
             outdated=measurement is not None
             and any(c.outdated and evidence_service.claim_tag(c) is not None for c in cell),
         )
+
+    def top_level(leaf: Id) -> Id:
+        parent = tree.node(leaf).parent_id
+        return leaf if parent is None else top_level(parent)
+
+    def added_up(ratings: list[RatingEvidence]) -> list[Earned]:
+        groups: dict[Id, list[RatingEvidence]] = {}
+        for rating in ratings:
+            groups.setdefault(top_level(rating.criterion_id), []).append(rating)
+        return [
+            Earned(
+                criterion_id=group,
+                available=math.fsum(r.available for r in members),
+                lower=math.fsum(r.lower for r in members),
+                upper=math.fsum(r.upper for r in members),
+            )
+            for group, members in groups.items()
+        ]
 
     def ordered(alternative_id: Id) -> Iterator[AskFirst]:
         for item in impact.cells:
@@ -146,6 +194,7 @@ def screening_readings(
             AlternativeReading(
                 alternative_id=alternative.id,
                 ratings=ratings,
+                groups=added_up(ratings),
                 tag_counts={tag: tags.count(tag) for tag in dict.fromkeys(tags)},
                 outdated=sum(rating.outdated for rating in ratings),
                 unknown=sum(rating.tag == "unknown" for rating in ratings),

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Project, ScreeningSummaryRow } from "../../src/api/types";
 import { CASE_READINGS, CLASS_TEXT, wordsFor } from "../../src/productRead";
-import { changeSentence, classMarks, companyName, missedText, outOf100, placeRange, questionText, reruns, shortlistSentence } from "../../src/components/read/readText";
+import { changeSentence, classMarks, companyName, missedText, outOf100, placeRange, questionText, reruns, shortlistSentence, tenths } from "../../src/components/read/readText";
 import study from "../../../examples/nz_venture_screening/project.json";
 import velocity from "../../../examples/velocity_100k_winners_analyst_2026/project.json";
 
@@ -20,6 +20,11 @@ describe("a number out of 100", () => {
     expect(outOf100(.6041, { lower: .604, upper: null })).toBe("60.4"); // 60 would read as below it
     expect(outOf100(.6039, { lower: null, upper: .604 })).toBe("60");
   });
+});
+
+it("shows points to one decimal in Workings, on their own side of a class boundary", () => {
+  expect([.6616, .0577, 1, 0, .0004].map(v => tenths(v))).toEqual(["66.2", "5.8", "100.0", "0.0", "< 0.1"]);
+  expect(tenths(.5991, monitor)).toBe("59.9"); expect(tenths(.59999, monitor)).toBe("59.9"); expect(tenths(.6, first)).toBe("60.0");
 });
 
 it("counts re-runs without rounding a possible outcome to none or all", () => {

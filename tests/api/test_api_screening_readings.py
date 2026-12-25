@@ -5,6 +5,7 @@ The expected tags and counts are read from the example's JSON here, by the rules
 
 import json
 from collections import Counter
+from itertools import pairwise
 from typing import Any
 
 import pytest
@@ -130,6 +131,71 @@ def test_unknown_ratings_are_counted_and_asked_about_first(client: TestClient) -
     for reading in readings["alternatives"]:
         assert reading["unknown"] == 2 and reading["tag_counts"]["unknown"] == 2
         assert [i["criterion_id"] for i in reading["ask_first"]][:2] == ["economics", "opportunity"]
+
+
+def value_of(project: dict[str, Any], leaf: str, measurement: Any) -> float:
+    """A rating's value on the 0-1 scale, straight from the stated value function."""
+    function = next(c for c in project["criteria"] if c["id"] == leaf)["value_function"]
+    if function["kind"] == "qualitative":
+        return float(function["mapping"][measurement])
+    if function["kind"] == "linear":
+        scale = next(c for c in project["criteria"] if c["id"] == leaf)["scale"]
+        return float((measurement - scale["lower"]) / (scale["upper"] - scale["lower"]))
+    points = function["points"]
+    for left, right in pairwise(points):
+        if left["x"] <= measurement <= right["x"]:
+            share = (measurement - left["x"]) / (right["x"] - left["x"])
+            return float(left["value"] + share * (right["value"] - left["value"]))
+    raise AssertionError(measurement)
+
+
+def raw_weights(project: dict[str, Any], profile: str) -> dict[str, float]:
+    swings = next(p for p in project["weight_profiles"] if p["id"] == profile)["judgements"]
+    parents = {c["id"]: c.get("parent_id") for c in project["criteria"]}
+
+    def weight(node: str) -> float:
+        total = sum(swings[n] for n, parent in parents.items() if parent == parents[node])
+        above = parents[node]
+        return swings[node] / total * (weight(above) if above else 1.0)
+
+    return {node: weight(node) for node in parents if node not in parents.values()}
+
+
+@pytest.mark.parametrize(
+    ("folder", "profile"),
+    [(STUDY, "technical_ip"), (STUDY, "commercial_traction"), (VELOCITY, "technical")],
+)
+def test_points_are_the_weight_times_the_stated_value(
+    client: TestClient, folder: Any, profile: str
+) -> None:
+    project = read(folder / "project.json")
+    weights = raw_weights(project, profile)
+    entered = {
+        (p["alternative_id"], p["criterion_id"]): p["value"] for p in project["performances"]
+    }
+    result = ask(client, folder, profile)
+    overall = {r["alternative_id"]: (r["value"], r["value"]) for r in result["rows"]}
+    if not overall:
+        overall = {r["alternative_id"]: (r["lower"], r["upper"]) for r in result["bounds"]["rows"]}
+    for reading in result["readings"]["alternatives"]:
+        alt = reading["alternative_id"]
+        for rating in reading["ratings"]:
+            leaf = rating["criterion_id"]
+            assert rating["available"] == pytest.approx(weights[leaf], abs=1e-12)
+            if (alt, leaf) in entered:
+                earned = weights[leaf] * value_of(project, leaf, entered[alt, leaf])
+                expected = (earned, earned)
+            else:
+                expected = (0.0, weights[leaf])  # every scale in the study runs from 0 to 1
+            assert (rating["lower"], rating["upper"]) == pytest.approx(expected, abs=1e-12)
+        for part in ("lower", "upper", "available"):
+            whole = sum(group[part] for group in reading["groups"])
+            assert whole == pytest.approx(sum(r[part] for r in reading["ratings"]), abs=1e-12)
+        assert sum(g["available"] for g in reading["groups"]) == pytest.approx(1.0, abs=1e-12)
+        assert (
+            sum(g["lower"] for g in reading["groups"]),
+            sum(g["upper"] for g in reading["groups"]),
+        ) == pytest.approx(overall[alt], abs=1e-12)
 
 
 def test_without_a_usable_dossier_nothing_is_said_about_the_evidence(client: TestClient) -> None:

@@ -11,7 +11,7 @@ const hasCases = (project: Project): boolean => project.id in CASE_READINGS;
 const TAGS = Object.keys(READ_TAG_TEXT) as EvidenceTag[];
 
 /** What the ratings rest on, grouped as the project groups them. */
-function RestsOn({ project, reading, evidenceUsed }: { project: Project; reading: AlternativeReading; evidenceUsed: boolean }) {
+function RestsOn({ project, reading, evidenceUsed, links }: { project: Project; reading: AlternativeReading; evidenceUsed: boolean; links: ReadLinks }) {
   const parent = new Map(project.criteria.map(c => [c.id, c.parent_id ?? null]));
   const top = (id: string): string => { let at = id, up = parent.get(at) ?? null; while (up) { at = up; up = parent.get(at) ?? null; } return at; };
   const groups = [...new Set(reading.ratings.map(r => top(r.criterion_id)))];
@@ -23,7 +23,7 @@ function RestsOn({ project, reading, evidenceUsed }: { project: Project; reading
       <ul className="evidence-key">{TAGS.filter(tag => reading.tag_counts[tag]).map(tag => <li key={tag}><EvidenceMark tag={tag} labelled={false}/> {READ_TAG_TEXT[tag]} <b>{reading.tag_counts[tag]}</b></li>)}</ul>
       <div className="evidence-groups">{groups.map(group => <div key={group}>
         <h3>{project.criteria.find(c => c.id === group)?.name}</h3>
-        <ul>{reading.ratings.filter(r => top(r.criterion_id) === group).map(r => <li key={r.criterion_id}>{r.tag && <EvidenceMark tag={r.tag}/>} {ratingName(project, r.criterion_id)}</li>)}</ul>
+        <ul>{reading.ratings.filter(r => top(r.criterion_id) === group).map(r => <li key={r.criterion_id}>{r.tag && <EvidenceMark tag={r.tag}/>} <a href={links.source(reading.alternative_id, r.criterion_id)}>{ratingName(project, r.criterion_id)}</a></li>)}</ul>
       </div>)}</div>
     </>}
   </section>;
@@ -50,7 +50,7 @@ export function CompanyPage({ project, context, companyId, summary, robustness, 
     <section aria-labelledby="read-stands"><h2 id="read-stands">Where it stands</h2>
       <p>Fit with this partner, out of 100. {PREFERENCE}</p>
       <PositionChart label="Where it stands" marked={companyId} classes={classMarks(project)} groups={positionGroups(project, summary, run?.groups ?? null, links.company)}/>
-      <p className="read-links"><a href={links.results}>{shown ? `See how the ${shown} was worked out` : "See how the range was worked out"}</a></p>
+      <p className="read-links"><a href={links.points}>{shown ? `See how the ${shown} was worked out` : "See how the range was worked out"}</a></p>
     </section>
     <div className="read-two">
       <section aria-labelledby="read-firm"><h2 id="read-firm">{first ? "How firm is first place?" : "How firm is that?"}</h2>
@@ -60,13 +60,15 @@ export function CompanyPage({ project, context, companyId, summary, robustness, 
               : three ? <ul className="read-firm">{three.map(c => <li key={c.when}><b>{reruns(c.share)}</b><span>in 100 re-runs, {c.when}</span></li>)}</ul>
                 : first ? <ul className="read-firm"><li><b>{reruns(ran.first.share)}</b><span>in 100 re-runs{hasCases(project) ? ", with company claims held fixed" : ""}</span></li></ul>
                   : <p>{placeRange(ran.rank_low, ran.rank_high, run.coverage)}</p>}
+        {(bounds ?? (!waiting && ran)) && <p className="read-links"><a href={links.reruns}>{bounds ? "See what the unknowns could change" : "See what the re-runs change"}</a></p>}
       </section>
-      {reading && <RestsOn project={project} reading={reading} evidenceUsed={summary.readings?.evidence_used ?? false}/>}
+      {reading && <RestsOn project={project} reading={reading} evidenceUsed={summary.readings?.evidence_used ?? false} links={links}/>}
       <section aria-labelledby="read-ask"><h2 id="read-ask">What to ask first</h2>
         {reading?.ask_first.length ? <ol className="read-questions">{reading.ask_first.map(item => <li key={item.criterion_id}>{questionText(project, item)}</li>)}</ol> : <p>Nothing stands out.</p>}
       </section>
       <section aria-labelledby="read-change"><h2 id="read-change">What would change the call</h2>
         <p>{row ? changeSentence(project, row) : `Rating ${listWords((bounds?.missing_criteria ?? []).map(id => `“${ratingName(project, id)}”`))} would give one number instead of a range.`}</p>
+        {row?.fragility?.status === "change" && row.fragility.criterion_id && <p className="read-links"><a href={links.weight(companyId, row.fragility.criterion_id)}>See that change</a></p>}
       </section>
     </div>
   </>;

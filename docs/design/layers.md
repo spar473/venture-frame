@@ -18,8 +18,22 @@ the session. A project moves between layers without closing, so unsaved edits st
 - The plain `#/p/<project>` still works and opens the layer last used.
 - `partner` is the weight profile to look through. A link from Read into Workings carries it, and Workings
   then shows the saved method and base model under that profile, so its numbers match the page left.
+- `item` is a company. `rating`, a query field, is the rating of it that a link points at.
 - `from` is where Workings leads back to. Pages inside Workings share one history entry, so the browser's
   Back leaves it in one step.
+
+## What each link opens
+
+| In Read | In Workings |
+| --- | --- |
+| "See how the 66 was worked out" | **Points**: what each rating earned out of the points available |
+| "See what the re-runs change" | **Re-runs**: first place, top three and usual places, for each reading and partner |
+| "See that change" | **Sensitivity** on that rating, set to the weight where the change happens |
+| A rating's name | **Evidence**, at that company's claims for that rating |
+
+Points and Re-runs also open for the whole shortlist. They are links of their own, not analysis tabs, and
+follow the partner and scenario being viewed. A link to a rating's sources opens the example's own evidence
+when none is open. It never replaces evidence already open and changes no project.
 
 ## Where the numbers come from
 
@@ -30,7 +44,8 @@ Python works out every value, order, group, class and count. Read uses:
 - its [rank ranges](robustness-bands.md): the groups that are too close to call, and how often a company is
   first;
 - `readings`, an optional part of the summary (`include_readings`): the evidence tag of every rating that
-  carries weight, how many rest on a claim marked outdated, how many are unknown, and what to ask first.
+  carries weight, what it earned and what its weight allows, the same added up for each part of the
+  model, how many rest on a claim marked outdated, how many are unknown, and what to ask first.
 
 React says these in words. Its number format has one rule of its own: a value shows as a whole number out
 of 100, and with one decimal when rounding would carry it over a boundary of the class Python gave it. So

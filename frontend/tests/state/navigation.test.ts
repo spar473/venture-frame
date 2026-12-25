@@ -14,6 +14,8 @@ describe("project addresses", () => {
     at({ layer: "workings" }),
     at({ layer: "workings", page: "sensitivity" }),
     at({ layer: "workings", page: "decision", from: { layer: "edit" } }),
+    at({ layer: "read", page: "company", item: "a/b & c", partner: "one two" }),
+    at({ layer: "workings", page: "evidence", item: "a", rating: "x&y", partner: "p", from: { layer: "read", page: "company", item: "a" } }),
   ])("reads back what it writes: %j", (route) => expect(parseHash(hashFor(route))).toEqual(route));
   it("opens the project when the rest of the address is unknown, and the start page for no project", () => {
     expect(parseHash("#/p/x/elsewhere")).toEqual({ page: "editor", id: "x" });
