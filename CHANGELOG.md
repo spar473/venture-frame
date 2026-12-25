@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+## 0.3.0 — 25 December 2026
+
+A plain first layer. The two start-page examples open in **Read**, which says what to do; **Workings** shows
+why, and **Edit** changes the model. No value, rank, class or stored schema changes, and no pinned
+portable-output hash changes. To know before upgrading:
+
+- **Two views were renamed.** "Analyst view" is now Workings and "Builder view" is Edit (#113).
+- **Memos and reports round like the app** (#109), so one published number changed, and a tiny value no longer
+  reads as zero (#111).
+- **Some old decision records are refused.** A version 1 record whose parts do not belong together no longer
+  opens as verified (#112).
+- **The features are frozen from here.** Later versions carry only corrections to facts and real bugs.
+
+The version is `0.3.0` in the package, the API description and `CITATION.cff`, and in the footers of the
+published reports, memos and reference reports, where nothing else changes.
+
 ### A first visit meets the two real cases, in plain words
 
 - The start page shows the two real cases first, then **Blank**. The invented-data starter moved to

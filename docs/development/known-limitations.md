@@ -81,7 +81,7 @@ Mathematical limits of the method itself are in
 
 ## Roadmap
 
-Status at version `0.2.0` (24 December 2026).
+Status at version `0.3.0` (25 December 2026).
 
 ### Done
 
@@ -101,6 +101,7 @@ All items below were done before the public PR history unless a PR number is not
 - Release `v0.1.0` published with verified wheel (`mcda_studio-0.1.0-py3-none-any.whl`), branch protection on `main` (PRs + 7 CI checks), Dependabot alerts/security updates, private vulnerability reporting, `SECURITY.md`, `CITATION.cff`, frontend `npm audit` cleared (#69, #70), `filelock` bumped to `4.3.0` (#71), and owner sign-off on all 39 Velocity swing weight reasons (#72).
 - Release `v0.1.1` published on 20 December 2026 (#75), with the Windows path fix in the screening-report browser test (#73).
 - Version `0.2.0` (#76 to #108): fixes from a review of `v0.1.1`, covering safer files, failed mandates that are always shown, sensitivity with ties, clearer documents and the licence notices in the wheel. The [changelog](../../CHANGELOG.md) lists each one.
+- Version `0.3.0` (#109 to #117): Read, a plain first layer with a shortlist, company pages, questions and the decision, with Workings and Edit behind it; the same rounding in memos, reports and the app; stricter checks on old decision records; and a tidier first visit. The features are frozen from here: only corrections to facts and real bugs go in.
 
 ### Open
 
