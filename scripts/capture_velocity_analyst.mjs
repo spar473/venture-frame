@@ -41,7 +41,7 @@ try {
   const tab = async name => { await page.getByRole("tab", { name, exact: true }).click(); await page.waitForLoadState("networkidle"); };
   await page.goto(url);
   await page.getByRole("button", { name: "Examples…" }).click();
-  await page.getByRole("button", { name: /^Add Venture screening: Velocity winners \(analyst assessment\)/ }).click();
+  await page.getByRole("button", { name: /^Add to my projects: Venture screening: Velocity winners \(analyst assessment\)/ }).click();
   await page.waitForURL(/#\/p\//);
   // The example opens in Read; the build screens are in Edit.
   await page.getByRole("link", { name: "Edit the model", exact: true }).click();

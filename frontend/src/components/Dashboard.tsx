@@ -619,7 +619,7 @@ function ExamplesDialog(props: {
           <div className="small">{EXAMPLE_SUMMARIES[ex.name] ?? ex.description}</div>
         )}
       </div>
-      <button type="button" className="primary" onClick={() => props.onAdd(ex)} aria-label={`Add ${ex.title}`}>
+      <button type="button" className="primary" onClick={() => props.onAdd(ex)} aria-label={`Add to my projects: ${ex.title}`}>
         Add to my projects
       </button>
     </li>
