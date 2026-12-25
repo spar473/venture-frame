@@ -3,8 +3,8 @@
 //   node scripts/capture_case2_screens.mjs [--out docs/images/readme] [--python .venv/bin/python]
 //
 // Opens the bundled Venture screening study (Case 2) from the start page in a throw-away project
-// folder and saves five screens at 1440x900: the shortlist and a company page in Read, then the
-// summary, decision confidence and Open Questions in Workings. Nothing in the repository's examples is edited.
+// folder and saves six screens 1440 wide: the shortlist and a company page in Read, then the points
+// behind that company's number, the summary, decision confidence and Open Questions in Workings. Nothing in the repository's examples is edited.
 // The temporary store is deleted afterwards.
 import { chromium } from "../frontend/node_modules/playwright-core/index.mjs";
 import { spawn } from "node:child_process";
@@ -127,7 +127,9 @@ try {
   // 1 · Read: the shortlist, then the first company's page.
   await page.getByRole("heading", { level: 1, name: /comes first/ }).waitFor({ timeout: 60_000 });
   await settle(page);
-  await shot(page, "read-shortlist.jpg");
+  // Only as tall as the page itself, without the empty space below it.
+  const end = await page.locator(".reader main").evaluate((el) => el.getBoundingClientRect().bottom);
+  await shot(page, "read-shortlist.jpg", { x: 0, y: 0, width: VIEWPORT.width, height: Math.min(VIEWPORT.height, Math.ceil(end) + 24) });
   await page.getByRole("link", { name: /^Upstock/ }).click();
   await page.locator(".read-firm li").nth(2).waitFor({ timeout: 60_000 });
   await settle(page);
@@ -135,8 +137,11 @@ try {
   await shot(page, "read-company.jpg");
   await page.setViewportSize(VIEWPORT);
 
-  // Then behind it, in Workings.
-  await page.getByRole("link", { name: "Workings", exact: true }).click();
+  // Then behind it, in Workings: the points behind that number, then today's analysis screens.
+  await page.getByRole("link", { name: "See how the 66 was worked out" }).click();
+  await page.getByRole("heading", { level: 2, name: "How Upstock's 66 was worked out" }).waitFor({ timeout: 60_000 });
+  await settle(page);
+  await shot(page, "workings-points.jpg");
   await openTab(page, "Results");
   await page.getByLabel("Partner weighting", { exact: true }).selectOption("technical_ip");
   await waitForDecisionConfidence(page);
