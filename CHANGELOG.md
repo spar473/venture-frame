@@ -16,19 +16,22 @@ portable-output hash changes. To know before upgrading:
 - **The features are frozen from here.** Later versions carry only corrections to facts and real bugs.
 
 The version is `0.3.0` in the package, the API description and `CITATION.cff`, and in the footers of the
-published reports, memos and reference reports, where nothing else changes.
+published reports, memos and reference reports. Nothing else changes in them, except the one number in the
+Velocity analyst report (#109).
 
 ### A first visit meets the two real cases, in plain words
 
 - The start page shows the two real cases first, then **Blank**. The invented-data starter moved to
   **Examples…**, where it opens as before.
-- The project list and Examples… count "8 companies" and "19 criteria" instead of "8" and "19 of 24 nodes".
+- The project list and Examples… count "8 companies" and "19 criteria". The list said "8" and "19 of 24
+  nodes"; Examples… said "8 alternatives" and "24 criteria nodes".
   Only the bundled venture cases say companies: a project of your own may compare anything, so it says
   alternatives.
 - The Decision page says what a company was chosen for: "Upstock was chosen for due diligence". A record that
   came with an example says "An illustration, not a real decision or investment advice."
 - The website opens with the shortlist, a company page and the points behind its number. The Velocity
   walkthrough's pictures are retaken, and two that showed a loading screen now show their subject.
+- In Examples…, a button's spoken name now contains the words on it: "Add to my projects: …".
 - API: `leaves`, the number of measured criteria, on each entry of `GET /api/examples`. No value, rank, class,
   saved file or report changes.
 
