@@ -1,5 +1,5 @@
 // Capture the current, full-criteria analyst case using a disposable application store.
-// Run after `npm --prefix frontend run build`; no source project is edited.
+// Run after `npm --prefix frontend run build`; no source project is edited. `--out <folder>` saves elsewhere.
 import { chromium } from "../frontend/node_modules/playwright-core/index.mjs";
 import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
@@ -8,7 +8,8 @@ import { resolve, join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const root = resolve(import.meta.dirname, "..");
-const out = join(root, "docs/images/readme");
+const at = process.argv.indexOf("--out");
+const out = resolve(root, at > 0 ? process.argv[at + 1] : "docs/images/readme");
 const url = `http://127.0.0.1:${process.env.MCDA_CAPTURE_PORT ?? 8822}`;
 const store = mkdtempSync(join(tmpdir(), "vf-analyst-"));
 const server = spawn(process.env.MCDA_PYTHON ?? join(root, ".venv/bin/python"),
@@ -31,6 +32,9 @@ try {
     const checks = page.getByText("Hide details", { exact: true });
     if (await checks.count()) await checks.first().click();
     await page.waitForLoadState("networkidle");
+    // "Checking the judgement…", "Inspecting evidence…": a request may only start after a short pause.
+    await page.waitForTimeout(300);
+    await page.waitForFunction(() => !/(Checking|Preparing|Inspecting|Calculating|Loading)[^\n]*…/.test(document.body.innerText), null, { timeout: 60_000 });
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: join(out, `current-${name}.jpg`), type: "jpeg", quality: 85 });
   };
@@ -45,10 +49,16 @@ try {
   await shot("model");
   await tab("Evidence");
   await page.getByLabel("Evidence dossier or review workspace").setInputFiles(join(root, "examples/velocity_100k_winners_analyst_2026/evidence.json"));
+  // One company's claims, with their sources and rationales, at the top of the picture.
+  const claims = page.locator("details").filter({ has: page.locator("summary", { hasText: /^Claims$/ }) }).first();
+  await claims.locator("summary").click();
+  await claims.evaluate(el => el.scrollIntoView({ block: "start" }));
   await shot("evidence");
   await tab("Measurements");
   await shot("measurements");
   await tab("Judgement");
+  await page.getByText("Preparing the aids for the weights…").waitFor({ state: "detached", timeout: 60_000 });
+  await page.getByRole("button", { name: "Clear the record" }).evaluate(el => el.scrollIntoView({ block: "start" }));
   await shot("weights");
   await tab("Results");
   await page.getByRole("table", { name: "Attainable score ranges" }).waitFor();
