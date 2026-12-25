@@ -186,7 +186,7 @@ it("sends an opened record file as its own text, so -0.0 reaches Python unchange
 
 const shippedText = JSON.stringify({ ...record, digest: "s".repeat(64) });
 function example() {
-  vi.spyOn(api, "examples").mockResolvedValue([{ name: "case", project_id: project.id, title: "Case", description: "", alternatives: 3, criteria: 1, has_evidence: false, has_decision: true }]);
+  vi.spyOn(api, "examples").mockResolvedValue([{ name: "case", project_id: project.id, title: "Case", description: "", alternatives: 3, criteria: 1, leaves: 1, has_evidence: false, has_decision: true }]);
   vi.spyOn(api, "exampleDecision").mockResolvedValue({ name: "case", project_fingerprint: "fp", record_text: shippedText });
   return vi.spyOn(api, "inspectDecision").mockImplementation((_project, text) => Promise.resolve({ record: JSON.parse(text) as DecisionRecordV2, current_project_matches: true, predecessor_verified: null } as DecisionRecordInspection));
 }

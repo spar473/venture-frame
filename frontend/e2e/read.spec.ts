@@ -134,9 +134,10 @@ test("the main case shows the decision that came with it, and one of your own re
   await add(request, study.name); const before = await storedFile(request, study.project.id);
   await page.goto(address(study.project, "", "technical_ip")); await settled(page);
   await page.getByRole("link", { name: "Decision", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Upstock was chosen" })).toBeFocused({ timeout: 20_000 });
+  await expect(page.getByRole("heading", { level: 1, name: "Upstock was chosen for due diligence" })).toBeFocused({ timeout: 20_000 });
   await expect(page.locator(".reader")).toContainText("Decided on 4 November 2026 by Hypothetical fund partner (illustrative).");
   await expect(page.locator(".reader")).toContainText("This record came with the example. It is not one of yours.");
+  await expect(page.getByText("An illustration, not a real decision or investment advice.")).toHaveCount(1);
   await page.getByRole("link", { name: "Read the reasons in the full record" }).click();
   await expect(page.getByRole("tab", { name: "Decision", exact: true })).toHaveAttribute("aria-selected", "true");
   const opened = page.getByRole("region", { name: "Opened decision record" });
@@ -146,7 +147,7 @@ test("the main case shows the decision that came with it, and one of your own re
   await page.getByLabel("Decision record file").setInputFiles(resolve(REPO, "examples", study.name, "decision.json"));
   await expect(opened).toBeVisible({ timeout: 30_000 }); await expect(opened).not.toContainText("came with the example");
   await page.getByRole("button", { name: "← Back to the decision" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Upstock was chosen");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Upstock was chosen for due diligence");
   await expect(page.locator(".reader")).not.toContainText("came with the example"); expect(await faults(page)).toEqual([]);
   await expect(page.locator(".reader")).not.toContainText("The model has changed since");
   await page.getByRole("link", { name: "Edit the model" }).click(); await openTab(page, "Alternatives");

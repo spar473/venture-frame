@@ -152,7 +152,7 @@ it("explains what to load when the project is not a starter's worked example", a
 
 function bundledExample(fingerprint: string, projectId = project.id) {
   vi.spyOn(api, "starterTemplates").mockResolvedValue([]);
-  vi.spyOn(api, "examples").mockResolvedValue([{ name: "velocity_example", project_id: projectId, title: "Velocity", description: "", alternatives: 6, criteria: 13, has_evidence: true, has_decision: false }]);
+  vi.spyOn(api, "examples").mockResolvedValue([{ name: "velocity_example", project_id: projectId, title: "Velocity", description: "", alternatives: 6, criteria: 13, leaves: 1, has_evidence: true, has_decision: false }]);
   return vi.spyOn(api, "exampleEvidence").mockResolvedValue({ name: "velocity_example", title: "Velocity analyst assessment", project_fingerprint: fingerprint, dossier });
 }
 

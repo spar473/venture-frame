@@ -41,6 +41,16 @@ def test_templates_and_examples_are_listed(client: TestClient) -> None:
     assert {"nz_deeptech_vc", "supplier_selection"} <= names
 
 
+def test_an_example_has_the_same_counts_as_the_project_it_becomes(client: TestClient) -> None:
+    for example in client.get("/api/examples").json():
+        assert client.post(f"/api/examples/{example['name']}/import").status_code == 201
+        stored = {p["id"]: p for p in client.get("/api/projects").json()["projects"]}
+        copy = stored[example["project_id"]]
+        for count in ("alternatives", "criteria", "leaves"):
+            assert example[count] == copy[count], (example["name"], count)
+        assert 0 < example["leaves"] < example["criteria"]
+
+
 # ---- create --------------------------------------------------------------------------------
 def test_create_blank_project_is_stored_under_its_id(client: TestClient, store_dir: Path) -> None:
     resp = client.post("/api/projects", json={"title": "Holiday", "decision_maker": "Alex"})
