@@ -79,10 +79,14 @@ case. A changed copy shows its own figure and says that company claims are held 
 ### The recorded decision
 
 A decision record is a file its owner keeps, not part of the project. The Decision page therefore shows
-only a record opened or exported in this session, after Python has verified it, and says so when none is
-open. It gives the choice, the date, the owner, and how many assumptions and review triggers the record
-lists. The rationale stays in the full record, in its author's words. If the model has changed since, the
-page says the decision rests on an earlier version.
+only the record opened or exported last in this session, after Python has verified it, and says so when
+there is none. It gives the choice, the date, the owner, and how many assumptions and review triggers the
+record lists. The rationale stays in the full record, in its author's words. If the model has changed
+since, the page says the decision rests on an earlier version.
+
+The main case is the exception, because it ships its own illustrative record. While its model is
+unchanged, both the page and the Decision tab in Workings show that record, marked as the example's,
+until another is opened or exported.
 
 ### On other projects
 

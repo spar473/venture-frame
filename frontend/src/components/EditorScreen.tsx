@@ -24,7 +24,7 @@ import { OutrankingPanel } from "./OutrankingPanel";
 import { PairwisePanel } from "./PairwisePanel";
 import { QuestionsPanel } from "./QuestionsPanel";
 import { EvidenceWorkspacePanel } from "./EvidenceWorkspacePanel";
-import { DecisionRecordPanel, type RecordedDecision } from "./DecisionRecordPanel";
+import { DecisionRecordPanel, type DecisionState } from "./DecisionRecordPanel";
 import { RequirementsPanel } from "./RequirementsPanel";
 import { UncertaintyPanel } from "./UncertaintyPanel";
 import { ElicitationPanel } from "./ElicitationPanel";
@@ -237,7 +237,7 @@ export function EditorScreen({ projectId, place, onPlace, onClose, onOpenOther }
   const evidenceDirtyChanged = useCallback((value: boolean) => { evidenceDirtyRef.current = value; setEvidenceDirty(value); }, []);
   // A previewed decision record that has not been exported is protected like unexported reviews.
   const [decisionDirty, setDecisionDirty] = useState(false);
-  const [recorded, setRecorded] = useState<RecordedDecision | null>(null);
+  const [recorded, setRecorded] = useState<DecisionState>({ status: "loading" });
   const decisionDirtyRef = useRef(false);
   const decisionDirtyChanged = useCallback((value: boolean) => { decisionDirtyRef.current = value; setDecisionDirty(value); }, []);
   // Unexported calculation history is protected the same way: Save stores the project only.
@@ -716,7 +716,7 @@ export function EditorScreen({ projectId, place, onPlace, onClose, onOpenOther }
           {draftTab("pairwise", <PairwisePanel project={project} context={context} busy={busy} apply={apply} onUnapplied={onUnapplied.pairwise}/>)}
           {draftTab("requirements", <RequirementsPanel project={project} busy={busy} apply={apply} onUnapplied={onUnapplied.requirements}/>)}
           {evidenceWorkspace}
-          <DecisionRecordPanel project={project} fingerprint={context.fingerprint} active={tab === "decision"} methods={meta?.methods}
+          <DecisionRecordPanel project={project} fingerprint={context.fingerprint} active={tab === "decision"} wanted={view === "read" ? place?.page === "decision" : tab === "decision"} methods={meta?.methods}
             onDirty={decisionDirtyChanged} onRecorded={setRecorded}/>
           {openTab === "questions" && <QuestionsPanel project={project} context={context} onOpenTab={setTab} workspaceDossier={evidenceDossier} workspaceProposals={proposalWorkspace} workspaceModels={modelComparison} workspaceProxy={proxyInputs}/>}
           {openTab === "sensitivity" && !trial.active && about && rated && <ChangeNote key={`${about} ${rated}`} project={project} context={context} dossier={evidenceDossier}

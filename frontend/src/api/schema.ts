@@ -485,6 +485,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/examples/{name}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Example Decision
+         * @description The example's shipped decision record, read only; nothing is stored or changed.
+         */
+        get: operations["example_decision_api_examples__name__decision_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/examples/{name}/evidence": {
         parameters: {
             query?: never;
@@ -5159,6 +5179,21 @@ export interface components {
             kind: "exact_discrete_support";
         };
         /**
+         * ExampleDecision
+         * @description The decision record shipped with a bundled example, in its own text.
+         *
+         *     The client sends ``record_text`` to ``/decisions/inspect``, which verifies it, and offers it
+         *     only for an unchanged copy of the example's project. Nothing is verified or computed here.
+         */
+        ExampleDecision: {
+            /** Name */
+            name: string;
+            /** Project Fingerprint */
+            project_fingerprint: string;
+            /** Record Text */
+            record_text: string;
+        };
+        /**
          * ExampleEvidence
          * @description The evidence dossier shipped with a bundled example, served as-is for the client to inspect.
          *
@@ -5185,6 +5220,11 @@ export interface components {
             criteria: number;
             /** Description */
             description: string;
+            /**
+             * Has Decision
+             * @default false
+             */
+            has_decision: boolean;
             /**
              * Has Evidence
              * @default false
@@ -12497,6 +12537,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ExampleInfo"][];
+                };
+            };
+        };
+    };
+    example_decision_api_examples__name__decision_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExampleDecision"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

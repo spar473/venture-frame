@@ -6,7 +6,7 @@ import { useReadEvidence } from "../../state/exampleEvidence";
 import { hashFor, type Place } from "../../state/navigation";
 import { useReadSummary } from "../../state/useReadSummary";
 import { useScreeningRobustness } from "../../state/useScreeningRobustness";
-import type { RecordedDecision } from "../DecisionRecordPanel";
+import type { DecisionState } from "../DecisionRecordPanel";
 import { CompanyPage } from "./CompanyPage";
 import { DecisionPage } from "./DecisionPage";
 import { QuestionsPage } from "./QuestionsPage";
@@ -16,7 +16,7 @@ import { ShortlistPage, type ReadLinks } from "./ShortlistPage";
 /** The plain first layer: what should we do? It reads the project's saved method and base model
  * under one partner, whatever Workings is looking at, and it changes nothing. */
 export function ReadLayer({ project, fingerprint, place, dossier, recorded, unsaved, onPlace }: {
-  project: Project; fingerprint: string; place: Place; dossier: EvidenceDossier | null; recorded: RecordedDecision | null; unsaved: boolean;
+  project: Project; fingerprint: string; place: Place; dossier: EvidenceDossier | null; recorded: DecisionState; unsaved: boolean;
   onPlace: (place: Place, options?: { replace?: boolean }) => void;
 }) {
   const partner = project.weight_profiles.find(p => p.id === place.partner)?.id ?? project.weight_profiles[0]?.id;
@@ -44,7 +44,7 @@ export function ReadLayer({ project, fingerprint, place, dossier, recorded, unsa
   // A new page starts at its top, and a keyboard or screen reader starts at its heading.
   const main = useRef<HTMLElement>(null), at = `${page} ${company ?? ""}`, shown = useRef("");
   useLayoutEffect(() => { window.scrollTo(0, 0); }, [at]);
-  const ready = (summary.status === "ready" && !waiting) || page === "decision";
+  const ready = page === "decision" ? recorded.status !== "loading" : summary.status === "ready" && !waiting;
   useEffect(() => {
     if (!ready || shown.current === at) return;
     shown.current = at; main.current?.querySelector("h1")?.focus({ preventScroll: true });
@@ -67,7 +67,7 @@ export function ReadLayer({ project, fingerprint, place, dossier, recorded, unsa
         {project.weight_profiles.map(p => <button key={p.id} type="button" aria-pressed={p.id === partner}
           onClick={() => onPlace({ ...here, partner: p.id }, { replace: true })}>{partnerName(project, p.id)}</button>)}
       </div>}
-      {page === "decision" ? <DecisionPage project={project} recorded={recorded} links={links}/> : <>
+      {page === "decision" ? <DecisionPage project={project} state={recorded} links={links}/> : <>
       {(summary.status === "loading" || waiting) && project.alternatives.length > 0 && <p role="status">Loading…</p>}
       {summary.status === "error" && <p role="alert">This page could not be worked out. <button type="button" onClick={summary.retry}>Try again</button></p>}
       {(project.alternatives.length === 0 || (result && !readable)) && <><h1 tabIndex={-1}>There is no shortlist yet.</h1><p className="read-lead">This model is not finished, so there is nothing to read.</p></>}

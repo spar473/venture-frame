@@ -130,18 +130,24 @@ test("the questions for the whole shortlist fit one page, at most three each", a
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("What to ask each company first");
 });
 
-test("the decision page shows a record once it is opened, and says when the model has moved on", async ({ page, request }) => {
+test("the main case shows the decision that came with it, and one of your own replaces it", async ({ page, request }) => {
   await add(request, study.name); const before = await storedFile(request, study.project.id);
-  await page.goto(address(study.project, "/decision", "technical_ip"));
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("No decision recorded yet");
-  await page.getByRole("link", { name: "Record or open a decision" }).click();
+  await page.goto(address(study.project, "", "technical_ip")); await settled(page);
+  await page.getByRole("link", { name: "Decision", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Upstock was chosen" })).toBeFocused({ timeout: 20_000 });
+  await expect(page.locator(".reader")).toContainText("Decided on 4 November 2026 by Hypothetical fund partner (illustrative).");
+  await expect(page.locator(".reader")).toContainText("This record came with the example. It is not one of yours.");
+  await page.getByRole("link", { name: "Read the reasons in the full record" }).click();
   await expect(page.getByRole("tab", { name: "Decision", exact: true })).toHaveAttribute("aria-selected", "true");
+  const opened = page.getByRole("region", { name: "Opened decision record" });
+  await expect(opened).toContainText("This record came with the example."); await expect(opened).toContainText("Verified in Python");
+  await expect(saveState(page)).toHaveText("All changes saved");
+  // The same record opened as a file of your own is no longer called the example's.
   await page.getByLabel("Decision record file").setInputFiles(resolve(REPO, "examples", study.name, "decision.json"));
-  await expect(page.getByRole("region", { name: "Opened decision record" })).toBeVisible({ timeout: 30_000 });
+  await expect(opened).toBeVisible({ timeout: 30_000 }); await expect(opened).not.toContainText("came with the example");
   await page.getByRole("button", { name: "← Back to the decision" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Upstock was chosen");
-  await expect(page.locator(".reader")).toContainText("Decided on 4 November 2026 by Hypothetical fund partner (illustrative).");
-  expect(await faults(page)).toEqual([]);
+  await expect(page.locator(".reader")).not.toContainText("came with the example"); expect(await faults(page)).toEqual([]);
   await expect(page.locator(".reader")).not.toContainText("The model has changed since");
   await page.getByRole("link", { name: "Edit the model" }).click(); await openTab(page, "Alternatives");
   const field = page.getByLabel("Name of alternative Hnry"); await field.fill("Hnry again"); await field.press("Enter");
@@ -149,6 +155,18 @@ test("the decision page shows a record once it is opened, and says when the mode
   await page.getByRole("button", { name: "Read", exact: true }).click(); await page.getByRole("link", { name: "Decision", exact: true }).click();
   await expect(page.locator(".reader")).toContainText("The model has changed since, so this decision rests on an earlier version of it.");
   expect((await storedFile(request, study.project.id)).equals(before)).toBe(true);
+});
+
+test("a changed copy, and a project without a record, have no decision yet", async ({ page, request }) => {
+  await add(request, velocity.name); const changed = { ...study.project, title: "Changed" , id: "read-changed" };
+  expect((await request.post("/api/projects/import", { data: changed })).status()).toBe(201);
+  for (const [project, partner] of [[velocity.project, "generalist"], [changed, "technical_ip"]] as const) {
+    await page.goto(address(project, "/decision", partner)); await settled(page);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("No decision recorded yet");
+    await page.getByRole("link", { name: "Record or open a decision" }).click();
+    await expect(page.getByRole("region", { name: "Decision records", exact: true })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Opened decision record" })).toHaveCount(0);
+  }
 });
 
 test("Workings opens the reading it was asked about, and Back returns to the same company and partner", async ({ page, request }) => {

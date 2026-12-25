@@ -147,6 +147,7 @@ class ExampleInfo(DomainModel):
     alternatives: int
     criteria: int
     has_evidence: bool = False  # an evidence.json dossier ships beside the example's project.json
+    has_decision: bool = False  # a decision.json record ships beside it
 
 
 class ExampleProject(DomainModel):
@@ -168,6 +169,18 @@ class ExampleEvidence(DomainModel):
     title: str
     project_fingerprint: str
     dossier: dict[str, Any]
+
+
+class ExampleDecision(DomainModel):
+    """The decision record shipped with a bundled example, in its own text.
+
+    The client sends ``record_text`` to ``/decisions/inspect``, which verifies it, and offers it
+    only for an unchanged copy of the example's project. Nothing is verified or computed here.
+    """
+
+    name: str
+    project_fingerprint: str
+    record_text: str
 
 
 OnConflict = Literal["error", "new_id"]

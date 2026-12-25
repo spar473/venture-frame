@@ -9311,6 +9311,31 @@
         "title": "ExactRange",
         "type": "object"
       },
+      "ExampleDecision": {
+        "additionalProperties": false,
+        "description": "The decision record shipped with a bundled example, in its own text.\n\nThe client sends ``record_text`` to ``/decisions/inspect``, which verifies it, and offers it\nonly for an unchanged copy of the example's project. Nothing is verified or computed here.",
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "project_fingerprint": {
+            "title": "Project Fingerprint",
+            "type": "string"
+          },
+          "record_text": {
+            "title": "Record Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "project_fingerprint",
+          "record_text"
+        ],
+        "title": "ExampleDecision",
+        "type": "object"
+      },
       "ExampleEvidence": {
         "additionalProperties": false,
         "description": "The evidence dossier shipped with a bundled example, served as-is for the client to inspect.\n\n``project_fingerprint`` is the fingerprint of the example's own project, so the client offers\nthe dossier only for an unchanged copy of that project. Nothing is computed from the dossier.",
@@ -9357,6 +9382,11 @@
             "title": "Description",
             "type": "string"
           },
+          "has_decision": {
+            "default": false,
+            "title": "Has Decision",
+            "type": "boolean"
+          },
           "has_evidence": {
             "default": false,
             "title": "Has Evidence",
@@ -9383,7 +9413,8 @@
           "description",
           "alternatives",
           "criteria",
-          "has_evidence"
+          "has_evidence",
+          "has_decision"
         ],
         "title": "ExampleInfo",
         "type": "object"
@@ -29596,6 +29627,49 @@
           }
         },
         "summary": "List Examples",
+        "tags": [
+          "service"
+        ]
+      }
+    },
+    "/api/examples/{name}/decision": {
+      "get": {
+        "description": "The example's shipped decision record, read only; nothing is stored or changed.",
+        "operationId": "example_decision_api_examples__name__decision_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExampleDecision"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Example Decision",
         "tags": [
           "service"
         ]

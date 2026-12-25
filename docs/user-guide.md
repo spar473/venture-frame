@@ -94,7 +94,9 @@ exact rules behind each screen.
 - **What the ratings rest on** uses a shape and a colour: a filled circle for an independent source, a
   triangle for the company's own word, an open circle for a judgement. Click a rating to see its sources.
 - **Every number links to its working.** Back returns to the same company and partner.
-- **Decisions are files of your own.** Read shows one after you open or export it in this session.
+- **Decisions are files of your own.** Read shows the one you opened or exported last in this
+  session. The main case comes with an illustrative record of its own, which shows until you do, or until
+  you change its model.
 
 The exact rules are in [the three layers](design/layers.md).
 

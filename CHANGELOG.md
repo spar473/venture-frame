@@ -18,8 +18,10 @@
   the points available, and how each reading and partner changes the re-runs. Other links open Sensitivity
   at the weight where the call changes, and the sources of one rating.
 - **Questions** puts at most three questions for every company on one page. **Decision** shows a decision
-  record opened or exported in the session, or "No decision recorded yet".
-- API: `include_readings` on the screening summary, and a read-only `GET /api/examples/{name}/project`.
+  record opened or exported in the session, or "No decision recorded yet". The installed app now includes
+  the main case's own illustrative record, which its Decision page shows.
+- API: `include_readings` on the screening summary, and read-only `GET /api/examples/{name}/project` and
+  `/decision`.
   Existing responses and saved files are unchanged.
 
 ### The two views become layers, and Workings looks like one

@@ -34,6 +34,7 @@ export type CreateProjectRequest = S["CreateProjectRequest"];
 export type Meta = S["Meta"];
 export type ExampleInfo = S["ExampleInfo"];
 export type ExampleEvidence = S["ExampleEvidence"];
+export type ExampleDecision = S["ExampleDecision"];
 export type ExampleProject = S["ExampleProject"];
 export type TemplateInfo = S["TemplateInfo"];
 export type AnalysisConfiguration = S["AnalysisConfiguration-Output"];

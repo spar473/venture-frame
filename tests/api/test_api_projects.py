@@ -487,6 +487,28 @@ def test_example_evidence_is_served_as_shipped_with_the_example_fingerprint(
     assert list(store_dir.glob("*.json")) == [store_dir / f"{repo.load(project_file).id}.json"]
 
 
+def test_example_decision_is_served_in_its_own_text_and_verifies_on_an_unchanged_copy(
+    client: TestClient, store_dir: Path
+) -> None:
+    listed = {e["name"]: e for e in client.get("/api/examples").json()}
+    name = "nz_venture_screening"
+    assert [n for n, e in listed.items() if e["has_decision"]] == [name]
+    body = client.get(f"/api/examples/{name}/decision").json()
+    assert body["record_text"] == (EXAMPLES / name / "decision.json").read_text(encoding="utf-8")
+    project = client.get(f"/api/examples/{name}/project").json()
+    assert body["project_fingerprint"] == project["project_fingerprint"]
+    inspected = client.post(
+        "/api/decisions/inspect",
+        json={"project": project["project"], "record_text": body["record_text"]},
+    )
+    assert inspected.status_code == 200, inspected.text
+    assert inspected.json()["current_project_matches"] is True
+    assert client.get("/api/examples/nz_deeptech_vc/decision").status_code == 404
+    for bad in ("nope", "..", "%2e%2e"):
+        assert client.get(f"/api/examples/{bad}/decision").status_code == 404
+    assert not list(store_dir.glob("*.json"))
+
+
 # ---- service boundary ----------------------------------------------------------------------
 def test_requests_for_other_hosts_are_refused(client: TestClient) -> None:
     resp = client.get("/api/health", headers={"Host": "evil.example.com"})

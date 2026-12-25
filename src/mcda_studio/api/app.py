@@ -257,6 +257,7 @@ def _router(examples_dir: Path | None, frontend: Path | None) -> APIRouter:
                     alternatives=len(p.alternatives),
                     criteria=len(p.criteria),
                     has_evidence=(path.parent / "evidence.json").is_file(),
+                    has_decision=(path.parent / "decision.json").is_file(),
                 )
             )
         return out
@@ -287,6 +288,23 @@ def _router(examples_dir: Path | None, frontend: Path | None) -> APIRouter:
             title=project.title,
             project_fingerprint=project.fingerprint(),
             dossier=json.loads(evidence.read_text(encoding="utf-8")),
+        )
+
+    @r.get("/examples/{name}/decision", response_model=sc.ExampleDecision, tags=["service"])
+    def example_decision(name: str) -> sc.ExampleDecision:
+        """The example's shipped decision record, read only; nothing is stored or changed."""
+        path = example_dirs().get(name)
+        if path is None:
+            raise ApiError(404, "EXAMPLE_NOT_FOUND", f"no bundled example named {name!r}")
+        decision = path.parent / "decision.json"
+        if not decision.is_file():
+            raise ApiError(
+                404, "EXAMPLE_DECISION_NOT_FOUND", f"example {name!r} ships no decision record"
+            )
+        return sc.ExampleDecision(
+            name=name,
+            project_fingerprint=repo.load(path).fingerprint(),
+            record_text=decision.read_text(encoding="utf-8"),
         )
 
     @r.get("/trash", response_model=list[sc.TrashEntry], tags=["projects"])

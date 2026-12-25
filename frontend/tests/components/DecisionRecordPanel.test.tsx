@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { api } from "../../src/api/client";
 import type { DecisionRecordInspection, DecisionRecordV2 } from "../../src/api/types";
-import { DecisionRecordPanel } from "../../src/components/DecisionRecordPanel";
+import { DecisionRecordPanel, type DecisionState } from "../../src/components/DecisionRecordPanel";
 import * as downloads from "../../src/components/results/downloads";
 import { project } from "../results/fixture";
 
@@ -182,4 +182,58 @@ it("sends an opened record file as its own text, so -0.0 reaches Python unchange
   await tick();
   expect(open.mock.calls[0]?.[1]).toBe(text);
   expect(screen.getByLabelText("Opened decision record")).toHaveTextContent("records exactly the current project");
+});
+
+const shippedText = JSON.stringify({ ...record, digest: "s".repeat(64) });
+function example() {
+  vi.spyOn(api, "examples").mockResolvedValue([{ name: "case", project_id: project.id, title: "Case", description: "", alternatives: 3, criteria: 1, has_evidence: false, has_decision: true }]);
+  vi.spyOn(api, "exampleDecision").mockResolvedValue({ name: "case", project_fingerprint: "fp", record_text: shippedText });
+  return vi.spyOn(api, "inspectDecision").mockImplementation((_project, text) => Promise.resolve({ record: JSON.parse(text) as DecisionRecordV2, current_project_matches: true, predecessor_verified: null } as DecisionRecordInspection));
+}
+const reported = (onRecorded: ReturnType<typeof vi.fn>) => onRecorded.mock.lastCall?.[0] as DecisionState;
+const digest = (state: DecisionState) => state.status === "recorded" ? [state.recorded.record.digest.slice(0, 1), Boolean(state.recorded.fromExample)] : state.status;
+
+it("opens on the example's own record, and never checks a chosen predecessor against it", async () => {
+  const inspect = example(), onRecorded = vi.fn();
+  render(<DecisionRecordPanel {...props()} onRecorded={onRecorded}/>);
+  expect(digest(reported(onRecorded))).toBe("loading");
+  await tick(); await tick();
+  expect(digest(reported(onRecorded))).toEqual(["s", true]);
+  expect(screen.getByRole("region", { name: "Opened decision record" })).toHaveTextContent("This record came with the example.");
+  await choose("Its predecessor record (optional)", file("before.json", record)); await tick();
+  expect(inspect).toHaveBeenCalledOnce(); expect(inspect.mock.calls[0]?.[2]).toBeNull();
+  expect(digest(reported(onRecorded))).toEqual(["s", true]);
+});
+
+it("keeps the record opened or exported last, whatever is typed afterwards", async () => {
+  example(); const onRecorded = vi.fn();
+  vi.spyOn(api, "previewDecision").mockResolvedValue(built(record));
+  vi.spyOn(downloads, "saveDownload").mockImplementation(() => undefined);
+  const p = props(), view = render(<DecisionRecordPanel {...p} onRecorded={onRecorded}/>); await tick(); await tick();
+  await choose("Decision record file", file("mine.json", { ...record, digest: "m".repeat(64) })); await tick();
+  expect(digest(reported(onRecorded))).toEqual(["m", false]);
+  fill(); await preview(); expect(digest(reported(onRecorded))).toEqual(["m", false]); // a preview is not a decision
+  fireEvent.click(screen.getByRole("button", { name: "Export decision record" }));
+  expect(digest(reported(onRecorded))).toEqual(["d", false]);
+  fireEvent.change(screen.getByLabelText("Rationale"), { target: { value: "Something else" } });
+  expect(digest(reported(onRecorded))).toEqual(["d", false]);
+  view.rerender(<DecisionRecordPanel {...p} fingerprint="changed" onRecorded={onRecorded}/>);
+  expect(reported(onRecorded)).toMatchObject({ status: "recorded", recorded: { current_project_matches: false } });
+  view.rerender(<DecisionRecordPanel {...p} onRecorded={onRecorded}/>);
+  await choose("Decision record file", file("later.json", { ...record, digest: "l".repeat(64) })); await tick();
+  expect(digest(reported(onRecorded))).toEqual(["l", false]);
+});
+
+it("says that it could not look or check, and tries again", async () => {
+  const inspect = example(), onRecorded = vi.fn(); vi.mocked(api.exampleDecision).mockRejectedValueOnce(Error("offline"));
+  render(<DecisionRecordPanel {...props()} onRecorded={onRecorded}/>); await tick();
+  expect(screen.getByRole("alert")).toHaveTextContent("Could not check whether a decision record came with this project. offline");
+  expect(reported(onRecorded).status).toBe("error");
+  fireEvent.click(screen.getByRole("button", { name: "Try again" })); await tick(); await tick();
+  expect(digest(reported(onRecorded))).toEqual(["s", true]);
+  inspect.mockRejectedValueOnce(Error("offline"));
+  await choose("Decision record file", file("mine.json", { ...record, digest: "m".repeat(64) })); await tick();
+  const state = reported(onRecorded); expect(state.status).toBe("error");
+  act(() => { if (state.status === "error") state.retry(); }); await tick();
+  expect(digest(reported(onRecorded))).toEqual(["m", false]);
 });
