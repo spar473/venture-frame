@@ -20,7 +20,7 @@ function outcome(f: Fragility, names: ChangeNames): { kind: "swap" | "move"; nam
     : { kind: "move", name: names.classes[f.class_after_id ?? ""] ?? f.class_after_id ?? "" };
 }
 
-/** Builder view: the engine's numbers as written since the summary was introduced. */
+/** Edit: the engine's numbers as written since the summary was introduced. */
 export function closestChangeExact(f: Fragility, names: ChangeNames): string {
   if (f.status === "tied") return tiedText(f, names);
   if (f.status === "none") return NO_CHANGE;
@@ -29,7 +29,7 @@ export function closestChangeExact(f: Fragility, names: ChangeNames): string {
   return `${sign}${displayNumber(f.weight_change ?? 0)} of total weight on ${f.criterion_name ?? ""} → ${result.kind === "swap" ? "swaps with" : "moves to"} ${result.name}`;
 }
 
-/** Analyst view: the same engine change, stated as percentage points of the total weight. */
+/** Workings: the same engine change, stated as percentage points of the total weight. */
 export function closestChangePlain(f: Fragility, names: ChangeNames): string {
   if (f.status === "tied") return tiedText(f, names);
   if (f.status === "none") return NO_CHANGE;

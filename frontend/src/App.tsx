@@ -32,6 +32,8 @@ export function App() {
         <EditorScreen
           key={route.id}
           projectId={route.id}
+          place={route.at}
+          onPlace={(at, options) => navigate({ page: "editor", id: route.id, at }, options)}
           onClose={() => navigate({ page: "dashboard" })}
           onOpenOther={(id) => navigate({ page: "editor", id })}
         />

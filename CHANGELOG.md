@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### The two views become layers, and Workings looks like one
+
+- "Analyst view" is now called **Workings** and "Builder view" is called **Edit**. What is inside them is
+  unchanged. Workings has a dark strip across the top, a grey page and a link back to where you came from.
+- Each layer has an address that can be linked, such as `#/p/<project>/workings/sensitivity`. The plain
+  project address still opens the layer you last used. The browser's Back button leaves Workings in one step.
+- Moving between the layers of one project never asks about unsaved changes and never loses them.
+- Workings changes nothing: Undo, Redo and Save are disabled there, and "Use viewed method as saved default"
+  takes you to Edit and makes the change there.
+
 ### Old-format decision records are checked against their own contents (#112)
 
 - A version 1 decision record, the format `mcda decision record` writes, opened as verified when its digest

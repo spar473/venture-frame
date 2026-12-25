@@ -1,16 +1,58 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-export type Route = { page: "dashboard" } | { page: "editor"; id: string };
+/** The layers of one project, as they are spelled in an address. */
+export type Layer = "workings" | "edit";
+const LAYERS: readonly Layer[] = ["workings", "edit"];
+
+/** Where in a project: a layer, one of its pages, and the place a link came from. */
+export interface Place {
+  layer: Layer;
+  page?: string;
+  /** The place a Workings page leads back to. It is part of the address, so a reload keeps it. */
+  from?: Place;
+}
+
+/** `at` is absent for the plain project address, which opens the layer last used. */
+export type Route = { page: "dashboard" } | { page: "editor"; id: string; at?: Place };
+
+const decode = (text: string): string => {
+  try { return decodeURIComponent(text); } catch { return text; }
+};
+
+function parsePlace(path: string, query = ""): Place | undefined {
+  const [layer, page] = path.split("/").map(decode);
+  const known = LAYERS.find((name) => name === layer);
+  if (!known) return undefined;
+  const back = new URLSearchParams(query).get("from");
+  const from = back ? parsePlace(back) : undefined;
+  return { layer: known, ...(page && { page }), ...(from && { from }) };
+}
+
+function placePath(place: Place): string {
+  return [place.layer, place.page].filter((part) => part !== undefined).map(encodeURIComponent).join("/");
+}
+
+function placeText(place: Place): string {
+  const query = new URLSearchParams();
+  if (place.from) query.set("from", placePath(place.from));
+  const text = query.toString();
+  return placePath(place) + (text && `?${text}`);
+}
 
 export function parseHash(hash: string): Route {
-  const m = /^#\/p\/([^/]+)$/.exec(hash);
-  if (m?.[1]) return { page: "editor", id: decodeURIComponent(m[1]) };
-  return { page: "dashboard" };
+  const m = /^#\/p\/([^/?]+)(?:\/([^?]*))?(?:\?(.*))?$/.exec(hash);
+  if (!m?.[1]) return { page: "dashboard" };
+  const at = m[2] ? parsePlace(m[2], m[3]) : undefined;
+  return { page: "editor", id: decode(m[1]), ...(at && { at }) };
 }
 
 export function hashFor(route: Route): string {
-  return route.page === "editor" ? `#/p/${encodeURIComponent(route.id)}` : "#/";
+  if (route.page !== "editor") return "#/";
+  return `#/p/${encodeURIComponent(route.id)}${route.at ? `/${placeText(route.at)}` : ""}`;
 }
+
+/** Moving inside one project keeps its working copy, so it is never a reason to ask about it. */
+const sameProject = (a: Route, b: Route): boolean => a.page === "editor" && b.page === "editor" && a.id === b.id;
 
 /** Registered by the editor while a project is open, so leaving can be confirmed. */
 export interface LeaveGuard {
@@ -27,7 +69,8 @@ export function setLeaveGuard(next: LeaveGuard | null): void {
 
 export interface RouterState {
   route: Route;
-  navigate: (to: Route) => void;
+  /** `replace` moves without a history entry, so Back skips the address being left. */
+  navigate: (to: Route, options?: { replace?: boolean }) => void;
   /** Set while the user is being asked what to do with unsaved changes. */
   pendingLeave: { target: Route; title: string } | null;
   saveAndLeave: () => Promise<void>;
@@ -51,7 +94,7 @@ export function useRoute(): RouterState {
       const next = parseHash(window.location.hash);
       const current = routeRef.current;
       if (hashFor(next) === hashFor(current)) return;
-      if (guard?.isDirty()) {
+      if (!sameProject(next, current) && guard?.isDirty()) {
         // Put the project's address back as a new entry: replacing this one would remove the page
         // the user was going to, and a later Back would then leave the app.
         window.history.pushState(null, "", hashFor(current));
@@ -65,9 +108,13 @@ export function useRoute(): RouterState {
     return () => window.removeEventListener("hashchange", onHash);
   }, [go]);
 
-  const navigate = useCallback((to: Route) => {
-    window.location.hash = hashFor(to);
-  }, []);
+  const navigate = useCallback((to: Route, options: { replace?: boolean } = {}) => {
+    if (!sameProject(to, routeRef.current)) { window.location.hash = hashFor(to); return; }
+    if (hashFor(to) === hashFor(routeRef.current)) return;
+    if (options.replace) window.history.replaceState(null, "", hashFor(to));
+    else window.history.pushState(null, "", hashFor(to));
+    go(to);
+  }, [go]);
 
   const leave = useCallback(
     (target: Route) => {

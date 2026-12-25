@@ -159,7 +159,7 @@ export function ResultsPanel({ project, context, validation, onSelectCriterion, 
       ? "Point ranking is unavailable while ratings are unknown. The ranges above retain every criterion; the screening report includes them."
       : `The selected model has ${String(evaluation.errors)} validation error(s); complete it before analysing or exporting.`}</p>}
     {evaluation.status === "loading" && <p role="status">Calculating completed analysis…</p>}
-    {evaluation.status === "error" && (missingSetup ? <p role="status">{info?.label ?? method} is not set up for this study. Configure its inputs in Builder view.</p> : <><p role="alert">{evaluation.message}</p>
+    {evaluation.status === "error" && (missingSetup ? <p role="status">{info?.label ?? method} is not set up for this study. Configure its inputs in Edit.</p> : <><p role="alert">{evaluation.message}</p>
       <button type="button" onClick={evaluation.retry}>Retry analysis</button></>)}
     {smaaRecord && <>
       <AcceptabilityView record={smaaRecord}/>
