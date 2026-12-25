@@ -16,7 +16,7 @@ is disclosed in the case brief.
 ### 1 · Start with the decision and rubric
 
 Add **Venture screening: Velocity winners (analyst assessment)** from **Projects → Examples…**.
-The Model tab keeps four branches: Team, Problem and solution, Market, Traction. Problem severity
+It opens in **Read**; choose **Edit** at the top to follow these steps. The Model tab keeps four branches: Team, Problem and solution, Market, Traction. Problem severity
 is separate from customer commitment; comparative advantage is separate from maturity.
 
 ![The current analyst model with its full criteria structure](images/readme/current-model.jpg)
@@ -140,10 +140,10 @@ study whose authors match team members by name.
 
 ### Step 4 · Measurements
 
-![Measurements grid for the six Velocity ventures, with open cells shown empty and highlighted](images/readme/step-04-measurements.jpg)
+![Measurements grid for the six Velocity ventures, with Pollsport's two open cells highlighted and labelled Unknown](images/readme/step-04-measurements.jpg)
 
 <sub>On screen: the main Velocity project.</sub><br>
-**What it does:** holds the rating grid; an unknown cell stays empty.<br>
+**What it does:** holds the rating grid; a cell with no rating is marked unknown, never zero.<br>
 **Result:** 36 of 60 ratings entered and 24 left open. Addressable market, customer validation and
 milestone delivery have no rating for any venture, and Pollsport has none for founder–problem
 expertise or differentiation and defensibility.
@@ -200,7 +200,8 @@ strictly ordered, so its ranking-only proposal varies that split alone. No tie i
 
 ![Results of the all-winners evidence view: IVF Decision Support Tool and Deployable Space Optics share first place at 0.3125, Pollsport is third at 0.1875, and Scentsation, Tango and Automated Breast MRI Reporting share fourth at 0.0000, all six rows shown](images/readme/step-08-results.jpg)
 
-<sub>On screen: the all-winners evidence view, Technical and execution emphasis.</sub><br>
+<sub>On screen: the all-winners evidence view, Technical and execution emphasis, with the ranking-only
+weights from step 7 applied, as step 9 explains. Without them there are no rank ranges.</sub><br>
 **What it does:** shows ranks, rank ranges, overall values, largest contributions and the closest
 change.<br>
 **Result:** IVF Decision Support Tool and Deployable Space Optics (0.3125) share first place,

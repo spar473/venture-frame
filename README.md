@@ -94,7 +94,7 @@ entry, "Study author (illustrative review)", with one timestamp, so the evidence
 reviewed. Read them as the author's own reading, not an independent check. The
 [six-minute walkthrough](docs/vc-demo-walkthrough.md) is the click path, and the
 [screening report](https://spar473.github.io/venture-frame/cases/2-venture-screening/screening-report.html)
-is the same screen as one HTML file.
+puts the app's results in one self-contained HTML file.
 
 ## Pre-seed with unknowns: Velocity winners
 
