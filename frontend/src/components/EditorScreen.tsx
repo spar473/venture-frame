@@ -24,7 +24,7 @@ import { OutrankingPanel } from "./OutrankingPanel";
 import { PairwisePanel } from "./PairwisePanel";
 import { QuestionsPanel } from "./QuestionsPanel";
 import { EvidenceWorkspacePanel } from "./EvidenceWorkspacePanel";
-import { DecisionRecordPanel } from "./DecisionRecordPanel";
+import { DecisionRecordPanel, type DecisionState } from "./DecisionRecordPanel";
 import { RequirementsPanel } from "./RequirementsPanel";
 import { UncertaintyPanel } from "./UncertaintyPanel";
 import { ElicitationPanel } from "./ElicitationPanel";
@@ -132,10 +132,12 @@ export function EditorScreen({ projectId, place, onPlace, onClose, onOpenOther }
   // The address is followed when it changes under the editor (Back, Forward, a link), and not when
   // the editor itself just moved it. Edit has no page in its address, so its last tab is kept here.
   const [followed, setFollowed] = useState(() => placeKey(place));
+  const [sensitivityDestination, setSensitivityDestination] = useState<(SensitivityDestination & { key: number }) | null>(null);
   const [editTab, setEditTab] = useState<EditorTab>("model");
   if (placeKey(place) !== followed) {
     setFollowed(placeKey(place));
     if (place) {
+      if (place.item) setSensitivityDestination(null); // a link names its own rating: drop the weight an earlier one set
       setView(viewOf(place.layer));
       setSelectedTab(place.layer === "workings" ? workingsTab(place) : editTab);
     }
@@ -223,7 +225,6 @@ export function EditorScreen({ projectId, place, onPlace, onClose, onOpenOther }
   const [meta, setMeta] = useState<Meta | null>(null);
   const [evidenceDossier, setEvidenceDossier] = useState<EvidenceDossier | null>(null);
   const [studyEvidence, setStudyEvidence] = useState<StudyEvidenceOffer | null>(null);
-  const [sensitivityDestination, setSensitivityDestination] = useState<(SensitivityDestination & { key: number }) | null>(null);
   const sensitivitySequence = useRef(0);
   const [proxyInputs, setProxyInputs] = useState<ProxyInputs | null>(null);
   const [proxyDirty, setProxyDirty] = useState(false);
@@ -236,6 +237,7 @@ export function EditorScreen({ projectId, place, onPlace, onClose, onOpenOther }
   const evidenceDirtyChanged = useCallback((value: boolean) => { evidenceDirtyRef.current = value; setEvidenceDirty(value); }, []);
   // A previewed decision record that has not been exported is protected like unexported reviews.
   const [decisionDirty, setDecisionDirty] = useState(false);
+  const [recorded, setRecorded] = useState<DecisionState>({ status: "loading" });
   const decisionDirtyRef = useRef(false);
   const decisionDirtyChanged = useCallback((value: boolean) => { decisionDirtyRef.current = value; setDecisionDirty(value); }, []);
   // Unexported calculation history is protected the same way: Save stores the project only.
@@ -536,7 +538,7 @@ export function EditorScreen({ projectId, place, onPlace, onClose, onOpenOther }
             }} renderWorkspace={evidenceWorkspace => <>
     {presenting && presentationScreen}
     {view === "read" && !presenting && <ReadLayer project={project} fingerprint={session.draft.fingerprint} place={place ?? { layer: "read" }}
-      dossier={evidenceDossier} unsaved={dirty || unapplied.length > 0} onPlace={(next, options) => onPlace?.(next, options)}/>}
+      dossier={evidenceDossier} recorded={recorded} unsaved={dirty || unapplied.length > 0} onPlace={(next, options) => onPlace?.(next, options)}/>}
     {/* Kept mounted while presenting or reading, so work that is not yet applied or exported survives it. */}
     <div className="editor" data-layer={layerOf(view)} hidden={presenting || view === "read"}>
       {view === "analyst" && <WorkingsStrip project={project} from={place?.from} onBack={() => { if (place?.from) selectView(viewOf(place.from.layer)); }}/>}
@@ -714,8 +716,8 @@ export function EditorScreen({ projectId, place, onPlace, onClose, onOpenOther }
           {draftTab("pairwise", <PairwisePanel project={project} context={context} busy={busy} apply={apply} onUnapplied={onUnapplied.pairwise}/>)}
           {draftTab("requirements", <RequirementsPanel project={project} busy={busy} apply={apply} onUnapplied={onUnapplied.requirements}/>)}
           {evidenceWorkspace}
-          <DecisionRecordPanel project={project} fingerprint={context.fingerprint} active={tab === "decision"} methods={meta?.methods}
-            onDirty={decisionDirtyChanged}/>
+          <DecisionRecordPanel project={project} fingerprint={context.fingerprint} active={tab === "decision"} wanted={view === "read" ? place?.page === "decision" : tab === "decision"} methods={meta?.methods}
+            onDirty={decisionDirtyChanged} onRecorded={setRecorded}/>
           {openTab === "questions" && <QuestionsPanel project={project} context={context} onOpenTab={setTab} workspaceDossier={evidenceDossier} workspaceProposals={proposalWorkspace} workspaceModels={modelComparison} workspaceProxy={proxyInputs}/>}
           {openTab === "sensitivity" && !trial.active && about && rated && <ChangeNote key={`${about} ${rated}`} project={project} context={context} dossier={evidenceDossier}
             companyId={about} criterionId={rated} onProbe={weight => setSensitivityDestination({ criterionId: rated, weight, context, key: ++sensitivitySequence.current })}/>}

@@ -14,6 +14,16 @@ export async function findExampleEvidence(projectId: string, fingerprint: string
   return null;
 }
 
+/** The decision record a bundled example ships, in its own text, only for an unchanged copy of it. */
+export async function findExampleDecision(projectId: string, fingerprint: string, signal?: AbortSignal): Promise<string | null> {
+  for (const example of await api.examples()) {
+    if (!example.has_decision || example.project_id !== projectId) continue;
+    const shipped = await api.exampleDecision(example.name, signal);
+    if (shipped.project_fingerprint === fingerprint) return shipped.record_text;
+  }
+  return null;
+}
+
 /** The evidence Read shows: what this session has opened, else what the example ships. Reading it
  * opens nothing in the Evidence tab and changes no project. */
 export function useReadEvidence(projectId: string, fingerprint: string, opened: EvidenceDossier | null): { ready: boolean; dossier: unknown } {

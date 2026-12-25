@@ -7,7 +7,7 @@ It adds no stored format and changes no mathematics, project, sidecar or existin
 ## Purpose
 
 One file a partner or co-investor can open or forward without installing anything. It reads a
-project the way the Analyst view does and writes one self-contained HTML document that prints
+project the way Workings does and writes one self-contained HTML document that prints
 cleanly to A4.
 
 ## The document
@@ -65,7 +65,7 @@ plain text inside question wording, never as links or loads.
   IDs, date and notes), returning `text/html` as an attachment with the project fingerprint in a
   header. The OpenAPI document gained only this route and its request model (and, with the
   amendment below, the optional `notes` list).
-- A **Download screening report** button in Results (Analyst and Builder views), for MAVT and
+- A **Download screening report** button in Results (Workings and Edit), for MAVT and
   sorting. During a what-if trial it is disabled with the existing message "Reset what-if to
   download the saved model", and a Reset or a change of revision permanently invalidates an
   in-flight request. Looking changes no project byte, fingerprint, ETag, dirty state or undo

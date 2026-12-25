@@ -70,7 +70,7 @@ async function addExample(page, name) {
   await page.goto(URL);
   await settle(page);
   await page.getByRole("button", { name: "Examples…" }).click();
-  const history = page.locator("details.example-history");
+  const history = page.locator("details.example-history").last(); // the older examples; the readings of a case are folded above
   await history.waitFor(); // the examples load after the dialog opens
   if (await history.count() && !(await history.getAttribute("open") !== null)) await history.locator("summary").click();
   await page.getByRole("button", { name }).click();

@@ -1,4 +1,4 @@
-import type { AskFirst, Project, ScreeningRobustness, ScreeningSummaryRow } from "../../api/types";
+import type { AlternativeReading, AskFirst, Project, ScreeningBoundsRow, ScreeningRobustness, ScreeningSummaryRow } from "../../api/types";
 import { CLASS_TEXT, wordsFor } from "../../productRead";
 
 // Wording and number format for Read. Every value, order, group, class and count comes from
@@ -63,18 +63,32 @@ export const partnerName = (project: Project, id: string): string =>
 export const questionText = (project: Project, item: AskFirst): string =>
   wordsFor(project.id).ratings[item.criterion_id]?.question ?? `What supports the rating for “${ratingName(project, item.criterion_id)}”?`;
 /** Why a company misses a must-have; null when it meets them all or they are not checked. */
-export function missedText(project: Project, row: ScreeningSummaryRow): string | null {
-  const failed = row.requirements?.failed ?? [];
+export function missedText(project: Project, failed: readonly string[]): string | null {
   if (!failed.length) return null;
   return listWords(failed.map(id => wordsFor(project.id).mustHaves[id] ?? `misses the must-have “${project.requirements?.find(r => r.id === id)?.name ?? id}”`));
 }
 
-/** The shortlist in a sentence or two, from the groups Python returned (or the ranks without them). */
+/** The groups Python returned, or the ranks without them. Two that show one number are too close to
+ * call as well: more decimals never separate them, in the headline or on the chart. */
+export function closeGroups(rows: readonly ScreeningSummaryRow[], groups: ScreeningRobustness["groups"] | null, shown: (id: string) => string): string[][] {
+  const out: string[][] = [];
+  for (const group of groups?.length ? groups : ranked(rows)) {
+    const same = out.filter(earlier => earlier.some(a => group.some(b => shown(a) === shown(b)))), [first] = same;
+    if (!first) { out.push([...group]); continue; }
+    first.push(...same.slice(1).flat(), ...group);
+    for (const merged of same.slice(1)) out.splice(out.indexOf(merged), 1);
+  }
+  const place = new Map(rows.map((row, index) => [row.alternative_id, index])), at = (id: string | undefined) => place.get(id ?? "") ?? 0;
+  for (const group of out) group.sort((a, b) => at(a) - at(b)); // joining keeps the engine's order
+  return out.sort((a, b) => at(a[0]) - at(b[0]));
+}
+
+/** The shortlist in a sentence or two, from the groups that are too close to call. */
 export function shortlistSentence(rows: readonly ScreeningSummaryRow[], groups: ScreeningRobustness["groups"] | null, name: (id: string) => string): string {
   const [leaders = [], next = []] = groups?.length ? groups : ranked(rows);
   if (!leaders.length) return "There are no companies yet.";
   const one = leaders.length === 1;
-  if (!one && leaders.length === rows.length) return `All ${countWord(rows.length)} are too close to call.`;
+  if (!one && leaders.length === rows.length) return `${rows.length === 2 ? "Both" : `All ${countWord(rows.length)}`} are too close to call.`;
   const first = one ? `${name(leaders[0] ?? "")} comes first.` : `${listWords(leaders.map(name))} are too close to call for first place.`;
   if (!next.length) return first;
   return `${first} ${next.length === 1 ? `${name(next[0] ?? "")} is next.` : `The next ${countWord(next.length)} are too close to call.`}`;
@@ -92,6 +106,23 @@ function ranked(rows: readonly ScreeningSummaryRow[]): string[][] {
 /** Where one company's place falls in most re-runs. */
 export const placeRange = (low: number, high: number, coverage: number): string =>
   `${low === high ? `${ordinal(low)} place` : `Between ${ordinal(low)} and ${ordinal(high)} place`} in at least ${reruns(coverage)} of 100 re-runs.`;
+
+/** While ratings are unknown: what holds however they turn out. `above` is Python's. */
+export function settledSentence(project: Project, rows: readonly ScreeningBoundsRow[], id: string): string {
+  const above = rows.find(r => r.alternative_id === id)?.above ?? [], below = rows.filter(r => r.above.includes(id)).map(r => r.alternative_id);
+  if (rows.length < 2) return "There is no other company to compare it with.";
+  const names = (ids: string[]) => listWords(ids.map(other => companyName(project, other)));
+  if (!above.length && !below.length) return "The unknown ratings could still put it above or below any of the others.";
+  const known = [above.length ? `above ${names(above)}` : "", below.length ? `below ${names(below)}` : ""].filter(Boolean).join(", and ");
+  return `Whatever the unknowns turn out to be, it scores ${known}.${above.length + below.length < rows.length - 1 ? " The rest could go either way." : ""}`;
+}
+/** While ratings are unknown: what knowing them would do for one company. */
+export function missingSentence(project: Project, reading: AlternativeReading | undefined, missing: readonly string[]): string {
+  const weighted = missing.filter(id => reading?.ratings.some(r => r.criterion_id === id)), names = (ids: readonly string[]) => listWords(ids.map(id => `“${ratingName(project, id)}”`));
+  if (!missing.length) return "Its own ratings are all known. The order waits for the other companies.";
+  return weighted.length ? `Rating ${names(weighted)} would give one number instead of a range.`
+    : `${names(missing)} ${missing.length === 1 ? "is" : "are"} still unknown. That carries no points, but the order waits for it.`;
+}
 
 /** The smallest single change of weight that would move this company, in one sentence. */
 export function changeSentence(project: Project, row: ScreeningSummaryRow): string {

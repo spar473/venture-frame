@@ -10,7 +10,7 @@ const examples = ["nz_venture_screening", "velocity_100k_winners_analyst_2026"].
 const [study, velocity] = examples as [typeof examples[number], typeof examples[number]];
 const address = (project: Project, page: string, partner: string) => `/#/p/${project.id}/read${page}?partner=${partner}`;
 /** Every Read page of a project, for one partner. */
-const pagesOf = (project: Project) => ["", ...project.alternatives.map(a => `/company/${a.id}`)];
+const pagesOf = (project: Project) => ["", "/questions", "/decision", ...project.alternatives.map(a => `/company/${a.id}`)];
 
 async function add(request: APIRequestContext, name: string) {
   const response = await request.post(`/api/examples/${name}/import`);
@@ -106,6 +106,69 @@ test("a company page answers its questions in order", async ({ page, request }) 
   await expect(page.locator(".reader")).toContainText(/Between \dth and \dth place|Between \d\w\w and \d\w\w place/);
 });
 
+test("the questions for the whole shortlist fit one page, at most three each", async ({ page, request }) => {
+  for (const { name } of examples) await add(request, name);
+  await page.goto(address(study.project, "", "technical_ip")); await settled(page);
+  await page.getByRole("link", { name: "Questions", exact: true }).click(); await settled(page);
+  const companies = page.locator(".read-asks > li");
+  await expect(companies.locator("h2")).toHaveText(["Upstock", "Wellumio", "Hectre", "Wych", "Captivate", "Scentian Bio", "Hnry", "Kea Aerospace"]);
+  await expect(companies.first().locator("ol li")).toHaveText(["What can customers use today?", "What stops a rival copying it?", "Who else sells this, and how well funded are they?"]);
+  const ids = [study, velocity].flatMap(({ project }) => [...project.criteria, ...project.alternatives].map(x => x.id)).filter(id => /[_-]/.test(id));
+  const plain = async () => { for (const company of await companies.all()) expect(await company.locator("ol li").count()).toBeLessThanOrEqual(3);
+    for (const question of await page.locator(".read-asks ol li").allTextContents()) { expect(question).toMatch(/^[A-Z][^_[\]]*\?$/); expect(ids.filter(id => question.includes(id))).toEqual([]); } };
+  await plain();
+  // The same questions, under the same partner, as on the company's own page.
+  await page.getByRole("button", { name: "Commercial partner" }).click(); await settled(page);
+  const asked = await companies.filter({ hasText: "Hectre" }).locator("ol li").allTextContents();
+  await page.getByRole("link", { name: "Hectre", exact: true }).click(); await settled(page);
+  await expect(page.locator(".read-questions li")).toHaveText(asked);
+  await page.goto(address(velocity.project, "/questions", "generalist")); await settled(page);
+  await expect(page.locator(".reader")).toContainText("Companies are not ranked."); await expect(companies).toHaveCount(6); await plain();
+  await page.getByRole("link", { name: "See every open question" }).click();
+  await expect(page.getByRole("tab", { name: "Open Questions", exact: true })).toHaveAttribute("aria-selected", "true");
+  await page.getByRole("button", { name: "← Back to the questions" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("What to ask each company first");
+});
+
+test("the main case shows the decision that came with it, and one of your own replaces it", async ({ page, request }) => {
+  await add(request, study.name); const before = await storedFile(request, study.project.id);
+  await page.goto(address(study.project, "", "technical_ip")); await settled(page);
+  await page.getByRole("link", { name: "Decision", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Upstock was chosen" })).toBeFocused({ timeout: 20_000 });
+  await expect(page.locator(".reader")).toContainText("Decided on 4 November 2026 by Hypothetical fund partner (illustrative).");
+  await expect(page.locator(".reader")).toContainText("This record came with the example. It is not one of yours.");
+  await page.getByRole("link", { name: "Read the reasons in the full record" }).click();
+  await expect(page.getByRole("tab", { name: "Decision", exact: true })).toHaveAttribute("aria-selected", "true");
+  const opened = page.getByRole("region", { name: "Opened decision record" });
+  await expect(opened).toContainText("This record came with the example."); await expect(opened).toContainText("Verified in Python");
+  await expect(saveState(page)).toHaveText("All changes saved");
+  // The same record opened as a file of your own is no longer called the example's.
+  await page.getByLabel("Decision record file").setInputFiles(resolve(REPO, "examples", study.name, "decision.json"));
+  await expect(opened).toBeVisible({ timeout: 30_000 }); await expect(opened).not.toContainText("came with the example");
+  await page.getByRole("button", { name: "← Back to the decision" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Upstock was chosen");
+  await expect(page.locator(".reader")).not.toContainText("came with the example"); expect(await faults(page)).toEqual([]);
+  await expect(page.locator(".reader")).not.toContainText("The model has changed since");
+  await page.getByRole("link", { name: "Edit the model" }).click(); await openTab(page, "Alternatives");
+  const field = page.getByLabel("Name of alternative Hnry"); await field.fill("Hnry again"); await field.press("Enter");
+  await expect(saveState(page)).toHaveText("● Unsaved changes");
+  await page.getByRole("button", { name: "Read", exact: true }).click(); await page.getByRole("link", { name: "Decision", exact: true }).click();
+  await expect(page.locator(".reader")).toContainText("The model has changed since, so this decision rests on an earlier version of it.");
+  expect((await storedFile(request, study.project.id)).equals(before)).toBe(true);
+});
+
+test("a changed copy, and a project without a record, have no decision yet", async ({ page, request }) => {
+  await add(request, velocity.name); const changed = { ...study.project, title: "Changed" , id: "read-changed" };
+  expect((await request.post("/api/projects/import", { data: changed })).status()).toBe(201);
+  for (const [project, partner] of [[velocity.project, "generalist"], [changed, "technical_ip"]] as const) {
+    await page.goto(address(project, "/decision", partner)); await settled(page);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("No decision recorded yet");
+    await page.getByRole("link", { name: "Record or open a decision" }).click();
+    await expect(page.getByRole("region", { name: "Decision records", exact: true })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Opened decision record" })).toHaveCount(0);
+  }
+});
+
 test("Workings opens the reading it was asked about, and Back returns to the same company and partner", async ({ page, request }) => {
   await add(request, study.name); await page.goto(address(study.project, "/company/hectre", "commercial_traction")); await settled(page);
   for (const back of ["strip", "browser"]) {
@@ -119,6 +182,44 @@ test("Workings opens the reading it was asked about, and Back returns to the sam
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hectre");
     await expect(page.getByRole("button", { name: "Commercial partner" })).toHaveAttribute("aria-pressed", "true");
   }
+});
+
+test("other projects read correctly: one number for two companies, and an unknown that carries no points", async ({ page, request }) => {
+  await add(request, "infrastructure_procurement");
+  const procurement = readJson(resolve(REPO, "examples", "infrastructure_procurement", "project.json")) as Project;
+  await page.goto(`/#/p/${procurement.id}/read`); await settled(page);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/ and .* are too close to call for first place\./);
+  await expect(page.locator(".position-close").first().getByRole("link")).toHaveCount(2);
+  await page.locator(".position-row").first().click(); await settled(page);
+  await expect(page.getByRole("heading", { level: 2, name: "How firm is that?" })).toBeVisible();
+  // A must-have that carries no points is unknown for one company: known failures and values stay.
+  const gap = { ...study.project, id: "read-gap", performances: study.project.performances.filter(p => p.alternative_id !== "captivate" || p.criterion_id !== "stage") };
+  expect((await request.post("/api/projects/import", { data: gap })).status()).toBe(201);
+  await page.goto(address(gap, "", "technical_ip")); await settled(page);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("No order yet: 1 fact that carries no points is unknown.");
+  await expect(page.locator(".position-dot")).toHaveCount(8); await expect(page.locator(".position-dot.hollow")).toHaveCount(1);
+  await expect(page.locator(".position-row", { hasText: "Hnry" })).toContainText("misses the must-have “Stage at most Series A”");
+  await page.locator(".position-row", { hasText: "Captivate" }).click(); await settled(page);
+  await expect(page.locator(".reader")).toContainText("“Stage” is still unknown. That carries no points, but the order waits for it.");
+});
+
+test("coming back from Workings starts at the page's heading", async ({ page, request }) => {
+  await add(request, study.name); await page.goto(address(study.project, "/company/upstock", "technical_ip")); await settled(page);
+  await page.getByRole("link", { name: "See how the 66 was worked out" }).click();
+  await page.getByRole("button", { name: "← Back to Upstock" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Upstock" })).toBeFocused({ timeout: 20_000 });
+  await expect(page.getByRole("link", { name: /^Upstock\s*66$/ })).toHaveAccessibleDescription("Look first");
+});
+
+test("a failed re-run is not reported as a fact about the model", async ({ page, request }) => {
+  await add(request, study.name); let fail = true;
+  await page.route("**/screening-summary/robustness", route => fail ? route.fulfill({ status: 500, json: { error: { code: "X", message: "x" } } }) : route.continue());
+  await page.goto(address(study.project, "", "technical_ip"));
+  await expect(page.getByRole("alert")).toContainText("does not show which are too close to call", { timeout: 20_000 });
+  await page.locator(".position-row").first().click();
+  await expect(page.getByRole("alert")).toContainText("The re-runs did not finish."); await expect(page.locator(".reader")).not.toContainText("does not say what is uncertain");
+  fail = false; await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.locator(".read-firm b").first()).toHaveText("97", { timeout: 20_000 });
 });
 
 test("reading never asks about unsaved changes, loses them or stores anything", async ({ page, request }) => {
@@ -142,7 +243,7 @@ test("reading never asks about unsaved changes, loses them or stores anything", 
 for (const colorScheme of ["light", "dark"] as const) {
   test(`Read passes the accessibility rules (${colorScheme})`, async ({ page, request }) => {
     await page.emulateMedia({ colorScheme }); for (const { name } of examples) await add(request, name);
-    for (const { project } of examples) for (const path of pagesOf(project).slice(0, 2)) {
+    for (const { project } of examples) for (const path of pagesOf(project).slice(0, 4)) {
       await page.goto(address(project, path, project.weight_profiles[0]?.id ?? "")); await settled(page);
       const { violations } = await new AxeBuilder({ page }).analyze();
       expect(violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(" ")).join(", ")}`), `${project.id}${path}`).toEqual([]);

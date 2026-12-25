@@ -869,6 +869,11 @@ table.grid.projects td:first-child .project-link, table.grid.projects td:first-c
 .read-firm li { display: grid; grid-template-columns: minmax(3rem, max-content) 1fr; gap: 14px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--border); }
 .read-firm b { font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .read-questions { margin: 4px 0; padding-left: 1.3em; }
+.read-asks { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 0 40px; margin: 8px 0; padding: 0; list-style: none; }
+.read-asks > li { padding: 10px 0; border-top: 1px solid var(--border); }
+.read-asks h2 { margin: 0; font-size: 16px; }
+.read-asks .read-questions { margin: 2px 0; font-size: 15px; }
+.read-asks .read-questions li { padding: 2px 0; font-weight: 400; }
 .read-questions li { padding: 4px 0; font-weight: 600; }
 
 .position-chart ol { margin: 0; padding: 0; list-style: none; }

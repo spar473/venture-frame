@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { api, ApiError } from "../api/client";
 import type { DecisionDetails, DecisionRecordInspection, DecisionRecordV2, MethodInfo, Project } from "../api/types";
 import { canonical } from "../state/analysisContext";
+import { findExampleDecision } from "../state/exampleEvidence";
 import { useAnalysisRequest } from "../state/useAnalysisRequest";
 import { DecisionRecordView } from "./DecisionRecordView";
 import { saveDownload } from "./results/downloads";
@@ -9,6 +10,12 @@ import { saveDownload } from "./results/downloads";
 type Loaded = { name: string; value: unknown; text?: string };
 type Context = { method: string; weight_profile_id: string | null; scenario_id: string | null };
 type AnyRecord = DecisionRecordInspection["record"];
+export interface RecordedDecision extends Pick<DecisionRecordInspection, "record" | "current_project_matches"> {
+  /** It is the record a bundled example ships, not one this session opened or exported. */
+  fromExample?: boolean;
+}
+/** What a page may say about the decision: a verified record, none, or that it is not known yet. */
+export type DecisionState = { status: "recorded"; recorded: RecordedDecision } | { status: "none" } | { status: "loading" } | { status: "error"; retry: () => void };
 const MAX_ANALYSES = 6;
 
 const lines = (text: string) => text.split("\n").map(s => s.trim()).filter(Boolean);
@@ -36,10 +43,15 @@ async function readFiles(files: FileList | null): Promise<Loaded[]> {
 
 /** Create, export, reopen and revise decision records. Python builds and verifies every record;
  * nothing is stored in the library, and an existing record file is never changed. */
-export function DecisionRecordPanel({ project, fingerprint, active, methods, onDirty }: {
+export function DecisionRecordPanel({ project, fingerprint, active, wanted = active, methods, onDirty, onRecorded }: {
   project: Project; fingerprint: string; active: boolean; methods: MethodInfo[] | undefined;
   onDirty: (dirty: boolean) => void;
+  /** Someone is looking at the decision, here or in Read: look for the example's own record. */
+  wanted?: boolean;
+  /** The verified record this session has opened or exported, else the one the example ships. */
+  onRecorded?: (state: DecisionState) => void;
 }) {
+  const projectId = project.id;
   const [owner, setOwner] = useState("");
   const [date, setDate] = useState(today);
   const [outcome, setOutcome] = useState<DecisionDetails["outcome"]>("selected");
@@ -53,9 +65,20 @@ export function DecisionRecordPanel({ project, fingerprint, active, methods, onD
   const [predecessor, setPredecessor] = useState<Loaded | null>(null);
   const [candidate, setCandidate] = useState<{ key: string; record: DecisionRecordV2; text: string } | null>(null);
   const [exportedKey, setExportedKey] = useState<string | null>(null);
+  /** The record exported last, and the file that was open then. Later edits to the form do not unmake it. */
+  const [kept, setKept] = useState<{ record: DecisionRecordV2; after: Loaded | null } | null>(null);
   const [failure, setFailure] = useState<{ key: string; message: string } | null>(null);
   const [busy, setBusy] = useState(false);
-  const [opened, setOpened] = useState<Loaded | null>(null);
+  const [file, setOpened] = useState<Loaded | null>(null);
+  // An unchanged copy of a bundled example opens on the record that ships with it, until another is chosen.
+  const [looked, setLooked] = useState(wanted);
+  if (wanted && !looked) setLooked(true);
+  const find = useCallback(async (signal: AbortSignal): Promise<Loaded | null> => {
+    const text = await findExampleDecision(projectId, fingerprint, signal);
+    return text === null ? null : { name: "the example's own record", value: JSON.parse(text) as unknown, text };
+  }, [projectId, fingerprint]);
+  const shipped = useAnalysisRequest(canonical({ projectId, fingerprint, kind: "example-decision" }), looked, find, 0);
+  const opened = file ?? (shipped.status === "ready" ? shipped.result : null);
   const [openedPredecessor, setOpenedPredecessor] = useState<Loaded | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
 
@@ -93,13 +116,28 @@ export function DecisionRecordPanel({ project, fingerprint, active, methods, onD
     finally { setBusy(false); }
   };
 
-  const openKey = canonical({ fingerprint, record: opened?.value ?? null, predecessor: openedPredecessor?.value ?? null });
+  // A chosen predecessor belongs to a chosen file, never to the example's own record.
+  const before = file ? openedPredecessor : null;
+  const openKey = canonical({ fingerprint, record: opened?.value ?? null, predecessor: before?.value ?? null });
   const load = useCallback(async (signal: AbortSignal) => {
-    const result = await api.inspectDecision(project, opened?.text ?? "", openedPredecessor?.text ?? null, signal);
+    const result = await api.inspectDecision(project, opened?.text ?? "", before?.text ?? null, signal);
     if (result.record.digest !== field(opened?.value, "digest")) throw Error("Opened record does not match the selected file.");
     return result;
-  }, [project, opened, openedPredecessor]);
+  }, [project, opened, before]);
   const inspection = useAnalysisRequest(openKey, opened !== null, load);
+
+  const verified = opened !== null && inspection.status === "ready" ? inspection.result : null;
+  const own = verified?.record.project.id === projectId ? verified : null, fromExample = file === null;
+  const finding = fromExample && (!looked || shipped.status === "loading"), checking = opened !== null && inspection.status === "loading";
+  const failed = fromExample && shipped.status === "error" ? shipped.retry : opened !== null && inspection.status === "error" ? inspection.retry : null;
+  // The record opened or exported last is the decision; the example's own stands only until there is one.
+  const newer = own !== null && file !== null && file !== kept?.after;
+  useEffect(() => {
+    if (kept && !newer) onRecorded?.({ status: "recorded", recorded: { record: kept.record, current_project_matches: kept.record.project_fingerprint === fingerprint } });
+    else if (own) onRecorded?.({ status: "recorded", recorded: { ...own, fromExample } });
+    else if (finding || checking) onRecorded?.({ status: "loading" });
+    else onRecorded?.(failed ? { status: "error", retry: failed } : { status: "none" });
+  }, [kept, newer, fingerprint, own, fromExample, finding, checking, failed, onRecorded]);
 
   const revise = (source: Loaded, verified: AnyRecord) => {
     if (verified.version === 2) {
@@ -185,7 +223,7 @@ export function DecisionRecordPanel({ project, fingerprint, active, methods, onD
       <DecisionRecordView record={record} label="Previewed record"/>
       <button type="button" onClick={() => {
         saveDownload(new Blob([(candidate?.text ?? JSON.stringify(record)) + "\n"], { type: "application/json" }), `decision-record-${record.digest.slice(0, 12)}.json`);
-        setExportedKey(key);
+        setExportedKey(key); setKept({ record, after: file });
       }}>Export decision record</button>
       {dirty && <p role="status">This record has not been exported. Export it to keep it; previews are not saved.</p>}
     </section>}
@@ -198,9 +236,11 @@ export function DecisionRecordPanel({ project, fingerprint, active, methods, onD
       setFileError(null); setOpenedPredecessor(null);
       void readFiles(event.target.files).then(files => setOpenedPredecessor(files[0] ?? null)).catch((e: unknown) => setFileError(message(e)));
     }}/></label>
+    {fromExample && shipped.status === "error" && <><p role="alert">Could not check whether a decision record came with this project. {shipped.message}</p><button type="button" onClick={shipped.retry}>Try again</button></>}
     {opened && inspection.status === "loading" && <p role="status">Verifying record…</p>}
     {inspection.status === "error" && <><p role="alert">{inspection.message}</p><button type="button" onClick={inspection.retry}>Retry verification</button></>}
     {opened && inspection.status === "ready" && <section aria-label="Opened decision record">
+      {fromExample && <p>This record came with the example. Choose a file above to open another.</p>}
       <p role="status">Verified in Python: the digest matches{inspection.result.record.version === 2 ? ", the cited artifacts verify and the anchors, measurement provenance, feasibility and notices reproduce" : " and its analyses and any evidence belong to the recorded project"}. {inspection.result.current_project_matches ? "It records exactly the current project."
         : inspection.result.record.project.id !== project.id ? `It belongs to another project, ${inspection.result.record.project.title} (ID ${inspection.result.record.project.id}), and is not a decision about this one.`
           : "It records a different project revision; it is shown historically."}{inspection.result.predecessor_verified === true ? " The selected predecessor is the record it revises." : ""}</p>

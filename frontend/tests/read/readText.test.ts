@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import type { Project, ScreeningSummaryRow } from "../../src/api/types";
+import type { AlternativeReading, Project, ScreeningBoundsRow, ScreeningSummaryRow } from "../../src/api/types";
 import { CASE_READINGS, CLASS_TEXT, wordsFor } from "../../src/productRead";
-import { changeSentence, classMarks, companyName, missedText, outOf100, placeRange, questionText, reruns, shortlistSentence, tenths } from "../../src/components/read/readText";
+import { changeSentence, classMarks, closeGroups, companyName, missingSentence, settledSentence, missedText, outOf100, placeRange, questionText, reruns, shortlistSentence, tenths } from "../../src/components/read/readText";
 import study from "../../../examples/nz_venture_screening/project.json";
 import velocity from "../../../examples/velocity_100k_winners_analyst_2026/project.json";
 
@@ -48,6 +48,36 @@ describe("the shortlist sentence", () => {
   });
 });
 
+describe("companies that show one number", () => {
+  const rows = ["a", "b", "c", "d"].map((id, i) => row(id, i + 1)), shown: Record<string, string> = { a: "68", b: "68", c: "50", d: "40" };
+  it("are too close to call, whatever the groups say", () => {
+    expect(closeGroups(rows, null, id => shown[id] ?? "")).toEqual([["a", "b"], ["c"], ["d"]]);
+    expect(closeGroups(rows, [["a"], ["b", "c"], ["d"]], id => shown[id] ?? "")).toEqual([["a", "b", "c"], ["d"]]);
+    expect(closeGroups(rows, [["a", "c"], ["b"], ["d"]], id => shown[id] ?? "")).toEqual([["a", "b", "c"], ["d"]]);
+  });
+  it("joins two groups that a third links", () =>
+    expect(closeGroups(rows, [["a"], ["c"], ["b", "d"]], id => ({ a: "1", b: "1", c: "2", d: "2" })[id] ?? "")).toEqual([["a", "b", "c", "d"]]));
+  it("says both for two", () => expect(shortlistSentence(rows.slice(0, 2), [["a", "b"]], id => id)).toBe("Both are too close to call."));
+});
+
+describe("while ratings are unknown", () => {
+  const bounds = (above: Record<string, string[]>) => Object.entries(above).map(([alternative_id, list]) => ({ alternative_id, above: list })) as unknown as ScreeningBoundsRow[];
+  const say = (above: Record<string, string[]>, id: string) => settledSentence(project, bounds(above), id);
+  it("says what holds either way", () => {
+    expect(say({ upstock: ["wych"], wych: [], hnry: [] }, "upstock")).toBe("Whatever the unknowns turn out to be, it scores above Wych. The rest could go either way.");
+    expect(say({ upstock: ["wych"], wych: [] }, "wych")).toBe("Whatever the unknowns turn out to be, it scores below Upstock.");
+    expect(say({ upstock: ["wych"], wych: ["hnry"], hnry: [] }, "wych")).toBe("Whatever the unknowns turn out to be, it scores above Hnry, and below Upstock.");
+    expect(say({ upstock: [], wych: [] }, "wych")).toBe("The unknown ratings could still put it above or below any of the others.");
+    expect(say({ upstock: [] }, "upstock")).toBe("There is no other company to compare it with.");
+  });
+  it("says what knowing them would do", () => {
+    const reading = { ratings: [{ criterion_id: "partnerships" }] } as unknown as AlternativeReading;
+    expect(missingSentence(project, reading, ["partnerships", "stage"])).toBe("Rating “Partnerships” would give one number instead of a range.");
+    expect(missingSentence(project, reading, ["stage"])).toBe("“Funding stage” is still unknown. That carries no points, but the order waits for it.");
+    expect(missingSentence(project, reading, [])).toBe("Its own ratings are all known. The order waits for the other companies.");
+  });
+});
+
 describe("one sentence on what would change the call", () => {
   const change = (fragility: object) => changeSentence(project, row("wellumio", 2, { fragility } as Partial<ScreeningSummaryRow>));
   const base = { status: "change", criterion_id: "partnerships", criterion_name: "x", tied_with: [] };
@@ -75,8 +105,7 @@ describe("product words", () => {
     expect(companyName(own, "captivate")).toBe("Captivate Technology"); expect(companyName(project, "captivate")).toBe("Captivate");
     expect(questionText(own, { criterion_id: "defensibility", basis: "rank" })).toBe("What supports the rating for “Differentiation and defensibility”?");
     expect(questionText(project, { criterion_id: "defensibility", basis: "rank" })).toBe("What stops a rival copying it?");
-    const missed = { requirements: { status: "infeasible", failed: ["stage_at_most_series_a"], unknown: [] } } as unknown as Partial<ScreeningSummaryRow>;
-    expect(missedText(own, row("hnry", 7, missed))).toBe("misses the must-have “Stage at most Series A”"); expect(missedText(project, row("hnry", 7))).toBeNull();
+    expect(missedText(own, ["stage_at_most_series_a"])).toBe("misses the must-have “Stage at most Series A”"); expect(missedText(project, [])).toBeNull();
   });
   it("name classes plainly, lowest first with their stated limits", () => {
     expect(classMarks(project)).toEqual([{ id: "not_now", name: "Not now", lower: null, upper: .4 }, { id: "monitor", name: "Monitor", lower: .4, upper: .6 }, { id: "prioritise_for_diligence", name: CLASS_TEXT.prioritise_for_diligence, lower: .6, upper: null }]);

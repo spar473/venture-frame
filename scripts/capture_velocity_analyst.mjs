@@ -73,5 +73,5 @@ try {
 } finally {
   await browser?.close();
   server.kill();
-  rmSync(store, { recursive: true, force: true });
+  rmSync(store, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); // Windows can hold the store briefly
 }

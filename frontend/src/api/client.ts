@@ -13,7 +13,7 @@ import type {
   AnySensitivityProbe, AnySensitivityResult,
   AnalysisConfiguration,
   CreateProjectRequest,
-  ExampleEvidence,
+  ExampleDecision, ExampleEvidence,
   ExampleProject,
   ExampleInfo,
   Health,
@@ -227,6 +227,7 @@ export const api = {
   examples: () => request<ExampleInfo[]>("GET", "/api/examples"),
   exampleProject: (name: string, signal?: AbortSignal) => request<ExampleProject>("GET", `/api/examples/${enc(name)}/project`, { signal }),
   exampleEvidence: (name: string) => request<ExampleEvidence>("GET", `/api/examples/${enc(name)}/evidence`),
+  exampleDecision: (name: string, signal?: AbortSignal) => request<ExampleDecision>("GET", `/api/examples/${enc(name)}/decision`, { signal }),
   listProjects: () => request<ProjectList>("GET", "/api/projects"),
   listTrash: () => request<TrashEntry[]>("GET", "/api/trash"),
   restoreProject: (entry: string, asCopy = false) =>

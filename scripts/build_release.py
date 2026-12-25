@@ -64,6 +64,8 @@ def inspect_wheel(path: Path) -> dict[str, object]:
         for name in EXAMPLES:
             for filename in ("README.md", "project.json"):
                 assert f"mcda_studio/_examples/{name}/{filename}" in names
+        # The page that shows a recorded decision reads this example's own.
+        assert "mcda_studio/_examples/nz_venture_screening/decision.json" in names
         manifests = [
             name
             for name in names

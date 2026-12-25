@@ -18,12 +18,12 @@ from collections.abc import Iterator
 from typing import Literal
 
 from mcda_studio.domain.common import DomainModel, Id
-from mcda_studio.domain.errors import McdaError
+from mcda_studio.domain.errors import McdaError, ValidationFailed
 from mcda_studio.domain.evidence import Claim, EvidenceDossier
 from mcda_studio.domain.preferences import AnalysisConfiguration
 from mcda_studio.domain.project import Project
 from mcda_studio.domain.results import MavtResult
-from mcda_studio.services import analysis_service, evidence_service
+from mcda_studio.services import analysis_service, evidence_service, feasibility_service
 from mcda_studio.services.decision_impact_service import decision_impact
 from mcda_studio.services.questions_service import open_questions
 from mcda_studio.services.screening_bounds_service import attainable_results
@@ -79,6 +79,7 @@ class AlternativeReading(DomainModel):
     tag_counts: dict[evidence_service.EvidenceTag, int] = {}  # tags that occur; empty if untagged
     outdated: int
     unknown: int
+    failed_requirements: list[Id] = []  # known failures, also while other ratings are unknown
     ask_first: list[AskFirst]
 
 
@@ -86,6 +87,7 @@ class ScreeningReadings(DomainModel):
     evidence_used: bool  # a dossier was supplied and is valid for this project revision
     total_ratings: int
     unknown_ratings: int
+    unknown_unweighted: int  # missing measurements on criteria that carry no weight
     alternatives: list[AlternativeReading]  # in project order
 
 
@@ -147,6 +149,14 @@ def screening_readings(
             and any(c.outdated and evidence_service.claim_tag(c) is not None for c in cell),
         )
 
+    failed: dict[Id, list[Id]] = {}
+    if project.requirements:
+        try:
+            checked = feasibility_service.check_feasibility(project)
+            failed = {a.alternative_id: list(a.failed) for a in checked.alternatives}
+        except ValidationFailed:
+            pass  # the summary's own column note gives the reason
+
     def top_level(leaf: Id) -> Id:
         parent = tree.node(leaf).parent_id
         return leaf if parent is None else top_level(parent)
@@ -198,6 +208,7 @@ def screening_readings(
                 tag_counts={tag: tags.count(tag) for tag in dict.fromkeys(tags)},
                 outdated=sum(rating.outdated for rating in ratings),
                 unknown=sum(rating.tag == "unknown" for rating in ratings),
+                failed_requirements=failed.get(alternative.id, []),
                 ask_first=list(first.values())[:ASK_FIRST],
             )
         )
@@ -205,5 +216,11 @@ def screening_readings(
         evidence_used=usable is not None,
         total_ratings=sum(len(reading.ratings) for reading in readings),
         unknown_ratings=sum(reading.unknown for reading in readings),
+        unknown_unweighted=sum(
+            (alternative.id, leaf) not in raw
+            for alternative in project.alternatives
+            for leaf in tree.leaves()
+            if weights[leaf] <= 0
+        ),
         alternatives=readings,
     )

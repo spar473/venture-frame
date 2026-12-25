@@ -165,6 +165,7 @@ complete list of runtime errors.
 | `GET /api/templates` | Names of structure templates | 200 |
 | `GET /api/examples` | Bundled example projects | 200 |
 | `GET /api/examples/{name}/project` | `{name, project_fingerprint, project}`: the example's own project, read only; nothing is copied into the library | 200 |
+| `GET /api/examples/{name}/decision` | `{name, project_fingerprint, record_text}`: the decision record the example ships, in its own text, to verify with `/api/decisions/inspect`; 404 `EXAMPLE_DECISION_NOT_FOUND` when it ships none | 200 |
 | `POST /api/examples/{name}/import?on_conflict=error\|new_id` | Copy an example into the library | 201 |
 | `GET /api/projects` | `{projects: [summary], unreadable: [{file, error}]}`, most recently modified first. A summary has counts, `fingerprint`, `updated_at` and a validation summary | 200 |
 | `POST /api/projects` | Create `{title, description?, decision_maker?, method?, template?}` | 201 + `Location`, `ETag` |

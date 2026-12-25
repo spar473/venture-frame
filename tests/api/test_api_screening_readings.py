@@ -198,6 +198,29 @@ def test_points_are_the_weight_times_the_stated_value(
         ) == pytest.approx(overall[alt], abs=1e-12)
 
 
+def test_an_unknown_that_carries_no_weight_is_counted_apart_and_known_failures_stay(
+    client: TestClient,
+) -> None:
+    project = read(STUDY / "project.json")
+    project["performances"] = [
+        p
+        for p in project["performances"]
+        if (p["alternative_id"], p["criterion_id"]) != ("captivate", "stage")
+    ]
+    response = client.post(
+        "/api/screening-summary", json={"project": project, "include_readings": True}
+    )
+    assert response.status_code == 200, response.text
+    result = response.json()
+    assert result["status"] == "unavailable" and result["bounds"]["status"] == "available"
+    readings = result["readings"]
+    assert (readings["unknown_ratings"], readings["unknown_unweighted"]) == (0, 1)
+    failed = {a["alternative_id"]: a["failed_requirements"] for a in readings["alternatives"]}
+    assert {k: v for k, v in failed.items() if v} == {"hnry": ["stage_at_most_series_a"]}
+    # The weightless unknown leaves every value fully known.
+    assert all(row["lower"] == row["upper"] for row in result["bounds"]["rows"])
+
+
 def test_without_a_usable_dossier_nothing_is_said_about_the_evidence(client: TestClient) -> None:
     stale = read(STUDY / "evidence.json")
     project = read(STUDY / "project.json")
