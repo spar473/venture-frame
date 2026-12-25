@@ -79,7 +79,7 @@ export function Dashboard({ onOpen }: Props) {
     return example ? [{ ...card, example }] : [];
   });
 
-  /** A finished example opens where it is read: Analyst view, Results. A session preference only. */
+  /** A finished example opens where it is read: Workings, on Results. A session preference only. */
   const openExample = (ex: ExampleInfo, projectId: string) => {
     if (ANALYST_FIRST_EXAMPLES.includes(ex.name)) chooseEditorView(projectId, "analyst");
     onOpen(projectId);

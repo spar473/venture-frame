@@ -113,8 +113,8 @@ test("keyboard company exploration probes the exact backend weight and crossover
 test("presentation company detail shares the study evidence and Escape keeps the presentation open", async ({ page, request }) => {
   test.setTimeout(60_000);
   const before = await start(page, request);
-  await page.getByRole("button", { name: "Builder view", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Builder view", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Edit", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Edit", exact: true })).toHaveAttribute("aria-pressed", "true");
   await openTab(page, "Model"); await page.getByRole("button", { name: "Present", exact: true }).click();
   await expect(page.getByRole("button", { name: "Exit presentation", exact: true })).toBeVisible();
   const trigger = page.getByRole("table", { name: "Screening summary", exact: true }).getByRole("button", { name: "Upstock", exact: true });

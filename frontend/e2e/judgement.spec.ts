@@ -11,7 +11,7 @@ async function openStudyInBuilder(page: Page) {
   await page.goto("/");
   await starterCard(page, "Venture screening").click();
   await page.getByLabel("Partner weighting", { exact: true }).selectOption("technical_ip");
-  await page.getByRole("button", { name: "Builder view", exact: true }).click();
+  await page.getByRole("button", { name: "Edit", exact: true }).click();
   await page.getByRole("tab", { name: "Judgement", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Judgement: Technical/IP-led" })).toBeVisible();
 }

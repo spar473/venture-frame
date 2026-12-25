@@ -28,7 +28,7 @@ it("blocks Sensitivity across tab and view changes until Reset without edits, sa
   fireEvent.click(screen.getByRole("button", { name: "Start fixture trial" }));
   fireEvent.click(screen.getByRole("tab", { name: "Sensitivity" }));
   expect(screen.getByText("Reset what-if to use this", { exact: true })).toBeVisible(); expect(screen.queryByText("Saved sensitivity fixture")).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: "Builder view" }));
+  fireEvent.click(screen.getByRole("button", { name: "Edit" }));
   expect(screen.getByText("Reset what-if to use this", { exact: true })).toBeVisible();
   fireEvent.click(screen.getByRole("tab", { name: "Results" }));
   fireEvent.click(await screen.findByRole("button", { name: "Reset fixture trial" }));

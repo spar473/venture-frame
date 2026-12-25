@@ -1,6 +1,6 @@
 import { WeightTrialGate, RESET_TRIAL } from "./WeightTrialGate";
 import { useWeightTrial } from "../state/useWeightTrial";
-import { chooseEditorView, consumeWorkedEntry, viewIntent, type EditorView } from "../state/viewMode";
+import { chooseEditorView, consumeWorkedEntry, layerOf, viewIntent, viewOf, type EditorView } from "../state/viewMode";
 import { EditorViewContext } from "../state/editorViewContext";
 import { CompanyExplorer, type StudyEvidenceOffer, type SensitivityDestination } from "./CompanyExplorer";
 import { IssueText, MessageText } from "./IssueText";
@@ -29,7 +29,9 @@ import { RequirementsPanel } from "./RequirementsPanel";
 import { UncertaintyPanel } from "./UncertaintyPanel";
 import { ElicitationPanel } from "./ElicitationPanel";
 import { useEditorStore } from "../state/editorStore";
-import { setLeaveGuard } from "../state/navigation";
+import { setLeaveGuard, type Place } from "../state/navigation";
+import { LAYER_NAMES } from "../product";
+import { WorkingsStrip } from "./WorkingsStrip";
 import { DRAFT_TAB_IDS, DRAFT_TABS, type DraftTab } from "../state/unapplied";
 import { AlternativesPanel } from "./AlternativesPanel";
 import { CoverageMatrix } from "./CoverageMatrix";
@@ -81,8 +83,18 @@ const STAGES: { name: string; icon: string; tabs: { id: EditorTab; label: string
 
 const ANALYST_TABS = new Set<EditorTab>(["results", "sensitivity", "compare", "references", "evidence", "questions", "decision"]);
 
+/** The Workings page an address names, or its first one. */
+const workingsTab = (place: Place): EditorTab => STAGES.flatMap(stage => stage.tabs).map(t => t.id)
+  .find(id => id === place.page && ANALYST_TABS.has(id)) ?? "results";
+
+const placeKey = (place: Place | undefined): string => place ? JSON.stringify(place) : "";
+
 interface Props {
   projectId: string;
+  /** Where the address points inside this project; absent for the plain project address. */
+  place?: Place;
+  /** Puts a move between layers and pages in the address. The editor stays mounted. */
+  onPlace?: (place: Place, options?: { replace?: boolean }) => void;
   onClose: () => void;
   onOpenOther: (id: string) => void;
 }
@@ -107,22 +119,50 @@ function StructureWeights({ project, context, enabled, children }: {
   return <>{children(weights)}</>;
 }
 
-export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
+export function EditorScreen({ projectId, place, onPlace, onClose, onOpenOther }: Props) {
   const { store, state } = useEditorStore(projectId);
   const [initialView] = useState(() => viewIntent(projectId));
-  const [view, setView] = useState<EditorView>(initialView.view);
-  const [viewResolved, setViewResolved] = useState(!initialView.entry);
-  const [tab, setSelectedTab] = useState<EditorTab>(initialView.view === "analyst" ? "results" : "model");
+  const [view, setView] = useState<EditorView>(place ? viewOf(place.layer) : initialView.view);
+  const [viewResolved, setViewResolved] = useState(!initialView.entry || place !== undefined);
+  const [tab, setSelectedTab] = useState<EditorTab>(place?.layer === "workings" ? workingsTab(place) : view === "analyst" ? "results" : "model");
+  // The address is followed when it changes under the editor (Back, Forward, a link), and not when
+  // the editor itself just moved it. Edit has no page in its address, so its last tab is kept here.
+  const [followed, setFollowed] = useState(() => placeKey(place));
+  const [editTab, setEditTab] = useState<EditorTab>("model");
+  if (placeKey(place) !== followed) {
+    setFollowed(placeKey(place));
+    if (place) {
+      setView(viewOf(place.layer));
+      setSelectedTab(place.layer === "workings" ? workingsTab(place) : editTab);
+    }
+  }
+  useEffect(() => { if (place) chooseEditorView(projectId, viewOf(place.layer)); }, [projectId, place]);
+  const move = useCallback((from: EditorView, fromTab: EditorTab, to: EditorView, toTab: EditorTab) => {
+    if (!onPlace) return;
+    const go = (next: Place, options?: { replace?: boolean }) => { setFollowed(placeKey(next)); onPlace(next, options); };
+    const at = (layer: EditorView, page: EditorTab): Place => layer === "analyst" && page !== "results" ? { layer: "workings", page } : { layer: layerOf(layer) };
+    if (from === to) {
+      // Pages inside Workings share one history entry, so Back leaves Workings in one step.
+      if (to === "analyst" && fromTab !== toTab) go({ ...at(to, toTab), ...(place?.from && { from: place.from }) }, { replace: true });
+      return;
+    }
+    // A plain project address opens the layer last used, so name the one being left before moving on.
+    if (from === "builder") setEditTab(fromTab);
+    if (!place) go(at(from, fromTab), { replace: true });
+    go({ ...at(to, toTab), ...(to === "analyst" && { from: { layer: layerOf(from) } }) });
+  }, [onPlace, place]);
   // Routes from a repair action make its editor available without changing the project.
   const setTab = useCallback((destination: EditorTab) => {
-    if (!ANALYST_TABS.has(destination)) {
+    const next = ANALYST_TABS.has(destination) ? view : "builder";
+    if (next !== view) {
       setView("builder"); chooseEditorView(projectId, "builder");
     }
-    setSelectedTab(destination);
-  }, [projectId]);
+    setSelectedTab(destination); move(view, tab, next, destination);
+  }, [projectId, view, tab, move]);
   const selectView = (next: EditorView) => {
+    const page = next === "analyst" && !ANALYST_TABS.has(tab) ? "results" : tab;
     setView(next); chooseEditorView(projectId, next);
-    if (next === "analyst" && !ANALYST_TABS.has(tab)) setSelectedTab("results");
+    setSelectedTab(page); move(view, tab, next, page);
   };
   useEffect(() => {
     if (viewResolved && initialView.entry) {
@@ -265,6 +305,10 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
     const onKey = (e: KeyboardEvent) => {
       if (!(e.metaKey || e.ctrlKey) || e.altKey || presenting) return;
       const key = e.key.toLowerCase();
+      if (view === "analyst") { // Workings changes nothing; the browser's own page save is no use here either
+        if (key === "s") e.preventDefault();
+        return;
+      }
       if (key === "s") {
         e.preventDefault();
         // A field stores its text when it is left. Leave it for a moment, so that what is on the
@@ -282,7 +326,7 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [store, saveCurrent, functionEditor, presenting]);
+  }, [store, saveCurrent, functionEditor, presenting, view]);
 
   const apply = useCallback((ops: Operation[]) => store.apply(ops), [store]);
   // A reviewed calculation is applied as one batch, hence one undo step; the panel checks the result.
@@ -404,7 +448,8 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
   const draftTab = (id: DraftTab, panel: ReactNode) => (openTab === id || unapplied.includes(id)) &&
     <div hidden={openTab !== id}>{panel}</div>;
   const notApplied = unapplied.map((id) => DRAFT_TABS[id]).join(", ");
-  const useMethodAsDefault = () => { void apply([{ op: "set_analysis_method", method: context.configuration.method }]); };
+  // Workings changes nothing, so a change asked for there is made, and seen, in Edit.
+  const useMethodAsDefault = () => { if (view === "analyst") selectView("builder"); void apply([{ op: "set_analysis_method", method: context.configuration.method }]); };
   const selectCoverage = (cell: CoverageCell) => {
     setCoverageSelection(current => current?.alternativeId === cell.alternativeId && current.criterionId === cell.criterionId ? current : cell);
     if (selectedId !== cell.criterionId) setSelectedId(cell.criterionId);
@@ -462,7 +507,8 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
             }} renderWorkspace={evidenceWorkspace => <>
     {presenting && presentationScreen}
     {/* Kept mounted while presenting, so work that is not yet applied or exported survives it. */}
-    <div className="editor" hidden={presenting}>
+    <div className="editor" data-layer={layerOf(view)} hidden={presenting}>
+      {view === "analyst" && <WorkingsStrip from={place?.from} onBack={() => { if (place?.from) selectView(viewOf(place.from.layer)); }}/>}
       <header className="appbar editor-bar">
         <button type="button" className="link back" onClick={onClose}>
           ← Projects
@@ -480,17 +526,17 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
         </span>
         <span className="spacer" />
           <div className="editor-view" role="group" aria-label="Workspace view">
-            <button type="button" aria-pressed={view === "analyst"} onClick={() => selectView("analyst")}>Analyst view</button>
-            <button type="button" aria-pressed={view === "builder"} onClick={() => selectView("builder")}>Builder view</button>
+            <button type="button" aria-pressed={view === "analyst"} onClick={() => selectView("analyst")}>{LAYER_NAMES.analyst}</button>
+            <button type="button" aria-pressed={view === "builder"} onClick={() => selectView("builder")}>{LAYER_NAMES.builder}</button>
           </div>
 
-        <button type="button" disabled={session.past.length === 0 || busy || functionEditor} onClick={() => void store.undo()} title="Undo (Ctrl/⌘+Z)">
+        <button type="button" disabled={view === "analyst" || session.past.length === 0 || busy || functionEditor} onClick={() => void store.undo()} title="Undo (Ctrl/⌘+Z)">
           Undo
         </button>
-        <button type="button" disabled={session.future.length === 0 || busy || functionEditor} onClick={() => void store.redo()} title="Redo (Ctrl/⌘+Shift+Z)">
+        <button type="button" disabled={view === "analyst" || session.future.length === 0 || busy || functionEditor} onClick={() => void store.redo()} title="Redo (Ctrl/⌘+Shift+Z)">
           Redo
         </button>
-        <button type="button" className="primary" disabled={!dirty || busy} onClick={() => void saveCurrent()} title="Save (Ctrl/⌘+S)">
+        <button type="button" className="primary" disabled={view === "analyst" || !dirty || busy} onClick={() => void saveCurrent()} title={view === "analyst" ? "Workings changes nothing: save in Edit" : "Save (Ctrl/⌘+S)"}>
           Save
         </button>
       </header>
@@ -502,7 +548,7 @@ export function EditorScreen({ projectId, onClose, onOpenOther }: Props) {
       )}
 
       {view === "analyst" && blockingErrorsOf(validation).length > 0 && <Banner kind="warning">
-        This model is incomplete — <button type="button" onClick={() => selectView("builder")}>switch to Builder view to fix it</button>.
+        This model is incomplete — <button type="button" onClick={() => selectView("builder")}>switch to Edit to fix it</button>.
       </Banner>}
       {view === "analyst" && blockingErrorsOf(validation).length === 0 && unknownsOf(validation).length > 0 && <Banner kind="info">
         {unknownsOf(validation).length === 1 ? "One rating is" : `${String(unknownsOf(validation).length)} ratings are`} unknown: evidence needed.

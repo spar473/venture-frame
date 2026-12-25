@@ -26,7 +26,7 @@ async function settled(page: Page) {
 async function openStudy(page: Page) {
   await page.goto("/");
   await starterCard(page, "Venture screening").click();
-  await expect(page.getByRole("button", { name: "Analyst view", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Workings", exact: true })).toHaveAttribute("aria-pressed", "true");
   await page.getByLabel("Partner weighting", { exact: true }).selectOption("technical_ip");
   await expect(summaryTable(page).getByText("(2–6)")).toBeVisible({ timeout: 30_000 });
   await settled(page);
@@ -98,7 +98,7 @@ test("Analyst numbers use four decimals, as the Builder does, with full values o
   expect(Number(await value.getAttribute("title"))).toBeCloseTo(0.661607, 6);
   await expect(upstock).toContainText("Moves to Monitor if Problem severity and willingness to pay gains 9.1 pts of weight");
   await expect(page.getByText("pts = percentage points of the total weight.", { exact: false })).toBeVisible();
-  await page.getByRole("button", { name: "Builder view", exact: true }).click();
+  await page.getByRole("button", { name: "Edit", exact: true }).click();
   await page.getByRole("tab", { name: "Results", exact: true }).click();
   const builderRow = summaryTable(page).getByRole("row").filter({ has: page.getByRole("rowheader", { name: "Upstock" }) });
   await expect(builderRow).toContainText("0.6616");
@@ -201,7 +201,7 @@ for (const study of ["Venture screening", "Pre-seed screening: Velocity winners"
     };
     await check("Start page");
     await starterCard(page, study).click();
-    await page.getByRole("button", { name: "Builder view", exact: true }).click();
+    await page.getByRole("button", { name: "Edit", exact: true }).click();
     const names = await page.getByRole("tab").allTextContents();
     expect(names.length).toBeGreaterThan(10);
     for (const name of names) {
@@ -217,7 +217,7 @@ test("at 320 px the name and reason being edited stay readable", async ({ page }
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   await starterCard(page, "Venture screening").click();
-  await page.getByRole("button", { name: "Builder view", exact: true }).click();
+  await page.getByRole("button", { name: "Edit", exact: true }).click();
   await page.setViewportSize({ width: 320, height: 640 });
   for (const [name, label] of [["Alternatives", /^Name of alternative/], ["Judgement", /^Reason for/]] as const) {
     await page.getByRole("tab", { name, exact: true }).click();

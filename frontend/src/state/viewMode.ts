@@ -1,6 +1,11 @@
 import type { StarterMaterialization } from "../api/types";
+import type { Layer } from "./navigation";
 
+/** The engine's screens keep these names in code and in the session store. A person sees the layer
+ * names in `LAYER_NAMES` (product.ts), and an address spells them as `Layer`. */
 export type EditorView = "analyst" | "builder";
+export const layerOf = (view: EditorView): Layer => view === "analyst" ? "workings" : "edit";
+export const viewOf = (layer: Layer): EditorView => layer === "workings" ? "analyst" : "builder";
 export interface WorkedEntry { projectId: string; fingerprint: string; templateId: string }
 export interface ViewIntent { view: EditorView; preference: EditorView; entry: WorkedEntry | null }
 const choiceKey = (id: string) => `mcda:editor-view:${id}`;

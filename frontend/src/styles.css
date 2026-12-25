@@ -542,7 +542,7 @@ h1, h2 { letter-spacing: -0.01em; }
 .analysis-controls details { width: auto; }
 .analysis-controls details[open] { width: 100%; }
 .analysis-controls summary { color: var(--muted); font-size: 12px; cursor: pointer; }
-/* Analyst view: the partner weighting leads; method and scenario sit under Advanced. */
+/* Workings: the partner weighting leads; method and scenario sit under Advanced. */
 .analysis-controls.analyst > label { color: var(--text); font-size: 12.5px; font-weight: 600; }
 .analysis-advanced > summary { border-radius: 4px; padding: 2px 4px; }
 .analysis-advanced > summary .advanced-state { color: var(--text); font-weight: 500; }
@@ -799,3 +799,14 @@ table.grid.projects td:first-child .project-link, table.grid.projects td:first-c
 
 /* At high zoom the table scrolls; the text being edited stays readable. */
 @media (max-width: 600px) { table.grid input[aria-label^="Name of alternative"], table.grid input[aria-label^="Reason for"] { min-width: 14em; } }
+
+/* Workings: a dark strip and a grey page mark that a reader has stepped behind the results. */
+.workings-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; flex-shrink: 0; padding: 8px 20px; background: #20262e; color: #fff; font-size: 13px; }
+.workings-strip > strong { font-size: 14px; }
+.workings-strip > button { margin-left: auto; padding: 3px 10px; border-color: #7d8896; background: transparent; color: #fff; }
+.workings-strip > button:hover:not(:disabled) { background: #39424e; border-color: #fff; }
+.editor[data-layer="workings"] { --bg: #dfe3e8; background: var(--bg); }
+@media (prefers-color-scheme: dark) {
+  .workings-strip { background: #05070a; border-bottom: 1px solid var(--border-strong); }
+  .editor[data-layer="workings"] { --bg: #262b32; }
+}

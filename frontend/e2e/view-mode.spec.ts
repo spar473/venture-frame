@@ -11,7 +11,7 @@ async function gallery(page: Page) {
   await page.goto("/");
   await page.getByText("More starters:").getByRole("button", { name: "New project…" }).click();
   await page.getByRole("button", { name: "Open worked example — Venture screening", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Analyst view", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Workings", exact: true })).toHaveAttribute("aria-pressed", "true");
 }
 async function snapshot(request: APIRequestContext, id: string) {
   const response = await request.get(`/api/projects/${id}`);
@@ -27,13 +27,13 @@ test("worked-gallery mode overrides an earlier choice, reconciles hidden tabs, a
   await gallery(page); expect(await page.getByRole("tab").allTextContents()).toEqual(analystTabs);
   await expect(page.getByRole("heading", { name: "Build", exact: true })).toHaveCount(0);
   const before = await snapshot(request, study.id);
-  await page.getByRole("button", { name: "Builder view", exact: true }).click(); await openTab(page, "Model");
-  await page.getByRole("button", { name: "Analyst view", exact: true }).click();
+  await page.getByRole("button", { name: "Edit", exact: true }).click(); await openTab(page, "Model");
+  await page.getByRole("button", { name: "Workings", exact: true }).click();
   await expect(page.getByRole("tab", { name: "Results", exact: true })).toHaveAttribute("aria-selected", "true");
   expect(await page.getByRole("tab").allTextContents()).toEqual(analystTabs);
-  await page.getByRole("button", { name: "Builder view", exact: true }).click();
+  await page.getByRole("button", { name: "Edit", exact: true }).click();
   await expect(page.getByRole("tab", { name: "Results", exact: true })).toHaveAttribute("aria-selected", "true");
-  await page.reload(); await expect(page.getByRole("button", { name: "Builder view", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await page.reload(); await expect(page.getByRole("button", { name: "Edit", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("tab", { name: "Model", exact: true })).toHaveAttribute("aria-selected", "true");
   await unchanged(request, study.id, before); await expect(saveState(page)).toHaveText("All changes saved");
   await expect(page.getByRole("button", { name: "Undo", exact: true })).toBeDisabled();
@@ -43,9 +43,9 @@ test("a direct import with the study title starts Builder and a deliberate Analy
   const project = { ...study, id: "ordinary-view-source" };
   expect((await request.post("/api/projects/import", { data: project })).status()).toBe(201);
   const before = await snapshot(request, project.id);
-  await page.goto(`/#/p/${project.id}`); await expect(page.getByRole("button", { name: "Builder view", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "Analyst view", exact: true }).click(); expect(await page.getByRole("tab").allTextContents()).toEqual(analystTabs);
-  await page.reload(); await expect(page.getByRole("button", { name: "Analyst view", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await page.goto(`/#/p/${project.id}`); await expect(page.getByRole("button", { name: "Edit", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Workings", exact: true }).click(); expect(await page.getByRole("tab").allTextContents()).toEqual(analystTabs);
+  await page.reload(); await expect(page.getByRole("button", { name: "Workings", exact: true })).toHaveAttribute("aria-pressed", "true");
   expect(await page.getByRole("tab").allTextContents()).toEqual(analystTabs);
   await unchanged(request, project.id, before); await expect(saveState(page)).toHaveText("All changes saved");
   await expect(page.getByRole("button", { name: "Undo", exact: true })).toBeDisabled();
@@ -63,7 +63,7 @@ test("both view switches retain an actual unexported evidence review and its dir
   await panel.getByRole("button", { name: "Preview review", exact: true }).click();
   await expect(panel.getByLabel("Proposed review", { exact: true })).toContainText("rejected");
   await panel.getByRole("button", { name: "Confirm review in workspace", exact: true }).click();
-  for (const mode of ["Builder view", "Analyst view"]) {
+  for (const mode of ["Edit", "Workings"]) {
     await page.getByRole("button", { name: mode, exact: true }).click();
     await expect(panel.getByText("Review history (1 appended)", { exact: true })).toBeVisible();
     await expect(await evidenceClaim(panel, claim.id)).toContainText("rejected");

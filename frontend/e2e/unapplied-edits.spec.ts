@@ -16,7 +16,7 @@ async function openCopy(page: Page, request: APIRequestContext, example: string,
   await expect(saveState(page)).toHaveText("All changes saved");
   return id;
 }
-const builderView = (page: Page) => page.getByRole("button", { name: "Builder view", exact: true }).click();
+const builderView = (page: Page) => page.getByRole("button", { name: "Edit", exact: true }).click();
 async function addAlternative(page: Page) {
   await page.getByLabel("New alternative name").fill("Newco");
   await page.keyboard.press("Enter");
