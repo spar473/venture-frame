@@ -145,7 +145,8 @@ class ExampleInfo(DomainModel):
     title: str
     description: str
     alternatives: int
-    criteria: int
+    criteria: int  # every node of the tree
+    leaves: int
     has_evidence: bool = False  # an evidence.json dossier ships beside the example's project.json
     has_decision: bool = False  # a decision.json record ships beside it
 

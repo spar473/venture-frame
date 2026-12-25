@@ -28,6 +28,21 @@ export const START_PAGE_EXAMPLES: readonly { name: string; title: string; taglin
 /** Examples that open in Read when added, from the start page or Examples…. */
 export const READ_FIRST_EXAMPLES: readonly string[] = START_PAGE_EXAMPLES.map((example) => example.name);
 
+/** Bundled projects, by id, that compare companies: project lists count "companies" there. Any other
+ * project, a copy with an id of its own included, may compare anything, so its count says "alternatives". */
+export const VENTURE_CASES: readonly string[] = [
+  "nz_venture_screening_study",
+  "nz_venture_screening_claims_haircut",
+  "nz_venture_screening_claims_shaken",
+  "nz_deeptech_vc_study",
+  "nz_first_round_retrospective",
+  "velocity_100k_winners_analyst_2026",
+  "velocity_100k_winners",
+  "velocity_100k_winners_evidence_only",
+  "velocity_100k_winners_december_2026",
+  "velocity_100k_winners_december_2026_all_winners",
+];
+
 /** Earlier snapshots of a case, kept for the record. Examples… folds them under "Historical
  * snapshots" so the current assessment is the one a visitor sees first; each stays addable. */
 export const HISTORICAL_EXAMPLES: readonly string[] = [

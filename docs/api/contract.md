@@ -163,7 +163,7 @@ complete list of runtime errors.
 | `GET /api/health` | Version, build identity, schema version, available methods, library path | 200 |
 | `GET /api/meta` | The engine's own rules: scale types and which value-function kinds each allows, anchor modes, directions, out-of-domain policies, and each registered method's `name`, `label` and `capabilities`. **The UI reads this instead of re-implementing the rules** | 200 |
 | `GET /api/templates` | Names of structure templates | 200 |
-| `GET /api/examples` | Bundled example projects | 200 |
+| `GET /api/examples` | Bundled example projects, each with the same counts as a project summary: `alternatives`, `criteria` (every node of the tree) and `leaves` (the criteria that are measured) | 200 |
 | `GET /api/examples/{name}/project` | `{name, project_fingerprint, project}`: the example's own project, read only; nothing is copied into the library | 200 |
 | `GET /api/examples/{name}/decision` | `{name, project_fingerprint, record_text}`: the decision record the example ships, in its own text, to verify with `/api/decisions/inspect`; 404 `EXAMPLE_DECISION_NOT_FOUND` when it ships none | 200 |
 | `POST /api/examples/{name}/import?on_conflict=error\|new_id` | Copy an example into the library | 201 |

@@ -123,13 +123,15 @@ def _stored_document(stored: StoredProject) -> sc.ProjectDocument:
     return _document(stored.project, stored.updated_at)
 
 
+def _leaves(p: Project) -> int:
+    try:
+        return len(p.tree().leaves())
+    except ModelStructureError:
+        return 0
+
+
 def _summary(stored: StoredProject) -> sc.ProjectSummary:
     p = stored.project
-    try:
-        tree = p.tree()
-        criteria, leaves = len(tree), len(tree.leaves())
-    except ModelStructureError:
-        criteria, leaves = len(p.criteria), 0
     report = svc.validate(p)
     return sc.ProjectSummary(
         id=p.id,
@@ -137,8 +139,8 @@ def _summary(stored: StoredProject) -> sc.ProjectSummary:
         description=p.description,
         decision_maker=p.decision_maker,
         alternatives=len(p.alternatives),
-        criteria=criteria,
-        leaves=leaves,
+        criteria=len(p.criteria),
+        leaves=_leaves(p),
         scenarios=len(p.scenarios),
         updated_at=stored.updated_at,
         fingerprint=stored.fingerprint,
@@ -256,6 +258,7 @@ def _router(examples_dir: Path | None, frontend: Path | None) -> APIRouter:
                     description=p.description,
                     alternatives=len(p.alternatives),
                     criteria=len(p.criteria),
+                    leaves=_leaves(p),
                     has_evidence=(path.parent / "evidence.json").is_file(),
                     has_decision=(path.parent / "decision.json").is_file(),
                 )

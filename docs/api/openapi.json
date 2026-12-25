@@ -9392,6 +9392,10 @@
             "title": "Has Evidence",
             "type": "boolean"
           },
+          "leaves": {
+            "title": "Leaves",
+            "type": "integer"
+          },
           "name": {
             "title": "Name",
             "type": "string"
@@ -9413,6 +9417,7 @@
           "description",
           "alternatives",
           "criteria",
+          "leaves",
           "has_evidence",
           "has_decision"
         ],

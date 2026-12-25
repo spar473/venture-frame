@@ -8,7 +8,7 @@ import type {
   StarterTemplate,
   TemplateInfo,
 } from "../api/types";
-import { EXAMPLES_WINDOW_STARTERS, HISTORICAL_EXAMPLES, PRODUCT_TAGLINE, READ_FIRST_EXAMPLES, START_PAGE_EXAMPLES, START_PAGE_STARTERS } from "../product";
+import { EXAMPLES_WINDOW_STARTERS, HISTORICAL_EXAMPLES, PRODUCT_TAGLINE, READ_FIRST_EXAMPLES, START_PAGE_EXAMPLES, START_PAGE_STARTERS, VENTURE_CASES } from "../product";
 import { READING_EXAMPLES } from "../productRead";
 import { chooseEditorView } from "../state/viewMode";
 import { saveDownload } from "./results/downloads";
@@ -29,6 +29,11 @@ type Dialog =
   | { kind: "delete"; project: ProjectSummary }
   | { kind: "import-conflict"; raw: unknown; id: string; title: string }
   | { kind: "example-conflict"; example: ExampleInfo };
+
+const count = (n: number, one: string, many: string) => `${String(n)} ${n === 1 ? one : many}`;
+/** How many are compared, in the case's own word, and against how many criteria. */
+const compared = (projectId: string, n: number) => VENTURE_CASES.includes(projectId) ? count(n, "company", "companies") : count(n, "alternative", "alternatives");
+const criteria = (n: number) => count(n, "criterion", "criteria");
 
 export function Dashboard({ onOpen }: Props) {
   const [list, setList] = useState<ProjectList | null>(null);
@@ -310,7 +315,7 @@ export function Dashboard({ onOpen }: Props) {
           <thead>
             <tr>
               <th>Title</th>
-              <th className="num">Alternatives</th>
+              <th className="num">Comparing</th>
               <th className="num">Criteria</th>
               <th>Status</th>
               <th>Modified</th>
@@ -335,10 +340,8 @@ export function Dashboard({ onOpen }: Props) {
                   </a>
                   {p.description && <div className="muted small clip">{p.description}</div>}
                 </td>
-                <td className="num">{p.alternatives}</td>
-                <td className="num">
-                  {p.leaves} <span className="muted">of {p.criteria} nodes</span>
-                </td>
+                <td className="num">{compared(p.id, p.alternatives)}</td>
+                <td className="num">{criteria(p.leaves)}</td>
                 <td>
                   {p.validation.ok ? (
                     <span className="pill ok">
@@ -610,7 +613,7 @@ function ExamplesDialog(props: {
       <div>
         <strong>{ex.title}</strong>
         <div className="muted small">
-          {ex.alternatives} alternatives · {ex.criteria} criteria nodes
+          {compared(ex.project_id, ex.alternatives)} · {criteria(ex.leaves)}
         </div>
         {(EXAMPLE_SUMMARIES[ex.name] ?? ex.description) && (
           <div className="small">{EXAMPLE_SUMMARIES[ex.name] ?? ex.description}</div>
