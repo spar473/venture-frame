@@ -36,7 +36,7 @@ it("leaves other examples in Builder view", async () => {
   const open = vi.fn();
   render(<Dashboard onOpen={open} />);
   fireEvent.click(await screen.findByRole("button", { name: "Examples…" }));
-  fireEvent.click(await screen.findByRole("button", { name: /^Add Supplier selection/ }));
+  fireEvent.click(await screen.findByRole("button", { name: /^Add to my projects: Supplier selection/ }));
   await waitFor(() => expect(open).toHaveBeenCalledWith("supplier-copy"));
   expect(viewIntent("supplier-copy").view).toBe("builder");
 });
@@ -50,10 +50,10 @@ it("folds historical snapshots in Examples… and keeps them addable", async () 
   fireEvent.click(await screen.findByRole("button", { name: "Examples…" }));
   const history = (await screen.findByText("Historical snapshots (1)")).closest("details");
   expect(history).not.toBeNull(); expect(history).not.toHaveAttribute("open");
-  expect(screen.getByRole("button", { name: `Add ${velocity.title}` }).closest("details")).toBeNull();
-  expect(screen.getByRole("button", { name: `Add ${historical.title}`, hidden: true }).closest("details")).toBe(history);
+  expect(screen.getByRole("button", { name: `Add to my projects: ${velocity.title}` }).closest("details")).toBeNull();
+  expect(screen.getByRole("button", { name: `Add to my projects: ${historical.title}`, hidden: true }).closest("details")).toBe(history);
   fireEvent.click(screen.getByText("Historical snapshots (1)"));
-  fireEvent.click(screen.getByRole("button", { name: `Add ${historical.title}` }));
+  fireEvent.click(screen.getByRole("button", { name: `Add to my projects: ${historical.title}` }));
   await waitFor(() => expect(open).toHaveBeenCalledWith("award-day-copy"));
   expect(viewIntent("award-day-copy").view).toBe("builder");
 });
@@ -66,9 +66,9 @@ it("folds the other readings of a case away, so they do not look like separate c
   fireEvent.click(await screen.findByRole("button", { name: "Examples…" }));
   const fold = (await screen.findByText("Other readings of a case (2)")).closest("details");
   expect(fold).not.toBeNull(); expect(fold).not.toHaveAttribute("open");
-  expect(screen.getByRole("button", { name: `Add ${study.title}` }).closest("details")).toBeNull();
+  expect(screen.getByRole("button", { name: `Add to my projects: ${study.title}` }).closest("details")).toBeNull();
   for (const name of ["claims_haircut", "claims_shaken"])
-    expect(screen.getByRole("button", { name: `Add NZ startups, ${name}`, hidden: true }).closest("details")).toBe(fold);
+    expect(screen.getByRole("button", { name: `Add to my projects: NZ startups, ${name}`, hidden: true }).closest("details")).toBe(fold);
 });
 
 it("opens an already-stored start-card example directly in Read without re-importing", async () => {

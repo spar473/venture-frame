@@ -27,7 +27,7 @@ test.describe.serial("Case A - NZ deep-tech VC reference project", () => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Projects", exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Examples…" }).click();
-    await page.getByRole("button", { name: `Add ${project.title}` }).click();
+    await page.getByRole("button", { name: `Add to my projects: ${project.title}` }).click();
     await expect(page.getByRole("heading", { level: 1, name: project.title })).toBeVisible();
     await expect(saveState(page)).toHaveText("All changes saved");
   });
