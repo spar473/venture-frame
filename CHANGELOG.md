@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+### A first visit meets the two real cases, in plain words
+
+- The start page shows the two real cases first, then **Blank**. The invented-data starter moved to
+  **Examples…**, where it opens as before.
+- The project list and Examples… count "8 companies" and "19 criteria" instead of "8" and "19 of 24 nodes".
+  Only the bundled venture cases say companies: a project of your own may compare anything, so it says
+  alternatives.
+- The Decision page says what a company was chosen for: "Upstock was chosen for due diligence". A record that
+  came with an example says "An illustration, not a real decision or investment advice."
+- The website opens with the shortlist, a company page and the points behind its number. The Velocity
+  walkthrough's pictures are retaken, and two that showed a loading screen now show their subject.
+- API: `leaves`, the number of measured criteria, on each entry of `GET /api/examples`. No value, rank, class,
+  saved file or report changes.
+
 ### Read: a plain first layer with a shortlist and company pages
 
 - The two start-page examples now open in **Read**. The shortlist gives one sentence, such as "Upstock comes
