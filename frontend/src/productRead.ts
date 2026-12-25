@@ -6,8 +6,6 @@
 import type { EvidenceTag } from "./api/types";
 
 interface ProjectWords {
-  /** What a company here is chosen for. Without it, the Decision page says only that it was chosen. */
-  chosenFor?: string;
   /** A short name for lists and charts, and one line on what the company does. */
   companies: Readonly<Record<string, { name?: string; about: string }>>;
   /** A rating's short name, and the question a person would ask about it. */
@@ -18,7 +16,6 @@ interface ProjectWords {
 }
 
 const NZ_SCREENING: ProjectWords = {
-  chosenFor: "due diligence",
   companies: {
     captivate: { name: "Captivate", about: "Captures carbon dioxide from industrial gases." },
     wellumio: { about: "A portable MRI scanner for the brain." },
@@ -59,7 +56,6 @@ const NZ_SCREENING: ProjectWords = {
 };
 
 const VELOCITY: ProjectWords = {
-  chosenFor: "due diligence",
   companies: {
     "ivf-decision-support-tool": { name: "IVF support tool", about: "Helps IVF clinics choose between embryos." },
     "deployable-space-optics": { name: "Space optics", about: "Fold-out light shields for cameras on satellites." },
