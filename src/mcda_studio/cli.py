@@ -101,6 +101,7 @@ from mcda_studio.methods.ahp.validation import criteria_groups
 from mcda_studio.runtime import build_identity, package_version
 from mcda_studio.services import analysis_service as svc
 from mcda_studio.services import comparison_service as comparisons
+from mcda_studio.services import decision_record_service, templates
 from mcda_studio.services import decision_service as decisions
 from mcda_studio.services import derived_service as derived
 from mcda_studio.services import evidence_service as evidence
@@ -108,7 +109,6 @@ from mcda_studio.services import factor_analysis_service as factor_analysis
 from mcda_studio.services import feasibility_service as feasibility
 from mcda_studio.services import project_service as ps
 from mcda_studio.services import questions_service as questions
-from mcda_studio.services import templates
 from mcda_studio.storage import fs_platform
 from mcda_studio.storage import library_backup as backups
 from mcda_studio.storage.json_repository import (
@@ -466,6 +466,8 @@ def decision_record(
         source = repo.load(evidence_project) if evidence_project else None
         dossier = _load_dossier(evidence_file) if evidence_file else None
         record = decisions.create(project, details, predecessor, source, dossier)
+        if predecessor is not None:  # beyond its digest: its parts must agree with each other
+            decision_record_service.verify_v1(predecessor)
         _new_file(output, to_json_text(record))
     except (OSError, UnicodeError, ValidationError, McdaError) as exc:
         _fail(f"Cannot create decision record: {exc}")

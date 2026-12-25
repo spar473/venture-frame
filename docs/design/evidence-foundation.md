@@ -29,7 +29,8 @@ or used as a distribution.
 selected alternative and rationale, unresolved assumptions, review triggers, exact project and
 one or more completed analysis records. Optional evidence includes both the dossier and its source
 project; creation recomputes compilation and refuses a mismatch with the recorded project. A
-revision may reference a previous record whose digest is checked. The record's SHA-256 digest
+revision may reference a previous record, which is [verified first](decision-records.md): its digest,
+and that its project, analyses and any evidence belong together. The record's SHA-256 digest
 detects accidental changes, but is not a digital signature or proof of authenticity. New records
 are published without replacing an existing path; someone can still edit or delete local files
 outside the application.

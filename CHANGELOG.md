@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Old-format decision records are checked against their own contents (#112)
+
+- A version 1 decision record, the format `mcda decision record` writes, opened as verified when its digest
+  matched and its chosen alternative existed. The app, a memo and a revision now also refuse one whose
+  project, analyses or evidence do not belong together, as they do for version 2, and say what does not
+  match. Records are not changed.
+
 ### Memos never show a small value, contribution or weight as zero (#111)
 
 - A value, contribution or weight too small to show at a memo's precision read "0.000" or "0.0%", as if it

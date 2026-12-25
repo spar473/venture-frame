@@ -20,7 +20,12 @@ from mcda_studio.domain.preferences import AnalysisConfiguration
 from mcda_studio.domain.project import Project
 from mcda_studio.domain.provenance import ProjectCopyReceipt
 from mcda_studio.domain.validation import ValidationReport
-from mcda_studio.services import decision_service, feasibility_service, results_service
+from mcda_studio.services import (
+    decision_service,
+    evidence_service,
+    feasibility_service,
+    results_service,
+)
 from mcda_studio.services import derived_service as derived
 from mcda_studio.services import evidence_compilation_service as evidence_compilation
 from mcda_studio.services import provenance_service as provenance
@@ -148,6 +153,34 @@ def _reference_issues(project: Project, details: DecisionDetails) -> list[Issue]
     return issues
 
 
+def _sealed_issues(
+    sealed: AnyAnalysisRecord, configuration: AnalysisConfiguration, fingerprint: str, path: str
+) -> list[Issue]:
+    """A sealed analysis must be intact, answer its declared configuration and be of the recorded
+    project. Shared by both record versions."""
+    issues = []
+    envelope = getattr(sealed, "configuration", sealed.result.configuration)
+    if (
+        sealed.result.method != configuration.method
+        or sealed.result.configuration != configuration
+        or envelope != configuration
+    ):
+        issues.append(
+            _error(
+                "DECISION_ANALYSIS_SUBSTITUTED",
+                "sealed analysis belongs to another method or configuration",
+                path,
+            )
+        )
+    if not _analysis_digest_ok(sealed):
+        issues.append(_error("DECISION_ANALYSIS_DIGEST", "sealed digest does not match", path))
+    if sealed.result.project_fingerprint != fingerprint:
+        issues.append(
+            _error("DECISION_ANALYSIS_PROJECT", "sealed analysis is for another project", path)
+        )
+    return issues
+
+
 def _analysis_issues(record: DecisionRecordV2) -> list[Issue]:
     """Each snapshot answers exactly its declared configuration: a completed one carries a
     sealed record of that method and configuration for this project; an unavailable one carries
@@ -173,27 +206,8 @@ def _analysis_issues(record: DecisionRecordV2) -> list[Issue]:
             issues.append(
                 _error("DECISION_ANALYSIS_STATUS", "unavailable needs a reason, no record", path)
             )
-        if sealed is None:
-            continue
-        envelope = getattr(sealed, "configuration", sealed.result.configuration)
-        if (
-            sealed.result.method != configuration.method
-            or sealed.result.configuration != configuration
-            or envelope != configuration
-        ):
-            issues.append(
-                _error(
-                    "DECISION_ANALYSIS_SUBSTITUTED",
-                    "sealed analysis belongs to another method or configuration",
-                    path,
-                )
-            )
-        if not _analysis_digest_ok(sealed):
-            issues.append(_error("DECISION_ANALYSIS_DIGEST", "sealed digest does not match", path))
-        if sealed.result.project_fingerprint != record.project_fingerprint:
-            issues.append(
-                _error("DECISION_ANALYSIS_PROJECT", "sealed analysis is for another project", path)
-            )
+        if sealed is not None:
+            issues += _sealed_issues(sealed, configuration, record.project_fingerprint, path)
     return issues
 
 
@@ -425,7 +439,7 @@ def _summary(previous: DecisionRecord | DecisionRecordV2) -> PredecessorSummary:
         )
     if previous.digest != decision_service.digest(previous):
         raise ModelEditError("DECISION_INVALID_PREDECESSOR: predecessor digest does not match")
-    _refuse(_v1_reference_issues(previous))
+    verify_v1(previous)
     v1 = previous.decision
     return PredecessorSummary(
         version=1,
@@ -449,6 +463,59 @@ def _v1_reference_issues(record: DecisionRecord) -> list[Issue]:
             "decision.chosen_alternative_id",
         )
     ]
+
+
+def _v1_analysis_issues(record: DecisionRecord) -> list[Issue]:
+    declared = record.decision.configurations
+    if len(record.analyses) != len(declared):
+        return [_error("DECISION_ANALYSIS_COUNT", "one analysis per configuration", "analyses")]
+    return [
+        issue
+        for k, (sealed, configuration) in enumerate(zip(record.analyses, declared, strict=True))
+        for issue in _sealed_issues(
+            sealed, configuration, record.project_fingerprint, f"analyses[{k}]"
+        )
+    ]
+
+
+def _v1_evidence_issues(record: DecisionRecord) -> list[Issue]:
+    """As at creation: the recorded dossier must compile its source project to this project."""
+    evidence = record.evidence
+    if evidence is None:
+        return []
+    try:
+        source, dossier = evidence.source_project, evidence.dossier
+        preview = evidence_service.preview(source, dossier)
+        compiled = evidence_service.compile_copy(source, dossier, evidence.review_digest)
+    except McdaError:
+        reproduced = False
+    else:
+        reproduced = (
+            preview.evidence_digest == evidence.evidence_digest
+            and compiled.fingerprint() == record.project_fingerprint
+        )
+    if reproduced:
+        return []
+    return [
+        _error(
+            "DECISION_EVIDENCE_MISMATCH",
+            "the recorded evidence does not compile to the recorded project",
+            "evidence",
+        )
+    ]
+
+
+def verify_v1(record: DecisionRecord) -> DecisionRecord:
+    """Check a version-1 record's digest, then that its parts agree with each other. As for
+    version 2, analyses are checked by their own sealed digests rather than rerun."""
+    if record.digest != decision_service.digest(record):
+        raise ModelEditError("DECISION_RECORD_CHANGED: decision record digest does not match")
+    if record.project_fingerprint != record.project.fingerprint():
+        raise ModelEditError("DECISION_RECORD_MISMATCH: project fingerprint does not match")
+    _refuse(
+        _v1_reference_issues(record) + _v1_analysis_issues(record) + _v1_evidence_issues(record)
+    )
+    return record
 
 
 def create(
@@ -531,10 +598,8 @@ def inspect(
 ) -> DecisionRecordInspection:
     if isinstance(record, DecisionRecordV2):
         verify(record)
-    elif record.digest != decision_service.digest(record):
-        raise ModelEditError("DECISION_RECORD_CHANGED: decision record digest does not match")
     else:
-        _refuse(_v1_reference_issues(record))
+        verify_v1(record)
     checked = None
     if predecessor is not None:
         summary = _summary(predecessor)
