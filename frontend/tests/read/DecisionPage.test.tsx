@@ -39,6 +39,11 @@ it("says once, right under the heading, that an example's record is an illustrat
   const note = screen.getByText("An illustration, not a real decision or investment advice.");
   expect(note.previousElementSibling).toBe(screen.getByRole("heading", { level: 1, name: "Upstock was chosen for due diligence" }));
 });
+it("says what for in every bundled venture case, not only the two on the start page", () => {
+  const older = { ...project, id: "nz_deeptech_vc_study", alternatives: [{ id: "hyades", name: "Hyades" }] } as unknown as Project;
+  render(<DecisionPage project={older} state={record({ selected_alternative_id: "hyades" })} links={links}/>);
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/^Hyades was chosen for due diligence$/);
+});
 it("does not say what for in a project that is not a venture case", () => {
   const suppliers = { ...project, id: "suppliers", alternatives: [{ id: "delta", name: "Delta Parts" }] } as unknown as Project;
   render(<DecisionPage project={suppliers} state={record({ selected_alternative_id: "delta" })} links={links}/>);

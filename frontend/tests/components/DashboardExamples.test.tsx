@@ -129,6 +129,9 @@ it("puts the two real cases first, then Blank, and lists the invented data in Ex
   expect([...container.querySelectorAll(".starter-title")].map(e => e.textContent)).toEqual(["Venture screening", "Pre-seed screening: Velocity winners", "Blank"]);
   // It still opens the way its card did: New project…, at that starter.
   fireEvent.click(screen.getByRole("button", { name: "Examples…" }));
+  // It waits for the list above it, so the window does not open with the keyboard on its last entry.
+  expect(screen.getByRole("button", { name: "Close" })).toHaveFocus();
+  expect(screen.queryByRole("button", { name: `Open ${invented.title}` })).toBeNull();
   fireEvent.click(await screen.findByRole("button", { name: `Open ${invented.title}` }));
   expect(await screen.findByRole("dialog", { name: "New project" })).toBeVisible();
   expect(await screen.findByRole("article", { name: `${invented.title} starter` })).toHaveClass("focused");

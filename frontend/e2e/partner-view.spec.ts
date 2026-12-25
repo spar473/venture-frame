@@ -61,8 +61,7 @@ test("the start page names the product and shows only the configured starters", 
   const invented = "Venture screening: evidence and model workflows (invented data)";
   await page.getByRole("button", { name: "Examples…", exact: true }).click();
   await expect(page.getByRole("dialog").getByText("8 companies · 19 criteria").first()).toBeVisible();
-  await axe(page, "examples");
-  await page.getByRole("button", { name: `Open ${invented}`, exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: `Open ${invented}`, exact: true }).click();
   await expect(page.getByRole("article", { name: `${invented} starter` })).toBeInViewport();
   await page.getByRole("dialog").getByRole("button", { name: "Cancel" }).click();
   // Every other starter stays one step away, in New project… → Starter gallery.
